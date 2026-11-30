@@ -98,11 +98,26 @@ function setupSchoolDiary(client, role) {
     });
   }
 
-  function updateBatch() {
+  function hasCalendarChanges() {
+    if (!calendarReady || batchWeekday === null) return false;
     const holidayMode = batchWeekday === 0 || batchWeekday === -1;
     const saved = holidayMode ? Object.keys(savedHolidays()).sort() : savedDates();
-    const changed = saved.length !== batch.size || saved.some(date => !batch.has(date)) ||
+    return saved.length !== batch.size || saved.some(date => !batch.has(date)) ||
       (holidayMode && saved.some(date => holidayNames.get(date) !== savedHolidays()[date]));
+  }
+
+  function updatePeriodNavigation() {
+    const period = (Number(year.value) - 2000) * 2 + Number(semester.value) - 1;
+    find('cal-periodo').textContent = semester.value + 'º semestre de ' + year.value;
+    find('cal-anterior').disabled = savingCalendar || period <= 0;
+    find('cal-proximo').disabled = savingCalendar || period >= 201;
+  }
+
+  function updateBatch() {
+    updatePeriodNavigation();
+    const holidayMode = batchWeekday === 0 || batchWeekday === -1;
+    const saved = holidayMode ? Object.keys(savedHolidays()).sort() : savedDates();
+    const changed = hasCalendarChanges();
     const invalidNames = holidayMode && [...batch].some(date => !(holidayNames.get(date) || '').trim());
     find('cal-selecao').textContent = batchWeekday === null ? 'Escolha um dia pedagógico, Feriados ou Recesso para editar as datas.' : holidayMode ? batch.size + (batchWeekday === -1 ? ' dia(s) de recesso selecionado(s)' : ' feriado(s) selecionado(s)') : batch.size + '/18 datas selecionadas · ' + saved.length + ' já salvas.';
     find('cal-salvar-lote').disabled = savingCalendar || !calendarReady || batchWeekday === null || !changed || invalidNames || (!holidayMode && batch.size > 18);
@@ -188,12 +203,15 @@ function setupSchoolDiary(client, role) {
     const version = ++calendarRequest;
     calendarReady = false;
     batch.clear();
+    holidayNames.clear();
+    renderHolidayNames();
+    updateBatch();
     renderSemester();
     days = [];
     refreshDayOptions();
     calendarStatus.textContent = 'Carregando calendário…';
     try {
-      if (!year.checkValidity()) throw new Error('Ano inválido');
+      if (!Number.isInteger(Number(year.value)) || Number(year.value) < 2000 || Number(year.value) > 2100) throw new Error('Ano inválido');
       const rows = expect(await client.from('school_days')
         .select('school_date, school_year, teaching_weekday, holiday_name, non_teaching_kind')
         .eq('school_year', Number(year.value)).eq('semester', Number(semester.value))
@@ -220,22 +238,17 @@ function setupSchoolDiary(client, role) {
   year.value = new Intl.DateTimeFormat('pt-BR', { timeZone: zone, year: 'numeric' }).format();
   const month = new Intl.DateTimeFormat('pt-BR', { timeZone: zone, month: 'numeric' }).format();
   semester.value = Number(month) <= 6 ? '1' : '2';
-  year.addEventListener('input', () => {
-    if (year.value.length === 4 && year.checkValidity()) {
-      refreshCalendar();
-      return;
-    }
-    calendarRequest++;
-    calendarReady = false;
-    days = [];
-    batch.clear();
-    renderSemester();
-    renderHolidayNames();
-    updateBatch();
-    refreshDayOptions();
-    calendarStatus.textContent = 'Informe um ano completo entre 2000 e 2100.';
-  });
-  semester.onchange = refreshCalendar;
+  function navigateSemester(direction) {
+    if (savingCalendar) return;
+    const next = (Number(year.value) - 2000) * 2 + Number(semester.value) - 1 + direction;
+    if (next < 0 || next > 201) return;
+    if (hasCalendarChanges() && !window.confirm('Há alterações não salvas neste semestre. Deseja descartá-las e mudar de semestre?')) return;
+    year.value = String(2000 + Math.floor(next / 2));
+    semester.value = String(next % 2 + 1);
+    refreshCalendar();
+  }
+  find('cal-anterior').onclick = () => navigateSemester(-1);
+  find('cal-proximo').onclick = () => navigateSemester(1);
 
   if (coordinator) {
     find('cal-lote').hidden = false;
