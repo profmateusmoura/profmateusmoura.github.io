@@ -3,6 +3,7 @@ begin;
 create table app_private.calendar_editor_emails (
   email text primary key check (email = lower(trim(email)))
 );
+alter table app_private.calendar_editor_emails enable row level security;
 revoke all on app_private.calendar_editor_emails from public, anon, authenticated;
 
 create function public.can_manage_school_calendar()
