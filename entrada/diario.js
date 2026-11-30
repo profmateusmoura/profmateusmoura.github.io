@@ -24,6 +24,8 @@ function setupSchoolDiary(client, role) {
   const calendarStatus = find('cal-estado');
   const attendanceStatus = find('chamada-estado');
   let days = [];
+  let calendarEvents = {};
+  let eventsReady = false;
   let loaded = null;
   let calendarRequest = 0;
   let rosterRequest = 0;
@@ -52,14 +54,15 @@ function setupSchoolDiary(client, role) {
   }
 
   function savedHolidays() {
+    if (batchWeekday === -2) return calendarEvents;
     return Object.fromEntries(days.filter(row => Number(row.semester) === Number(semester.value) && row.holiday_name && (row.non_teaching_kind || 'feriado') === (batchWeekday === -1 ? 'recesso' : 'feriado')).map(row => [row.school_date, row.holiday_name]));
   }
 
   function renderHolidayNames() {
     const list = find('cal-feriados');
-    list.hidden = batchWeekday !== 0 && batchWeekday !== -1;
+    list.hidden = batchWeekday !== 0 && batchWeekday !== -2;
     list.replaceChildren();
-    if (batchWeekday !== 0 && batchWeekday !== -1) return;
+    if (batchWeekday !== 0 && batchWeekday !== -2) return;
     for (const date of [...batch].sort()) {
       const label = document.createElement('label');
       label.textContent = dateFormat.format(new Date(date + 'T00:00:00Z'));
@@ -67,9 +70,13 @@ function setupSchoolDiary(client, role) {
       input.required = true;
       input.maxLength = 120;
       input.value = holidayNames.get(date) || '';
-      input.placeholder = batchWeekday === -1 ? 'Descrição do recesso' : 'Nome do feriado';
+      input.placeholder = batchWeekday === -2 ? 'Ex.: Conselho de classe, estudos orientados ou reunião' : 'Nome do feriado';
       input.disabled = savingCalendar;
-      input.oninput = () => { holidayNames.set(date, input.value); updateBatch(); };
+      input.oninput = () => {
+        holidayNames.set(date, input.value);
+        if (batchWeekday === -2) updateEventMarker(find('cal-date-' + date), date);
+        updateBatch();
+      };
       label.append(input);
       list.append(label);
     }
@@ -78,7 +85,7 @@ function setupSchoolDiary(client, role) {
   function resetBatch() {
     batch.clear();
     holidayNames.clear();
-    if (batchWeekday === 0 || batchWeekday === -1) {
+    if (batchWeekday !== null && batchWeekday <= 0) {
       Object.entries(savedHolidays()).forEach(([date, name]) => {
         batch.add(date); holidayNames.set(date, name);
       });
@@ -100,7 +107,7 @@ function setupSchoolDiary(client, role) {
 
   function hasCalendarChanges() {
     if (!calendarReady || batchWeekday === null) return false;
-    const holidayMode = batchWeekday === 0 || batchWeekday === -1;
+    const holidayMode = batchWeekday !== null && batchWeekday <= 0;
     const saved = holidayMode ? Object.keys(savedHolidays()).sort() : savedDates();
     return saved.length !== batch.size || saved.some(date => !batch.has(date)) ||
       (holidayMode && saved.some(date => holidayNames.get(date) !== savedHolidays()[date]));
@@ -115,12 +122,38 @@ function setupSchoolDiary(client, role) {
 
   function updateBatch() {
     updatePeriodNavigation();
-    const holidayMode = batchWeekday === 0 || batchWeekday === -1;
-    const saved = holidayMode ? Object.keys(savedHolidays()).sort() : savedDates();
+    const namedMode = batchWeekday !== null && batchWeekday <= 0;
+    const saved = namedMode ? Object.keys(savedHolidays()).sort() : savedDates();
     const changed = hasCalendarChanges();
-    const invalidNames = holidayMode && [...batch].some(date => !(holidayNames.get(date) || '').trim());
-    find('cal-selecao').textContent = batchWeekday === null ? 'Escolha um dia pedagógico, Feriados ou Recesso para editar as datas.' : holidayMode ? batch.size + (batchWeekday === -1 ? ' dia(s) de recesso selecionado(s)' : ' feriado(s) selecionado(s)') : batch.size + '/18 datas selecionadas · ' + saved.length + ' já salvas.';
-    find('cal-salvar-lote').disabled = savingCalendar || !calendarReady || batchWeekday === null || !changed || invalidNames || (!holidayMode && batch.size > 18);
+    const invalidNames = namedMode && batchWeekday !== -1 && [...batch].some(date => {
+      const name = (holidayNames.get(date) || '').trim();
+      return !name || name.length > 120;
+    });
+    const message = batchWeekday === null ? 'Escolha um dia pedagógico, Feriados, Recesso ou Outros motivos para editar as datas.'
+      : batchWeekday === -2 ? batch.size + ' data(s) com outros motivos. Estas anotações não alteram a contagem de dias letivos.'
+      : batchWeekday === -1 ? batch.size + ' dia(s) de recesso selecionado(s). Basta marcar as datas; não é necessário preencher descrição.'
+      : batchWeekday === 0 ? batch.size + ' feriado(s) selecionado(s)'
+      : batch.size + '/18 datas selecionadas · ' + saved.length + ' já salvas.';
+    find('cal-selecao').textContent = message + (invalidNames ? ' Preencha a descrição de cada data (até 120 caracteres) para salvar.' : '');
+    find('cal-salvar-lote').disabled = savingCalendar || !calendarReady || batchWeekday === null || !changed || invalidNames || (!namedMode && batch.size > 18) || (batchWeekday === -2 && !eventsReady);
+    for (const control of find('cal-lote-dia').children) control.disabled = savingCalendar || (control.dataset.mode === '-2' && !eventsReady);
+  }
+
+  function updateEventMarker(tile, date) {
+    if (!tile) return;
+    tile.querySelector('.calendar-event-marker')?.remove();
+    const description = batchWeekday === -2
+      ? (batch.has(date) ? holidayNames.get(date) || 'Outro motivo: preencha a descrição' : '')
+      : calendarEvents[date];
+    tile.title = tile.dataset.baseLabel + (description ? ' · ' + description : '');
+    tile.setAttribute('aria-label', tile.title);
+    if (description) {
+      const marker = document.createElement('span');
+      marker.className = 'calendar-event-marker';
+      marker.textContent = '●';
+      marker.setAttribute('aria-hidden', 'true');
+      tile.append(marker);
+    }
   }
 
   function renderSemester() {
@@ -143,11 +176,17 @@ function setupSchoolDiary(client, role) {
       for (const date of dates) {
         const value = date.toISOString().slice(0, 10);
         const row = known.get(value);
-        const selectable = coordinator && batchWeekday !== null && (!row || (Number(row.semester) === Number(semester.value) && ((batchWeekday === 0 || batchWeekday === -1) ? Boolean(row.holiday_name) && (row.non_teaching_kind || 'feriado') === (batchWeekday === -1 ? 'recesso' : 'feriado') : Number(row.semester) === Number(semester.value) && row.teaching_weekday === batchWeekday)));
+        const currentSemester = !row || Number(row.semester) === Number(semester.value);
+        const selectable = coordinator && batchWeekday !== null && ((batchWeekday === -2 && eventsReady) ||
+          (currentSemester && (!row || ((batchWeekday === 0 || batchWeekday === -1)
+            ? Boolean(row.holiday_name) && (row.non_teaching_kind || 'feriado') === (batchWeekday === -1 ? 'recesso' : 'feriado')
+            : row.teaching_weekday === batchWeekday))));
         const tile = document.createElement(selectable ? 'button' : 'span');
         tile.textContent = date.getUTCDate();
         tile.title = row ? dayLabel(row) + (Number(row.semester) !== Number(semester.value) ? ' · pertence ao ' + row.semester + 'º semestre' : '') : dateFormat.format(date);
-        tile.setAttribute('aria-label', tile.title);
+        tile.id = 'cal-date-' + value;
+        tile.dataset.baseLabel = tile.title;
+        updateEventMarker(tile, value);
         if (row) tile.className = row.holiday_name ? (row.non_teaching_kind === 'recesso' ? 'calendar-recess' : 'calendar-holiday') : 'calendar-teaching weekday-' + row.teaching_weekday;
         if (selectable) {
           tile.type = 'button';
@@ -155,9 +194,9 @@ function setupSchoolDiary(client, role) {
           tile.onclick = () => {
             if (savingCalendar) return;
             if (batch.has(value)) batch.delete(value);
-            else if (batchWeekday === 0 || batchWeekday === -1 || batch.size < 18) {
+            else if ((batchWeekday !== null && batchWeekday <= 0) || batch.size < 18) {
               batch.add(value);
-              if ((batchWeekday === 0 || batchWeekday === -1) && !holidayNames.has(value)) holidayNames.set(value, batchWeekday === -1 ? 'Recesso' : '');
+              if ((batchWeekday !== null && batchWeekday <= 0) && !holidayNames.has(value)) holidayNames.set(value, batchWeekday === -1 ? 'Recesso' : '');
             }
             else {
               calendarStatus.textContent = 'Retire uma data marcada antes de incluir outra.';
@@ -167,6 +206,7 @@ function setupSchoolDiary(client, role) {
             tile.setAttribute('aria-pressed', String(batch.has(value)));
             if (batchWeekday === -1) tile.classList.toggle('calendar-recess', batch.has(value));
             if (batchWeekday === 0) tile.classList.toggle('calendar-holiday', batch.has(value));
+            updateEventMarker(tile, value);
             renderHolidayNames();
             updateBatch();
           };
@@ -213,11 +253,18 @@ function setupSchoolDiary(client, role) {
     calendarStatus.textContent = 'Carregando calendário…';
     try {
       if (!Number.isInteger(Number(year.value)) || Number(year.value) < 2000 || Number(year.value) > 2100) throw new Error('Ano inválido');
-      const rows = expect(await client.from('school_days')
-        .select('school_date, school_year, semester, teaching_weekday, holiday_name, non_teaching_kind')
-        .eq('school_year', Number(year.value))
-        .order('school_date'));
+      const [dayResult, eventResult] = await Promise.all([
+        client.from('school_days')
+          .select('school_date, school_year, semester, teaching_weekday, holiday_name, non_teaching_kind')
+          .eq('school_year', Number(year.value)).order('school_date'),
+        client.from('school_calendar_events').select('event_date, description')
+          .eq('school_year', Number(year.value)).eq('semester', Number(semester.value)).order('event_date'),
+      ]);
       if (version !== calendarRequest) return;
+      const rows = expect(dayResult);
+      eventsReady = !eventResult.error;
+      calendarEvents = Object.fromEntries((eventsReady ? eventResult.data : []).map(row => [row.event_date, row.description]));
+      find('cal-eventos-estado').textContent = eventsReady ? '' : 'Outros motivos está indisponível no momento. As demais marcações continuam disponíveis.';
       days = rows;
       resetBatch();
       calendarReady = true;
@@ -256,6 +303,7 @@ function setupSchoolDiary(client, role) {
     async function writeCalendar(action, message) {
       savingCalendar = true;
       updateBatch();
+      renderHolidayNames();
       try {
         await action();
         await refreshCalendar();
@@ -264,19 +312,22 @@ function setupSchoolDiary(client, role) {
         calendarStatus.textContent = error.message || 'Não foi possível salvar as datas selecionadas.';
       } finally {
         savingCalendar = false;
+        renderHolidayNames();
         updateBatch();
       }
     }
     const controls = find('cal-lote-dia');
-    [...weekdays, 'Feriados', 'Recesso'].forEach((name, index) => {
+    [...weekdays, 'Feriados', 'Recesso', 'Outros motivos'].forEach((name, index) => {
       const weekday = index >= 5 ? 5 - index : index + 1;
       const button = document.createElement('button');
       button.type = 'button';
       button.textContent = name;
-      button.className = weekday === -1 ? 'calendar-recess' : weekday === 0 ? 'calendar-holiday' : 'calendar-teaching weekday-' + weekday;
+      button.dataset.mode = String(weekday);
+      button.className = weekday === -2 ? 'calendar-other' : weekday === -1 ? 'calendar-recess' : weekday === 0 ? 'calendar-holiday' : 'calendar-teaching weekday-' + weekday;
       button.setAttribute('aria-pressed', String(weekday === batchWeekday));
       button.onclick = () => {
         if (savingCalendar) return;
+        if (hasCalendarChanges() && !window.confirm('Há alterações não salvas. Deseja descartá-las e mudar o tipo de marcação?')) return;
         batchWeekday = weekday === batchWeekday ? null : weekday;
         for (const control of controls.children) {
           control.setAttribute('aria-pressed', String(batchWeekday !== null && control === button));
@@ -290,11 +341,19 @@ function setupSchoolDiary(client, role) {
       event.preventDefault();
       if (find('cal-salvar-lote').disabled) return;
       writeCalendar(async () => {
+        if (batchWeekday === -2) {
+          expect(await client.rpc('replace_school_calendar_events_bulk', {
+            p_year: Number(year.value), p_semester: Number(semester.value),
+            p_events: Object.fromEntries([...batch].map(date => [date, holidayNames.get(date).trim()])),
+            p_previous: calendarEvents,
+          }));
+          return;
+        }
         if (batchWeekday === 0 || batchWeekday === -1) {
           expect(await client.rpc('replace_non_teaching_days_bulk', {
             p_year: Number(year.value), p_semester: Number(semester.value),
             p_kind: batchWeekday === -1 ? 'recesso' : 'feriado',
-            p_dates: Object.fromEntries([...batch].map(date => [date, holidayNames.get(date).trim()])),
+            p_dates: Object.fromEntries([...batch].map(date => [date, (batchWeekday === -1 ? 'Recesso' : holidayNames.get(date).trim())])),
             p_previous: savedHolidays(),
           }));
           return;
