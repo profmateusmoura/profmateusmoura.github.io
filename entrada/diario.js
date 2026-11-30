@@ -13,7 +13,7 @@ function setupSchoolDiary(client, role) {
   const semester = find('cal-semestre');
   let batchWeekday = null;
   const batch = new Set();
-  const coordinator = role === 'coordenacao';
+  const coordinator = role === 'coordenacao' || role === 'calendario';
   let calendarReady = false;
   let savingCalendar = false;
   const group = find('chamada-turma');
