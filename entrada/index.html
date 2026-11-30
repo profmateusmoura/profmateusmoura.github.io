@@ -6,7 +6,7 @@
   <title>Área de Estudos | Portal de Estudos</title>
   <link rel="icon" href="../assets/portal-favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../assets/portal.css">
-  <link rel="stylesheet" href="entrada.css">
+  <link rel="stylesheet" href="entrada.css?v=20261130-periodos">
   <script>try { document.documentElement.dataset.theme = localStorage.getItem("pi-theme") || "light"; } catch {} </script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
   <script src="entrada.js" defer></script>
@@ -93,11 +93,14 @@
       <p id="estado-turmas" role="status"></p>
       <section id="calendario" hidden>
         <h2>Calendário do semestre</h2>
-        <p class="setup-guide">Escolha o ano e o semestre e marque os dias letivos em lote. Todas as turmas e matérias usam o mesmo calendário do semestre.</p>
-        <label>Ano letivo <input id="cal-ano" type="number" min="2000" max="2100" required></label>
-        <label>Semestre <select id="cal-semestre">
-          <option value="1">1º semestre</option><option value="2">2º semestre</option>
-        </select></label>
+        <p class="setup-guide">Use Anterior e Próximo para escolher o semestre e marque os dias letivos em lote. Todas as turmas e matérias usam o mesmo calendário do semestre.</p>
+        <nav class="calendar-period" aria-label="Navegar entre semestres">
+          <button id="cal-anterior" type="button">← Anterior</button>
+          <strong id="cal-periodo" aria-live="polite" aria-atomic="true"></strong>
+          <button id="cal-proximo" type="button">Próximo →</button>
+        </nav>
+        <input id="cal-ano" type="hidden">
+        <input id="cal-semestre" type="hidden">
         <form id="cal-lote" hidden>
           <h3>Marcar dias em lote</h3>
           <div id="cal-lote-dia" class="calendar-legend" role="group" aria-label="Horário pedagógico"></div>
@@ -169,6 +172,6 @@
   <script src="./cadastro-academico.js" defer></script>
   <script src="./turma-builder.js" defer></script>
   <script src="./grade.js" defer></script>
-  <script src="./diario.js" defer></script>
+  <script src="./diario.js?v=20261130-periodos" defer></script>
 </body>
 </html>

@@ -343,3 +343,21 @@
 .calendar-grid .calendar-recess::before { transform: rotate(40deg); }
 .calendar-grid .calendar-recess::after { transform: rotate(-40deg); }
 #cal-lote-dia button.calendar-recess { background: #e6d9ed; color: #51355e; }
+
+/* Navegação contínua por semestre, com o período sempre identificado. */
+.calendar-period {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .75rem;
+  margin-block: 1.25rem;
+}
+.calendar-period strong {
+  text-align: center;
+  font-size: clamp(1rem, 3vw, 1.35rem);
+}
+.calendar-period button { cursor: pointer; }
+@media (max-width: 480px) {
+  .calendar-period { grid-template-columns: 1fr 1fr; }
+  .calendar-period strong { grid-column: 1 / -1; grid-row: 1; }
+}
