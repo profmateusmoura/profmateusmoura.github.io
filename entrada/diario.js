@@ -47,12 +47,12 @@ function setupSchoolDiary(client, role) {
 
   function savedDates() {
     if (batchWeekday === null) return [];
-    return days.filter(row => row.teaching_weekday === batchWeekday)
+    return days.filter(row => Number(row.semester) === Number(semester.value) && row.teaching_weekday === batchWeekday)
       .map(row => row.school_date).sort();
   }
 
   function savedHolidays() {
-    return Object.fromEntries(days.filter(row => row.holiday_name && (row.non_teaching_kind || 'feriado') === (batchWeekday === -1 ? 'recesso' : 'feriado')).map(row => [row.school_date, row.holiday_name]));
+    return Object.fromEntries(days.filter(row => Number(row.semester) === Number(semester.value) && row.holiday_name && (row.non_teaching_kind || 'feriado') === (batchWeekday === -1 ? 'recesso' : 'feriado')).map(row => [row.school_date, row.holiday_name]));
   }
 
   function renderHolidayNames() {
@@ -89,7 +89,7 @@ function setupSchoolDiary(client, role) {
 
   function gridDates() {
     const startMonth = semester.value === '1' ? 0 : 6;
-    return Array.from({ length: 6 }, (_, offset) => {
+    return Array.from({ length: semester.value === '1' ? 7 : 6 }, (_, offset) => {
       const month = startMonth + offset;
       const start = new Date(Date.UTC(Number(year.value), month, 1));
       const size = new Date(Date.UTC(Number(year.value), month + 1, 0)).getUTCDate();
@@ -143,10 +143,10 @@ function setupSchoolDiary(client, role) {
       for (const date of dates) {
         const value = date.toISOString().slice(0, 10);
         const row = known.get(value);
-        const selectable = coordinator && batchWeekday !== null && (!row || ((batchWeekday === 0 || batchWeekday === -1) ? Boolean(row.holiday_name) && (row.non_teaching_kind || 'feriado') === (batchWeekday === -1 ? 'recesso' : 'feriado') : row.teaching_weekday === batchWeekday));
+        const selectable = coordinator && batchWeekday !== null && (!row || (Number(row.semester) === Number(semester.value) && ((batchWeekday === 0 || batchWeekday === -1) ? Boolean(row.holiday_name) && (row.non_teaching_kind || 'feriado') === (batchWeekday === -1 ? 'recesso' : 'feriado') : Number(row.semester) === Number(semester.value) && row.teaching_weekday === batchWeekday)));
         const tile = document.createElement(selectable ? 'button' : 'span');
         tile.textContent = date.getUTCDate();
-        tile.title = row ? dayLabel(row) : dateFormat.format(date);
+        tile.title = row ? dayLabel(row) + (Number(row.semester) !== Number(semester.value) ? ' · pertence ao ' + row.semester + 'º semestre' : '') : dateFormat.format(date);
         tile.setAttribute('aria-label', tile.title);
         if (row) tile.className = row.holiday_name ? (row.non_teaching_kind === 'recesso' ? 'calendar-recess' : 'calendar-holiday') : 'calendar-teaching weekday-' + row.teaching_weekday;
         if (selectable) {
@@ -189,7 +189,7 @@ function setupSchoolDiary(client, role) {
   function refreshDayOptions() {
     clearCall();
     const previous = lessonDay.value;
-    const eligible = days.filter(row => !row.holiday_name &&
+    const eligible = days.filter(row => Number(row.semester) === Number(semester.value) && !row.holiday_name &&
       String(row.school_year) === group.selectedOptions[0]?.dataset.year);
     lessonDay.replaceChildren(new Option('Selecione um dia letivo', ''),
       ...eligible.map(row => new Option(dayLabel(row), row.school_date)));
@@ -213,15 +213,15 @@ function setupSchoolDiary(client, role) {
     try {
       if (!Number.isInteger(Number(year.value)) || Number(year.value) < 2000 || Number(year.value) > 2100) throw new Error('Ano inválido');
       const rows = expect(await client.from('school_days')
-        .select('school_date, school_year, teaching_weekday, holiday_name, non_teaching_kind')
-        .eq('school_year', Number(year.value)).eq('semester', Number(semester.value))
+        .select('school_date, school_year, semester, teaching_weekday, holiday_name, non_teaching_kind')
+        .eq('school_year', Number(year.value))
         .order('school_date'));
       if (version !== calendarRequest) return;
       days = rows;
       resetBatch();
       calendarReady = true;
       renderSemester();
-      const totals = weekdays.map((_, i) => rows.filter(row => row.teaching_weekday === i + 1).length);
+      const totals = weekdays.map((_, i) => rows.filter(row => Number(row.semester) === Number(semester.value) && row.teaching_weekday === i + 1).length);
       calendarStatus.textContent = totals.every(total => total === 18)
         ? 'Calendário completo: 90 dias letivos.' : '';
       refreshDayOptions();
