@@ -13,6 +13,7 @@ function setupSchoolDiary(client, role) {
   const semester = find('cal-semestre');
   let batchWeekday = null;
   const batch = new Set();
+  const holidayNames = new Map();
   const coordinator = role === 'coordenacao' || role === 'calendario';
   let calendarReady = false;
   let savingCalendar = false;
@@ -50,8 +51,39 @@ function setupSchoolDiary(client, role) {
       .map(row => row.school_date).sort();
   }
 
+  function savedHolidays() {
+    return Object.fromEntries(days.filter(row => row.holiday_name).map(row => [row.school_date, row.holiday_name]));
+  }
+
+  function renderHolidayNames() {
+    const list = find('cal-feriados');
+    list.hidden = batchWeekday !== 0;
+    list.replaceChildren();
+    if (batchWeekday !== 0) return;
+    for (const date of [...batch].sort()) {
+      const label = document.createElement('label');
+      label.textContent = dateFormat.format(new Date(date + 'T00:00:00Z'));
+      const input = document.createElement('input');
+      input.required = true;
+      input.maxLength = 120;
+      input.value = holidayNames.get(date) || '';
+      input.placeholder = 'Nome do feriado';
+      input.disabled = savingCalendar;
+      input.oninput = () => { holidayNames.set(date, input.value); updateBatch(); };
+      label.append(input);
+      list.append(label);
+    }
+  }
+
   function resetBatch() {
     batch.clear();
+    holidayNames.clear();
+    if (batchWeekday === 0) {
+      Object.entries(savedHolidays()).forEach(([date, name]) => {
+        batch.add(date); holidayNames.set(date, name);
+      });
+      return;
+    }
     savedDates().forEach(date => batch.add(date));
   }
 
@@ -67,10 +99,13 @@ function setupSchoolDiary(client, role) {
   }
 
   function updateBatch() {
-    const saved = savedDates();
-    const changed = saved.length !== batch.size || saved.some(date => !batch.has(date));
-    find('cal-selecao').textContent = batchWeekday === null ? 'Escolha um dia pedagógico para editar as datas.' : batch.size + '/18 datas selecionadas · ' + saved.length + ' já salvas.';
-    find('cal-salvar-lote').disabled = savingCalendar || !calendarReady || !changed || batch.size > 18;
+    const holidayMode = batchWeekday === 0;
+    const saved = holidayMode ? Object.keys(savedHolidays()).sort() : savedDates();
+    const changed = saved.length !== batch.size || saved.some(date => !batch.has(date)) ||
+      (holidayMode && saved.some(date => holidayNames.get(date) !== savedHolidays()[date]));
+    const invalidNames = holidayMode && [...batch].some(date => !(holidayNames.get(date) || '').trim());
+    find('cal-selecao').textContent = batchWeekday === null ? 'Escolha um dia pedagógico ou Feriados para editar as datas.' : holidayMode ? batch.size + ' feriado(s) selecionado(s)' : batch.size + '/18 datas selecionadas · ' + saved.length + ' já salvas.';
+    find('cal-salvar-lote').disabled = savingCalendar || !calendarReady || batchWeekday === null || !changed || invalidNames || (!holidayMode && batch.size > 18);
   }
 
   function renderSemester() {
@@ -93,7 +128,7 @@ function setupSchoolDiary(client, role) {
       for (const date of dates) {
         const value = date.toISOString().slice(0, 10);
         const row = known.get(value);
-        const selectable = coordinator && batchWeekday !== null && (!row || row.teaching_weekday === batchWeekday);
+        const selectable = coordinator && batchWeekday !== null && (!row || (batchWeekday === 0 ? Boolean(row.holiday_name) : row.teaching_weekday === batchWeekday));
         const tile = document.createElement(selectable ? 'button' : 'span');
         tile.textContent = date.getUTCDate();
         tile.title = row ? dayLabel(row) : dateFormat.format(date);
@@ -105,13 +140,17 @@ function setupSchoolDiary(client, role) {
           tile.onclick = () => {
             if (savingCalendar) return;
             if (batch.has(value)) batch.delete(value);
-            else if (batch.size < 18) batch.add(value);
+            else if (batchWeekday === 0 || batch.size < 18) {
+              batch.add(value);
+              if (batchWeekday === 0 && !holidayNames.has(value)) holidayNames.set(value, '');
+            }
             else {
               calendarStatus.textContent = 'Retire uma data marcada antes de incluir outra.';
               return;
             }
             calendarStatus.textContent = '';
             tile.setAttribute('aria-pressed', String(batch.has(value)));
+            renderHolidayNames();
             updateBatch();
           };
         }
@@ -120,6 +159,7 @@ function setupSchoolDiary(client, role) {
       month.append(title, grid);
       container.append(month);
     }
+    renderHolidayNames();
     updateBatch();
   }
 
@@ -198,12 +238,12 @@ function setupSchoolDiary(client, role) {
       }
     }
     const controls = find('cal-lote-dia');
-    weekdays.forEach((name, index) => {
-      const weekday = index + 1;
+    [...weekdays, 'Feriados'].forEach((name, index) => {
+      const weekday = index === 5 ? 0 : index + 1;
       const button = document.createElement('button');
       button.type = 'button';
       button.textContent = name;
-      button.className = 'calendar-teaching weekday-' + weekday;
+      button.className = weekday === 0 ? 'calendar-holiday' : 'calendar-teaching weekday-' + weekday;
       button.setAttribute('aria-pressed', String(weekday === batchWeekday));
       button.onclick = () => {
         if (savingCalendar) return;
@@ -220,6 +260,14 @@ function setupSchoolDiary(client, role) {
       event.preventDefault();
       if (find('cal-salvar-lote').disabled) return;
       writeCalendar(async () => {
+        if (batchWeekday === 0) {
+          expect(await client.rpc('replace_school_holidays_bulk', {
+            p_year: Number(year.value), p_semester: Number(semester.value),
+            p_holidays: Object.fromEntries([...batch].map(date => [date, holidayNames.get(date).trim()])),
+            p_previous: savedHolidays(),
+          }));
+          return;
+        }
         expect(await client.rpc('replace_school_days_bulk', {
           p_year: Number(year.value), p_semester: Number(semester.value),
           p_weekday: batchWeekday, p_dates: [...batch].sort(), p_previous: savedDates(),
