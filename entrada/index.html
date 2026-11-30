@@ -6,7 +6,7 @@
   <title>Área de Estudos | Portal de Estudos</title>
   <link rel="icon" href="../assets/portal-favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../assets/portal.css">
-  <link rel="stylesheet" href="entrada.css?v=20261130-feriados">
+  <link rel="stylesheet" href="entrada.css?v=20261130-motivos">
   <script>try { document.documentElement.dataset.theme = localStorage.getItem("pi-theme") || "light"; } catch {} </script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
   <script src="entrada.js" defer></script>
@@ -105,13 +105,14 @@
           <h3>Marcar dias em lote</h3>
           <div id="cal-lote-dia" class="calendar-legend" role="group" aria-label="Horário pedagógico"></div>
           <p id="cal-selecao" role="status"></p>
+          <p id="cal-eventos-estado" role="status"></p>
           <div id="cal-feriados" hidden></div>
-          <p>Escolha um dia pedagógico , Feriados ou Recesso e clique nas datas para marcar ou desmarcar. Use sábados ou outros dias para reposições.</p>
+          <p>Escolha um tipo e clique nas datas para marcar ou desmarcar. Em Recesso, basta marcar. Em Outros motivos, descreva o evento: conselho de classe, estudos orientados, reunião ou uma atividade temática. Essas anotações podem acompanhar dias letivos, feriados e recesso sem alterar sua contagem.</p>
           <button id="cal-salvar-lote">Salvar datas marcadas</button>
         </form>
         <p id="cal-estado" role="status"></p>
         <p class="calendar-legend"><span class="calendar-teaching weekday-1">Segunda</span><span class="calendar-teaching weekday-2">Terça</span><span class="calendar-teaching weekday-3">Quarta</span><span class="calendar-teaching weekday-4">Quinta</span><span class="calendar-teaching weekday-5">Sexta</span>
-          <span class="calendar-holiday">Feriado</span><span class="calendar-recess">Recesso · X</span>
+          <span class="calendar-holiday">Feriado</span><span class="calendar-recess">Recesso · X</span><span class="calendar-other">● Outros motivos</span>
           <span class="calendar-marked">Selecionado</span></p>
         <div id="cal-meses" aria-label="Calendário do semestre"></div>
       </section>
@@ -172,6 +173,6 @@
   <script src="./cadastro-academico.js" defer></script>
   <script src="./turma-builder.js" defer></script>
   <script src="./grade.js" defer></script>
-  <script src="./diario.js?v=20261130-feriados" defer></script>
+  <script src="./diario.js?v=20261130-motivos" defer></script>
 </body>
 </html>
