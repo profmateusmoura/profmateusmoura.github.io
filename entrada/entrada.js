@@ -101,7 +101,26 @@ async function start() {
   statusLine.textContent = error || !profile
     ? 'Login confirmado. O perfil do piloto ainda não está disponível.'
     : 'Login confirmado. Perfil: ' + profile.app_role + '.';
-  if (profile && !error) await showClasses(client, user.id, profile.app_role);
+  if (profile && !error) {
+    if (profile.app_role !== 'coordenacao') {
+      const calendarAccess = await client.rpc('can_manage_school_calendar');
+      if (!calendarAccess.error && calendarAccess.data === true) {
+        statusLine.textContent = 'Login confirmado. Acesso ao calendário letivo.';
+        const panel = document.querySelector('#turmas');
+        panel.hidden = false;
+        document.querySelector('#titulo-turmas').hidden = true;
+        document.querySelector('#lista-turmas').hidden = true;
+        const menu = document.querySelector('#menu-gestao');
+        menu.hidden = false;
+        menu.querySelectorAll('a').forEach(link => { link.hidden = link.hash !== '#calendario'; });
+        setupSchoolDiary(client, 'calendario');
+        document.querySelector('#chamada').hidden = true;
+        history.replaceState(null, '', '#calendario');
+        return;
+      }
+    }
+    await showClasses(client, user.id, profile.app_role);
+  }
 }
 
 start().catch(showError);
