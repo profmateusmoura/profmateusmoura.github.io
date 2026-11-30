@@ -134,12 +134,12 @@ function setupSchoolDiary(client, role) {
       title.textContent = new Intl.DateTimeFormat('pt-BR', { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(start);
       const grid = document.createElement('div');
       grid.className = 'calendar-grid';
-      for (const name of ['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb', 'Dom']) {
+      for (const name of ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb']) {
         const header = document.createElement('span');
         header.textContent = name;
         grid.append(header);
       }
-      for (let i = 0; i < (start.getUTCDay() + 6) % 7; i++) grid.append(document.createElement('span'));
+      for (let i = 0; i < start.getUTCDay(); i++) grid.append(document.createElement('span'));
       for (const date of dates) {
         const value = date.toISOString().slice(0, 10);
         const row = known.get(value);
