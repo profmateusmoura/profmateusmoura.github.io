@@ -142,10 +142,12 @@
   color: #1b483a;
 }
 
+.calendar-grid button.calendar-holiday[aria-pressed="true"],
 .calendar-grid .calendar-holiday,
+.calendar-legend .calendar-holiday,
 .calendar-holiday {
-  background: #f6dfcc;
-  color: #622f14;
+  background: #202328;
+  color: #fff;
 }
 
 .calendar-grid button[aria-pressed="true"],
@@ -333,7 +335,10 @@
 #builder-week .access-actions { margin-top: 1rem; }
 #legacy-distribution[hidden] { display: none; }
 
-.calendar-recess { background: #e6d9ed; color: #51355e; }
+.calendar-grid button.calendar-recess[aria-pressed="true"],
+.calendar-grid .calendar-recess,
+.calendar-legend .calendar-recess,
+.calendar-recess { background: transparent; color: var(--ink); }
 .calendar-grid .calendar-recess { position: relative; font-weight: 700; }
 .calendar-grid .calendar-recess::before,
 .calendar-grid .calendar-recess::after {
@@ -342,7 +347,7 @@
 }
 .calendar-grid .calendar-recess::before { transform: rotate(40deg); }
 .calendar-grid .calendar-recess::after { transform: rotate(-40deg); }
-#cal-lote-dia button.calendar-recess { background: #e6d9ed; color: #51355e; }
+#cal-lote-dia button.calendar-recess { background: transparent; color: var(--ink); }
 
 /* Navegação contínua por semestre, com o período sempre identificado. */
 .calendar-period {

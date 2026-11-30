@@ -166,6 +166,7 @@ function setupSchoolDiary(client, role) {
             calendarStatus.textContent = '';
             tile.setAttribute('aria-pressed', String(batch.has(value)));
             if (batchWeekday === -1) tile.classList.toggle('calendar-recess', batch.has(value));
+            if (batchWeekday === 0) tile.classList.toggle('calendar-holiday', batch.has(value));
             renderHolidayNames();
             updateBatch();
           };
