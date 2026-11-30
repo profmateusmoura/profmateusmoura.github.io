@@ -116,7 +116,7 @@ function setupSchoolDiary(client, role) {
     for (const { start, dates } of gridDates()) {
       const month = document.createElement('section');
       const title = document.createElement('h4');
-      title.textContent = new Intl.DateTimeFormat('pt-BR', { month: 'long', timeZone: 'UTC' }).format(start);
+      title.textContent = new Intl.DateTimeFormat('pt-BR', { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(start);
       const grid = document.createElement('div');
       grid.className = 'calendar-grid';
       for (const name of ['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb', 'Dom']) {
@@ -220,7 +220,22 @@ function setupSchoolDiary(client, role) {
   year.value = new Intl.DateTimeFormat('pt-BR', { timeZone: zone, year: 'numeric' }).format();
   const month = new Intl.DateTimeFormat('pt-BR', { timeZone: zone, month: 'numeric' }).format();
   semester.value = Number(month) <= 6 ? '1' : '2';
-  year.onchange = semester.onchange = refreshCalendar;
+  year.addEventListener('input', () => {
+    if (year.value.length === 4 && year.checkValidity()) {
+      refreshCalendar();
+      return;
+    }
+    calendarRequest++;
+    calendarReady = false;
+    days = [];
+    batch.clear();
+    renderSemester();
+    renderHolidayNames();
+    updateBatch();
+    refreshDayOptions();
+    calendarStatus.textContent = 'Informe um ano completo entre 2000 e 2100.';
+  });
+  semester.onchange = refreshCalendar;
 
   if (coordinator) {
     find('cal-lote').hidden = false;
