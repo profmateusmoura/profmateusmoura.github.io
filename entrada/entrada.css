@@ -332,3 +332,14 @@
 }
 #builder-week .access-actions { margin-top: 1rem; }
 #legacy-distribution[hidden] { display: none; }
+
+.calendar-recess { background: #e6d9ed; color: #51355e; }
+.calendar-grid .calendar-recess { position: relative; font-weight: 700; }
+.calendar-grid .calendar-recess::before,
+.calendar-grid .calendar-recess::after {
+  content: ""; position: absolute; top: 50%; left: 12%; width: 76%;
+  height: 2px; background: currentColor; opacity: .7; pointer-events: none;
+}
+.calendar-grid .calendar-recess::before { transform: rotate(40deg); }
+.calendar-grid .calendar-recess::after { transform: rotate(-40deg); }
+#cal-lote-dia button.calendar-recess { background: #e6d9ed; color: #51355e; }
