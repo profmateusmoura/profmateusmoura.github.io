@@ -1,0 +1,20 @@
+Quantidade, símbolo e regra de leitura
+Doze caixas podem ser representadas por doze marcas, por XII, por 12 ou por 1100₂. Para interpretar a escrita, precisamos conhecer a regra. O símbolo “10” sozinho não identifica uma quantidade universal: em base dez representa dez; em base dois representa dois. Por isso, usaremos índices como 1010₂ e 10₁₀ ou prefixos de programação como 0b1010 e 0x0A. Um padrão de bits também exige contexto: 11111111 pode representar 255 sem sinal, −1 em complemento de dois, parte de um caractere ou uma máscara.
+
+Numeração romana e o papel da posição
+Em nossa notação romana habitual, I, V, X, L, C, D e M possuem valores associados. XII vale 10 + 1 + 1; IX usa uma convenção subtrativa para representar 9. Não se trata de um sistema posicional de base fixa como o decimal. A posição importa nas regras de composição, mas não funciona como uma sequência de potências de dez. Compare XIV e 14. Nos dois casos a quantidade é catorze, mas os procedimentos de leitura e de cálculo são diferentes. O objetivo não é classificar uma cultura como melhor que outra: é perceber como a forma de representar favorece determinados algoritmos.
+
+Indo-arábico, zero e Fibonacci
+Os algarismos de 0 a 9 fazem parte da numeração indo-arábica. Sua notação decimal posicional usa dez símbolos e atribui pesos às posições. O zero permite distinguir, por exemplo, 204 de 24: não há dezenas no primeiro número, e a posição precisa ser preservada. Leonardo de Pisa, conhecido como Fibonacci, ajudou a difundir essa aritmética na Europa com o Liber Abaci , de 1202. Ele não inventou os algarismos indo-arábicos. A ligação histórica entre Fibonacci e a escrita decimal deve ser separada da sequência numérica que leva seu nome.
+
+Uma representação com números de Fibonacci
+Há também uma forma de representar inteiros por somas de números de Fibonacci. Use os pesos 1, 2, 3, 5, 8, 13…; cada peso é a soma dos dois anteriores. O número 10 pode ser escrito como 8 + 2. Na forma canônica de Zeckendorf, não usamos pesos consecutivos da sequência. Essa escrita não é uma base posicional com pesos 1, b, b²… e não é a representação dos inteiros nos registradores que estudaremos. A comparação ajuda a perceber que uma regra de representação pode usar outros pesos além das potências de uma base.
+
+Decimal, binário, octal e hexadecimal
+Base Símbolos Pesos iniciais Exemplo 10 0 a 9 1, 10, 100… 204 = 2×100 + 0×10 + 4 2 0 e 1 1, 2, 4, 8… 1100₂ = 8 + 4 = 12 8 0 a 7 1, 8, 64… 14₈ = 1×8 + 4 = 12 16 0 a 9 e A a F 1, 16, 256… C₁₆ = 12 No hexadecimal, A vale dez, B onze e F quinze. Depois de F vem 10₁₆, que vale dezesseis. Para converter 45₁₀ em binário, decomponha em pesos: 32 + 8 + 4 + 1. Marque as posições correspondentes: 101101₂.
+
+Onde usaremos hexadecimal
+Quatro bits produzem dezesseis combinações; por isso, cada grupo de quatro bits corresponde exatamente a um dígito hexadecimal. Um byte de oito bits cabe em dois dígitos: 1111 1111₂ = FF₁₆. Agrupe da direita para a esquerda e complete apenas o grupo inicial com zeros quando necessário. Usaremos hexadecimal para ler endereços, bytes em um arquivo, máscaras e códigos de instrução. Ele encurta a escrita sem mudar os bits. Na web, uma cor RGB como #FF8000 também agrupa valores de canais em hexadecimal. A CPU não precisa transformar o número em caracteres “F” para calcular: o hexadecimal é uma apresentação para leitura humana.
+
+Bits, bytes e capacidade
+Um bit distingue dois estados. Com n bits, existem 2ⁿ padrões: quatro bits produzem 16, oito produzem 256. Um byte tem oito bits. Um conjunto de oito posições não representa 256 como inteiro sem sinal; representa os valores de 0 a 255. KB e KiB não são a mesma unidade: no uso padronizado, 1 kB = 1000 bytes e 1 KiB = 1024 bytes. Também distinga bit/s de byte/s. Uma transferência anunciada em bits por segundo não deve ser comparada diretamente a um arquivo medido em bytes.

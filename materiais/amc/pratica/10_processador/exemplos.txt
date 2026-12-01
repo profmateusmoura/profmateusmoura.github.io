@@ -1,0 +1,17 @@
+Estado, caminho de dados e controle
+O estado inclui valores guardados em registradores, no PC e nas memórias relevantes. O caminho de dados liga esses elementos à ULA e aos multiplexadores. A unidade de controle escolhe as operações e autoriza as escritas. Considere o pedido “some os valores guardados em dois registradores e guarde o resultado em um terceiro”. A ULA realiza a soma, mas não sabe quais registradores foram escolhidos nem se o resultado deve ser escrito. Esses dados vêm da instrução e do controle.
+
+PC e busca da instrução
+O contador de programa, PC, guarda o endereço usado para buscar a instrução. No recorte MIPS de instruções de 32 bits, instruções consecutivas ficam separadas por quatro bytes. O caminho sequencial prepara PC + 4. PC + 4 não significa “pule quatro instruções”. É o avanço de quatro bytes para a próxima instrução nessa organização. Desvios e saltos podem selecionar outro próximo PC; um multiplexador decidirá qual caminho chega à entrada do registrador PC.
+
+Cinco responsabilidades no ciclo de instrução
+Etapa conceitual O que observar Busca Endereço no PC e instrução lida Decodificação Operação e registradores identificados Execução ULA calcula resultado, endereço ou comparação Memória Uma carga lê; uma escrita guarda; outras instruções não precisam acessar dados Escrita de resultado O registrador de destino recebe o valor, quando autorizado Essas são responsabilidades úteis para acompanhar a execução. Elas não obrigam uma implementação a gastar exatamente cinco pulsos. Há processadores de ciclo único, multiciclo e com pipeline. Primeiro vamos seguir uma instrução sem sobreposição com outras.
+
+Calcular e selecionar o que será escrito
+Uma operação aritmética escreve o resultado da ULA. Uma instrução de carga usa a ULA para calcular um endereço, lê a memória e escreve o dado lido. Um MUX escolhe qual desses valores chega ao banco de registradores. Uma instrução de armazenamento lê dois registradores: um ajuda a calcular o endereço; outro fornece o dado para a memória. Ela não deve escrever por engano em um registrador de propósito geral. Os sinais de controle precisam impedir esse efeito.
+
+Desviar é escolher o próximo PC
+Um desvio condicional compara valores e combina a condição com a indicação de que a instrução é de desvio. Não basta a ULA produzir zero: uma soma comum que resulte em zero não deve transformar-se em BEQ. No modelo MIPS didático sem delay slot que adotaremos no simulador, BEQ escolhe entre PC + 4 e PC + 4 + deslocamento×4. O deslocamento é interpretado com sinal. A descrição completa de uma versão real da arquitetura deve ser consultada antes de transferir esse comportamento para outro simulador.
+
+Uma instrução humana, com o estado visível
+Distribua papéis de PC, memória de instruções, banco de registradores, ULA, memória de dados e controle. Congele a sala antes de cada escrita. Peça aos demais alunos para prever o que será alterado e o que será preservado. Somente depois da previsão, autorize a atualização. Guarde um quadro do estado anterior e do posterior. Quando um valor parecer errado, a turma poderá localizar se o problema surgiu na leitura, no cálculo, na seleção de caminho ou na gravação.

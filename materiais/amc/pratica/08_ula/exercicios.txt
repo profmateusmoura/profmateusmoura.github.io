@@ -1,0 +1,9 @@
+Da ULA de um bit à ULA de oito bits
+
+1. Em oito bits, 127 + 1 produz quais N e V?
+
+2. Por que N sozinho não resolve SLT com sinal?
+
+3. Uma ULA possui necessariamente memória de programa?
+
+Atividade de extensão: invente um caso-limite, preveja o resultado e justifique cada etapa.

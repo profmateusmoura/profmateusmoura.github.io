@@ -1,0 +1,9 @@
+Como escrever a mesma quantidade
+
+1. Converta 45₁₀ para binário e hexadecimal.
+
+2. Por que 0010₂ e 10₂ representam a mesma quantidade sem sinal?
+
+3. Escreva 10 como soma canônica de Fibonacci e explique por que isso não é binário.
+
+Atividade de extensão: invente um caso-limite, preveja o resultado e justifique cada etapa.

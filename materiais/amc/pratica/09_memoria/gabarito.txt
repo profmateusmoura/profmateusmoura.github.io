@@ -1,0 +1,5 @@
+1. Não, no modelo por borda. Q só é capturado na borda definida.
+
+2. Cinco.
+
+3. Não. A célula física é diferente; estamos estudando uma abstração de comportamento.

@@ -1,0 +1,8 @@
+Clock, flip-flops, registradores e memória
+
+Objetivo: Um resultado que desaparece quando as entradas mudam não basta. Precisamos de circuitos que guardem estado.
+
+1. Leia o caderno e reproduza um exemplo com cartões ou papel.
+2. Responda aos exercícios sem consultar o gabarito.
+3. Confira o raciocínio e explique o erro, se houver.
+Os laboratórios estão nas páginas do curso; estes arquivos são prática escrita.

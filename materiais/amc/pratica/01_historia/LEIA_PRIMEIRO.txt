@@ -1,0 +1,8 @@
+Do ábaco ao microprocessador
+
+Objetivo: Antes de abrir um computador, vamos entender que trabalho ele realiza: representar informações, aplicar regras e guardar resultados.
+
+1. Leia o caderno e reproduza um exemplo com cartões ou papel.
+2. Responda aos exercícios sem consultar o gabarito.
+3. Confira o raciocínio e explique o erro, se houver.
+Os laboratórios estão nas páginas do curso; estes arquivos são prática escrita.

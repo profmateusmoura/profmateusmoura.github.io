@@ -1,0 +1,9 @@
+Do ábaco ao microprocessador
+
+1. O ábaco escolhe e executa sozinho um programa?
+
+2. Por que trocar dez unidades por uma dezena prepara o estudo da soma binária?
+
+3. Qual é a diferença entre CPU e computador?
+
+Atividade de extensão: invente um caso-limite, preveja o resultado e justifique cada etapa.

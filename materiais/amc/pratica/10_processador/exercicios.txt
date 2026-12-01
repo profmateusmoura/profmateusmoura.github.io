@@ -1,0 +1,9 @@
+Juntando as peças de um processador
+
+1. Uma instrução SW precisa gravar um registrador geral?
+
+2. Por que resultado zero não basta para tomar um desvio?
+
+3. As cinco etapas conceituais obrigam cinco ciclos de clock?
+
+Atividade de extensão: invente um caso-limite, preveja o resultado e justifique cada etapa.

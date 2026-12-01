@@ -1,0 +1,14 @@
+Dois estados e uma regra de saída
+Imagine duas autorizações para abrir uma gaveta de estoque. Se as duas forem obrigatórias, a regra será AND. Se qualquer uma for suficiente, será OR. Isso é uma analogia para a decisão; no circuito, sinais elétricos entram em uma combinação de componentes que produz outro sinal. Uma tabela-verdade enumera todas as combinações de entrada e a saída correspondente. Com duas entradas de um bit, são quatro linhas. Antes de desenhar uma porta ou escrever uma expressão, descreva em palavras quando a saída deve ser 1.
+
+AND, OR, NOT e XOR
+A B AND OR XOR 0 0 0 0 0 0 1 0 1 1 1 0 0 1 1 1 1 1 1 0 AND exige as duas entradas em 1. OR exige pelo menos uma. XOR exige entradas diferentes: essa distinção será decisiva para o bit de soma. NOT tem uma entrada e inverte seu estado. NAND é a inversão de AND; NOR, a inversão de OR; XNOR indica igualdade entre dois bits. Não confunda OR com XOR: quando A = B = 1, OR produz 1 e XOR produz 0.
+
+Da frase à expressão e ao circuito
+Considere a regra: há alerta se o sensor A estiver ativo e a autorização B não estiver ativa. A expressão é A AND NOT B. Primeiro inverta B, depois aplique AND entre A e o resultado. A ordem é uma dependência do circuito, não uma sequência de instruções executada por software. Para verificar o desenho, siga um sinal por vez e anote valores nas conexões intermediárias. Com A = 1 e B = 1, NOT B = 0 e o alerta será 0. Com A = 1 e B = 0, NOT B = 1 e o alerta será 1. Exemplo Copiar Alerta = A AND (NOT B) A=1, B=0 → NOT B=1 → Alerta=1
+
+Álgebra booleana e simplificação
+Uma expressão diferente pode realizar a mesma função. Por De Morgan, NOT(A AND B) equivale a (NOT A) OR (NOT B). Compare as quatro linhas da tabela para conferir. Outra identidade útil é A XOR 0 = A e A XOR 1 = NOT A; ela permitirá inverter B usando um sinal de controle. Uma soma de produtos pode ser construída a partir das linhas em que a saída vale 1. Cada linha vira um termo AND, com entradas invertidas quando precisam ser zero. Depois, unimos esses termos por OR. Simplificar busca reduzir o circuito preservando a tabela; a tabela continua sendo o contrato que não pode mudar.
+
+Combinacional não guarda o passado
+Uma rede combinacional produz suas saídas a partir das entradas atuais, após seu tempo de propagação. Ela não lembra que um botão foi pressionado antes. Se uma decisão depende do passado, é necessário acrescentar estado. Também não devemos tratar a propagação como instantânea no mundo físico. Para nossas tabelas, esperamos o circuito estabilizar. Mais adiante, o clock e os registradores criarão instantes controlados para guardar os resultados.

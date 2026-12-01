@@ -1,0 +1,20 @@
+Somar uma coluna binária
+Uma coluna pode receber A, B e o transporte da coluna anterior. Sem transporte de entrada, 0 + 0 produz 0; 0 + 1 e 1 + 0 produzem 1; 1 + 1 produz 10₂. Nesse último caso, a coluna guarda 0 e envia 1 para a seguinte. Resolva da direita para a esquerda, anotando o transporte em cada passo. Na soma 0111 + 0001, a primeira coluna produz zero e transporte; a segunda e a terceira repetem isso. A última recebe o transporte e produz 1. O resultado de quatro bits é 1000. Exemplo Copiar 0111 (7) + 0001 (1) ------- 1000 (8 sem sinal)
+
+Largura fixa e interpretação com sinal
+O circuito tem uma quantidade definida de saídas. Em quatro bits sem sinal, o intervalo é 0 a 15. Somar 15 e 1 produz 10000₂, mas o resultado armazenado nas quatro saídas é 0000, acompanhado de um transporte de saída. Em complemento de dois com quatro bits, o intervalo é −8 a 7. O padrão 1000 representa −8. Assim, a mesma soma 0111 + 0001 gera 8 sem sinal e uma situação de overflow com sinal , pois +8 não cabe no intervalo. Transporte e overflow são indicadores diferentes.
+
+Construir o oposto em complemento de dois
+Escolha a largura antes de inverter bits. Para representar −3 em quatro bits, escreva +3 como 0011, inverta as quatro posições para obter 1100 e some 1: 1101. A soma de 0011 e 1101 vale 1 0000; descartando o transporte fora das quatro posições, obtemos zero. Para interpretar um padrão cujo bit mais significativo é 1, podemos calcular seu valor sem sinal e subtrair 2ⁿ. Logo, 1101₂ tem valor sem sinal 13 e valor com sinal 13 − 16 = −3. O bit mais significativo tem peso negativo nessa interpretação; não basta destacá-lo e tratar os demais como magnitude.
+
+Subtrair usando o somador
+A − B pode ser calculado como A + (NOT B) + 1, mantendo a mesma largura. Para 5 − 3 em quatro bits, A = 0101 e B = 0011. Invertemos B para 1100 e fornecemos transporte inicial 1. A soma é 1 0010: guardamos 0010, isto é, 2. Agora faça 3 − 5: 0011 + 1010 + 1 = 1110. Esse padrão é −2 em complemento de dois. Sem sinal, é 14, o resultado modular. O circuito não sabe qual interpretação você pretendia; essa escolha precisa estar no projeto. Exemplo Copiar A − B = A + (B XOR máscara) + 1 4 bits: máscara = 1111₂ 5 − 3: 0101 + 1100 + 1 = 1 0010 3 − 5: 0011 + 1010 + 1 = 1110
+
+Carry, empréstimo e overflow
+Na soma sem sinal, o transporte de saída indica que o resultado ultrapassou a largura. Na subtração realizada por A + NOT B + 1, carry 1 indica ausência de empréstimo; carry 0 indica empréstimo. Alguns processadores adotam convenções diferentes para suas flags: sempre consulte a definição. Na soma com sinal, ocorre overflow quando operandos com o mesmo sinal produzem resultado com sinal diferente. Na subtração, ocorre quando A e B têm sinais diferentes e o resultado tem sinal diferente de A. Exemplo: 7 − (−1) em quatro bits resulta no padrão 1000, mas +8 não cabe. O algoritmo de bits funcionou; a faixa de representação foi excedida.
+
+Deslocamentos e extensão de sinal
+Deslocar à esquerda desloca pesos para posições maiores, mas pode descartar bits. Em quatro bits, 1001 deslocado à esquerda vira 0010; não é uma multiplicação exata do valor 9 porque a largura foi excedida. Um deslocamento lógico à direita insere zeros. Para ampliar um número com sinal de quatro para oito bits, repita o bit de sinal: 1101 (−3) vira 11111101 (−3). Acrescentar zeros produziria 00001101, que vale +13. Na ampliação sem sinal, usamos zeros.
+
+Multiplicação e divisão antes do hardware
+A multiplicação binária pode ser entendida por produtos parciais. Cada bit 1 do multiplicador seleciona uma cópia deslocada do multiplicando; bits 0 não acrescentam parcela. Para 101₂ × 11₂, some 00101 e 01010: o produto é 01111₂, ou 15. O produto de dois operandos sem sinal de n bits pode exigir até 2n bits. Na divisão inteira, procure o quociente e o resto que satisfazem dividendo = divisor × quociente + resto. Por exemplo, 1101₂ ÷ 11₂ produz quociente 100₂ e resto 1₂: 13 = 3×4 + 1. Comparações, subtrações e deslocamentos permitem construir um algoritmo. Divisão por zero precisa de tratamento definido e não será uma operação do nosso laboratório de ULA.

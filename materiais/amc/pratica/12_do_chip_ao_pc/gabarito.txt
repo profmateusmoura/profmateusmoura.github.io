@@ -1,0 +1,5 @@
+1. Não. Cache é parte da hierarquia de memória usada para reduzir custo de acesso; espaço livre em SSD é capacidade de armazenamento disponível.
+
+2. Não. Dependências, divisão do trabalho, compartilhamento e outros custos limitam o ganho.
+
+3. Porque um mesmo sintoma pode ter causas diferentes; registrar condições e verificações ajuda a testar hipóteses e avaliar o resultado.

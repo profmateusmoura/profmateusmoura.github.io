@@ -1,0 +1,25 @@
+.amc-lab { border: 1px solid var(--border, #b8c6ca); border-radius: 1rem; padding: clamp(.8rem, 3vw, 1.5rem); margin: 2rem 0; background: var(--surface, transparent); }
+.amc-lab h2 { margin-top: 0; }
+.amc-controls { display:flex; align-items:end; flex-wrap:wrap; gap:.65rem; margin:1rem 0; }
+.amc-controls label { display:grid; gap:.35rem; max-width:100%; font-weight:650; }
+.amc-lab button, .amc-lab select, .amc-lab input { font:inherit; color:inherit; background:transparent; border:1px solid currentColor; border-radius:.5rem; padding:.55rem .7rem; max-width:100%; }
+.amc-lab input { width:10rem; }
+.amc-lab button { cursor:pointer; }
+.amc-lab button[aria-pressed=true] { background:#16544e; color:#fff; }
+.amc-lab button:disabled { opacity:.45; cursor:default; }
+.amc-lab :focus-visible { outline:3px solid #2789d6; outline-offset:3px; }
+.amc-output { padding:1rem; border-inline-start:4px solid #278574; line-height:1.8; overflow-wrap:anywhere; }
+.amc-bits { display:grid; grid-template-columns:repeat(8,minmax(0,1fr)); width:100%; gap:.4rem; }
+.amc-bits button { display:grid; text-align:center; padding:.6rem .2rem; }
+.amc-bits small { font-size:.7rem; }
+.amc-bits strong { font-size:1.6rem; }
+.amc-current { background:rgba(42,151,125,.15); outline:2px solid #278574; outline-offset:-2px; }
+.amc-float { display:flex; flex-wrap:wrap; gap:.4rem; font-family:ui-monospace,monospace; margin:1rem 0; }
+.amc-float span { border:1px solid currentColor; padding:.45rem; overflow-wrap:anywhere; min-width:0; }
+.amc-sign { border-bottom:4px solid #ba4f54!important; }
+.amc-exp { border-bottom:4px solid #317eae!important; }
+.amc-fraction { border-bottom:4px solid #28826a!important; }
+.amc-question { margin:1.2rem 0; padding-bottom:1rem; border-bottom:1px solid var(--border,#b8c6ca); }
+.amc-question summary { cursor:pointer; font-weight:650; }
+.amc-question details p { margin-top:.6rem; }
+@media(max-width:480px){ .amc-bits { grid-template-columns:repeat(4,minmax(0,1fr)); } .amc-controls label { flex:1 1 8rem; } .amc-float { font-size:.82rem; } }

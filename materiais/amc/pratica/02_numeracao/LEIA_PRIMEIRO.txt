@@ -1,0 +1,8 @@
+Como escrever a mesma quantidade
+
+Objetivo: A quantidade não muda quando trocamos sua representação. Vamos partir de símbolos familiares para chegar às bases usadas em endereços, bytes e instruções.
+
+1. Leia o caderno e reproduza um exemplo com cartões ou papel.
+2. Responda aos exercícios sem consultar o gabarito.
+3. Confira o raciocínio e explique o erro, se houver.
+Os laboratórios estão nas páginas do curso; estes arquivos são prática escrita.

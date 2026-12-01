@@ -1,0 +1,8 @@
+MIPS: da instrução ao caminho de dados
+
+Objetivo: Vamos estudar um recorte de MIPS32 para ligar a escrita de instruções aos blocos que já construímos.
+
+1. Leia o caderno e reproduza um exemplo com cartões ou papel.
+2. Responda aos exercícios sem consultar o gabarito.
+3. Confira o raciocínio e explique o erro, se houver.
+Os laboratórios estão nas páginas do curso; estes arquivos são prática escrita.

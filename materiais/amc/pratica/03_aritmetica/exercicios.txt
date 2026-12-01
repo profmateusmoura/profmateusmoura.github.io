@@ -1,0 +1,9 @@
+Inteiros, transporte e subtração por soma
+
+1. Calcule 6 − 9 em quatro bits pelo complemento de dois.
+
+2. Em quatro bits, 1111 + 0001 tem carry? Tem overflow com sinal?
+
+3. Por que é necessário escolher a largura antes de calcular NOT B?
+
+Atividade de extensão: invente um caso-limite, preveja o resultado e justifique cada etapa.

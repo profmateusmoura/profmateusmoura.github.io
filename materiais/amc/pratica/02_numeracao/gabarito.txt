@@ -1,0 +1,5 @@
+1. 101101₂ = 0010 1101₂ = 2D₁₆.
+
+2. Zeros à esquerda não acrescentam pesos ao valor. Ambos valem 2; a largura do campo, porém, pode importar no circuito.
+
+3. 10 = 8 + 2. Os pesos são números de Fibonacci, não potências de dois.

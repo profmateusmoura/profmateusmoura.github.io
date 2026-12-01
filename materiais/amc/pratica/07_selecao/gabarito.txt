@@ -1,0 +1,5 @@
+1. Três bits, pois 2³ = 8.
+
+2. A linha de índice 3, se a habilitação estiver ativa.
+
+3. Com sinal em quatro bits, sim: −1 < 1. Sem sinal, não: 15 > 1.

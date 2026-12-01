@@ -1,0 +1,5 @@
+1. AND produz transporte 1; XOR produz soma 0.
+
+2. A XOR B.
+
+3. Compare a saída das expressões em todas as combinações de entrada.

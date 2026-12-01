@@ -1,0 +1,5 @@
+1. Resultado 10000000: N = 1 e V = 1. O resultado matemático +128 não cabe com sinal.
+
+2. Porque uma subtração com overflow pode ter bit de sinal diferente do sinal do resultado matemático.
+
+3. Não. A ULA executa operações sobre suas entradas; a memória de instruções é outro bloco.

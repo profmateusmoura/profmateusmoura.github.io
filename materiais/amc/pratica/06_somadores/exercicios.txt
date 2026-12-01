@@ -1,0 +1,9 @@
+Construindo somadores e subtratores
+
+1. Para A = B = Cin = 1, quais são S e Cout?
+
+2. Por que um meio somador não basta nas posições intermediárias?
+
+3. Quais alterações SUB = 1 provoca?
+
+Atividade de extensão: invente um caso-limite, preveja o resultado e justifique cada etapa.

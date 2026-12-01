@@ -1,0 +1,17 @@
+Pesos à direita do ponto
+Em decimal, os pesos após a vírgula são 1/10, 1/100 e assim por diante. Em binário, são 1/2, 1/4, 1/8… Portanto, 0.101₂ vale 1/2 + 0/4 + 1/8 = 0,625. A mesma quantidade pode ter escrita curta em uma base e infinita em outra. Para converter uma fração decimal, multiplique-a por dois, registre a parte inteira e repita com a parte fracionária. Com 0,625: 0,625×2 = 1,25; 0,25×2 = 0,5; 0,5×2 = 1. Os inteiros lidos na ordem são 101. Já 0,1 decimal não encerra esse processo em uma quantidade finita de posições binárias.
+
+Ponto fixo antes do flutuante
+Podemos combinar que os últimos quatro bits de um campo representem frações. O inteiro armazenado 20, por exemplo, passaria a representar 20/16 = 1,25. Esse é um exemplo de escala fixa. O padrão por si só não carrega a posição do ponto; o sistema precisa conhecer a convenção. Para valores monetários da Lojas Blue, representar centavos por inteiros costuma tornar explícita a menor unidade do cálculo: 1290 pode significar R$ 12,90. Isso não elimina decisões de arredondamento quando fazemos divisões ou aplicamos percentuais, mas evita confundir a escala com o valor guardado.
+
+Normalizar uma fração binária
+O ponto flutuante separa sinal, significando e expoente. Como na notação científica decimal, deslocamos o ponto e compensamos com uma potência. O número 6,5 vale 110.1₂, que pode ser escrito como 1.101₂ × 2². Seu sinal é positivo, o significando normalizado é 1.101₂ e o expoente real é 2. Essa decomposição permite representar uma grande variedade de magnitudes usando um número limitado de bits. A contrapartida é uma precisão limitada: o espaçamento entre números representáveis depende da magnitude.
+
+Ler um binary32, passo a passo
+No formato IEEE 754 binary32, um campo tem 32 bits: um de sinal, oito de expoente e 23 de fração. Para números normais, o valor é (−1)ˢ × (1 + fração) × 2^(E−127). O 1 inicial do significando é implícito nessa classe. Para 6,5, s = 0 e E = 2 + 127 = 129 = 10000001₂. A fração é a parte após o ponto de 1.101₂: 101 seguido de zeros até completar 23 posições. O padrão completo pode ser apresentado em hexadecimal como 0x40D00000. Exemplo Copiar 6,5 = 1.101₂ × 2² sinal: 0 expoente: 10000001 (129 − 127 = 2) fração: 10100000000000000000000 binary32: 0 | 10000001 | 10100000000000000000000
+
+Casos especiais e limites
+A fórmula dos números normais não deve ser aplicada a todos os padrões. Expoente armazenado zero é reservado para zeros e números subnormais. Expoente com todos os bits 1 representa infinitos quando a fração é zero e NaN quando ela não é. Subnormais não têm o 1 inicial implícito dos normais. Quando um valor fica entre dois padrões representáveis, é necessário arredondar. Consequentemente, uma soma pode não preservar todos os detalhes dos operandos, e mudar a ordem de várias operações pode mudar o resultado arredondado. Não confunda erro de representação com falha do circuito ou do computador.
+
+Por que uma ULA inteira não basta?
+Somar números de ponto flutuante exige comparar expoentes, alinhar significandos, somar ou subtrair, normalizar e arredondar, além de tratar casos especiais. A ULA inteira de oito bits que construiremos depois não executará esse algoritmo completo. O estudo do formato entra agora para entender a representação. Sua implementação de hardware ficará como aprofundamento. Ao chegar ao MIPS, vamos distinguir operações inteiras do suporte de ponto flutuante, que exige estruturas e instruções próprias.

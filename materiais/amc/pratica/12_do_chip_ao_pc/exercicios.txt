@@ -1,0 +1,9 @@
+Do processador didático ao computador da bancada
+
+1. Cache e SSD livre medem o mesmo recurso?
+
+2. Mais núcleos sempre dividem o tempo de execução pelo número de núcleos?
+
+3. Por que um diagnóstico deve registrar evidências antes da troca de peças?
+
+Atividade de extensão: invente um caso-limite, preveja o resultado e justifique cada etapa.

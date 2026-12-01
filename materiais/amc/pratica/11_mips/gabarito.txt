@@ -1,0 +1,5 @@
+1. $t0 é um registrador. Seu conteúdo pode ser usado como endereço, mas isso não faz o registrador ser a célula de memória apontada.
+
+2. 6 + 5 + 5 + 5 + 5 + 6 = 32.
+
+3. 100 + 4 + 2×4 = 112.
