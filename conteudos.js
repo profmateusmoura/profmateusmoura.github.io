@@ -5,6 +5,14 @@
    repositórios de usuário quanto em repositórios de projeto. */
 window.CATALOGO_MATERIAIS = [
   {
+    titulo: 'AMC', subtitulo: 'Arquitetura e Manutenção de Computadores',
+    descricao: 'Do ábaco ao MIPS: numeração, aritmética binária, portas, somadores, ULA, registradores e execução de instruções.',
+    categoria: 'Hardware', nivel: 'Iniciante a intermediário',
+    detalhes: '12 cadernos · circuitos interativos · prática escrita (.zip)', destaque: 'AMC',
+    caminho: 'materiais/amc/index.html', cor: 'verde', disponivel: true,
+    temas: ['Arquitetura', 'Hardware', 'Binário', 'Hexadecimal', 'ULA', 'MIPS', 'Portas lógicas']
+  },
+  {
     titulo: 'ALP',
     subtitulo: 'Algoritmos e Lógica de Programação',
     descricao: 'Os primeiros passos em Python: saída, entrada, variáveis, operadores, decisões, repetições, validação, funções e teste de mesa.',

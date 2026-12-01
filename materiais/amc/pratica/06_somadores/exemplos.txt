@@ -1,0 +1,17 @@
+Meio somador: duas entradas e duas saídas
+Para somar A e B, ambos de um bit, precisamos de uma saída de soma S e de uma saída de transporte C. A tabela anterior já mostrou as funções: S = A XOR B e C = A AND B. Com A = B = 1, a saída é C S = 10₂. Esse circuito é chamado de meio somador porque não recebe o transporte de uma posição anterior. Ele resolve uma soma de duas entradas, mas não é suficiente para todas as posições de uma palavra com vários bits.
+
+Somador completo: receber o transporte
+Acrescente Cin. Agora existem três entradas de um bit e oito combinações. Podemos usar dois meios somadores: o primeiro soma A e B; o segundo soma seu resultado intermediário a Cin. As saídas de transporte dos dois blocos entram em uma porta OR. As expressões ficam S = A XOR B XOR Cin e Cout = (A AND B) OR (Cin AND (A XOR B)). Por exemplo, A = 1, B = 0 e Cin = 1: a primeira soma dá 1, a segunda dá 0 com transporte. O resultado é Cout = 1, S = 0. Exemplo Copiar P = A XOR B S = P XOR Cin Cout = (A AND B) OR (P AND Cin)
+
+As oito combinações do somador completo
+A B Cin S Cout 0 0 0 0 0 0 0 1 1 0 0 1 0 1 0 0 1 1 0 1 1 0 0 1 0 1 0 1 0 1 1 1 0 0 1 1 1 1 1 1 Leia cada linha como uma conta: A + B + Cin = 2×Cout + S. O transporte de saída tem peso dois em relação ao bit de soma. Essa igualdade permite verificar o bloco sem depender da aparência das portas.
+
+Ligar as posições: somador de vários bits
+Coloque um somador completo em cada posição. O Cout do bit 0 entra como Cin do bit 1; o Cout do bit 1 alimenta o bit 2 e assim por diante. O transporte inicial da soma comum é zero. Essa organização é chamada de propagação de transporte, ou ripple carry . Na soma 0111 + 0001, acompanhe o transporte por três posições antes de chegar à mais significativa. Não basta observar o resultado final: a cadeia explica por que aumentar a largura pode aumentar o atraso do circuito. Há técnicas de transporte mais rápidas, mas primeiro precisamos entender essa estrutura.
+
+Usar o mesmo circuito para subtrair
+Adicione um controle SUB. Antes de cada entrada B, coloque uma XOR com SUB. Com SUB = 0, B permanece igual. Com SUB = 1, cada bit de B é invertido. Ligue também SUB ao transporte inicial. O circuito realiza A + (B XOR SUB) + SUB, entendendo a XOR repetida em cada posição. Quando SUB = 1, isso equivale a A + NOT B + 1. Essa é a ligação física entre o complemento de dois do caderno anterior e o subtrator que estamos montando.
+
+Testar blocos antes de ampliar
+Comece pelas quatro combinações do meio somador. Depois confira as oito do completo. Só então teste o circuito de quatro bits: zero com zero, 7 + 1, 15 + 1, 5 − 3 e 3 − 5. Identifique separadamente bits do resultado, carry e interpretação com sinal. Em sala, cada aluno pode ser uma posição. Entregue A e B em cartões, permita que cada posição envie somente seu transporte à vizinha e peça que registrem S. Uma rodada com 0111 + 0001 torna a propagação visível sem computador.

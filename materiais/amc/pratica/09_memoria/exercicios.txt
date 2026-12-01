@@ -1,0 +1,9 @@
+Clock, flip-flops, registradores e memória
+
+1. D muda de 3 para 5 sem uma nova borda. O flip-flop precisa atualizar Q?
+
+2. Quantos bits escolhem um registrador entre 32?
+
+3. DRAM é literalmente um conjunto dos mesmos flip-flops do modelo?
+
+Atividade de extensão: invente um caso-limite, preveja o resultado e justifique cada etapa.

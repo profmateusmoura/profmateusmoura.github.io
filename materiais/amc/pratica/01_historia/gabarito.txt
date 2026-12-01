@@ -1,0 +1,5 @@
+1. Não. O operador escolhe as operações e movimenta as peças; elas representam o estado do cálculo.
+
+2. Porque uma posição tem capacidade limitada e pode transportar uma unidade para a posição seguinte. No binário, o agrupamento é de duas unidades.
+
+3. A CPU executa instruções. O computador inclui também memória, entrada, saída e interconexões.

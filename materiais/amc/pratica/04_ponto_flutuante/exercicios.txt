@@ -1,0 +1,9 @@
+Frações e ponto flutuante
+
+1. Converta 0,375 para binário.
+
+2. Quais são sinal, expoente armazenado e fração de 1,5 em binary32?
+
+3. A fórmula dos normais serve para expoente zero?
+
+Atividade de extensão: invente um caso-limite, preveja o resultado e justifique cada etapa.

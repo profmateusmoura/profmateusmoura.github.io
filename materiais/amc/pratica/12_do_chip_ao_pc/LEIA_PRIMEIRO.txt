@@ -1,0 +1,8 @@
+Do processador didático ao computador da bancada
+
+Objetivo: A arquitetura estudada ajuda a formular hipóteses sobre o computador real, sem confundir uma simulação com todos os detalhes de uma máquina moderna.
+
+1. Leia o caderno e reproduza um exemplo com cartões ou papel.
+2. Responda aos exercícios sem consultar o gabarito.
+3. Confira o raciocínio e explique o erro, se houver.
+Os laboratórios estão nas páginas do curso; estes arquivos são prática escrita.

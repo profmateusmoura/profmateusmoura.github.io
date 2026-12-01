@@ -1,0 +1,5 @@
+1. 0.011₂, pois 1/4 + 1/8 = 0,375.
+
+2. Sinal 0; expoente 127 (01111111₂); fração 100…0, pois 1,5 = 1.1₂ × 2⁰.
+
+3. Não. Zeros e subnormais têm regras próprias.

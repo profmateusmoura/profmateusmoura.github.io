@@ -1,0 +1,20 @@
+Combinacional e sequencial
+Ao retirar as entradas de um somador, não há uma obrigação de preservar o resultado anterior. Uma CPU, porém, precisa lembrar o endereço da próxima instrução e os valores que serão usados depois. Esses dados pertencem ao estado do sistema. Um circuito sequencial combina lógica e armazenamento. Sua saída ou próximo estado depende tanto das entradas quanto do estado atual. Na nossa máquina didática, distinguiremos claramente “calcular o próximo valor” de “gravar esse valor”.
+
+Latch, flip-flop D e clock
+Um latch sensível a nível pode acompanhar a entrada enquanto sua habilitação permite. Um flip-flop D acionado por borda captura D no instante definido do clock e mantém Q entre bordas. Esses comportamentos não são equivalentes. Vamos usar a borda de subida como convenção. Antes dela, o circuito combinacional prepara D; na borda, o elemento de memória atualiza Q. No mundo físico, existem exigências de estabilidade antes e depois da borda, chamadas setup e hold. Não devemos alterar entradas exatamente na captura e esperar um resultado garantido.
+
+Um registrador com habilitação
+Um registrador de oito bits reúne oito elementos de armazenamento coordenados. Uma habilitação de escrita determina se o novo valor será capturado ou se o anterior será preservado. Com Q = 3, D = 5 e escrita desabilitada, uma borda não altera Q. Com escrita habilitada, a próxima borda guarda 5. Colocar uma saída na entrada não é o mesmo que gravar nela: o controle de escrita e o instante de captura também importam. Exemplo Copiar Antes da borda: Q=3, D=5 Escrita=0 → após a borda, Q=3 Escrita=1 → após a borda, Q=5
+
+Banco de registradores e endereçamento
+Um banco reúne várias palavras e precisa de códigos para escolher quais ler e qual escrever. Em um banco de 32 registradores, cinco bits identificam um deles. Multiplexadores podem selecionar leituras; decodificação pode distribuir a habilitação de escrita. A largura do endereço e a largura da palavra são conceitos distintos. Cinco bits podem escolher entre 32 registradores de 32 bits. Isso não significa que o banco tenha apenas cinco bits de capacidade nem que um registrador tenha 32 endereços.
+
+Endereço por byte e ordem dos bytes
+Uma palavra de 32 bits contém quatro bytes. Se uma memória é endereçada por byte, os endereços identificam bytes, mesmo quando uma instrução lê uma palavra inteira. O endereço não é o conteúdo: a célula de endereço 16 pode guardar um byte cujo valor é 200. O valor hexadecimal 0x12345678 pode ocupar quatro endereços consecutivos. Em big-endian, a ordem crescente de endereços contém 12, 34, 56, 78. Em little-endian, contém 78, 56, 34, 12. A ordem dos bits dentro da escrita de cada byte não é invertida. Nosso demonstrador de CPU apresenta palavras já montadas e não simula os bytes separadamente.
+
+RAM, ROM, cache e armazenamento
+Registradores ficam próximos das operações da CPU. A cache guarda cópias de dados ou instruções para reduzir o custo médio de acesso. A memória principal, normalmente DRAM, tem capacidade e características diferentes. SSD e outros dispositivos mantêm dados por meios diferentes e não substituem registradores em cada operação. Nem toda memória é construída com flip-flops D iguais aos do nosso modelo. SRAM e DRAM usam células próprias. O modelo por registradores ensina comportamento e controle de acesso; não descreve literalmente a fabricação de toda memória.
+
+Dinâmica: grave somente na borda
+Um estudante segura a placa Q. Outro prepara D; um terceiro segura a autorização de escrita. A turma pode mudar D enquanto o sinal de clock está baixo. Quando o professor sinaliza a borda, Q muda apenas se a autorização estiver ativa. Depois, distribua quatro registradores e cartões de endereço 00, 01, 10 e 11. Uma única autorização de escrita deve chegar ao destino selecionado. Isso prepara o banco de registradores e ajuda a localizar o papel do decodificador.

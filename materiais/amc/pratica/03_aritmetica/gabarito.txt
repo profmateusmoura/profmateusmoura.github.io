@@ -1,0 +1,5 @@
+1. 0110 + 0110 + 1 = 1101. Em complemento de dois, 1101 = −3.
+
+2. Tem carry 1. Não tem overflow com sinal: −1 + 1 = 0.
+
+3. Porque NOT inverte todas as posições do campo. Sem largura, não há um conjunto finito definido de bits a inverter.

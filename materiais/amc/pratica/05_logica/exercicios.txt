@@ -1,0 +1,9 @@
+De interruptores a portas lógicas
+
+1. Qual porta produz 1 para 1 + 1 no bit de transporte e qual produz o bit de soma?
+
+2. Escreva a regra “A ou B, mas não os dois”.
+
+3. Como conferir uma simplificação sem depender da aparência do desenho?
+
+Atividade de extensão: invente um caso-limite, preveja o resultado e justifique cada etapa.

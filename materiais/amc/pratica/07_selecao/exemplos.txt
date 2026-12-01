@@ -1,0 +1,14 @@
+Multiplexador 2 para 1
+Imagine duas fontes de dados e uma única entrada disponível no próximo bloco. Um multiplexador escolhe qual fonte será encaminhada. No MUX 2:1, o seletor S = 0 escolhe D0; S = 1 escolhe D1. Para um bit, a expressão é Y = (NOT S AND D0) OR (S AND D1). O caminho não escolhido não determina Y. O circuito não soma as fontes e não altera o valor selecionado. Um MUX de palavras repete a mesma seleção em cada posição de um barramento.
+
+Ampliar para quatro ou oito entradas
+Quatro entradas exigem dois bits de seleção: 00, 01, 10 e 11. Oito exigem três. Em geral, n bits distinguem 2ⁿ possibilidades. Se houver menos entradas físicas, precisamos definir o comportamento dos códigos restantes. Um MUX 4:1 pode ser montado com dois MUX 2:1 no primeiro nível e outro no segundo. Um seletor escolhe dentro dos pares; outro escolhe entre os resultados. O desenho hierárquico permite reaproveitar um bloco que já foi testado.
+
+Decodificador: um código, uma linha ativa
+Um decodificador 2 para 4 transforma um código de dois bits em uma das quatro linhas de seleção. Com entrada 10₂ e habilitação ativa, a saída de índice 2 fica ativa. As outras permanecem inativas. Na CPU, um decodificador pode ajudar a escolher qual registrador recebe a escrita. Ele não é um multiplexador: o MUX encaminha um dado escolhido para uma saída; o decodificador ativa uma linha a partir de um código. Codificadores fazem uma operação relacionada no sentido inverso, mas precisam resolver entradas simultaneamente ativas, por exemplo com prioridade.
+
+Igualdade de um bit para uma palavra
+Dois bits são iguais quando sua XNOR vale 1. Duas palavras são iguais quando todos os pares de bits correspondentes são iguais: faça XNOR por posição e combine os resultados com AND. Outra estratégia é subtrair e testar se o resultado é zero. Para testar zero, aplique OR a todos os bits e inverta a saída. Esse indicador será útil no desvio condicional BEQ. Os nomes das operações deixam de ser apenas texto: já conseguimos apontar os blocos que produzem a decisão.
+
+Maior e menor exigem uma interpretação
+Para comparar valores sem sinal, examine os bits a partir do mais significativo. A primeira posição diferente decide qual valor é maior. Se todas forem iguais, os valores são iguais. Com sinal, essa regra direta não funciona. Em quatro bits, 1111 é 15 sem sinal, mas −1 em complemento de dois. Para comparação com sinal por subtração, o sinal do resultado precisa ser corrigido pelo overflow: “menor” corresponde a N XOR V. Esse cuidado aparecerá na operação SLT.

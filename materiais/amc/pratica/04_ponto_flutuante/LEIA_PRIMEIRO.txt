@@ -1,0 +1,8 @@
+Frações e ponto flutuante
+
+Objetivo: Representar uma fração exige decidir onde fica o ponto e quantos dígitos podemos guardar.
+
+1. Leia o caderno e reproduza um exemplo com cartões ou papel.
+2. Responda aos exercícios sem consultar o gabarito.
+3. Confira o raciocínio e explique o erro, se houver.
+Os laboratórios estão nas páginas do curso; estes arquivos são prática escrita.

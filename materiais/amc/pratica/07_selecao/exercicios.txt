@@ -1,0 +1,9 @@
+Multiplexadores, decodificadores e comparadores
+
+1. Quantos seletores são necessários para um MUX de oito entradas?
+
+2. Um decodificador 2:4 com entrada 11 ativa qual linha?
+
+3. 1111 é menor que 0001?
+
+Atividade de extensão: invente um caso-limite, preveja o resultado e justifique cada etapa.

@@ -1,0 +1,5 @@
+1. A soma é três, ou 11₂: S = 1 e Cout = 1.
+
+2. Porque elas precisam receber o transporte da posição anterior.
+
+3. Inverte cada bit de B e coloca 1 no transporte inicial.

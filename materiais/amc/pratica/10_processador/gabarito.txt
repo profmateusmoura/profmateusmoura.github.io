@@ -1,0 +1,5 @@
+1. Não. Ela grava na memória de dados.
+
+2. Porque o controle precisa indicar que a instrução é de desvio e que a condição deve ser usada.
+
+3. Não. Elas descrevem responsabilidades; a organização temporal depende da implementação.

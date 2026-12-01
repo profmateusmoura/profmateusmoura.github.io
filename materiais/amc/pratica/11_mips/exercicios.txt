@@ -1,0 +1,9 @@
+MIPS: da instrução ao caminho de dados
+
+1. Qual é a diferença entre $t0 e a memória no endereço contido em $t0?
+
+2. Quantos bits há nos seis campos de uma instrução R?
+
+3. Se um BEQ em PC=100 tem deslocamento 2 e é tomado, qual o próximo PC no modelo sem delay slot?
+
+Atividade de extensão: invente um caso-limite, preveja o resultado e justifique cada etapa.

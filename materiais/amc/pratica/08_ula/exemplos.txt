@@ -1,0 +1,14 @@
+Uma fatia de um bit
+Uma fatia recebe Aᵢ, Bᵢ, o transporte de entrada e os controles. Ela pode produzir candidatos de saída: Aᵢ AND Bᵢ, Aᵢ OR Bᵢ, Aᵢ XOR Bᵢ e o bit de soma. Um multiplexador escolhe qual candidato representa a operação solicitada. A ULA combina funções lógicas e aritméticas. Ela não decide sozinha qual instrução o programa quer executar. Outro bloco deve traduzir a instrução em sinais de controle. Separar essa responsabilidade permite testar a ULA independentemente da CPU.
+
+Repetir a fatia para formar a palavra
+Comece com um bit, depois dois, quatro e oito. As operações lógicas são realizadas independentemente por posição. Na soma e na subtração, os transportes ligam as fatias. Uma ULA de oito bits recebe dois operandos de oito posições e produz um resultado de oito posições. No projeto didático, teremos AND, OR, XOR, ADD, SUB e SLT. Os códigos de seleção são uma convenção do nosso circuito; não devem ser confundidos com os códigos completos das instruções MIPS. Controle didático Operação 000 AND 001 OR 010 XOR 011 ADD 100 SUB 101 SLT com sinal Os controles 110 e 111 ficam reservados. Um circuito real precisa definir como lida com esses códigos; no laboratório, só oferecemos as operações implementadas.
+
+Indicadores que descrevem o resultado
+Z vale 1 quando todos os bits do resultado são zero. N copia o bit mais significativo e só indica negatividade quando interpretamos o resultado em complemento de dois. C vem do transporte final na soma ou subtração. V detecta overflow com sinal. Em operações lógicas, carry e overflow não têm o mesmo significado que na soma. No laboratório, mostraremos esses campos como não aplicáveis. Definir uma flag arbitrária como se descrevesse uma propriedade matemática prejudicaria a compreensão.
+
+SLT e os casos que desmentem atalhos
+A operação set on less than produz a palavra 1 quando A &lt; B e zero caso contrário. Para comparação com sinal por subtração, use N XOR V. Exemplo em quatro bits: A = 7 e B = −1. A − B exigiria +8, que não cabe; o padrão resultante tem N = 1 e V = 1. Logo, N XOR V = 0: sete não é menor que menos um. Para comparação sem sinal, podemos usar a informação de empréstimo. Neste curso, o carry da subtração usa a convenção “1 significa sem empréstimo”. Portanto, A &lt; B sem sinal corresponde a NOT C.
+
+Da ULA de oito para trinta e dois bits
+Repetir o conceito de fatia ajuda a chegar à largura de 32 bits do MIPS estudado. Isso não transforma automaticamente a ULA em processador. Ainda faltam registradores, memórias, PC, conexões de dados e controle. Também não significa que um processador moderno use exatamente o nosso somador de transporte em cascata. A implementação pode empregar outras técnicas de desempenho, preservando o comportamento exigido pelas operações.
