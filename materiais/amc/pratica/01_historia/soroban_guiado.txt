@@ -1,0 +1,13 @@
+SOROBAN — LEITURA E TROCAS
+
+Objetivo: representar valores decimais e justificar as trocas entre contas e ordens. Use o laboratório ou desenhe cinco hastes em papel.
+
+1. Represente 3, 7, 14 e 27, explicando cada coluna.
+2. Parta de 4 e adicione 1: troque quatro contas inferiores por uma superior.
+3. Faça 9 + 1, trocando as unidades por uma dezena.
+4. Faça 27 + 5 usando +10 −5.
+5. Faça 7 −3 usando −5 +2.
+6. Faça 32 −5 usando −10 +5.
+7. Faça 99 +1 e explique a chegada à centena.
+
+Conferência: valores finais 3, 7, 14, 27; 5; 10; 32; 4; 27; 100. Não basta acertar o valor: descreva quais contas se aproximaram da barra e por quê.

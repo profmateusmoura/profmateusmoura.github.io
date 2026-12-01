@@ -1,0 +1,10 @@
+CAMPOS DA INSTRUÇÃO
+
+Objetivo: extrair campos de uma palavra, distinguindo fonte, destino e deslocamento.
+
+1. Abra 0x012A4020 e identifique opcode, rs, rt, rd, shamt e funct.
+2. Compare 0x8E0B0004 e 0xAE080008: qual o papel de rt em cada uma?
+3. Abra 0x1109FFFF com PC=100. Interprete o imediato e calcule o alvo se o desvio for tomado.
+4. Abra 0x08000004 com PC=0 e confira o alvo de J.
+
+Conferência: 1. opcode=0, rs=9, rt=10, rd=8, shamt=0, funct=32: add $t0,$t1,$t2. 2. Em LW rt recebe a palavra; em SW fornece o dado à memória. 3. Imediato −1, alvo 100+4−4=100. 4. Alvo 16. O painel decodifica e não executa essas instruções.

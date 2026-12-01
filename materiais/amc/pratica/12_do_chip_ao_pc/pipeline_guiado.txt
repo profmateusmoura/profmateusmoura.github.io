@@ -1,0 +1,10 @@
+PIPELINE — COMPARE AS HIPÓTESES
+
+Objetivo: explicar de onde vem cada espera, sem decorar um número universal de ciclos.
+
+1. Compare soma→subtração dependente com e sem forwarding.
+2. Repita supondo que o banco só permita ler após o ciclo de WB.
+3. Compare carga→uso com forwarding. Por que ainda há bolha?
+4. Troque para instruções independentes. O que muda?
+
+Conferência para este modelo de duas instruções e memórias sem conflito: 1. Com forwarding, 6 ciclos e 0 bolhas. Sem forwarding, banco escreve antes de ler: 8 ciclos e 2 bolhas. 2. Sem forwarding e leitura só após WB: 9 ciclos e 3 bolhas. 3. Com forwarding: 7 ciclos e 1 bolha; o dado da carga só fica pronto ao fim de MEM. 4. Independentes: 6 ciclos e 0 bolhas. Os números dependem das hipóteses e dos caminhos do projeto.
