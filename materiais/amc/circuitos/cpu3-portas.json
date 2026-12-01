@@ -1,0 +1,2942 @@
+{
+  "name": "CPU3",
+  "description": "Rede combinacional de portas de um bit. Saídas D são capturadas simultaneamente por flip-flops D na borda de subida. ROM externa 256x8 fornece ROM0..ROM7 pelo endereço PC. LAST recebe o último endereço do programa. RESET e START são síncronos; START zera os estados e liga RUN. C/V são visíveis só com VCV=1, Z/N só com VZN=1.",
+  "inputs": [
+    "IR0",
+    "IR1",
+    "IR2",
+    "IR3",
+    "IR4",
+    "IR5",
+    "IR6",
+    "IR7",
+    "PC0",
+    "PC1",
+    "PC2",
+    "PC3",
+    "PC4",
+    "PC5",
+    "PC6",
+    "PC7",
+    "LAST0",
+    "LAST1",
+    "LAST2",
+    "LAST3",
+    "LAST4",
+    "LAST5",
+    "LAST6",
+    "LAST7",
+    "ROM0",
+    "ROM1",
+    "ROM2",
+    "ROM3",
+    "ROM4",
+    "ROM5",
+    "ROM6",
+    "ROM7",
+    "T0",
+    "T1",
+    "R0Q0",
+    "R0Q1",
+    "R0Q2",
+    "R1Q0",
+    "R1Q1",
+    "R1Q2",
+    "R2Q0",
+    "R2Q1",
+    "R2Q2",
+    "R3Q0",
+    "R3Q1",
+    "R3Q2",
+    "RUN",
+    "RESET",
+    "START",
+    "FC",
+    "FZ",
+    "FN",
+    "FV",
+    "VCV",
+    "VZN"
+  ],
+  "gates": [
+    {
+      "out": "O_not0",
+      "op": "not",
+      "inputs": [
+        "IR5"
+      ]
+    },
+    {
+      "out": "O_not1",
+      "op": "not",
+      "inputs": [
+        "IR6"
+      ]
+    },
+    {
+      "out": "O_not2",
+      "op": "not",
+      "inputs": [
+        "IR7"
+      ]
+    },
+    {
+      "out": "O0",
+      "op": "and",
+      "inputs": [
+        "O_not0",
+        "O_not1",
+        "O_not2"
+      ]
+    },
+    {
+      "out": "O1",
+      "op": "and",
+      "inputs": [
+        "IR5",
+        "O_not1",
+        "O_not2"
+      ]
+    },
+    {
+      "out": "O2",
+      "op": "and",
+      "inputs": [
+        "O_not0",
+        "IR6",
+        "O_not2"
+      ]
+    },
+    {
+      "out": "O3",
+      "op": "and",
+      "inputs": [
+        "IR5",
+        "IR6",
+        "O_not2"
+      ]
+    },
+    {
+      "out": "O4",
+      "op": "and",
+      "inputs": [
+        "O_not0",
+        "O_not1",
+        "IR7"
+      ]
+    },
+    {
+      "out": "O5",
+      "op": "and",
+      "inputs": [
+        "IR5",
+        "O_not1",
+        "IR7"
+      ]
+    },
+    {
+      "out": "O6",
+      "op": "and",
+      "inputs": [
+        "O_not0",
+        "IR6",
+        "IR7"
+      ]
+    },
+    {
+      "out": "O7",
+      "op": "and",
+      "inputs": [
+        "IR5",
+        "IR6",
+        "IR7"
+      ]
+    },
+    {
+      "out": "SEL_D_not0",
+      "op": "not",
+      "inputs": [
+        "IR3"
+      ]
+    },
+    {
+      "out": "SEL_D_not1",
+      "op": "not",
+      "inputs": [
+        "IR4"
+      ]
+    },
+    {
+      "out": "SEL_D0",
+      "op": "and",
+      "inputs": [
+        "SEL_D_not0",
+        "SEL_D_not1"
+      ]
+    },
+    {
+      "out": "SEL_D1",
+      "op": "and",
+      "inputs": [
+        "IR3",
+        "SEL_D_not1"
+      ]
+    },
+    {
+      "out": "SEL_D2",
+      "op": "and",
+      "inputs": [
+        "SEL_D_not0",
+        "IR4"
+      ]
+    },
+    {
+      "out": "SEL_D3",
+      "op": "and",
+      "inputs": [
+        "IR3",
+        "IR4"
+      ]
+    },
+    {
+      "out": "SEL_S_not0",
+      "op": "not",
+      "inputs": [
+        "IR1"
+      ]
+    },
+    {
+      "out": "SEL_S_not1",
+      "op": "not",
+      "inputs": [
+        "IR2"
+      ]
+    },
+    {
+      "out": "SEL_S0",
+      "op": "and",
+      "inputs": [
+        "SEL_S_not0",
+        "SEL_S_not1"
+      ]
+    },
+    {
+      "out": "SEL_S1",
+      "op": "and",
+      "inputs": [
+        "IR1",
+        "SEL_S_not1"
+      ]
+    },
+    {
+      "out": "SEL_S2",
+      "op": "and",
+      "inputs": [
+        "SEL_S_not0",
+        "IR2"
+      ]
+    },
+    {
+      "out": "SEL_S3",
+      "op": "and",
+      "inputs": [
+        "IR1",
+        "IR2"
+      ]
+    },
+    {
+      "out": "RST",
+      "op": "or",
+      "inputs": [
+        "RESET",
+        "START"
+      ]
+    },
+    {
+      "out": "NOT_RST",
+      "op": "not",
+      "inputs": [
+        "RST"
+      ]
+    },
+    {
+      "out": "NOT_IR0",
+      "op": "not",
+      "inputs": [
+        "IR0"
+      ]
+    },
+    {
+      "out": "VALID",
+      "op": "or",
+      "inputs": [
+        "O0",
+        "NOT_IR0"
+      ]
+    },
+    {
+      "out": "PH_not0",
+      "op": "not",
+      "inputs": [
+        "T0"
+      ]
+    },
+    {
+      "out": "PH_not1",
+      "op": "not",
+      "inputs": [
+        "T1"
+      ]
+    },
+    {
+      "out": "PH0",
+      "op": "and",
+      "inputs": [
+        "PH_not0",
+        "PH_not1"
+      ]
+    },
+    {
+      "out": "PH1",
+      "op": "and",
+      "inputs": [
+        "T0",
+        "PH_not1"
+      ]
+    },
+    {
+      "out": "PH2",
+      "op": "and",
+      "inputs": [
+        "PH_not0",
+        "T1"
+      ]
+    },
+    {
+      "out": "PH3",
+      "op": "and",
+      "inputs": [
+        "T0",
+        "T1"
+      ]
+    },
+    {
+      "out": "WRITE",
+      "op": "and",
+      "inputs": [
+        "RUN",
+        "PH3",
+        "VALID"
+      ]
+    },
+    {
+      "out": "FETCH",
+      "op": "and",
+      "inputs": [
+        "RUN",
+        "PH0"
+      ]
+    },
+    {
+      "out": "STEP_EN",
+      "op": "and",
+      "inputs": [
+        "RUN",
+        "VALID"
+      ]
+    },
+    {
+      "out": "ARITH",
+      "op": "or",
+      "inputs": [
+        "O2",
+        "O3"
+      ]
+    },
+    {
+      "out": "RA0_0",
+      "op": "and",
+      "inputs": [
+        "SEL_D0",
+        "R0Q0"
+      ]
+    },
+    {
+      "out": "RA1_0",
+      "op": "and",
+      "inputs": [
+        "SEL_D1",
+        "R1Q0"
+      ]
+    },
+    {
+      "out": "RA2_0",
+      "op": "and",
+      "inputs": [
+        "SEL_D2",
+        "R2Q0"
+      ]
+    },
+    {
+      "out": "RA3_0",
+      "op": "and",
+      "inputs": [
+        "SEL_D3",
+        "R3Q0"
+      ]
+    },
+    {
+      "out": "A0",
+      "op": "or",
+      "inputs": [
+        "RA0_0",
+        "RA1_0",
+        "RA2_0",
+        "RA3_0"
+      ]
+    },
+    {
+      "out": "RB0_0",
+      "op": "and",
+      "inputs": [
+        "SEL_S0",
+        "R0Q0"
+      ]
+    },
+    {
+      "out": "RB1_0",
+      "op": "and",
+      "inputs": [
+        "SEL_S1",
+        "R1Q0"
+      ]
+    },
+    {
+      "out": "RB2_0",
+      "op": "and",
+      "inputs": [
+        "SEL_S2",
+        "R2Q0"
+      ]
+    },
+    {
+      "out": "RB3_0",
+      "op": "and",
+      "inputs": [
+        "SEL_S3",
+        "R3Q0"
+      ]
+    },
+    {
+      "out": "B0",
+      "op": "or",
+      "inputs": [
+        "RB0_0",
+        "RB1_0",
+        "RB2_0",
+        "RB3_0"
+      ]
+    },
+    {
+      "out": "RA0_1",
+      "op": "and",
+      "inputs": [
+        "SEL_D0",
+        "R0Q1"
+      ]
+    },
+    {
+      "out": "RA1_1",
+      "op": "and",
+      "inputs": [
+        "SEL_D1",
+        "R1Q1"
+      ]
+    },
+    {
+      "out": "RA2_1",
+      "op": "and",
+      "inputs": [
+        "SEL_D2",
+        "R2Q1"
+      ]
+    },
+    {
+      "out": "RA3_1",
+      "op": "and",
+      "inputs": [
+        "SEL_D3",
+        "R3Q1"
+      ]
+    },
+    {
+      "out": "A1",
+      "op": "or",
+      "inputs": [
+        "RA0_1",
+        "RA1_1",
+        "RA2_1",
+        "RA3_1"
+      ]
+    },
+    {
+      "out": "RB0_1",
+      "op": "and",
+      "inputs": [
+        "SEL_S0",
+        "R0Q1"
+      ]
+    },
+    {
+      "out": "RB1_1",
+      "op": "and",
+      "inputs": [
+        "SEL_S1",
+        "R1Q1"
+      ]
+    },
+    {
+      "out": "RB2_1",
+      "op": "and",
+      "inputs": [
+        "SEL_S2",
+        "R2Q1"
+      ]
+    },
+    {
+      "out": "RB3_1",
+      "op": "and",
+      "inputs": [
+        "SEL_S3",
+        "R3Q1"
+      ]
+    },
+    {
+      "out": "B1",
+      "op": "or",
+      "inputs": [
+        "RB0_1",
+        "RB1_1",
+        "RB2_1",
+        "RB3_1"
+      ]
+    },
+    {
+      "out": "RA0_2",
+      "op": "and",
+      "inputs": [
+        "SEL_D0",
+        "R0Q2"
+      ]
+    },
+    {
+      "out": "RA1_2",
+      "op": "and",
+      "inputs": [
+        "SEL_D1",
+        "R1Q2"
+      ]
+    },
+    {
+      "out": "RA2_2",
+      "op": "and",
+      "inputs": [
+        "SEL_D2",
+        "R2Q2"
+      ]
+    },
+    {
+      "out": "RA3_2",
+      "op": "and",
+      "inputs": [
+        "SEL_D3",
+        "R3Q2"
+      ]
+    },
+    {
+      "out": "A2",
+      "op": "or",
+      "inputs": [
+        "RA0_2",
+        "RA1_2",
+        "RA2_2",
+        "RA3_2"
+      ]
+    },
+    {
+      "out": "RB0_2",
+      "op": "and",
+      "inputs": [
+        "SEL_S0",
+        "R0Q2"
+      ]
+    },
+    {
+      "out": "RB1_2",
+      "op": "and",
+      "inputs": [
+        "SEL_S1",
+        "R1Q2"
+      ]
+    },
+    {
+      "out": "RB2_2",
+      "op": "and",
+      "inputs": [
+        "SEL_S2",
+        "R2Q2"
+      ]
+    },
+    {
+      "out": "RB3_2",
+      "op": "and",
+      "inputs": [
+        "SEL_S3",
+        "R3Q2"
+      ]
+    },
+    {
+      "out": "B2",
+      "op": "or",
+      "inputs": [
+        "RB0_2",
+        "RB1_2",
+        "RB2_2",
+        "RB3_2"
+      ]
+    },
+    {
+      "out": "BP0",
+      "op": "xor",
+      "inputs": [
+        "B0",
+        "O3"
+      ]
+    },
+    {
+      "out": "P0",
+      "op": "xor",
+      "inputs": [
+        "A0",
+        "BP0"
+      ]
+    },
+    {
+      "out": "SUM0",
+      "op": "xor",
+      "inputs": [
+        "P0",
+        "O3"
+      ]
+    },
+    {
+      "out": "G0",
+      "op": "and",
+      "inputs": [
+        "A0",
+        "BP0"
+      ]
+    },
+    {
+      "out": "H0",
+      "op": "and",
+      "inputs": [
+        "P0",
+        "O3"
+      ]
+    },
+    {
+      "out": "C1",
+      "op": "or",
+      "inputs": [
+        "G0",
+        "H0"
+      ]
+    },
+    {
+      "out": "BP1",
+      "op": "xor",
+      "inputs": [
+        "B1",
+        "O3"
+      ]
+    },
+    {
+      "out": "P1",
+      "op": "xor",
+      "inputs": [
+        "A1",
+        "BP1"
+      ]
+    },
+    {
+      "out": "SUM1",
+      "op": "xor",
+      "inputs": [
+        "P1",
+        "C1"
+      ]
+    },
+    {
+      "out": "G1",
+      "op": "and",
+      "inputs": [
+        "A1",
+        "BP1"
+      ]
+    },
+    {
+      "out": "H1",
+      "op": "and",
+      "inputs": [
+        "P1",
+        "C1"
+      ]
+    },
+    {
+      "out": "C2",
+      "op": "or",
+      "inputs": [
+        "G1",
+        "H1"
+      ]
+    },
+    {
+      "out": "BP2",
+      "op": "xor",
+      "inputs": [
+        "B2",
+        "O3"
+      ]
+    },
+    {
+      "out": "P2",
+      "op": "xor",
+      "inputs": [
+        "A2",
+        "BP2"
+      ]
+    },
+    {
+      "out": "SUM2",
+      "op": "xor",
+      "inputs": [
+        "P2",
+        "C2"
+      ]
+    },
+    {
+      "out": "G2",
+      "op": "and",
+      "inputs": [
+        "A2",
+        "BP2"
+      ]
+    },
+    {
+      "out": "H2",
+      "op": "and",
+      "inputs": [
+        "P2",
+        "C2"
+      ]
+    },
+    {
+      "out": "C3",
+      "op": "or",
+      "inputs": [
+        "G2",
+        "H2"
+      ]
+    },
+    {
+      "out": "LOG_AND0",
+      "op": "and",
+      "inputs": [
+        "A0",
+        "B0"
+      ]
+    },
+    {
+      "out": "LOG_OR0",
+      "op": "or",
+      "inputs": [
+        "A0",
+        "B0"
+      ]
+    },
+    {
+      "out": "LOG_XOR0",
+      "op": "xor",
+      "inputs": [
+        "A0",
+        "B0"
+      ]
+    },
+    {
+      "out": "LOG_NOT0",
+      "op": "not",
+      "inputs": [
+        "B0"
+      ]
+    },
+    {
+      "out": "TERM0_0",
+      "op": "and",
+      "inputs": [
+        "O0",
+        "IR0"
+      ]
+    },
+    {
+      "out": "TERM0_1",
+      "op": "and",
+      "inputs": [
+        "O1",
+        "B0"
+      ]
+    },
+    {
+      "out": "TERM0_2",
+      "op": "and",
+      "inputs": [
+        "ARITH",
+        "SUM0"
+      ]
+    },
+    {
+      "out": "TERM0_3",
+      "op": "and",
+      "inputs": [
+        "O4",
+        "LOG_AND0"
+      ]
+    },
+    {
+      "out": "TERM0_4",
+      "op": "and",
+      "inputs": [
+        "O5",
+        "LOG_OR0"
+      ]
+    },
+    {
+      "out": "TERM0_5",
+      "op": "and",
+      "inputs": [
+        "O6",
+        "LOG_XOR0"
+      ]
+    },
+    {
+      "out": "TERM0_6",
+      "op": "and",
+      "inputs": [
+        "O7",
+        "LOG_NOT0"
+      ]
+    },
+    {
+      "out": "Y0",
+      "op": "or",
+      "inputs": [
+        "TERM0_0",
+        "TERM0_1",
+        "TERM0_2",
+        "TERM0_3",
+        "TERM0_4",
+        "TERM0_5",
+        "TERM0_6"
+      ]
+    },
+    {
+      "out": "LOG_AND1",
+      "op": "and",
+      "inputs": [
+        "A1",
+        "B1"
+      ]
+    },
+    {
+      "out": "LOG_OR1",
+      "op": "or",
+      "inputs": [
+        "A1",
+        "B1"
+      ]
+    },
+    {
+      "out": "LOG_XOR1",
+      "op": "xor",
+      "inputs": [
+        "A1",
+        "B1"
+      ]
+    },
+    {
+      "out": "LOG_NOT1",
+      "op": "not",
+      "inputs": [
+        "B1"
+      ]
+    },
+    {
+      "out": "TERM1_0",
+      "op": "and",
+      "inputs": [
+        "O0",
+        "IR1"
+      ]
+    },
+    {
+      "out": "TERM1_1",
+      "op": "and",
+      "inputs": [
+        "O1",
+        "B1"
+      ]
+    },
+    {
+      "out": "TERM1_2",
+      "op": "and",
+      "inputs": [
+        "ARITH",
+        "SUM1"
+      ]
+    },
+    {
+      "out": "TERM1_3",
+      "op": "and",
+      "inputs": [
+        "O4",
+        "LOG_AND1"
+      ]
+    },
+    {
+      "out": "TERM1_4",
+      "op": "and",
+      "inputs": [
+        "O5",
+        "LOG_OR1"
+      ]
+    },
+    {
+      "out": "TERM1_5",
+      "op": "and",
+      "inputs": [
+        "O6",
+        "LOG_XOR1"
+      ]
+    },
+    {
+      "out": "TERM1_6",
+      "op": "and",
+      "inputs": [
+        "O7",
+        "LOG_NOT1"
+      ]
+    },
+    {
+      "out": "Y1",
+      "op": "or",
+      "inputs": [
+        "TERM1_0",
+        "TERM1_1",
+        "TERM1_2",
+        "TERM1_3",
+        "TERM1_4",
+        "TERM1_5",
+        "TERM1_6"
+      ]
+    },
+    {
+      "out": "LOG_AND2",
+      "op": "and",
+      "inputs": [
+        "A2",
+        "B2"
+      ]
+    },
+    {
+      "out": "LOG_OR2",
+      "op": "or",
+      "inputs": [
+        "A2",
+        "B2"
+      ]
+    },
+    {
+      "out": "LOG_XOR2",
+      "op": "xor",
+      "inputs": [
+        "A2",
+        "B2"
+      ]
+    },
+    {
+      "out": "LOG_NOT2",
+      "op": "not",
+      "inputs": [
+        "B2"
+      ]
+    },
+    {
+      "out": "TERM2_0",
+      "op": "and",
+      "inputs": [
+        "O0",
+        "IR2"
+      ]
+    },
+    {
+      "out": "TERM2_1",
+      "op": "and",
+      "inputs": [
+        "O1",
+        "B2"
+      ]
+    },
+    {
+      "out": "TERM2_2",
+      "op": "and",
+      "inputs": [
+        "ARITH",
+        "SUM2"
+      ]
+    },
+    {
+      "out": "TERM2_3",
+      "op": "and",
+      "inputs": [
+        "O4",
+        "LOG_AND2"
+      ]
+    },
+    {
+      "out": "TERM2_4",
+      "op": "and",
+      "inputs": [
+        "O5",
+        "LOG_OR2"
+      ]
+    },
+    {
+      "out": "TERM2_5",
+      "op": "and",
+      "inputs": [
+        "O6",
+        "LOG_XOR2"
+      ]
+    },
+    {
+      "out": "TERM2_6",
+      "op": "and",
+      "inputs": [
+        "O7",
+        "LOG_NOT2"
+      ]
+    },
+    {
+      "out": "Y2",
+      "op": "or",
+      "inputs": [
+        "TERM2_0",
+        "TERM2_1",
+        "TERM2_2",
+        "TERM2_3",
+        "TERM2_4",
+        "TERM2_5",
+        "TERM2_6"
+      ]
+    },
+    {
+      "out": "WE0",
+      "op": "and",
+      "inputs": [
+        "WRITE",
+        "SEL_D0"
+      ]
+    },
+    {
+      "out": "RMUX0_0_ns",
+      "op": "not",
+      "inputs": [
+        "WE0"
+      ]
+    },
+    {
+      "out": "RMUX0_0_a",
+      "op": "and",
+      "inputs": [
+        "RMUX0_0_ns",
+        "R0Q0"
+      ]
+    },
+    {
+      "out": "RMUX0_0_b",
+      "op": "and",
+      "inputs": [
+        "WE0",
+        "Y0"
+      ]
+    },
+    {
+      "out": "RMUX0_0",
+      "op": "or",
+      "inputs": [
+        "RMUX0_0_a",
+        "RMUX0_0_b"
+      ]
+    },
+    {
+      "out": "NEXT_R0_0",
+      "op": "and",
+      "inputs": [
+        "NOT_RST",
+        "RMUX0_0"
+      ]
+    },
+    {
+      "out": "RMUX0_1_ns",
+      "op": "not",
+      "inputs": [
+        "WE0"
+      ]
+    },
+    {
+      "out": "RMUX0_1_a",
+      "op": "and",
+      "inputs": [
+        "RMUX0_1_ns",
+        "R0Q1"
+      ]
+    },
+    {
+      "out": "RMUX0_1_b",
+      "op": "and",
+      "inputs": [
+        "WE0",
+        "Y1"
+      ]
+    },
+    {
+      "out": "RMUX0_1",
+      "op": "or",
+      "inputs": [
+        "RMUX0_1_a",
+        "RMUX0_1_b"
+      ]
+    },
+    {
+      "out": "NEXT_R0_1",
+      "op": "and",
+      "inputs": [
+        "NOT_RST",
+        "RMUX0_1"
+      ]
+    },
+    {
+      "out": "RMUX0_2_ns",
+      "op": "not",
+      "inputs": [
+        "WE0"
+      ]
+    },
+    {
+      "out": "RMUX0_2_a",
+      "op": "and",
+      "inputs": [
+        "RMUX0_2_ns",
+        "R0Q2"
+      ]
+    },
+    {
+      "out": "RMUX0_2_b",
+      "op": "and",
+      "inputs": [
+        "WE0",
+        "Y2"
+      ]
+    },
+    {
+      "out": "RMUX0_2",
+      "op": "or",
+      "inputs": [
+        "RMUX0_2_a",
+        "RMUX0_2_b"
+      ]
+    },
+    {
+      "out": "NEXT_R0_2",
+      "op": "and",
+      "inputs": [
+        "NOT_RST",
+        "RMUX0_2"
+      ]
+    },
+    {
+      "out": "WE1",
+      "op": "and",
+      "inputs": [
+        "WRITE",
+        "SEL_D1"
+      ]
+    },
+    {
+      "out": "RMUX1_0_ns",
+      "op": "not",
+      "inputs": [
+        "WE1"
+      ]
+    },
+    {
+      "out": "RMUX1_0_a",
+      "op": "and",
+      "inputs": [
+        "RMUX1_0_ns",
+        "R1Q0"
+      ]
+    },
+    {
+      "out": "RMUX1_0_b",
+      "op": "and",
+      "inputs": [
+        "WE1",
+        "Y0"
+      ]
+    },
+    {
+      "out": "RMUX1_0",
+      "op": "or",
+      "inputs": [
+        "RMUX1_0_a",
+        "RMUX1_0_b"
+      ]
+    },
+    {
+      "out": "NEXT_R1_0",
+      "op": "and",
+      "inputs": [
+        "NOT_RST",
+        "RMUX1_0"
+      ]
+    },
+    {
+      "out": "RMUX1_1_ns",
+      "op": "not",
+      "inputs": [
+        "WE1"
+      ]
+    },
+    {
+      "out": "RMUX1_1_a",
+      "op": "and",
+      "inputs": [
+        "RMUX1_1_ns",
+        "R1Q1"
+      ]
+    },
+    {
+      "out": "RMUX1_1_b",
+      "op": "and",
+      "inputs": [
+        "WE1",
+        "Y1"
+      ]
+    },
+    {
+      "out": "RMUX1_1",
+      "op": "or",
+      "inputs": [
+        "RMUX1_1_a",
+        "RMUX1_1_b"
+      ]
+    },
+    {
+      "out": "NEXT_R1_1",
+      "op": "and",
+      "inputs": [
+        "NOT_RST",
+        "RMUX1_1"
+      ]
+    },
+    {
+      "out": "RMUX1_2_ns",
+      "op": "not",
+      "inputs": [
+        "WE1"
+      ]
+    },
+    {
+      "out": "RMUX1_2_a",
+      "op": "and",
+      "inputs": [
+        "RMUX1_2_ns",
+        "R1Q2"
+      ]
+    },
+    {
+      "out": "RMUX1_2_b",
+      "op": "and",
+      "inputs": [
+        "WE1",
+        "Y2"
+      ]
+    },
+    {
+      "out": "RMUX1_2",
+      "op": "or",
+      "inputs": [
+        "RMUX1_2_a",
+        "RMUX1_2_b"
+      ]
+    },
+    {
+      "out": "NEXT_R1_2",
+      "op": "and",
+      "inputs": [
+        "NOT_RST",
+        "RMUX1_2"
+      ]
+    },
+    {
+      "out": "WE2",
+      "op": "and",
+      "inputs": [
+        "WRITE",
+        "SEL_D2"
+      ]
+    },
+    {
+      "out": "RMUX2_0_ns",
+      "op": "not",
+      "inputs": [
+        "WE2"
+      ]
+    },
+    {
+      "out": "RMUX2_0_a",
+      "op": "and",
+      "inputs": [
+        "RMUX2_0_ns",
+        "R2Q0"
+      ]
+    },
+    {
+      "out": "RMUX2_0_b",
+      "op": "and",
+      "inputs": [
+        "WE2",
+        "Y0"
+      ]
+    },
+    {
+      "out": "RMUX2_0",
+      "op": "or",
+      "inputs": [
+        "RMUX2_0_a",
+        "RMUX2_0_b"
+      ]
+    },
+    {
+      "out": "NEXT_R2_0",
+      "op": "and",
+      "inputs": [
+        "NOT_RST",
+        "RMUX2_0"
+      ]
+    },
+    {
+      "out": "RMUX2_1_ns",
+      "op": "not",
+      "inputs": [
+        "WE2"
+      ]
+    },
+    {
+      "out": "RMUX2_1_a",
+      "op": "and",
+      "inputs": [
+        "RMUX2_1_ns",
+        "R2Q1"
+      ]
+    },
+    {
+      "out": "RMUX2_1_b",
+      "op": "and",
+      "inputs": [
+        "WE2",
+        "Y1"
+      ]
+    },
+    {
+      "out": "RMUX2_1",
+      "op": "or",
+      "inputs": [
+        "RMUX2_1_a",
+        "RMUX2_1_b"
+      ]
+    },
+    {
+      "out": "NEXT_R2_1",
+      "op": "and",
+      "inputs": [
+        "NOT_RST",
+        "RMUX2_1"
+      ]
+    },
+    {
+      "out": "RMUX2_2_ns",
+      "op": "not",
+      "inputs": [
+        "WE2"
+      ]
+    },
+    {
+      "out": "RMUX2_2_a",
+      "op": "and",
+      "inputs": [
+        "RMUX2_2_ns",
+        "R2Q2"
+      ]
+    },
+    {
+      "out": "RMUX2_2_b",
+      "op": "and",
+      "inputs": [
+        "WE2",
+        "Y2"
+      ]
+    },
+    {
+      "out": "RMUX2_2",
+      "op": "or",
+      "inputs": [
+        "RMUX2_2_a",
+        "RMUX2_2_b"
+      ]
+    },
+    {
+      "out": "NEXT_R2_2",
+      "op": "and",
+      "inputs": [
+        "NOT_RST",
+        "RMUX2_2"
+      ]
+    },
+    {
+      "out": "WE3",
+      "op": "and",
+      "inputs": [
+        "WRITE",
+        "SEL_D3"
+      ]
+    },
+    {
+      "out": "RMUX3_0_ns",
+      "op": "not",
+      "inputs": [
+        "WE3"
+      ]
+    },
+    {
+      "out": "RMUX3_0_a",
+      "op": "and",
+      "inputs": [
+        "RMUX3_0_ns",
+        "R3Q0"
+      ]
+    },
+    {
+      "out": "RMUX3_0_b",
+      "op": "and",
+      "inputs": [
+        "WE3",
+        "Y0"
+      ]
+    },
+    {
+      "out": "RMUX3_0",
+      "op": "or",
+      "inputs": [
+        "RMUX3_0_a",
+        "RMUX3_0_b"
+      ]
+    },
+    {
+      "out": "NEXT_R3_0",
+      "op": "and",
+      "inputs": [
+        "NOT_RST",
+        "RMUX3_0"
+      ]
+    },
+    {
+      "out": "RMUX3_1_ns",
+      "op": "not",
+      "inputs": [
+        "WE3"
+      ]
+    },
+    {
+      "out": "RMUX3_1_a",
+      "op": "and",
+      "inputs": [
+        "RMUX3_1_ns",
+        "R3Q1"
+      ]
+    },
+    {
+      "out": "RMUX3_1_b",
+      "op": "and",
+      "inputs": [
+        "WE3",
+        "Y1"
+      ]
+    },
+    {
+      "out": "RMUX3_1",
+      "op": "or",
+      "inputs": [
+        "RMUX3_1_a",
+        "RMUX3_1_b"
+      ]
+    },
+    {
+      "out": "NEXT_R3_1",
+      "op": "and",
+      "inputs": [
+        "NOT_RST",
+        "RMUX3_1"
+      ]
+    },
+    {
+      "out": "RMUX3_2_ns",
+      "op": "not",
+      "inputs": [
+        "WE3"
+      ]
+    },
+    {
+      "out": "RMUX3_2_a",
+      "op": "and",
+      "inputs": [
+        "RMUX3_2_ns",
+        "R3Q2"
+      ]
+    },
+    {
+      "out": "RMUX3_2_b",
+      "op": "and",
+      "inputs": [
+        "WE3",
+        "Y2"
+      ]
+    },
+    {
+      "out": "RMUX3_2",
+      "op": "or",
+      "inputs": [
+        "RMUX3_2_a",
+        "RMUX3_2_b"
+      ]
+    },
+    {
+      "out": "NEXT_R3_2",
+      "op": "and",
+      "inputs": [
+        "NOT_RST",
+        "RMUX3_2"
+      ]
+    },
+    {
+      "out": "IRMUX0_ns",
+      "op": "not",
+      "inputs": [
+        "FETCH"
+      ]
+    },
+    {
+      "out": "IRMUX0_a",
+      "op": "and",
+      "inputs": [
+        "IRMUX0_ns",
+        "IR0"
+      ]
+    },
+    {
+      "out": "IRMUX0_b",
+      "op": "and",
+      "inputs": [
+        "FETCH",
+        "ROM0"
+      ]
+    },
+    {
+      "out": "IRMUX0",
+      "op": "or",
+      "inputs": [
+        "IRMUX0_a",
+        "IRMUX0_b"
+      ]
+    },
+    {
+      "out": "NEXT_IR0",
+      "op": "and",
+      "inputs": [
+        "NOT_RST",
+        "IRMUX0"
+      ]
+    },
+    {
+      "out": "IRMUX1_ns",
+      "op": "not",
+      "inputs": [
+        "FETCH"
+      ]
+    },
+    {
+      "out": "IRMUX1_a",
+      "op": "and",
+      "inputs": [
+        "IRMUX1_ns",
+        "IR1"
+      ]
+    },
+    {
+      "out": "IRMUX1_b",
+      "op": "and",
+      "inputs": [
+        "FETCH",
+        "ROM1"
+      ]
+    },
+    {
+      "out": "IRMUX1",
+      "op": "or",
+      "inputs": [
+        "IRMUX1_a",
+        "IRMUX1_b"
+      ]
+    },
+    {
+      "out": "NEXT_IR1",
+      "op": "and",
+      "inputs": [
+        "NOT_RST",
+        "IRMUX1"
+      ]
+    },
+    {
+      "out": "IRMUX2_ns",
+      "op": "not",
+      "inputs": [
+        "FETCH"
+      ]
+    },
+    {
+      "out": "IRMUX2_a",
+      "op": "and",
+      "inputs": [
+        "IRMUX2_ns",
+        "IR2"
+      ]
+    },
+    {
+      "out": "IRMUX2_b",
+      "op": "and",
+      "inputs": [
+        "FETCH",
+        "ROM2"
+      ]
+    },
+    {
+      "out": "IRMUX2",
+      "op": "or",
+      "inputs": [
+        "IRMUX2_a",
+        "IRMUX2_b"
+      ]
+    },
+    {
+      "out": "NEXT_IR2",
+      "op": "and",
+      "inputs": [
+        "NOT_RST",
+        "IRMUX2"
+      ]
+    },
+    {
+      "out": "IRMUX3_ns",
+      "op": "not",
+      "inputs": [
+        "FETCH"
+      ]
+    },
+    {
+      "out": "IRMUX3_a",
+      "op": "and",
+      "inputs": [
+        "IRMUX3_ns",
+        "IR3"
+      ]
+    },
+    {
+      "out": "IRMUX3_b",
+      "op": "and",
+      "inputs": [
+        "FETCH",
+        "ROM3"
+      ]
+    },
+    {
+      "out": "IRMUX3",
+      "op": "or",
+      "inputs": [
+        "IRMUX3_a",
+        "IRMUX3_b"
+      ]
+    },
+    {
+      "out": "NEXT_IR3",
+      "op": "and",
+      "inputs": [
+        "NOT_RST",
+        "IRMUX3"
+      ]
+    },
+    {
+      "out": "IRMUX4_ns",
+      "op": "not",
+      "inputs": [
+        "FETCH"
+      ]
+    },
+    {
+      "out": "IRMUX4_a",
+      "op": "and",
+      "inputs": [
+        "IRMUX4_ns",
+        "IR4"
+      ]
+    },
+    {
+      "out": "IRMUX4_b",
+      "op": "and",
+      "inputs": [
+        "FETCH",
+        "ROM4"
+      ]
+    },
+    {
+      "out": "IRMUX4",
+      "op": "or",
+      "inputs": [
+        "IRMUX4_a",
+        "IRMUX4_b"
+      ]
+    },
+    {
+      "out": "NEXT_IR4",
+      "op": "and",
+      "inputs": [
+        "NOT_RST",
+        "IRMUX4"
+      ]
+    },
+    {
+      "out": "IRMUX5_ns",
+      "op": "not",
+      "inputs": [
+        "FETCH"
+      ]
+    },
+    {
+      "out": "IRMUX5_a",
+      "op": "and",
+      "inputs": [
+        "IRMUX5_ns",
+        "IR5"
+      ]
+    },
+    {
+      "out": "IRMUX5_b",
+      "op": "and",
+      "inputs": [
+        "FETCH",
+        "ROM5"
+      ]
+    },
+    {
+      "out": "IRMUX5",
+      "op": "or",
+      "inputs": [
+        "IRMUX5_a",
+        "IRMUX5_b"
+      ]
+    },
+    {
+      "out": "NEXT_IR5",
+      "op": "and",
+      "inputs": [
+        "NOT_RST",
+        "IRMUX5"
+      ]
+    },
+    {
+      "out": "IRMUX6_ns",
+      "op": "not",
+      "inputs": [
+        "FETCH"
+      ]
+    },
+    {
+      "out": "IRMUX6_a",
+      "op": "and",
+      "inputs": [
+        "IRMUX6_ns",
+        "IR6"
+      ]
+    },
+    {
+      "out": "IRMUX6_b",
+      "op": "and",
+      "inputs": [
+        "FETCH",
+        "ROM6"
+      ]
+    },
+    {
+      "out": "IRMUX6",
+      "op": "or",
+      "inputs": [
+        "IRMUX6_a",
+        "IRMUX6_b"
+      ]
+    },
+    {
+      "out": "NEXT_IR6",
+      "op": "and",
+      "inputs": [
+        "NOT_RST",
+        "IRMUX6"
+      ]
+    },
+    {
+      "out": "IRMUX7_ns",
+      "op": "not",
+      "inputs": [
+        "FETCH"
+      ]
+    },
+    {
+      "out": "IRMUX7_a",
+      "op": "and",
+      "inputs": [
+        "IRMUX7_ns",
+        "IR7"
+      ]
+    },
+    {
+      "out": "IRMUX7_b",
+      "op": "and",
+      "inputs": [
+        "FETCH",
+        "ROM7"
+      ]
+    },
+    {
+      "out": "IRMUX7",
+      "op": "or",
+      "inputs": [
+        "IRMUX7_a",
+        "IRMUX7_b"
+      ]
+    },
+    {
+      "out": "NEXT_IR7",
+      "op": "and",
+      "inputs": [
+        "NOT_RST",
+        "IRMUX7"
+      ]
+    },
+    {
+      "out": "INC0",
+      "op": "not",
+      "inputs": [
+        "PC0"
+      ]
+    },
+    {
+      "out": "PCMUX0_ns",
+      "op": "not",
+      "inputs": [
+        "WRITE"
+      ]
+    },
+    {
+      "out": "PCMUX0_a",
+      "op": "and",
+      "inputs": [
+        "PCMUX0_ns",
+        "PC0"
+      ]
+    },
+    {
+      "out": "PCMUX0_b",
+      "op": "and",
+      "inputs": [
+        "WRITE",
+        "INC0"
+      ]
+    },
+    {
+      "out": "PCMUX0",
+      "op": "or",
+      "inputs": [
+        "PCMUX0_a",
+        "PCMUX0_b"
+      ]
+    },
+    {
+      "out": "NEXT_PC0",
+      "op": "and",
+      "inputs": [
+        "NOT_RST",
+        "PCMUX0"
+      ]
+    },
+    {
+      "out": "PC_CARRY1",
+      "op": "and",
+      "inputs": [
+        "PC0"
+      ]
+    },
+    {
+      "out": "INC1",
+      "op": "xor",
+      "inputs": [
+        "PC1",
+        "PC_CARRY1"
+      ]
+    },
+    {
+      "out": "PCMUX1_ns",
+      "op": "not",
+      "inputs": [
+        "WRITE"
+      ]
+    },
+    {
+      "out": "PCMUX1_a",
+      "op": "and",
+      "inputs": [
+        "PCMUX1_ns",
+        "PC1"
+      ]
+    },
+    {
+      "out": "PCMUX1_b",
+      "op": "and",
+      "inputs": [
+        "WRITE",
+        "INC1"
+      ]
+    },
+    {
+      "out": "PCMUX1",
+      "op": "or",
+      "inputs": [
+        "PCMUX1_a",
+        "PCMUX1_b"
+      ]
+    },
+    {
+      "out": "NEXT_PC1",
+      "op": "and",
+      "inputs": [
+        "NOT_RST",
+        "PCMUX1"
+      ]
+    },
+    {
+      "out": "PC_CARRY2",
+      "op": "and",
+      "inputs": [
+        "PC0",
+        "PC1"
+      ]
+    },
+    {
+      "out": "INC2",
+      "op": "xor",
+      "inputs": [
+        "PC2",
+        "PC_CARRY2"
+      ]
+    },
+    {
+      "out": "PCMUX2_ns",
+      "op": "not",
+      "inputs": [
+        "WRITE"
+      ]
+    },
+    {
+      "out": "PCMUX2_a",
+      "op": "and",
+      "inputs": [
+        "PCMUX2_ns",
+        "PC2"
+      ]
+    },
+    {
+      "out": "PCMUX2_b",
+      "op": "and",
+      "inputs": [
+        "WRITE",
+        "INC2"
+      ]
+    },
+    {
+      "out": "PCMUX2",
+      "op": "or",
+      "inputs": [
+        "PCMUX2_a",
+        "PCMUX2_b"
+      ]
+    },
+    {
+      "out": "NEXT_PC2",
+      "op": "and",
+      "inputs": [
+        "NOT_RST",
+        "PCMUX2"
+      ]
+    },
+    {
+      "out": "PC_CARRY3",
+      "op": "and",
+      "inputs": [
+        "PC0",
+        "PC1",
+        "PC2"
+      ]
+    },
+    {
+      "out": "INC3",
+      "op": "xor",
+      "inputs": [
+        "PC3",
+        "PC_CARRY3"
+      ]
+    },
+    {
+      "out": "PCMUX3_ns",
+      "op": "not",
+      "inputs": [
+        "WRITE"
+      ]
+    },
+    {
+      "out": "PCMUX3_a",
+      "op": "and",
+      "inputs": [
+        "PCMUX3_ns",
+        "PC3"
+      ]
+    },
+    {
+      "out": "PCMUX3_b",
+      "op": "and",
+      "inputs": [
+        "WRITE",
+        "INC3"
+      ]
+    },
+    {
+      "out": "PCMUX3",
+      "op": "or",
+      "inputs": [
+        "PCMUX3_a",
+        "PCMUX3_b"
+      ]
+    },
+    {
+      "out": "NEXT_PC3",
+      "op": "and",
+      "inputs": [
+        "NOT_RST",
+        "PCMUX3"
+      ]
+    },
+    {
+      "out": "PC_CARRY4",
+      "op": "and",
+      "inputs": [
+        "PC0",
+        "PC1",
+        "PC2",
+        "PC3"
+      ]
+    },
+    {
+      "out": "INC4",
+      "op": "xor",
+      "inputs": [
+        "PC4",
+        "PC_CARRY4"
+      ]
+    },
+    {
+      "out": "PCMUX4_ns",
+      "op": "not",
+      "inputs": [
+        "WRITE"
+      ]
+    },
+    {
+      "out": "PCMUX4_a",
+      "op": "and",
+      "inputs": [
+        "PCMUX4_ns",
+        "PC4"
+      ]
+    },
+    {
+      "out": "PCMUX4_b",
+      "op": "and",
+      "inputs": [
+        "WRITE",
+        "INC4"
+      ]
+    },
+    {
+      "out": "PCMUX4",
+      "op": "or",
+      "inputs": [
+        "PCMUX4_a",
+        "PCMUX4_b"
+      ]
+    },
+    {
+      "out": "NEXT_PC4",
+      "op": "and",
+      "inputs": [
+        "NOT_RST",
+        "PCMUX4"
+      ]
+    },
+    {
+      "out": "PC_CARRY5",
+      "op": "and",
+      "inputs": [
+        "PC0",
+        "PC1",
+        "PC2",
+        "PC3",
+        "PC4"
+      ]
+    },
+    {
+      "out": "INC5",
+      "op": "xor",
+      "inputs": [
+        "PC5",
+        "PC_CARRY5"
+      ]
+    },
+    {
+      "out": "PCMUX5_ns",
+      "op": "not",
+      "inputs": [
+        "WRITE"
+      ]
+    },
+    {
+      "out": "PCMUX5_a",
+      "op": "and",
+      "inputs": [
+        "PCMUX5_ns",
+        "PC5"
+      ]
+    },
+    {
+      "out": "PCMUX5_b",
+      "op": "and",
+      "inputs": [
+        "WRITE",
+        "INC5"
+      ]
+    },
+    {
+      "out": "PCMUX5",
+      "op": "or",
+      "inputs": [
+        "PCMUX5_a",
+        "PCMUX5_b"
+      ]
+    },
+    {
+      "out": "NEXT_PC5",
+      "op": "and",
+      "inputs": [
+        "NOT_RST",
+        "PCMUX5"
+      ]
+    },
+    {
+      "out": "PC_CARRY6",
+      "op": "and",
+      "inputs": [
+        "PC0",
+        "PC1",
+        "PC2",
+        "PC3",
+        "PC4",
+        "PC5"
+      ]
+    },
+    {
+      "out": "INC6",
+      "op": "xor",
+      "inputs": [
+        "PC6",
+        "PC_CARRY6"
+      ]
+    },
+    {
+      "out": "PCMUX6_ns",
+      "op": "not",
+      "inputs": [
+        "WRITE"
+      ]
+    },
+    {
+      "out": "PCMUX6_a",
+      "op": "and",
+      "inputs": [
+        "PCMUX6_ns",
+        "PC6"
+      ]
+    },
+    {
+      "out": "PCMUX6_b",
+      "op": "and",
+      "inputs": [
+        "WRITE",
+        "INC6"
+      ]
+    },
+    {
+      "out": "PCMUX6",
+      "op": "or",
+      "inputs": [
+        "PCMUX6_a",
+        "PCMUX6_b"
+      ]
+    },
+    {
+      "out": "NEXT_PC6",
+      "op": "and",
+      "inputs": [
+        "NOT_RST",
+        "PCMUX6"
+      ]
+    },
+    {
+      "out": "PC_CARRY7",
+      "op": "and",
+      "inputs": [
+        "PC0",
+        "PC1",
+        "PC2",
+        "PC3",
+        "PC4",
+        "PC5",
+        "PC6"
+      ]
+    },
+    {
+      "out": "INC7",
+      "op": "xor",
+      "inputs": [
+        "PC7",
+        "PC_CARRY7"
+      ]
+    },
+    {
+      "out": "PCMUX7_ns",
+      "op": "not",
+      "inputs": [
+        "WRITE"
+      ]
+    },
+    {
+      "out": "PCMUX7_a",
+      "op": "and",
+      "inputs": [
+        "PCMUX7_ns",
+        "PC7"
+      ]
+    },
+    {
+      "out": "PCMUX7_b",
+      "op": "and",
+      "inputs": [
+        "WRITE",
+        "INC7"
+      ]
+    },
+    {
+      "out": "PCMUX7",
+      "op": "or",
+      "inputs": [
+        "PCMUX7_a",
+        "PCMUX7_b"
+      ]
+    },
+    {
+      "out": "NEXT_PC7",
+      "op": "and",
+      "inputs": [
+        "NOT_RST",
+        "PCMUX7"
+      ]
+    },
+    {
+      "out": "T0_TOGGLE",
+      "op": "not",
+      "inputs": [
+        "T0"
+      ]
+    },
+    {
+      "out": "T1_TOGGLE",
+      "op": "xor",
+      "inputs": [
+        "T1",
+        "T0"
+      ]
+    },
+    {
+      "out": "TMUX0_ns",
+      "op": "not",
+      "inputs": [
+        "STEP_EN"
+      ]
+    },
+    {
+      "out": "TMUX0_a",
+      "op": "and",
+      "inputs": [
+        "TMUX0_ns",
+        "T0"
+      ]
+    },
+    {
+      "out": "TMUX0_b",
+      "op": "and",
+      "inputs": [
+        "STEP_EN",
+        "T0_TOGGLE"
+      ]
+    },
+    {
+      "out": "TMUX0",
+      "op": "or",
+      "inputs": [
+        "TMUX0_a",
+        "TMUX0_b"
+      ]
+    },
+    {
+      "out": "NEXT_T0",
+      "op": "and",
+      "inputs": [
+        "NOT_RST",
+        "TMUX0"
+      ]
+    },
+    {
+      "out": "TMUX1_ns",
+      "op": "not",
+      "inputs": [
+        "STEP_EN"
+      ]
+    },
+    {
+      "out": "TMUX1_a",
+      "op": "and",
+      "inputs": [
+        "TMUX1_ns",
+        "T1"
+      ]
+    },
+    {
+      "out": "TMUX1_b",
+      "op": "and",
+      "inputs": [
+        "STEP_EN",
+        "T1_TOGGLE"
+      ]
+    },
+    {
+      "out": "TMUX1",
+      "op": "or",
+      "inputs": [
+        "TMUX1_a",
+        "TMUX1_b"
+      ]
+    },
+    {
+      "out": "NEXT_T1",
+      "op": "and",
+      "inputs": [
+        "NOT_RST",
+        "TMUX1"
+      ]
+    },
+    {
+      "out": "PC_DIFF0",
+      "op": "xor",
+      "inputs": [
+        "PC0",
+        "LAST0"
+      ]
+    },
+    {
+      "out": "PC_EQ0",
+      "op": "not",
+      "inputs": [
+        "PC_DIFF0"
+      ]
+    },
+    {
+      "out": "PC_DIFF1",
+      "op": "xor",
+      "inputs": [
+        "PC1",
+        "LAST1"
+      ]
+    },
+    {
+      "out": "PC_EQ1",
+      "op": "not",
+      "inputs": [
+        "PC_DIFF1"
+      ]
+    },
+    {
+      "out": "PC_DIFF2",
+      "op": "xor",
+      "inputs": [
+        "PC2",
+        "LAST2"
+      ]
+    },
+    {
+      "out": "PC_EQ2",
+      "op": "not",
+      "inputs": [
+        "PC_DIFF2"
+      ]
+    },
+    {
+      "out": "PC_DIFF3",
+      "op": "xor",
+      "inputs": [
+        "PC3",
+        "LAST3"
+      ]
+    },
+    {
+      "out": "PC_EQ3",
+      "op": "not",
+      "inputs": [
+        "PC_DIFF3"
+      ]
+    },
+    {
+      "out": "PC_DIFF4",
+      "op": "xor",
+      "inputs": [
+        "PC4",
+        "LAST4"
+      ]
+    },
+    {
+      "out": "PC_EQ4",
+      "op": "not",
+      "inputs": [
+        "PC_DIFF4"
+      ]
+    },
+    {
+      "out": "PC_DIFF5",
+      "op": "xor",
+      "inputs": [
+        "PC5",
+        "LAST5"
+      ]
+    },
+    {
+      "out": "PC_EQ5",
+      "op": "not",
+      "inputs": [
+        "PC_DIFF5"
+      ]
+    },
+    {
+      "out": "PC_DIFF6",
+      "op": "xor",
+      "inputs": [
+        "PC6",
+        "LAST6"
+      ]
+    },
+    {
+      "out": "PC_EQ6",
+      "op": "not",
+      "inputs": [
+        "PC_DIFF6"
+      ]
+    },
+    {
+      "out": "PC_DIFF7",
+      "op": "xor",
+      "inputs": [
+        "PC7",
+        "LAST7"
+      ]
+    },
+    {
+      "out": "PC_EQ7",
+      "op": "not",
+      "inputs": [
+        "PC_DIFF7"
+      ]
+    },
+    {
+      "out": "IS_LAST",
+      "op": "and",
+      "inputs": [
+        "PC_EQ0",
+        "PC_EQ1",
+        "PC_EQ2",
+        "PC_EQ3",
+        "PC_EQ4",
+        "PC_EQ5",
+        "PC_EQ6",
+        "PC_EQ7"
+      ]
+    },
+    {
+      "out": "FINISH",
+      "op": "and",
+      "inputs": [
+        "WRITE",
+        "IS_LAST"
+      ]
+    },
+    {
+      "out": "NOT_RESET",
+      "op": "not",
+      "inputs": [
+        "RESET"
+      ]
+    },
+    {
+      "out": "NOT_FINISH",
+      "op": "not",
+      "inputs": [
+        "FINISH"
+      ]
+    },
+    {
+      "out": "KEEP_RUN",
+      "op": "and",
+      "inputs": [
+        "RUN",
+        "NOT_FINISH"
+      ]
+    },
+    {
+      "out": "RUN_OR",
+      "op": "or",
+      "inputs": [
+        "START",
+        "KEEP_RUN"
+      ]
+    },
+    {
+      "out": "NEXT_RUN",
+      "op": "and",
+      "inputs": [
+        "NOT_RESET",
+        "RUN_OR"
+      ]
+    },
+    {
+      "out": "Y_NONZERO",
+      "op": "or",
+      "inputs": [
+        "Y0",
+        "Y1",
+        "Y2"
+      ]
+    },
+    {
+      "out": "ZERO",
+      "op": "not",
+      "inputs": [
+        "Y_NONZERO"
+      ]
+    },
+    {
+      "out": "OVERFLOW",
+      "op": "xor",
+      "inputs": [
+        "C2",
+        "C3"
+      ]
+    },
+    {
+      "out": "CALCULATES_FLAGS",
+      "op": "or",
+      "inputs": [
+        "O2",
+        "O3",
+        "O4",
+        "O5",
+        "O6",
+        "O7"
+      ]
+    },
+    {
+      "out": "FLAG_EN",
+      "op": "and",
+      "inputs": [
+        "WRITE",
+        "CALCULATES_FLAGS"
+      ]
+    },
+    {
+      "out": "C_FOR_FLAGS",
+      "op": "and",
+      "inputs": [
+        "ARITH",
+        "C3"
+      ]
+    },
+    {
+      "out": "V_FOR_FLAGS",
+      "op": "and",
+      "inputs": [
+        "ARITH",
+        "OVERFLOW"
+      ]
+    },
+    {
+      "out": "FMUX_FC_ns",
+      "op": "not",
+      "inputs": [
+        "FLAG_EN"
+      ]
+    },
+    {
+      "out": "FMUX_FC_a",
+      "op": "and",
+      "inputs": [
+        "FMUX_FC_ns",
+        "FC"
+      ]
+    },
+    {
+      "out": "FMUX_FC_b",
+      "op": "and",
+      "inputs": [
+        "FLAG_EN",
+        "C_FOR_FLAGS"
+      ]
+    },
+    {
+      "out": "FMUX_FC",
+      "op": "or",
+      "inputs": [
+        "FMUX_FC_a",
+        "FMUX_FC_b"
+      ]
+    },
+    {
+      "out": "NEXT_FC",
+      "op": "and",
+      "inputs": [
+        "NOT_RST",
+        "FMUX_FC"
+      ]
+    },
+    {
+      "out": "FMUX_FZ_ns",
+      "op": "not",
+      "inputs": [
+        "FLAG_EN"
+      ]
+    },
+    {
+      "out": "FMUX_FZ_a",
+      "op": "and",
+      "inputs": [
+        "FMUX_FZ_ns",
+        "FZ"
+      ]
+    },
+    {
+      "out": "FMUX_FZ_b",
+      "op": "and",
+      "inputs": [
+        "FLAG_EN",
+        "ZERO"
+      ]
+    },
+    {
+      "out": "FMUX_FZ",
+      "op": "or",
+      "inputs": [
+        "FMUX_FZ_a",
+        "FMUX_FZ_b"
+      ]
+    },
+    {
+      "out": "NEXT_FZ",
+      "op": "and",
+      "inputs": [
+        "NOT_RST",
+        "FMUX_FZ"
+      ]
+    },
+    {
+      "out": "FMUX_FN_ns",
+      "op": "not",
+      "inputs": [
+        "FLAG_EN"
+      ]
+    },
+    {
+      "out": "FMUX_FN_a",
+      "op": "and",
+      "inputs": [
+        "FMUX_FN_ns",
+        "FN"
+      ]
+    },
+    {
+      "out": "FMUX_FN_b",
+      "op": "and",
+      "inputs": [
+        "FLAG_EN",
+        "Y2"
+      ]
+    },
+    {
+      "out": "FMUX_FN",
+      "op": "or",
+      "inputs": [
+        "FMUX_FN_a",
+        "FMUX_FN_b"
+      ]
+    },
+    {
+      "out": "NEXT_FN",
+      "op": "and",
+      "inputs": [
+        "NOT_RST",
+        "FMUX_FN"
+      ]
+    },
+    {
+      "out": "FMUX_FV_ns",
+      "op": "not",
+      "inputs": [
+        "FLAG_EN"
+      ]
+    },
+    {
+      "out": "FMUX_FV_a",
+      "op": "and",
+      "inputs": [
+        "FMUX_FV_ns",
+        "FV"
+      ]
+    },
+    {
+      "out": "FMUX_FV_b",
+      "op": "and",
+      "inputs": [
+        "FLAG_EN",
+        "V_FOR_FLAGS"
+      ]
+    },
+    {
+      "out": "FMUX_FV",
+      "op": "or",
+      "inputs": [
+        "FMUX_FV_a",
+        "FMUX_FV_b"
+      ]
+    },
+    {
+      "out": "NEXT_FV",
+      "op": "and",
+      "inputs": [
+        "NOT_RST",
+        "FMUX_FV"
+      ]
+    },
+    {
+      "out": "IR0_NEG",
+      "op": "not",
+      "inputs": [
+        "IR0"
+      ]
+    },
+    {
+      "out": "ONE",
+      "op": "or",
+      "inputs": [
+        "IR0",
+        "IR0_NEG"
+      ]
+    },
+    {
+      "out": "VMUX_VCV_ns",
+      "op": "not",
+      "inputs": [
+        "FLAG_EN"
+      ]
+    },
+    {
+      "out": "VMUX_VCV_a",
+      "op": "and",
+      "inputs": [
+        "VMUX_VCV_ns",
+        "VCV"
+      ]
+    },
+    {
+      "out": "VMUX_VCV_b",
+      "op": "and",
+      "inputs": [
+        "FLAG_EN",
+        "ARITH"
+      ]
+    },
+    {
+      "out": "VMUX_VCV",
+      "op": "or",
+      "inputs": [
+        "VMUX_VCV_a",
+        "VMUX_VCV_b"
+      ]
+    },
+    {
+      "out": "NEXT_VCV",
+      "op": "and",
+      "inputs": [
+        "NOT_RST",
+        "VMUX_VCV"
+      ]
+    },
+    {
+      "out": "VMUX_VZN_ns",
+      "op": "not",
+      "inputs": [
+        "FLAG_EN"
+      ]
+    },
+    {
+      "out": "VMUX_VZN_a",
+      "op": "and",
+      "inputs": [
+        "VMUX_VZN_ns",
+        "VZN"
+      ]
+    },
+    {
+      "out": "VMUX_VZN_b",
+      "op": "and",
+      "inputs": [
+        "FLAG_EN",
+        "ONE"
+      ]
+    },
+    {
+      "out": "VMUX_VZN",
+      "op": "or",
+      "inputs": [
+        "VMUX_VZN_a",
+        "VMUX_VZN_b"
+      ]
+    },
+    {
+      "out": "NEXT_VZN",
+      "op": "and",
+      "inputs": [
+        "NOT_RST",
+        "VMUX_VZN"
+      ]
+    }
+  ],
+  "outputs": {
+    "R0D0": "NEXT_R0_0",
+    "R0D1": "NEXT_R0_1",
+    "R0D2": "NEXT_R0_2",
+    "R1D0": "NEXT_R1_0",
+    "R1D1": "NEXT_R1_1",
+    "R1D2": "NEXT_R1_2",
+    "R2D0": "NEXT_R2_0",
+    "R2D1": "NEXT_R2_1",
+    "R2D2": "NEXT_R2_2",
+    "R3D0": "NEXT_R3_0",
+    "R3D1": "NEXT_R3_1",
+    "R3D2": "NEXT_R3_2",
+    "IRD0": "NEXT_IR0",
+    "IRD1": "NEXT_IR1",
+    "IRD2": "NEXT_IR2",
+    "IRD3": "NEXT_IR3",
+    "IRD4": "NEXT_IR4",
+    "IRD5": "NEXT_IR5",
+    "IRD6": "NEXT_IR6",
+    "IRD7": "NEXT_IR7",
+    "PCD0": "NEXT_PC0",
+    "PCD1": "NEXT_PC1",
+    "PCD2": "NEXT_PC2",
+    "PCD3": "NEXT_PC3",
+    "PCD4": "NEXT_PC4",
+    "PCD5": "NEXT_PC5",
+    "PCD6": "NEXT_PC6",
+    "PCD7": "NEXT_PC7",
+    "TD0": "NEXT_T0",
+    "TD1": "NEXT_T1",
+    "RUN_D": "NEXT_RUN",
+    "FC_D": "NEXT_FC",
+    "FZ_D": "NEXT_FZ",
+    "FN_D": "NEXT_FN",
+    "FV_D": "NEXT_FV",
+    "VCV_D": "NEXT_VCV",
+    "VZN_D": "NEXT_VZN",
+    "Y0": "Y0",
+    "Y1": "Y1",
+    "Y2": "Y2",
+    "WRITE": "WRITE",
+    "FETCH": "FETCH",
+    "VALID": "VALID",
+    "FINISH": "FINISH",
+    "CARRY": "C3",
+    "OVERFLOW": "OVERFLOW",
+    "ZERO": "ZERO",
+    "NEGATIVE": "Y2"
+  }
+}

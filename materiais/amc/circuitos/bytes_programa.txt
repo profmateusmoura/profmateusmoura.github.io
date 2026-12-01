@@ -1,0 +1,10 @@
+CPU3 — bytes do exemplo básico, em hexadecimal
+
+Endereço  Byte   Assembly
+0         02     LDI R0, 2
+1         09     LDI R1, 1
+2         30     MOV R2, R0
+3         52     ADD R2, R1
+4         72     SUB R2, R1
+
+Configure LAST = 4. Ao concluir, R0=010, R1=001, R2=010, R3=000.

@@ -1,8 +1,5 @@
-Juntando as peças de um processador
+CPU3 — ARQUITETURA DIDÁTICA PRÓPRIA
 
-Objetivo: Agora cada bloco precisa de uma função definida no percurso de uma instrução.
-
-1. Leia o caderno e reproduza um exemplo com cartões ou papel.
-2. Responda aos exercícios sem consultar o gabarito.
-3. Confira o raciocínio e explique o erro, se houver.
-Os laboratórios estão nas páginas do curso; estes arquivos são prática escrita.
+Objetivo: acompanhar busca, decodificação, execução e gravação usando dados de três bits e instruções de um byte.
+Os arquivos .asm usam a linguagem desta CPU do material AMC, não o conjunto MIPS. Copie o programa para o laboratório do caderno 10 e clique em Montar e carregar.
+LDI aceita constantes de 0 a 7. Registre cada estado antes de conferir o seguinte. Não há saltos nem memória de dados nesta versão.

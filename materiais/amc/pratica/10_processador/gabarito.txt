@@ -1,5 +1,5 @@
-1. Não. Ela grava na memória de dados.
+1. Opcode 010 = ADD; destino 10 = R2; origem 01 = R1; reservado 0. Ele contém a instrução ADD R2, R1, e não o resultado.
 
-2. Porque o controle precisa indicar que a instrução é de desvio e que a condição deve ser usada.
+2. 111 + 001 → 000, C=1 e V=0. 011 + 001 → 100, C=0 e V=1. Carry descreve transporte sem sinal; overflow descreve o limite com sinal.
 
-3. Não. Elas descrevem responsabilidades; a organização temporal depende da implementação.
+3. R2 recebe 010. A inversão usa os três bits de R1; seu valor anterior em R2 é substituído.
