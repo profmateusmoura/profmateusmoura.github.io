@@ -1,0 +1,9 @@
+; CPU3 do caderno AMC 10 — não é MIPS
+LDI R0, 5
+LDI R1, 3
+MOV R2, R0
+AND R2, R1
+MOV R2, R0
+OR R2, R1
+XOR R2, R1
+NOT R3, R2

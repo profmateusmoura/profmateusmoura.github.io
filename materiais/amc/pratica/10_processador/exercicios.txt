@@ -1,9 +1,7 @@
-Juntando as peças de um processador
+1. Decodifique o byte 01010010. Ele contém o resultado da operação?
 
-1. Uma instrução SW precisa gravar um registrador geral?
+2. Em três bits, compare carry e overflow em 111 + 001 e 011 + 001.
 
-2. Por que resultado zero não basta para tomar um desvio?
+3. Se R1 = 101 e R2 = 111, qual o efeito de NOT R2, R1?
 
-3. As cinco etapas conceituais obrigam cinco ciclos de clock?
-
-Atividade de extensão: invente um caso-limite, preveja o resultado e justifique cada etapa.
+Extensão: escreva um programa de portas lógicas e confira cada operação em três bits.

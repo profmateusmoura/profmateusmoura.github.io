@@ -1,0 +1,37 @@
+CPU3 — GUIA DE MONTAGEM COM PORTAS
+
+Monte e confira antes de unir
+Comece pelo somador de um bit; repita-o para três bits e confira soma e subtração. Acrescente as funções lógicas e a seleção por opcode. Só depois ligue o banco de registradores e, por último, PC, IR e controle.  As folhas abaixo usam blocos para mostrar a organização e portas nomeadas para expandir os circuitos. AND/OR com muitas entradas podem ser feitos por cadeias de portas de duas entradas, preservando a função. Os flip-flops D e a ROM são componentes de memória: uma CPU não guarda estado apenas com lógica combinacional.  O arquivo de ligações é uma rede de referência com 354 portas de um bit. Ele descreve cada saída por nome e suas entradas. Não é um arquivo nativo de simulador. A implementação desta rede foi comparada ao modelo da CPU a cada borda de clock.   Baixar esquemas, guia e lista completa de ligações  ·  Rede em JSON  ·  Lista de fios e portas em texto
+
+Separe os barramentos antes de conectar
+IR[7:0]:  byte da instrução. Opcode P2,P1,P0 = IR7,IR6,IR5.   Destino D1,D0:  IR4,IR3. Origem S1,S0: IR2,IR1.   Constante:  IR2,IR1,IR0, usada apenas em LDI.   Dados A, B e Y:  três fios por palavra. O índice j=0 é o bit menos significativo.   PC, LAST e ROM:  oito fios por barramento. ROM é a palavra de instrução lida no endereço PC; LAST é o último endereço carregado.   Não conecte um barramento de oito fios diretamente a uma entrada de três. Abra os bits com divisores de barramento ou fios separados. Os mesmos nomes nas folhas representam a mesma conexão.
+
+Decodifique as operações com NOT e AND
+O0 a O7 são linhas de seleção, não valores de dados. Cada uma reconhece uma combinação do opcode. Para cada seleção, faça três inversores compartilhados e oito portas AND:   O0 = NOT P2 AND NOT P1 AND NOT P0
+O1 = NOT P2 AND NOT P1 AND     P0
+O2 = NOT P2 AND     P1 AND NOT P0
+O3 = NOT P2 AND     P1 AND     P0
+O4 =     P2 AND NOT P1 AND NOT P0
+O5 =     P2 AND NOT P1 AND     P0
+O6 =     P2 AND     P1 AND NOT P0
+O7 =     P2 AND     P1 AND     P0   Monte também dois decodificadores 2:4 para destino e origem. Para um par X1,X0, as saídas são NOT X1 AND NOT X0; NOT X1 AND X0; X1 AND NOT X0; X1 AND X0. O destino seleciona a leitura A e a escrita; a origem seleciona B.  VALID = O0 OR NOT IR0. LDI pode usar IR0 como dado; as outras operações precisam desse bit reservado em zero. Se VALID for zero, a escrita e o avanço do controle são bloqueados até reiniciar/corrigir a instrução.
+
+Construa a ULA e selecione seu resultado
+Use SUB = O3. Cada bit de B passa por uma XOR com SUB. O transporte inicial C0 também recebe SUB. Os três somadores completos produzem S0,S1,S2 e C1,C2,C3.  Em paralelo, faça AND, OR, XOR e NOT dos bits originais. Para cada posição j, selecione:   Yj = (O0 AND IRj) OR (O1 AND Bj)
+  OR ((O2 OR O3) AND Sj)
+  OR (O4 AND (Aj AND Bj))
+  OR (O5 AND (Aj OR Bj))
+  OR (O6 AND (Aj XOR Bj))
+  OR (O7 AND NOT Bj)   O mesmo somador atende ADD e SUB. NOT usa B, não A. Repita a seleção para j=0,1,2. Carry = C3; overflow aritmético = C2 XOR C3. Zero = NOT(Y0 OR Y1 OR Y2), e N = Y2.
+
+Guarde cada palavra em três flip-flops D
+Para cada registrador k, forme WEk = WRITE AND SEL_Dk. Em cada um de seus três bits, D = (NOT WEk AND Q) OR (WEk AND Yj). Se WEk for zero, o valor anterior Q retorna à entrada D; se for um, entra o novo resultado.  Para a leitura, cada bit de A é um OR de quatro termos: SEL_Dk AND RkQj. Para B, use SEL_Sk. Não há escrita na etapa de leitura. Todos os flip-flops recebem o mesmo clock; não insira portas no fio de clock para habilitar um registrador. Faça a habilitação no caminho de D.
+
+Acrescente PC, IR e as quatro fases
+Dois flip-flops guardam T1,T0: 00 busca; 01 decodificação; 10 execução; 11 gravação. O avanço é um contador binário de dois bits: próximo T0 = NOT T0, próximo T1 = T1 XOR T0. Use a seleção de manter/avançar com STEP_EN = RUN AND VALID.  FETCH = RUN AND NOT T1 AND NOT T0. WRITE = RUN AND T1 AND T0 AND VALID. FETCH autoriza capturar ROM no IR. WRITE autoriza escrever o destino e incrementar o PC. Na decodificação e na execução, os registradores ficam preservados enquanto as redes combinacionais estabilizam.  O incremento do PC também pode ser feito com portas: próximo PC0 = NOT PC0; para j > 0, próximo PCj = PCj XOR (PC0 AND ... AND PC[j−1]). Se WRITE for zero, mantenha os bits antigos.  START e RESET são síncronos: deixe o sinal ativo durante uma borda. RESET zera os estados e desliga RUN. START zera os estados e liga RUN para iniciar a busca seguinte. Compare PC com LAST por oito XNOR seguidas de AND. FINISH = WRITE AND igualdade; ele desliga RUN na última gravação. A ROM continua um componente externo: forneça seus oito bits para a entrada do IR.  A rede completa usa 37 flip-flops D: 12 para os dados, 8 para IR, 8 para PC, 2 para fase, 1 para RUN e 6 para flags/validade. Você pode montar primeiro o banco/ULA com comandos manuais e acrescentar os demais blocos depois.
+
+Defina quando as flags são válidas
+Na gravação de ADD/SUB, guarde C, Z, N e V. Nas operações lógicas, guarde Z/N e marque C/V como não aplicáveis. LDI/MOV mantêm as flags anteriores. Duas marcas de validade permitem distinguir um zero calculado de uma flag ainda não calculada.  FLAG_EN = WRITE AND (O2 OR O3 OR O4 OR O5 OR O6 OR O7). Com FLAG_EN, a validade Z/N recebe 1 e a validade C/V recebe O2 OR O3. Sem FLAG_EN, essas marcas e as flags mantêm os valores antigos. O JSON identifica explicitamente essas saídas D, incluindo o reset síncrono.
+
+Um teste para cada ligação importante
+Confira as oito combinações do somador completo: A+Bp+Cin = 2×Cout+S.  Com A=111 e B=001, ADD deve produzir Y=000, C=1 e V=0.  Com A=011 e B=001, ADD deve produzir Y=100, C=0 e V=1.  Com A=001 e B=011, SUB deve produzir Y=110, C=0 e V=0.  Com B=101, NOT deve produzir Y=010, seja qual for A.  Sem WRITE, mude as entradas e confira que Q não muda na borda. Com WRITE, somente o destino deve mudar.  Carregue os bytes 02 09 30 52 72 na ROM e ajuste LAST=4. Depois de cinco instruções, R2 deve valer 010 e RUN deve desligar.   Arquivos de referência:  programa e bytes . No repositório, execute os testes com Node:  node materiais/amc/tests/cpu3-gates.test.cjs .
