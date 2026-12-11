@@ -1,16 +1,16 @@
 # 02 — Duas instâncias independentes
-# Tipo: implementar e conferir
 #
+# Objetivo: Construir uma colaboração entre objetos sem recorrer imediatamente à herança.
 # Enunciado
 # Crie dois pedidos e acrescente uma linha somente ao primeiro.
 #
-# Casos para conferir
+# Entradas e restrições
+# Use dados sintéticos; inteiros em centavos para preços. Declare condições adicionais da sua solução.
+#
+# Casos e critérios de conferência
 # O segundo permanece vazio; evite uma lista mutável compartilhada na classe.
 #
-# Dica
-# Escreva o contrato antes do código e confira o estado após cada chamada.
-#
-# Apoio
-# Leia os três arquivos de exemplos deste tópico.
-#
-# Escreva sua solução abaixo; use docstrings nas classes, funções e métodos.
+# Entrega
+# Implemente abaixo. Inclua docstrings e testes que verifiquem o contrato observável.
+# Explique uma execução válida e um limite. Consulte os exemplos desta pasta se precisar.
+# Não há solução pronta neste arquivo.

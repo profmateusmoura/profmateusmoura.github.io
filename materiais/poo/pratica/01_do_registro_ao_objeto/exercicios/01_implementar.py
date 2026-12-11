@@ -1,16 +1,16 @@
 # 01 — Identificar responsabilidades
-# Tipo: implementar e conferir
 #
+# Objetivo: Reconhecer estado, comportamento e responsabilidade antes de escrever classes.
 # Enunciado
 # Descreva estado, operação e regra de uma posição de estoque com saldo 6. Não crie classes ainda.
 #
-# Casos para conferir
+# Entradas e restrições
+# Use dados sintéticos; inteiros em centavos para preços. Declare condições adicionais da sua solução.
+#
+# Casos e critérios de conferência
 # Estado inclui saldo; retirar 2 deixa 4; retirar 7 deve preservar 6.
 #
-# Dica
-# Escreva o contrato antes do código e confira o estado após cada chamada.
-#
-# Apoio
-# Leia os três arquivos de exemplos deste tópico.
-#
-# Escreva sua solução abaixo; use docstrings nas classes, funções e métodos.
+# Entrega
+# Implemente abaixo. Inclua docstrings e testes que verifiquem o contrato observável.
+# Explique uma execução válida e um limite. Consulte os exemplos desta pasta se precisar.
+# Não há solução pronta neste arquivo.

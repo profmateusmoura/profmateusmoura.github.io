@@ -1,9 +1,11 @@
-# Métodos e self — comando
+# Métodos, self e formas de chamada — comando
 # Objetivo: Associar operações ao objeto e distinguir retorno de alteração de estado.
-# Execução: Python 3.10+, sem entrada e sem bibliotecas externas.
-# Os dados são sintéticos e não alteram bases de outros cursos.
-# Antes de executar, preveja o estado e a saída.
-# Confira:
+# Domínio: valores e limites declarados no código; preços em centavos quando presentes.
+# Execução: Python 3.10+, biblioteca padrão, sem input e sem rede.
+# Dados sintéticos das Lojas Blue. Não altera bases de ALP ou PED.
+# O exemplo de arquivo usa diretório temporário isolado.
+# Antes de executar, desenhe os objetos e preveja a saída.
+# Saída esperada:
 # 7
 
 class Estoque:
@@ -20,7 +22,6 @@ class Estoque:
     def disponivel(self, quantidade):
         """Consulta se há saldo, sem modificar o objeto."""
         return self.saldo >= quantidade
-
 
 estoque = Estoque(4)
 estoque.repor(3)

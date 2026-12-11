@@ -1,9 +1,11 @@
-# Do registro ao objeto — retirada recusada
+# Estado, responsabilidade e abstração — retirada recusada
 # Objetivo: Reconhecer estado, comportamento e responsabilidade antes de escrever classes.
-# Execução: Python 3.10+, sem entrada e sem bibliotecas externas.
-# Os dados são sintéticos e não alteram bases de outros cursos.
-# Antes de executar, preveja o estado e a saída.
-# Confira:
+# Domínio: valores e limites declarados no código; preços em centavos quando presentes.
+# Execução: Python 3.10+, biblioteca padrão, sem input e sem rede.
+# Dados sintéticos das Lojas Blue. Não altera bases de ALP ou PED.
+# O exemplo de arquivo usa diretório temporário isolado.
+# Antes de executar, desenhe os objetos e preveja a saída.
+# Saída esperada:
 # Saldo insuficiente
 # 2
 
@@ -14,7 +16,6 @@ def retirar(produto, quantidade):
     if quantidade > produto["estoque"]:
         raise ValueError("Saldo insuficiente")
     produto["estoque"] -= quantidade
-
 
 produto = {"nome": "Batom", "estoque": 2}
 try:

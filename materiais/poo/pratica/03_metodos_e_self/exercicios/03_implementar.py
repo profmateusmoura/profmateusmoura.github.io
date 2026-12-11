@@ -1,16 +1,16 @@
 # 03 — Chamadas consecutivas
-# Tipo: implementar e conferir
 #
+# Objetivo: Associar operações ao objeto e distinguir retorno de alteração de estado.
 # Enunciado
 # Parta de saldo 2, reponha 3 e depois 4, consultando entre chamadas.
 #
-# Casos para conferir
+# Entradas e restrições
+# Use dados sintéticos; inteiros em centavos para preços. Declare condições adicionais da sua solução.
+#
+# Casos e critérios de conferência
 # Saldos sucessivos 2, 5 e 9.
 #
-# Dica
-# Escreva o contrato antes do código e confira o estado após cada chamada.
-#
-# Apoio
-# Leia os três arquivos de exemplos deste tópico.
-#
-# Escreva sua solução abaixo; use docstrings nas classes, funções e métodos.
+# Entrega
+# Implemente abaixo. Inclua docstrings e testes que verifiquem o contrato observável.
+# Explique uma execução válida e um limite. Consulte os exemplos desta pasta se precisar.
+# Não há solução pronta neste arquivo.

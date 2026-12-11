@@ -134,3 +134,7 @@ As duas licenças permitem uso comercial. Para citar o material didático, ident
 Materiais de terceiros identificados com licença própria conservam seus respectivos
 avisos e condições. Os textos integrais das licenças são reproduzidos sem alterações
 em seus termos; esta seção delimita sua aplicação ao material do repositório.
+
+## Navegação offline
+
+Após extrair o pacote completo, abra [INDICE_OFFLINE.html](INDICE_OFFLINE.html) para navegar pelos exemplos e exercícios sem depender do site ou de servidor local.
