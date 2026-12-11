@@ -67,8 +67,8 @@ section(t,'Retorno, efeito e teste de sequência',
 Teste o contrato por sequências pequenas: consultar, repor, consultar. Crie um novo estoque para outro teste. Se reutilizar o objeto já alterado sem perceber, sua expectativa estará baseada no estado errado.''')
 run(t,'chamada_explicita','e = Estoque(2)\nEstoque.repor(e, 3)\nprint(e.saldo)','5')
 run(t,'retorno_e_efeito','e = Estoque(2)\nr = e.repor(3)\nprint(r, e.saldo)','None 5')
-run(t,'metodos_de_classe','class Posicao(Estoque):\n    @classmethod\n    def vazia(cls):\n        return cls(0)\n\n    @staticmethod\n    def quantidade_positiva(q):\n        return type(q) is int and q > 0\n\ne = Posicao.vazia()\nprint(e.saldo, isinstance(e, Posicao))\nprint(Posicao.quantidade_positiva(True))','0 True\nFalse')
-t['extra_tasks']=[('Retorno None','Guarde o retorno de repor e compare com a consulta de saldo.','Retorno None; efeito visível no objeto.'),('Construção alternativa','Implemente Estoque.vazio como classmethod e use cls.','Chamar por uma subclasse deve devolver instância dessa subclasse.'),('Função ou estático','Implemente validação de quantidade como função e como staticmethod. Explique a escolha.','Ambas recusam True, 0 e -1; aceitam 1.'),('Teste sem terminal','Faça disponivel retornar bool e use assert, sem capturar print.','As consultas não modificam o estado e são utilizáveis em if.')]
+run(t,'metodos_de_classe','class Posicao:\n    def __init__(self, saldo):\n        self.saldo = saldo\n\n    @classmethod\n    def vazia(cls):\n        return cls(0)\n\n    @staticmethod\n    def quantidade_positiva(q):\n        return type(q) is int and q > 0\n\ne = Posicao.vazia()\nprint(e.saldo, isinstance(e, Posicao))\nprint(Posicao.quantidade_positiva(True))','0 True\nFalse')
+t['extra_tasks']=[('Retorno None','Guarde o retorno de repor e compare com a consulta de saldo.','Retorno None; efeito visível no objeto.'),('Construção alternativa','Implemente Estoque.vazio como classmethod e use cls.','Estoque.vazio() devolve uma instância de Estoque com saldo zero; confira o tipo e o estado.'),('Função ou estático','Implemente validação de quantidade como função e como staticmethod. Explique a escolha.','Ambas recusam True, 0 e -1; aceitam 1.'),('Teste sem terminal','Faça disponivel retornar bool e use assert, sem capturar print.','As consultas não modificam o estado e são utilizáveis em if.')]
 
 t=add('04_inicializacao_e_ciclo_de_vida','Inicialização e ciclo de vida',
 'Distinguir criação, inicialização, referências e liberação explícita de recursos.',[
@@ -77,7 +77,9 @@ t=add('04_inicializacao_e_ciclo_de_vida','Inicialização e ciclo de vida',
 Inicialize todos os campos que os métodos públicos esperam encontrar. Evite uma sequência em que o usuário precise lembrar de chamar configurar_nome, configurar_saldo e ativar antes de qualquer consulta. Quando existe uma ordem obrigatória, documente-a e procure uma interface que reduza estados intermediários inválidos.'''),
 ('O papel de __new__ e de __init__', '''__new__ recebe a classe e é responsável por criar ou devolver uma instância; __init__ recebe a instância e a inicializa. No caso comum, escrevemos só __init__ e deixamos a criação herdada funcionar. Não é necessário implementar __new__ para cada classe. Ele será útil mais adiante para entender uma implementação didática de Singleton.
 
-__init__ deve retornar None. Não devolva self como se fosse uma função fábrica. Para oferecer outra forma de criação, use uma função ou classmethod que devolva uma instância. Desenhe a sequência classe → criação → inicialização → referência entregue ao chamador.'''),
+__init__ deve retornar None. Não devolva self como se fosse uma função fábrica. Para oferecer outra forma de criação, use uma função ou classmethod que devolva uma instância. Desenhe a sequência classe → criação → inicialização → referência entregue ao chamador.
+
+No exemplo acompanhado de rastreamento, super().__new__(cls) pede ao mecanismo padrão de Python que crie a instância da classe cls. O foco ali é observar a ordem de criação e inicialização. O uso de super para colaborar numa hierarquia de classes será desenvolvido no caderno de herança.'''),
 ('Tempo de vida e referências', '''Se a e b apontam para o mesmo objeto, del a remove a ligação do nome a. O objeto continua acessível por b. Essa operação não é uma ordem para executar imediatamente um destrutor. Uma lista também pode manter uma referência mesmo depois de o nome original desaparecer.
 
 Python gerencia memória, mas isso não elimina a necessidade de gerenciar recursos externos. Um arquivo aberto, uma conexão e uma trava têm contratos de encerramento próprios. O momento da coleta de um objeto não deve ser a regra usada para fechar um diário ou gravar uma operação importante.'''),
@@ -313,7 +315,9 @@ O laboratório representa cotações em memória. Ele recalcula o total ao escol
 Ao justificar o padrão, escreva a variação concreta que ele resolve. “Usei Strategy porque existem três regras de frete escolhidas fora do orçamento” é mais verificável do que “usei para deixar orientado a objetos”.'''),
 ('Quando a solução menor basta', '''Se existe apenas uma fórmula estável, uma função simples pode ser suficiente. Se a variação exige muitos dados comuns, evite copiá-los em subclasses diferentes. Compare custo de novas classes, benefício de testes isolados e probabilidade real de troca.
 
-Teste cada algoritmo e o contexto com uma estratégia conhecida. Uma estratégia defeituosa não deve ser escondida pelo cliente. Preserve o contrato de retorno, inclusive nos limites: frete zero, subtotal zero e valores grandes continuam na mesma unidade.''')],
+Teste cada algoritmo e o contexto com uma estratégia conhecida. Uma estratégia defeituosa não deve ser escondida pelo cliente. Preserve o contrato de retorno, inclusive nos limites: frete zero, subtotal zero e valores grandes continuam na mesma unidade.
+
+No exemplo com função, lambda: 500 cria uma pequena função sem nome e sem argumentos que devolve 500 quando chamada. Passá-la como argumento não a executa imediatamente. Uma função definida com def e return 500 cumpre o mesmo contrato, e pode ser preferível quando precisar de nome, documentação ou mais instruções.''')],
 '''class FreteFixo:
     def __init__(self, centavos):
         if type(centavos) is not int or centavos < 0:
@@ -422,7 +426,9 @@ t=add('14_observer','Observer: acompanhar acontecimentos',
 'Publicar mudanças para observadores inscritos, acompanhando ordem, cancelamento e falhas.',[
 ('Um acontecimento, vários interessados', '''Ao retirar um produto, uma tela pode atualizar a quantidade e um registro pode guardar o acontecimento. Se Estoque conhece cada tela e cada relatório, ele cresce com todos os interessados. Observer organiza um publicador com uma lista de assinantes que recebem notificações.
 
-O publicador conhece a forma de notificar, não precisa conhecer a lógica interna de cada observador. O desenho parece uma caixa central ligada a vários receptores. Há uma diferença em relação a Strategy: Strategy escolhe um comportamento para uma parte do cálculo; Observer avisa potencialmente vários interessados de que algo aconteceu.'''),
+O publicador conhece a forma de notificar, não precisa conhecer a lógica interna de cada observador. O desenho parece uma caixa central ligada a vários receptores. Há uma diferença em relação a Strategy: Strategy escolhe um comportamento para uma parte do cálculo; Observer avisa potencialmente vários interessados de que algo aconteceu.
+
+Neste exemplo, o observador é uma função ou método que recebe evento. Passar historico.append entrega o método para ser chamado depois; escrever historico.append(evento) o executaria naquele instante. Esse colaborador fornecido para uma chamada futura é um callback. O publicador armazena a referência e, na notificação, faz observador(evento).'''),
 ('Inscrever, notificar e cancelar', '''A inscrição acrescenta um observador, a notificação percorre os inscritos e o cancelamento o remove. Neste exemplo síncrono, as chamadas acontecem uma após a outra na mesma execução. A ordem é a de inscrição, e duplicatas não são acrescentadas.
 
 Cancelar uma inscrição impede eventos futuros, não apaga mensagens que o observador já recebeu. O laboratório mostra uma caixa de entrada por assinante para tornar essa diferença visível. A lista de assinantes é copiada antes da iteração, para evitar que mudanças nessa lista desorganizem o percurso atual.'''),

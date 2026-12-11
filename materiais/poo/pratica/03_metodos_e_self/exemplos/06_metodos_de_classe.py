@@ -24,7 +24,10 @@ class Estoque:
         """Consulta se há saldo, sem modificar o objeto."""
         return self.saldo >= quantidade
 
-class Posicao(Estoque):
+class Posicao:
+    def __init__(self, saldo):
+        self.saldo = saldo
+
     @classmethod
     def vazia(cls):
         return cls(0)

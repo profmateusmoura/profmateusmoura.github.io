@@ -8,7 +8,7 @@
 # Use dados sintéticos; inteiros em centavos para preços. Declare condições adicionais da sua solução.
 #
 # Casos e critérios de conferência
-# Chamar por uma subclasse deve devolver instância dessa subclasse.
+# Estoque.vazio() devolve uma instância de Estoque com saldo zero; confira o tipo e o estado.
 #
 # Entrega
 # Implemente abaixo. Inclua docstrings e testes que verifiquem o contrato observável.
