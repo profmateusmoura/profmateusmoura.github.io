@@ -15,11 +15,11 @@ window.CATALOGO_MATERIAIS = [
   {
     titulo: 'ALP',
     subtitulo: 'Algoritmos e Lógica de Programação',
-    descricao: 'Os primeiros passos em Python: saída, entrada, variáveis, operadores, decisões, repetições, validação, funções e teste de mesa.',
+    descricao: 'Do problema ao programa: pensamento computacional, fluxogramas interativos, dados, decisões, repetições, funções e projeto em Python.',
     categoria: 'Fundamentos', nivel: 'Iniciante',
-    detalhes: '13 cadernos interativos · 418 práticas (.zip)', destaque: 'ALP',
+    detalhes: '16 cadernos · 32 fluxogramas · 206 exemplos · 369 exercícios', destaque: 'ALP',
     caminho: 'materiais/alp/index.html', cor: 'azul', disponivel: true,
-    temas: ['Algoritmos', 'Python', 'Variáveis', 'Condições', 'Repetição', 'Funções', 'Teste de mesa']
+    temas: ['Pensamento computacional', 'Fluxogramas', 'Python', 'Condições', 'Repetição', 'Funções', 'Teste de mesa']
   },
   {
     titulo: 'PED',

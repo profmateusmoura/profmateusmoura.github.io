@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="274pt" height="1089pt" viewBox="0.00 0.00 274.00 1089.00" data-diagram="" role="img" aria-label="F26 · Uma função responde à regra de retirada" class="alp-flowchart">
+<g id="F26_graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 1070.79)">
+<title>G</title>
+<polygon fill="#f7faf8" stroke="none" points="-18,18 -18,-1070.79 255.57,-1070.79 255.57,18 -18,18" />
+
+<g id="F26_node1" class="node flow-node terminal" data-node="n1">
+<title>Fim</title>
+<rect x="28.790000000000006" y="-59.4" width="180.0" height="59.4" rx="29.7" fill="#dcefe4" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="118.79" y="-24.6" font-family="Arial" font-size="17.00" fill="#18382d">Fim</text>
+</g>
+
+<g id="F26_node2" class="node flow-node display" data-node="n2">
+<title>Exibir 'Saldo:', saldo</title>
+<path d="M42.79,-149.8 L190.79,-149.8 Q220.79,-124.60000000000001 190.79,-99.4 L42.79,-99.4 L28.79,-124.60000000000001 Z" fill="#e8e1fa" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="118.79" y="-119.5" font-family="Arial" font-size="17.00" fill="#18382d">Exibir 'Saldo:', saldo</text>
+</g>
+
+<g id="F26_edge1" class="edge flow-edge" data-from="n2" data-to="n1">
+<title>n2-&gt;n1</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M118.79,-98.7C118.79,-90.2 118.79,-80.47 118.79,-71.07" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="121.59,-71.31 118.79,-63.31 115.99,-71.31 121.59,-71.31" />
+</g>
+
+<g id="F26_node3" class="node flow-node display" data-node="n3">
+<title>Exibir 'Acima do saldo:', acima</title>
+<path d="M30.13,-252.2 L203.44,-252.2 Q233.44,-221.0 203.44,-189.8 L30.13,-189.8 L16.13,-221.0 Z" fill="#e8e1fa" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="118.79" y="-226.1" font-family="Arial" font-size="17.00" fill="#18382d">Exibir 'Acima do saldo:',</text>
+<text xml:space="preserve" text-anchor="middle" x="118.79" y="-205.7" font-family="Arial" font-size="17.00" fill="#18382d">acima</text>
+</g>
+
+<g id="F26_edge2" class="edge flow-edge" data-from="n3" data-to="n2">
+<title>n3-&gt;n2</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M118.79,-188.83C118.79,-180.14 118.79,-170.63 118.79,-161.69" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="121.59,-161.8 118.79,-153.8 115.99,-161.8 121.59,-161.8" />
+</g>
+
+<g id="F26_node4" class="node flow-node display" data-node="n4">
+<title>Exibir 'Solicitada:', permitida</title>
+<path d="M42.79,-354.6 L190.79,-354.6 Q220.79,-323.4 190.79,-292.2 L42.79,-292.2 L28.79,-323.4 Z" fill="#e8e1fa" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="118.79" y="-328.5" font-family="Arial" font-size="17.00" fill="#18382d">Exibir 'Solicitada:',</text>
+<text xml:space="preserve" text-anchor="middle" x="118.79" y="-308.1" font-family="Arial" font-size="17.00" fill="#18382d">permitida</text>
+</g>
+
+<g id="F26_edge3" class="edge flow-edge" data-from="n4" data-to="n3">
+<title>n4-&gt;n3</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M118.79,-291.45C118.79,-282.77 118.79,-273.18 118.79,-263.97" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="121.59,-264.04 118.79,-256.04 115.99,-264.04 121.59,-264.04" />
+</g>
+
+<g id="F26_node5" class="node flow-node subprogram" data-node="n5">
+<title>acima ← pode_retirar(saldo, (saldo + 1))</title>
+<rect x="0.0" y="-457.0" width="237.57" height="62.39999999999998" rx="4" fill="#dcecfb" stroke="#315c4e" stroke-width="2" /><path d="M227.57,-457.0 V-394.6" stroke="#315c4e" stroke-width="2" fill="none" /><path d="M10.0,-457.0 V-394.6" stroke="#315c4e" stroke-width="2" fill="none" /><text xml:space="preserve" text-anchor="middle" x="118.79" y="-430.9" font-family="Arial" font-size="17.00" fill="#18382d">acima ← pode_retirar(saldo,</text>
+<text xml:space="preserve" text-anchor="middle" x="118.79" y="-410.5" font-family="Arial" font-size="17.00" fill="#18382d">(saldo + 1))</text>
+</g>
+
+<g id="F26_edge4" class="edge flow-edge" data-from="n5" data-to="n4">
+<title>n5-&gt;n4</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M118.79,-393.85C118.79,-385.17 118.79,-375.58 118.79,-366.37" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="121.59,-366.44 118.79,-358.44 115.99,-366.44 121.59,-366.44" />
+</g>
+
+<g id="F26_node6" class="node flow-node subprogram" data-node="n6">
+<title>permitida ← pode_retirar(saldo, quantidade)</title>
+<rect x="28.79" y="-579.8" width="180.0" height="82.79999999999995" rx="4" fill="#dcecfb" stroke="#315c4e" stroke-width="2" /><path d="M198.79,-579.8 V-497.0" stroke="#315c4e" stroke-width="2" fill="none" /><path d="M38.79,-579.8 V-497.0" stroke="#315c4e" stroke-width="2" fill="none" /><text xml:space="preserve" text-anchor="middle" x="118.79" y="-553.7" font-family="Arial" font-size="17.00" fill="#18382d">permitida ←</text>
+<text xml:space="preserve" text-anchor="middle" x="118.79" y="-533.3" font-family="Arial" font-size="17.00" fill="#18382d">pode_retirar(saldo,</text>
+<text xml:space="preserve" text-anchor="middle" x="118.79" y="-512.9" font-family="Arial" font-size="17.00" fill="#18382d">quantidade)</text>
+</g>
+
+<g id="F26_edge5" class="edge flow-edge" data-from="n6" data-to="n5">
+<title>n6-&gt;n5</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M118.79,-496.21C118.79,-487.32 118.79,-477.9 118.79,-468.97" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="121.59,-469.01 118.79,-461.01 115.99,-469.01 121.59,-469.01" />
+</g>
+
+<g id="F26_node7" class="node flow-node process" data-node="n7">
+<title>quantidade ← inteiro(texto_quantidade)</title>
+<rect x="11.79" y="-682.2" width="213.99" height="62.40000000000009" rx="4" fill="#dcefe4" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="118.79" y="-656.1" font-family="Arial" font-size="17.00" fill="#18382d">quantidade ←</text>
+<text xml:space="preserve" text-anchor="middle" x="118.79" y="-635.7" font-family="Arial" font-size="17.00" fill="#18382d">inteiro(texto_quantidade)</text>
+</g>
+
+<g id="F26_edge6" class="edge flow-edge" data-from="n7" data-to="n6">
+<title>n7-&gt;n6</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M118.79,-618.89C118.79,-610.35 118.79,-600.85 118.79,-591.47" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="121.59,-591.62 118.79,-583.62 115.99,-591.62 121.59,-591.62" />
+</g>
+
+<g id="F26_node8" class="node flow-node manual" data-node="n8">
+<title>Ler quantidade como texto</title>
+<path d="M5.18,-760.6 L232.4,-772.6 L232.4,-722.2 L5.18,-722.2 Z" fill="#dcecfb" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="118.79" y="-742.3" font-family="Arial" font-size="17.00" fill="#18382d">Ler quantidade como texto</text>
+</g>
+
+<g id="F26_edge7" class="edge flow-edge" data-from="n8" data-to="n7">
+<title>n8-&gt;n7</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M118.79,-721.59C118.79,-713.11 118.79,-703.38 118.79,-693.93" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="121.59,-694.08 118.79,-686.08 115.99,-694.08 121.59,-694.08" />
+</g>
+
+<g id="F26_node9" class="node flow-node process" data-node="n9">
+<title>saldo ← inteiro(texto_saldo)</title>
+<rect x="1.41" y="-863.0" width="234.75" height="50.39999999999998" rx="4" fill="#dcefe4" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="118.79" y="-832.7" font-family="Arial" font-size="17.00" fill="#18382d">saldo ← inteiro(texto_saldo)</text>
+</g>
+
+<g id="F26_edge8" class="edge flow-edge" data-from="n9" data-to="n8">
+<title>n9-&gt;n8</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M118.79,-811.7C118.79,-803.21 118.79,-793.55 118.79,-784.38" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="121.59,-784.58 118.79,-776.58 115.99,-784.58 121.59,-784.58" />
+</g>
+
+<g id="F26_node10" class="node flow-node manual" data-node="n10">
+<title>Ler saldo como texto</title>
+<path d="M26.92,-941.4 L210.65000000000003,-953.4 L210.65000000000003,-903.0 L26.92,-903.0 Z" fill="#dcecfb" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="118.79" y="-923.1" font-family="Arial" font-size="17.00" fill="#18382d">Ler saldo como texto</text>
+</g>
+
+<g id="F26_edge9" class="edge flow-edge" data-from="n10" data-to="n9">
+<title>n10-&gt;n9</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M118.79,-902.1C118.79,-893.61 118.79,-883.95 118.79,-874.78" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="121.59,-874.98 118.79,-866.98 115.99,-874.98 121.59,-874.98" />
+</g>
+
+<g id="F26_node11" class="node flow-node terminal" data-node="n11">
+<title>Início</title>
+<rect x="28.790000000000006" y="-1052.8" width="180.0" height="59.4" rx="29.7" fill="#dcefe4" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="118.79" y="-1018" font-family="Arial" font-size="17.00" fill="#18382d">Início</text>
+</g>
+
+<g id="F26_edge10" class="edge flow-edge" data-from="n11" data-to="n10">
+<title>n11-&gt;n10</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M118.79,-992.45C118.79,-983.78 118.79,-974.22 118.79,-965.21" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="121.59,-965.23 118.79,-957.23 115.99,-965.23 121.59,-965.23" />
+</g>
+</g>
+</svg>

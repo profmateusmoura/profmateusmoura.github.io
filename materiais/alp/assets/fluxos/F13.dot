@@ -1,0 +1,27 @@
+digraph G {
+graph [rankdir=TB, bgcolor="#f7faf8", pad="0.25", nodesep="0.6", ranksep="0.55", splines=polyline];
+node [fontname="Arial", fontsize=17, color="#315c4e", penwidth=2, margin="0.18,0.15", width=2.5, height=0.7];
+edge [fontname="Arial", fontsize=14, color="#315c4e", fontcolor="#315c4e", penwidth=2, arrowsize=0.8];
+n1 [shape=ellipse, label="Fim"];
+n2 [shape=box, label="Exibir 'Saldo final:', saldo"];
+n3 [shape=box, label="Exibir 'Retirada realizada'"];
+n4 [shape=box, label="saldo ← (saldo - quantidade)"];
+n5 [shape=box, label="Exibir 'Retirada recusada'"];
+n6 [shape=diamond, label="((quantidade > 0) e\n(quantidade ≤ saldo))?"];
+n7 [shape=box, label="quantidade ←\ninteiro(texto_quantidade)"];
+n8 [shape=box, label="Ler quantidade como texto"];
+n9 [shape=box, label="saldo ← inteiro(texto_saldo)"];
+n10 [shape=box, label="Ler saldo como texto"];
+n11 [shape=ellipse, label="Início"];
+n2 -> n1 [label=""];
+n3 -> n2 [label=""];
+n4 -> n3 [label=""];
+n5 -> n2 [label=""];
+n6 -> n4 [label="Sim"];
+n6 -> n5 [label="Não"];
+n7 -> n6 [label=""];
+n8 -> n7 [label=""];
+n9 -> n8 [label=""];
+n10 -> n9 [label=""];
+n11 -> n10 [label=""];
+}

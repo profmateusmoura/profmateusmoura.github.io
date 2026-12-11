@@ -1,0 +1,773 @@
+[
+  {
+    "path": "03_primeiros_programas_variaveis_e_estado/exemplos/00_F01_01_cenario.py",
+    "inputs": [],
+    "expected": "Lojas Blue\nAtendimento aberto\nAguarde sua vez",
+    "problem": "F01"
+  },
+  {
+    "path": "03_primeiros_programas_variaveis_e_estado/exemplos/00_F01_02_cenario.py",
+    "inputs": [],
+    "expected": "Lojas Blue\nAtendimento aberto\nAguarde sua vez",
+    "problem": "F01"
+  },
+  {
+    "path": "03_primeiros_programas_variaveis_e_estado/exemplos/00_F02_01_cenario.py",
+    "inputs": [],
+    "expected": "Separar produto\nConferir etiqueta\nEmbalar produto\nEncaminhar retirada",
+    "problem": "F02"
+  },
+  {
+    "path": "03_primeiros_programas_variaveis_e_estado/exemplos/00_F02_02_cenario.py",
+    "inputs": [],
+    "expected": "Separar produto\nConferir etiqueta\nEmbalar produto\nEncaminhar retirada",
+    "problem": "F02"
+  },
+  {
+    "path": "05_expressoes_e_calculos/exemplos/00_F03_01_cenario.py",
+    "inputs": [
+      "1200",
+      "3"
+    ],
+    "expected": "Subtotal: 3600",
+    "problem": "F03"
+  },
+  {
+    "path": "05_expressoes_e_calculos/exemplos/00_F03_02_cenario.py",
+    "inputs": [
+      "1200",
+      "1"
+    ],
+    "expected": "Subtotal: 1200",
+    "problem": "F03"
+  },
+  {
+    "path": "05_expressoes_e_calculos/exemplos/00_F03_03_cenario.py",
+    "inputs": [
+      "0",
+      "2"
+    ],
+    "expected": "Subtotal: 0",
+    "problem": "F03"
+  },
+  {
+    "path": "05_expressoes_e_calculos/exemplos/00_F04_01_cenario.py",
+    "inputs": [
+      "17",
+      "5"
+    ],
+    "expected": "Caixas: 3\nSobras: 2",
+    "problem": "F04"
+  },
+  {
+    "path": "05_expressoes_e_calculos/exemplos/00_F04_02_cenario.py",
+    "inputs": [
+      "15",
+      "5"
+    ],
+    "expected": "Caixas: 3\nSobras: 0",
+    "problem": "F04"
+  },
+  {
+    "path": "05_expressoes_e_calculos/exemplos/00_F04_03_cenario.py",
+    "inputs": [
+      "0",
+      "5"
+    ],
+    "expected": "Caixas: 0\nSobras: 0",
+    "problem": "F04"
+  },
+  {
+    "path": "03_primeiros_programas_variaveis_e_estado/exemplos/00_F05_01_cenario.py",
+    "inputs": [],
+    "expected": "Saldo: 5\nAnterior: 8",
+    "problem": "F05"
+  },
+  {
+    "path": "03_primeiros_programas_variaveis_e_estado/exemplos/00_F05_02_cenario.py",
+    "inputs": [],
+    "expected": "Saldo: 5\nAnterior: 8",
+    "problem": "F05"
+  },
+  {
+    "path": "03_primeiros_programas_variaveis_e_estado/exemplos/00_F06_01_cenario.py",
+    "inputs": [],
+    "expected": "18 int\n18 str",
+    "problem": "F06"
+  },
+  {
+    "path": "03_primeiros_programas_variaveis_e_estado/exemplos/00_F06_02_cenario.py",
+    "inputs": [],
+    "expected": "18 int\n18 str",
+    "problem": "F06"
+  },
+  {
+    "path": "04_entrada_tipos_e_conversoes/exemplos/00_F07_01_cenario.py",
+    "inputs": [
+      "Ana",
+      "Centro"
+    ],
+    "expected": "Cliente: Ana\nUnidade: Centro",
+    "problem": "F07"
+  },
+  {
+    "path": "04_entrada_tipos_e_conversoes/exemplos/00_F07_02_cenario.py",
+    "inputs": [
+      "Ana Clara",
+      "Norte"
+    ],
+    "expected": "Cliente: Ana Clara\nUnidade: Norte",
+    "problem": "F07"
+  },
+  {
+    "path": "04_entrada_tipos_e_conversoes/exemplos/00_F08_01_cenario.py",
+    "inputs": [
+      "8"
+    ],
+    "expected": "Quantidade: 8\nTipo: int",
+    "problem": "F08"
+  },
+  {
+    "path": "04_entrada_tipos_e_conversoes/exemplos/00_F08_02_cenario.py",
+    "inputs": [
+      "0"
+    ],
+    "expected": "Quantidade: 0\nTipo: int",
+    "problem": "F08"
+  },
+  {
+    "path": "04_entrada_tipos_e_conversoes/exemplos/00_F08_03_cenario.py",
+    "inputs": [
+      " 12 "
+    ],
+    "expected": "Quantidade: 12\nTipo: int",
+    "problem": "F08"
+  },
+  {
+    "path": "05_expressoes_e_calculos/exemplos/00_F09_01_cenario.py",
+    "inputs": [
+      "1200",
+      "3",
+      "4000"
+    ],
+    "expected": "Subtotal: 3600\nTroco: 400",
+    "problem": "F09"
+  },
+  {
+    "path": "05_expressoes_e_calculos/exemplos/00_F09_02_cenario.py",
+    "inputs": [
+      "1200",
+      "3",
+      "3600"
+    ],
+    "expected": "Subtotal: 3600\nTroco: 0",
+    "problem": "F09"
+  },
+  {
+    "path": "05_expressoes_e_calculos/exemplos/00_F10_01_cenario.py",
+    "inputs": [
+      "17",
+      "5"
+    ],
+    "expected": "Caixas: 3\nSobras: 2\nReconstruído: 17",
+    "problem": "F10"
+  },
+  {
+    "path": "05_expressoes_e_calculos/exemplos/00_F10_02_cenario.py",
+    "inputs": [
+      "3",
+      "5"
+    ],
+    "expected": "Caixas: 0\nSobras: 3\nReconstruído: 3",
+    "problem": "F10"
+  },
+  {
+    "path": "05_expressoes_e_calculos/exemplos/00_F10_03_cenario.py",
+    "inputs": [
+      "20",
+      "5"
+    ],
+    "expected": "Caixas: 4\nSobras: 0\nReconstruído: 20",
+    "problem": "F10"
+  },
+  {
+    "path": "06_comparacoes_e_logica/exemplos/00_F11_01_cenario.py",
+    "inputs": [
+      "8",
+      "3"
+    ],
+    "expected": "Permitida: True\nSaldo preservado: 8",
+    "problem": "F11"
+  },
+  {
+    "path": "06_comparacoes_e_logica/exemplos/00_F11_02_cenario.py",
+    "inputs": [
+      "8",
+      "0"
+    ],
+    "expected": "Permitida: False\nSaldo preservado: 8",
+    "problem": "F11"
+  },
+  {
+    "path": "06_comparacoes_e_logica/exemplos/00_F11_03_cenario.py",
+    "inputs": [
+      "8",
+      "9"
+    ],
+    "expected": "Permitida: False\nSaldo preservado: 8",
+    "problem": "F11"
+  },
+  {
+    "path": "06_comparacoes_e_logica/exemplos/00_F12_01_cenario.py",
+    "inputs": [
+      "9999",
+      "nao"
+    ],
+    "expected": "Frete grátis: False",
+    "problem": "F12"
+  },
+  {
+    "path": "06_comparacoes_e_logica/exemplos/00_F12_02_cenario.py",
+    "inputs": [
+      "10000",
+      "nao"
+    ],
+    "expected": "Frete grátis: True",
+    "problem": "F12"
+  },
+  {
+    "path": "06_comparacoes_e_logica/exemplos/00_F12_03_cenario.py",
+    "inputs": [
+      "2000",
+      "sim"
+    ],
+    "expected": "Frete grátis: True",
+    "problem": "F12"
+  },
+  {
+    "path": "07_decisao_simples_e_alternativa/exemplos/00_F13_01_cenario.py",
+    "inputs": [
+      "8",
+      "3"
+    ],
+    "expected": "Retirada realizada\nSaldo final: 5",
+    "problem": "F13"
+  },
+  {
+    "path": "07_decisao_simples_e_alternativa/exemplos/00_F13_02_cenario.py",
+    "inputs": [
+      "8",
+      "8"
+    ],
+    "expected": "Retirada realizada\nSaldo final: 0",
+    "problem": "F13"
+  },
+  {
+    "path": "07_decisao_simples_e_alternativa/exemplos/00_F13_03_cenario.py",
+    "inputs": [
+      "8",
+      "9"
+    ],
+    "expected": "Retirada recusada\nSaldo final: 8",
+    "problem": "F13"
+  },
+  {
+    "path": "07_decisao_simples_e_alternativa/exemplos/00_F14_01_cenario.py",
+    "inputs": [
+      "8"
+    ],
+    "expected": "Par",
+    "problem": "F14"
+  },
+  {
+    "path": "07_decisao_simples_e_alternativa/exemplos/00_F14_02_cenario.py",
+    "inputs": [
+      "7"
+    ],
+    "expected": "Ímpar",
+    "problem": "F14"
+  },
+  {
+    "path": "07_decisao_simples_e_alternativa/exemplos/00_F14_03_cenario.py",
+    "inputs": [
+      "0"
+    ],
+    "expected": "Par",
+    "problem": "F14"
+  },
+  {
+    "path": "08_multiplas_decisoes/exemplos/00_F15_01_cenario.py",
+    "inputs": [
+      "0"
+    ],
+    "expected": "Sem estoque",
+    "problem": "F15"
+  },
+  {
+    "path": "08_multiplas_decisoes/exemplos/00_F15_02_cenario.py",
+    "inputs": [
+      "4"
+    ],
+    "expected": "Estoque baixo",
+    "problem": "F15"
+  },
+  {
+    "path": "08_multiplas_decisoes/exemplos/00_F15_03_cenario.py",
+    "inputs": [
+      "5"
+    ],
+    "expected": "Estoque suficiente",
+    "problem": "F15"
+  },
+  {
+    "path": "08_multiplas_decisoes/exemplos/00_F16_01_cenario.py",
+    "inputs": [
+      "Centro"
+    ],
+    "expected": "Frete: 500",
+    "problem": "F16"
+  },
+  {
+    "path": "08_multiplas_decisoes/exemplos/00_F16_02_cenario.py",
+    "inputs": [
+      "Retirada"
+    ],
+    "expected": "Frete: 0",
+    "problem": "F16"
+  },
+  {
+    "path": "08_multiplas_decisoes/exemplos/00_F16_03_cenario.py",
+    "inputs": [
+      "Sul"
+    ],
+    "expected": "Região desconhecida",
+    "problem": "F16"
+  },
+  {
+    "path": "09_repeticao_com_condicao/exemplos/00_F17_01_cenario.py",
+    "inputs": [
+      "3"
+    ],
+    "expected": "Etiqueta: 1\nEtiqueta: 2\nEtiqueta: 3",
+    "problem": "F17"
+  },
+  {
+    "path": "09_repeticao_com_condicao/exemplos/00_F17_02_cenario.py",
+    "inputs": [
+      "1"
+    ],
+    "expected": "Etiqueta: 1",
+    "problem": "F17"
+  },
+  {
+    "path": "09_repeticao_com_condicao/exemplos/00_F17_03_cenario.py",
+    "inputs": [
+      "0"
+    ],
+    "expected": "",
+    "problem": "F17"
+  },
+  {
+    "path": "09_repeticao_com_condicao/exemplos/00_F18_01_cenario.py",
+    "inputs": [
+      "2",
+      "8"
+    ],
+    "expected": "Após entrega: 4\nApós entrega: 6\nApós entrega: 8\nSaldo final: 8",
+    "problem": "F18"
+  },
+  {
+    "path": "09_repeticao_com_condicao/exemplos/00_F18_02_cenario.py",
+    "inputs": [
+      "8",
+      "8"
+    ],
+    "expected": "Saldo final: 8",
+    "problem": "F18"
+  },
+  {
+    "path": "09_repeticao_com_condicao/exemplos/00_F18_03_cenario.py",
+    "inputs": [
+      "3",
+      "8"
+    ],
+    "expected": "Após entrega: 5\nApós entrega: 7\nApós entrega: 9\nSaldo final: 9",
+    "problem": "F18"
+  },
+  {
+    "path": "10_repeticao_contada/exemplos/00_F19_01_cenario.py",
+    "inputs": [
+      "3"
+    ],
+    "expected": "Etiqueta: 1\nEtiqueta: 2\nEtiqueta: 3",
+    "problem": "F19"
+  },
+  {
+    "path": "10_repeticao_contada/exemplos/00_F19_02_cenario.py",
+    "inputs": [
+      "1"
+    ],
+    "expected": "Etiqueta: 1",
+    "problem": "F19"
+  },
+  {
+    "path": "10_repeticao_contada/exemplos/00_F19_03_cenario.py",
+    "inputs": [
+      "0"
+    ],
+    "expected": "",
+    "problem": "F19"
+  },
+  {
+    "path": "10_repeticao_contada/exemplos/00_F20_01_cenario.py",
+    "inputs": [
+      "3"
+    ],
+    "expected": "Restam: 3\nRestam: 2\nRestam: 1\nConferência encerrada",
+    "problem": "F20"
+  },
+  {
+    "path": "10_repeticao_contada/exemplos/00_F20_02_cenario.py",
+    "inputs": [
+      "1"
+    ],
+    "expected": "Restam: 1\nConferência encerrada",
+    "problem": "F20"
+  },
+  {
+    "path": "10_repeticao_contada/exemplos/00_F20_03_cenario.py",
+    "inputs": [
+      "0"
+    ],
+    "expected": "Conferência encerrada",
+    "problem": "F20"
+  },
+  {
+    "path": "11_padroes_de_repeticao/exemplos/00_F21_01_cenario.py",
+    "inputs": [
+      "4",
+      "8",
+      "0"
+    ],
+    "expected": "Total: 12\nContagem: 2\nMédia: 6.0",
+    "problem": "F21"
+  },
+  {
+    "path": "11_padroes_de_repeticao/exemplos/00_F21_02_cenario.py",
+    "inputs": [
+      "0"
+    ],
+    "expected": "Total: 0\nContagem: 0\nNenhum item",
+    "problem": "F21"
+  },
+  {
+    "path": "11_padroes_de_repeticao/exemplos/00_F21_03_cenario.py",
+    "inputs": [
+      "5",
+      "0"
+    ],
+    "expected": "Total: 5\nContagem: 1\nMédia: 5.0",
+    "problem": "F21"
+  },
+  {
+    "path": "11_padroes_de_repeticao/exemplos/00_F22_01_cenario.py",
+    "inputs": [
+      "3",
+      "2",
+      "8",
+      "5"
+    ],
+    "expected": "Maior: 8",
+    "problem": "F22"
+  },
+  {
+    "path": "11_padroes_de_repeticao/exemplos/00_F22_02_cenario.py",
+    "inputs": [
+      "1",
+      "0"
+    ],
+    "expected": "Maior: 0",
+    "problem": "F22"
+  },
+  {
+    "path": "11_padroes_de_repeticao/exemplos/00_F22_03_cenario.py",
+    "inputs": [
+      "3",
+      "5",
+      "5",
+      "5"
+    ],
+    "expected": "Maior: 5",
+    "problem": "F22"
+  },
+  {
+    "path": "12_validacao_e_controle/exemplos/00_F23_01_cenario.py",
+    "inputs": [
+      "abc",
+      "0",
+      "3"
+    ],
+    "expected": "Digite um inteiro\nUse valor positivo\nQuantidade: 3",
+    "problem": "F23"
+  },
+  {
+    "path": "12_validacao_e_controle/exemplos/00_F23_02_cenario.py",
+    "inputs": [
+      "2"
+    ],
+    "expected": "Quantidade: 2",
+    "problem": "F23"
+  },
+  {
+    "path": "12_validacao_e_controle/exemplos/00_F23_03_cenario.py",
+    "inputs": [
+      "-1",
+      "4"
+    ],
+    "expected": "Use valor positivo\nQuantidade: 4",
+    "problem": "F23"
+  },
+  {
+    "path": "12_validacao_e_controle/exemplos/00_F24_01_cenario.py",
+    "inputs": [
+      "x",
+      "1",
+      "0"
+    ],
+    "expected": "Opção inválida\nSaldo: 8\nAtendimento encerrado",
+    "problem": "F24"
+  },
+  {
+    "path": "12_validacao_e_controle/exemplos/00_F24_02_cenario.py",
+    "inputs": [
+      "0"
+    ],
+    "expected": "Atendimento encerrado",
+    "problem": "F24"
+  },
+  {
+    "path": "12_validacao_e_controle/exemplos/00_F24_03_cenario.py",
+    "inputs": [
+      "1",
+      "1",
+      "0"
+    ],
+    "expected": "Saldo: 8\nSaldo: 8\nAtendimento encerrado",
+    "problem": "F24"
+  },
+  {
+    "path": "13_funcoes_e_subprogramas/exemplos/00_F25_01_cenario.py",
+    "inputs": [
+      "1200",
+      "3"
+    ],
+    "expected": "Subtotal: 3600",
+    "problem": "F25"
+  },
+  {
+    "path": "13_funcoes_e_subprogramas/exemplos/00_F25_02_cenario.py",
+    "inputs": [
+      "800",
+      "1"
+    ],
+    "expected": "Subtotal: 800",
+    "problem": "F25"
+  },
+  {
+    "path": "13_funcoes_e_subprogramas/exemplos/00_F25_03_cenario.py",
+    "inputs": [
+      "0",
+      "2"
+    ],
+    "expected": "Subtotal: 0",
+    "problem": "F25"
+  },
+  {
+    "path": "13_funcoes_e_subprogramas/exemplos/00_F26_01_cenario.py",
+    "inputs": [
+      "8",
+      "3"
+    ],
+    "expected": "Solicitada: True\nAcima do saldo: False\nSaldo: 8",
+    "problem": "F26"
+  },
+  {
+    "path": "13_funcoes_e_subprogramas/exemplos/00_F26_02_cenario.py",
+    "inputs": [
+      "8",
+      "0"
+    ],
+    "expected": "Solicitada: False\nAcima do saldo: False\nSaldo: 8",
+    "problem": "F26"
+  },
+  {
+    "path": "13_funcoes_e_subprogramas/exemplos/00_F26_03_cenario.py",
+    "inputs": [
+      "0",
+      "1"
+    ],
+    "expected": "Solicitada: False\nAcima do saldo: False\nSaldo: 0",
+    "problem": "F26"
+  },
+  {
+    "path": "14_decomposicao_e_coordenacao/exemplos/00_F27_01_cenario.py",
+    "inputs": [
+      "1200",
+      "3",
+      "500"
+    ],
+    "expected": "Total: 4100",
+    "problem": "F27"
+  },
+  {
+    "path": "14_decomposicao_e_coordenacao/exemplos/00_F27_02_cenario.py",
+    "inputs": [
+      "1200",
+      "3",
+      "0"
+    ],
+    "expected": "Total: 3600",
+    "problem": "F27"
+  },
+  {
+    "path": "14_decomposicao_e_coordenacao/exemplos/00_F28_01_cenario.py",
+    "inputs": [
+      "2",
+      "1000",
+      "2",
+      "500",
+      "3"
+    ],
+    "expected": "Item: 2000\nItem: 1500\nTotal: 3500",
+    "problem": "F28"
+  },
+  {
+    "path": "14_decomposicao_e_coordenacao/exemplos/00_F28_02_cenario.py",
+    "inputs": [
+      "0"
+    ],
+    "expected": "Total: 0",
+    "problem": "F28"
+  },
+  {
+    "path": "14_decomposicao_e_coordenacao/exemplos/00_F28_03_cenario.py",
+    "inputs": [
+      "1",
+      "800",
+      "1"
+    ],
+    "expected": "Item: 800\nTotal: 800",
+    "problem": "F28"
+  },
+  {
+    "path": "15_construcao_de_algoritmos/exemplos/00_F29_01_cenario.py",
+    "inputs": [
+      "1203"
+    ],
+    "expected": "Código: 1203\nSoma: 6",
+    "problem": "F29"
+  },
+  {
+    "path": "15_construcao_de_algoritmos/exemplos/00_F29_02_cenario.py",
+    "inputs": [
+      "0"
+    ],
+    "expected": "Código: 0\nSoma: 0",
+    "problem": "F29"
+  },
+  {
+    "path": "15_construcao_de_algoritmos/exemplos/00_F29_03_cenario.py",
+    "inputs": [
+      "7"
+    ],
+    "expected": "Código: 7\nSoma: 7",
+    "problem": "F29"
+  },
+  {
+    "path": "15_construcao_de_algoritmos/exemplos/00_F30_01_cenario.py",
+    "inputs": [
+      "18",
+      "12"
+    ],
+    "expected": "Estado: 12 6\nEstado: 6 0\nMDC: 6",
+    "problem": "F30"
+  },
+  {
+    "path": "15_construcao_de_algoritmos/exemplos/00_F30_02_cenario.py",
+    "inputs": [
+      "7",
+      "5"
+    ],
+    "expected": "Estado: 5 2\nEstado: 2 1\nEstado: 1 0\nMDC: 1",
+    "problem": "F30"
+  },
+  {
+    "path": "15_construcao_de_algoritmos/exemplos/00_F30_03_cenario.py",
+    "inputs": [
+      "8",
+      "8"
+    ],
+    "expected": "Estado: 8 0\nMDC: 8",
+    "problem": "F30"
+  },
+  {
+    "path": "16_projeto_integrado_e_revisao/exemplos/00_F31_01_cenario.py",
+    "inputs": [
+      "1",
+      "3",
+      "1",
+      "9",
+      "0"
+    ],
+    "expected": "Retirada realizada\nSaldo: 5\nRetirada recusada\nSaldo: 5\nEncerrando\nSaldo final: 5",
+    "problem": "F31"
+  },
+  {
+    "path": "16_projeto_integrado_e_revisao/exemplos/00_F31_02_cenario.py",
+    "inputs": [
+      "0"
+    ],
+    "expected": "Encerrando\nSaldo final: 8",
+    "problem": "F31"
+  },
+  {
+    "path": "16_projeto_integrado_e_revisao/exemplos/00_F31_03_cenario.py",
+    "inputs": [
+      "1",
+      "8",
+      "0"
+    ],
+    "expected": "Retirada realizada\nSaldo: 0\nEncerrando\nSaldo final: 0",
+    "problem": "F31"
+  },
+  {
+    "path": "16_projeto_integrado_e_revisao/exemplos/00_F32_01_cenario.py",
+    "inputs": [
+      "2",
+      "2000",
+      "2",
+      "3000",
+      "2"
+    ],
+    "expected": "Subtotal: 10000\nFrete: 0\nTotal: 10000",
+    "problem": "F32"
+  },
+  {
+    "path": "16_projeto_integrado_e_revisao/exemplos/00_F32_02_cenario.py",
+    "inputs": [
+      "1",
+      "1200",
+      "3"
+    ],
+    "expected": "Subtotal: 3600\nFrete: 500\nTotal: 4100",
+    "problem": "F32"
+  },
+  {
+    "path": "16_projeto_integrado_e_revisao/exemplos/00_F32_03_cenario.py",
+    "inputs": [
+      "0"
+    ],
+    "expected": "Subtotal: 0\nFrete: 0\nTotal: 0",
+    "problem": "F32"
+  }
+]

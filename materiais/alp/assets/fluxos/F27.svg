@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="275pt" height="1155pt" viewBox="0.00 0.00 275.00 1155.00" data-diagram="" role="img" aria-label="F27 · Coordenar uma cotação" class="alp-flowchart">
+<g id="F27_graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 1137.19)">
+<title>G</title>
+<polygon fill="#f7faf8" stroke="none" points="-18,18 -18,-1137.19 256.52,-1137.19 256.52,18 -18,18" />
+
+<g id="F27_node1" class="node flow-node terminal" data-node="n1">
+<title>Fim</title>
+<rect x="29.260000000000005" y="-59.4" width="180.0" height="59.4" rx="29.7" fill="#dcefe4" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="119.26" y="-24.6" font-family="Arial" font-size="17.00" fill="#18382d">Fim</text>
+</g>
+
+<g id="F27_node2" class="node flow-node display" data-node="n2">
+<title>Exibir texto</title>
+<path d="M43.260000000000005,-149.8 L191.26,-149.8 Q221.26,-124.60000000000001 191.26,-99.4 L43.260000000000005,-99.4 L29.26,-124.60000000000001 Z" fill="#e8e1fa" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="119.26" y="-119.5" font-family="Arial" font-size="17.00" fill="#18382d">Exibir texto</text>
+</g>
+
+<g id="F27_edge1" class="edge flow-edge" data-from="n2" data-to="n1">
+<title>n2-&gt;n1</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M119.26,-98.7C119.26,-90.2 119.26,-80.47 119.26,-71.07" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="122.06,-71.31 119.26,-63.31 116.46,-71.31 122.06,-71.31" />
+</g>
+
+<g id="F27_node3" class="node flow-node subprogram" data-node="n3">
+<title>texto ← mensagem(total)</title>
+<rect x="12.29" y="-240.2" width="213.94" height="50.39999999999998" rx="4" fill="#dcecfb" stroke="#315c4e" stroke-width="2" /><path d="M216.23,-240.2 V-189.8" stroke="#315c4e" stroke-width="2" fill="none" /><path d="M22.29,-240.2 V-189.8" stroke="#315c4e" stroke-width="2" fill="none" /><text xml:space="preserve" text-anchor="middle" x="119.26" y="-209.9" font-family="Arial" font-size="17.00" fill="#18382d">texto ← mensagem(total)</text>
+</g>
+
+<g id="F27_edge2" class="edge flow-edge" data-from="n3" data-to="n2">
+<title>n3-&gt;n2</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M119.26,-188.9C119.26,-180.41 119.26,-170.75 119.26,-161.58" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="122.06,-161.78 119.26,-153.78 116.46,-161.78 122.06,-161.78" />
+</g>
+
+<g id="F27_node4" class="node flow-node subprogram" data-node="n4">
+<title>total ← total_com_frete(parcial, frete)</title>
+<rect x="17.48" y="-363.0" width="203.56" height="82.80000000000001" rx="4" fill="#dcecfb" stroke="#315c4e" stroke-width="2" /><path d="M211.04,-363.0 V-280.2" stroke="#315c4e" stroke-width="2" fill="none" /><path d="M27.48,-363.0 V-280.2" stroke="#315c4e" stroke-width="2" fill="none" /><text xml:space="preserve" text-anchor="middle" x="119.26" y="-336.9" font-family="Arial" font-size="17.00" fill="#18382d">total ←</text>
+<text xml:space="preserve" text-anchor="middle" x="119.26" y="-316.5" font-family="Arial" font-size="17.00" fill="#18382d">total_com_frete(parcial,</text>
+<text xml:space="preserve" text-anchor="middle" x="119.26" y="-296.1" font-family="Arial" font-size="17.00" fill="#18382d">frete)</text>
+</g>
+
+<g id="F27_edge3" class="edge flow-edge" data-from="n4" data-to="n3">
+<title>n4-&gt;n3</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M119.26,-279.26C119.26,-270.28 119.26,-260.86 119.26,-252.11" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="122.06,-252.11 119.26,-244.11 116.46,-252.11 122.06,-252.11" />
+</g>
+
+<g id="F27_node5" class="node flow-node subprogram" data-node="n5">
+<title>parcial ← subtotal(preco, quantidade)</title>
+<rect x="13.23" y="-465.4" width="212.06" height="62.39999999999998" rx="4" fill="#dcecfb" stroke="#315c4e" stroke-width="2" /><path d="M215.29,-465.4 V-403.0" stroke="#315c4e" stroke-width="2" fill="none" /><path d="M23.23,-465.4 V-403.0" stroke="#315c4e" stroke-width="2" fill="none" /><text xml:space="preserve" text-anchor="middle" x="119.26" y="-439.3" font-family="Arial" font-size="17.00" fill="#18382d">parcial ← subtotal(preco,</text>
+<text xml:space="preserve" text-anchor="middle" x="119.26" y="-418.9" font-family="Arial" font-size="17.00" fill="#18382d">quantidade)</text>
+</g>
+
+<g id="F27_edge4" class="edge flow-edge" data-from="n5" data-to="n4">
+<title>n5-&gt;n4</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M119.26,-402.09C119.26,-393.55 119.26,-384.05 119.26,-374.67" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="122.06,-374.82 119.26,-366.82 116.46,-374.82 122.06,-374.82" />
+</g>
+
+<g id="F27_node6" class="node flow-node process" data-node="n6">
+<title>frete ← inteiro(texto_frete)</title>
+<rect x="8.51" y="-555.8" width="221.5" height="50.39999999999998" rx="4" fill="#dcefe4" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="119.26" y="-525.5" font-family="Arial" font-size="17.00" fill="#18382d">frete ← inteiro(texto_frete)</text>
+</g>
+
+<g id="F27_edge5" class="edge flow-edge" data-from="n6" data-to="n5">
+<title>n6-&gt;n5</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M119.26,-504.79C119.26,-496.31 119.26,-486.58 119.26,-477.13" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="122.06,-477.28 119.26,-469.28 116.46,-477.28 122.06,-477.28" />
+</g>
+
+<g id="F27_node7" class="node flow-node manual" data-node="n7">
+<title>Ler frete como texto</title>
+<path d="M29.26,-634.2 L209.26,-646.2 L209.26,-595.8 L29.26,-595.8 Z" fill="#dcecfb" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="119.26" y="-615.9" font-family="Arial" font-size="17.00" fill="#18382d">Ler frete como texto</text>
+</g>
+
+<g id="F27_edge6" class="edge flow-edge" data-from="n7" data-to="n6">
+<title>n7-&gt;n6</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M119.26,-594.9C119.26,-586.41 119.26,-576.75 119.26,-567.58" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="122.06,-567.78 119.26,-559.78 116.46,-567.78 122.06,-567.78" />
+</g>
+
+<g id="F27_node8" class="node flow-node process" data-node="n8">
+<title>quantidade ← inteiro(texto_quantidade)</title>
+<rect x="12.26" y="-748.6" width="214.0" height="62.39999999999998" rx="4" fill="#dcefe4" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="119.26" y="-722.5" font-family="Arial" font-size="17.00" fill="#18382d">quantidade ←</text>
+<text xml:space="preserve" text-anchor="middle" x="119.26" y="-702.1" font-family="Arial" font-size="17.00" fill="#18382d">inteiro(texto_quantidade)</text>
+</g>
+
+<g id="F27_edge7" class="edge flow-edge" data-from="n8" data-to="n7">
+<title>n8-&gt;n7</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M119.26,-685.23C119.26,-676.54 119.26,-667.03 119.26,-658.09" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="122.06,-658.2 119.26,-650.2 116.46,-658.2 122.06,-658.2" />
+</g>
+
+<g id="F27_node9" class="node flow-node manual" data-node="n9">
+<title>Ler quantidade como texto</title>
+<path d="M5.65,-827.0 L232.87,-839.0 L232.87,-788.6 L5.65,-788.6 Z" fill="#dcecfb" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="119.26" y="-808.7" font-family="Arial" font-size="17.00" fill="#18382d">Ler quantidade como texto</text>
+</g>
+
+<g id="F27_edge8" class="edge flow-edge" data-from="n9" data-to="n8">
+<title>n9-&gt;n8</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M119.26,-787.99C119.26,-779.51 119.26,-769.78 119.26,-760.33" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="122.06,-760.48 119.26,-752.48 116.46,-760.48 122.06,-760.48" />
+</g>
+
+<g id="F27_node10" class="node flow-node process" data-node="n10">
+<title>preco ← inteiro(texto_preco)</title>
+<rect x="0.0" y="-929.4" width="238.52" height="50.39999999999998" rx="4" fill="#dcefe4" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="119.26" y="-899.1" font-family="Arial" font-size="17.00" fill="#18382d">preco ← inteiro(texto_preco)</text>
+</g>
+
+<g id="F27_edge9" class="edge flow-edge" data-from="n10" data-to="n9">
+<title>n10-&gt;n9</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M119.26,-878.1C119.26,-869.61 119.26,-859.95 119.26,-850.78" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="122.06,-850.98 119.26,-842.98 116.46,-850.98 122.06,-850.98" />
+</g>
+
+<g id="F27_node11" class="node flow-node manual" data-node="n11">
+<title>Ler preco como texto</title>
+<path d="M26.45,-1007.8 L212.07,-1019.8 L212.07,-969.4 L26.45,-969.4 Z" fill="#dcecfb" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="119.26" y="-989.5" font-family="Arial" font-size="17.00" fill="#18382d">Ler preco como texto</text>
+</g>
+
+<g id="F27_edge10" class="edge flow-edge" data-from="n11" data-to="n10">
+<title>n11-&gt;n10</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M119.26,-968.5C119.26,-960.01 119.26,-950.35 119.26,-941.18" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="122.06,-941.38 119.26,-933.38 116.46,-941.38 122.06,-941.38" />
+</g>
+
+<g id="F27_node12" class="node flow-node terminal" data-node="n12">
+<title>Início</title>
+<rect x="29.260000000000005" y="-1119.2" width="180.0" height="59.4" rx="29.7" fill="#dcefe4" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="119.26" y="-1084.4" font-family="Arial" font-size="17.00" fill="#18382d">Início</text>
+</g>
+
+<g id="F27_edge11" class="edge flow-edge" data-from="n12" data-to="n11">
+<title>n12-&gt;n11</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M119.26,-1058.85C119.26,-1050.18 119.26,-1040.62 119.26,-1031.61" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="122.06,-1031.63 119.26,-1023.63 116.46,-1031.63 122.06,-1031.63" />
+</g>
+</g>
+</svg>

@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="575pt" height="897pt" viewBox="0.00 0.00 575.00 897.00" data-diagram="" role="img" aria-label="F29 · Somar os dígitos de uma etiqueta" class="alp-flowchart">
+<g id="F29_graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 878.99)">
+<title>G</title>
+<polygon fill="#f7faf8" stroke="none" points="-18,18 -18,-878.99 556.64,-878.99 556.64,18 -18,18" />
+
+<g id="F29_node1" class="node flow-node terminal" data-node="n1">
+<title>Fim</title>
+<rect x="8.89" y="-59.4" width="180.0" height="59.4" rx="29.7" fill="#dcefe4" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="98.89" y="-24.6" font-family="Arial" font-size="17.00" fill="#18382d">Fim</text>
+</g>
+
+<g id="F29_node2" class="node flow-node display" data-node="n2">
+<title>Exibir 'Soma:', soma</title>
+<path d="M22.89,-150.8 L170.89,-150.8 Q200.89,-125.60000000000001 170.89,-100.4 L22.89,-100.4 L8.89,-125.60000000000001 Z" fill="#e8e1fa" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="98.89" y="-120.5" font-family="Arial" font-size="17.00" fill="#18382d">Exibir 'Soma:', soma</text>
+</g>
+
+<g id="F29_edge1" class="edge flow-edge" data-from="n2" data-to="n1">
+<title>n2-&gt;n1</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M98.89,-99.43C98.89,-90.77 98.89,-80.82 98.89,-71.25" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="101.69,-71.29 98.89,-63.29 96.09,-71.29 101.69,-71.29" />
+</g>
+
+<g id="F29_node3" class="node flow-node display" data-node="n3">
+<title>Exibir 'Código:', codigo</title>
+<path d="M14.0,-242.2 L179.77,-242.2 Q209.77,-217.0 179.77,-191.8 L14.0,-191.8 L0.0,-217.0 Z" fill="#e8e1fa" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="98.89" y="-211.9" font-family="Arial" font-size="17.00" fill="#18382d">Exibir 'Código:', codigo</text>
+</g>
+
+<g id="F29_edge2" class="edge flow-edge" data-from="n3" data-to="n2">
+<title>n3-&gt;n2</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M98.89,-191.09C98.89,-182.26 98.89,-172.12 98.89,-162.55" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="101.69,-162.7 98.89,-154.7 96.09,-162.7 101.69,-162.7" />
+</g>
+
+<g id="F29_node4" class="node flow-node decision" data-node="n4">
+<title>(restante &gt; 0)?</title>
+<polygon points="343.885,-383.0 480.84,-341.0 343.885,-299.0 206.93,-341.0" fill="#fff0cc" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="343.89" y="-335.9" font-family="Arial" font-size="17.00" fill="#18382d">(restante &gt; 0)?</text>
+</g>
+
+<g id="F29_edge4" class="edge flow-edge" data-from="n4" data-to="n3">
+<title>n4-&gt;n3</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M291.93,-314.12C253,-294.74 199.65,-268.17 158.9,-247.88" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="160.21,-245.41 151.8,-244.35 157.72,-250.42 160.21,-245.41" />
+<text xml:space="preserve" text-anchor="middle" x="234.22" y="-266.4" font-family="Arial" font-size="14.00" fill="#18382d">Não</text>
+</g>
+
+<g id="F29_node7" class="node flow-node process" data-node="n7">
+<title>digito ← (restante % 10)</title>
+<rect x="240.69" y="-242.2" width="206.39" height="50.39999999999998" rx="4" fill="#dcefe4" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="343.89" y="-211.9" font-family="Arial" font-size="17.00" fill="#18382d">digito ← (restante % 10)</text>
+</g>
+
+<g id="F29_edge3" class="edge flow-edge" data-from="n4" data-to="n7">
+<title>n4-&gt;n7</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M343.89,-298.01C343.89,-283.54 343.89,-267.49 343.89,-253.59" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="346.69,-253.99 343.89,-245.99 341.09,-253.99 346.69,-253.99" />
+<text xml:space="preserve" text-anchor="middle" x="355.94" y="-266.4" font-family="Arial" font-size="14.00" fill="#18382d">Sim</text>
+</g>
+
+<g id="F29_node5" class="node flow-node process" data-node="n5">
+<title>restante ← (restante // 10)</title>
+<rect x="317.13" y="-54.9" width="221.51" height="50.4" rx="4" fill="#dcefe4" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="427.89" y="-24.6" font-family="Arial" font-size="17.00" fill="#18382d">restante ← (restante // 10)</text>
+</g>
+
+<g id="F29_edge5" class="edge flow-edge" data-from="n5" data-to="n4">
+<title>n5-&gt;n4</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M442.33,-55.86C453.78,-75.83 467.89,-100.4 467.89,-100.4 467.89,-100.4 468.89,-191.8 468.89,-191.8 468.89,-191.8 468.89,-242.2 468.89,-242.2 468.89,-242.2 426.25,-275.56 390.78,-303.31" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="389.37,-300.86 384.79,-307.99 392.82,-305.27 389.37,-300.86" />
+</g>
+
+<g id="F29_node6" class="node flow-node process" data-node="n6">
+<title>soma ← (soma + digito)</title>
+<rect x="241.88" y="-150.8" width="204.01" height="50.400000000000006" rx="4" fill="#dcefe4" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="343.89" y="-120.5" font-family="Arial" font-size="17.00" fill="#18382d">soma ← (soma + digito)</text>
+</g>
+
+<g id="F29_edge6" class="edge flow-edge" data-from="n6" data-to="n5">
+<title>n6-&gt;n5</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M366.4,-99.43C376.27,-88.4 387.98,-75.3 398.53,-63.51" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="400.34,-65.69 403.59,-57.86 396.17,-61.96 400.34,-65.69" />
+</g>
+
+<g id="F29_edge7" class="edge flow-edge" data-from="n7" data-to="n6">
+<title>n7-&gt;n6</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M343.89,-191.09C343.89,-182.26 343.89,-172.12 343.89,-162.55" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="346.69,-162.7 343.89,-154.7 341.09,-162.7 346.69,-162.7" />
+</g>
+
+<g id="F29_node8" class="node flow-node process" data-node="n8">
+<title>soma ← 0</title>
+<rect x="253.89" y="-474.4" width="180.0" height="50.39999999999998" rx="4" fill="#dcefe4" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="343.89" y="-444.1" font-family="Arial" font-size="17.00" fill="#18382d">soma ← 0</text>
+</g>
+
+<g id="F29_edge8" class="edge flow-edge" data-from="n8" data-to="n4">
+<title>n8-&gt;n4</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M343.89,-423.03C343.89,-414.56 343.89,-404.77 343.89,-394.98" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="346.69,-395.03 343.89,-387.03 341.09,-395.03 346.69,-395.03" />
+</g>
+
+<g id="F29_node9" class="node flow-node process" data-node="n9">
+<title>restante ← codigo</title>
+<rect x="253.89" y="-565.8" width="180.0" height="50.39999999999998" rx="4" fill="#dcefe4" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="343.89" y="-535.5" font-family="Arial" font-size="17.00" fill="#18382d">restante ← codigo</text>
+</g>
+
+<g id="F29_edge9" class="edge flow-edge" data-from="n9" data-to="n8">
+<title>n9-&gt;n8</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M343.89,-514.69C343.89,-505.86 343.89,-495.72 343.89,-486.15" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="346.69,-486.3 343.89,-478.3 341.09,-486.3 346.69,-486.3" />
+</g>
+
+<g id="F29_node10" class="node flow-node process" data-node="n10">
+<title>codigo ← inteiro(texto_codigo)</title>
+<rect x="253.89" y="-669.2" width="180.0" height="62.40000000000009" rx="4" fill="#dcefe4" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="343.89" y="-643.1" font-family="Arial" font-size="17.00" fill="#18382d">codigo ←</text>
+<text xml:space="preserve" text-anchor="middle" x="343.89" y="-622.7" font-family="Arial" font-size="17.00" fill="#18382d">inteiro(texto_codigo)</text>
+</g>
+
+<g id="F29_edge10" class="edge flow-edge" data-from="n10" data-to="n9">
+<title>n10-&gt;n9</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M343.89,-606.02C343.89,-596.97 343.89,-587 343.89,-577.66" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="346.69,-577.72 343.89,-569.72 341.09,-577.72 346.69,-577.72" />
+</g>
+
+<g id="F29_node11" class="node flow-node manual" data-node="n11">
+<title>Ler codigo como texto</title>
+<path d="M247.3,-748.6 L440.48,-760.6 L440.48,-710.2 L247.3,-710.2 Z" fill="#dcecfb" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="343.89" y="-730.3" font-family="Arial" font-size="17.00" fill="#18382d">Ler codigo como texto</text>
+</g>
+
+<g id="F29_edge11" class="edge flow-edge" data-from="n11" data-to="n10">
+<title>n11-&gt;n10</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M343.89,-709.33C343.89,-700.59 343.89,-690.52 343.89,-680.79" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="346.69,-681.06 343.89,-673.06 341.09,-681.06 346.69,-681.06" />
+</g>
+
+<g id="F29_node12" class="node flow-node terminal" data-node="n12">
+<title>Início</title>
+<rect x="253.89" y="-861.0" width="180.0" height="59.4" rx="29.7" fill="#dcefe4" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="343.89" y="-826.2" font-family="Arial" font-size="17.00" fill="#18382d">Início</text>
+</g>
+
+<g id="F29_edge12" class="edge flow-edge" data-from="n12" data-to="n11">
+<title>n12-&gt;n11</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M343.89,-800.84C343.89,-791.72 343.89,-781.57 343.89,-772.07" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="346.69,-772.35 343.89,-764.35 341.09,-772.35 346.69,-772.35" />
+</g>
+</g>
+</svg>

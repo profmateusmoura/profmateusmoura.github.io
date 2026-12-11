@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><meta name="description" content="Validação e controle do fluxo — pensamento computacional, fluxogramas, teste de mesa e Python."><title>Validação e controle do fluxo · ALP</title><link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../shared/style.css"><link rel="stylesheet" href="../../shared/pygments.css"><script>try{document.documentElement.dataset.theme=localStorage.getItem('pi-theme')||'light'}catch(e){}</script><style>
+.lr-lab{margin:2rem 0;padding:clamp(.85rem,3vw,1.45rem);border:1px solid var(--border);border-radius:1rem;background:var(--paper);color:var(--ink);box-shadow:var(--shadow)}
+.lr-lab h3{margin-top:0;color:var(--ink)}.lr-lab [hidden]{display:none!important}
+.lr-lab .lr-cards{display:flex;flex-wrap:wrap;gap:.55rem;margin:.85rem 0}
+.lr-lab .lr-card{display:flex;flex-direction:column;gap:.25rem;align-items:flex-start;min-width:6.2rem;padding:.6rem .8rem;border:1px solid var(--border);border-radius:.55rem;background:var(--bg);color:var(--ink);font:inherit}
+.lr-lab .lr-card strong{overflow-wrap:anywhere;font-size:13px}.lr-lab .lr-card small{font-size:11px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.lr-lab .lr-card[data-active]{background:var(--mint);color:var(--green);border-color:var(--green)}
+.lr-lab .lr-card[data-active] small{color:var(--green)}
+.lr-lab .lr-actions{display:flex;flex-wrap:wrap;align-items:end;gap:.65rem;margin:.75rem 0}
+.lr-lab button:not(.copy-code){font:inherit;max-width:100%;min-height:2.6rem;padding:.4rem .8rem;border:1px solid var(--border);border-radius:.55rem;background:var(--bg);color:var(--ink);font-size:13px;font-weight:600;transition:border-color .15s,background .15s}
+.lr-lab button:not(.copy-code):hover:enabled{border-color:var(--green);color:var(--green);background:var(--mint)}
+.lr-lab button:enabled{cursor:pointer}.lr-lab button:disabled{opacity:.48;cursor:not-allowed}.lr-lab :focus-visible{outline:3px solid #56a887;outline-offset:3px}
+.lr-lab .lr-feedback{min-height:1.5em;margin:.75rem 0 0;font-weight:700;color:var(--green)}.lr-lab code{overflow-wrap:anywhere}
+details{margin:.85rem 0;padding:.75rem 1.05rem;border:1px solid var(--border);border-radius:.75rem;background:var(--paper);color:var(--ink)}
+details summary{cursor:pointer;padding:.25rem 0;color:var(--green);font-weight:700}
+details ol{margin:.65rem 0 .25rem;padding-left:1.35rem}
+details li{margin:.35rem 0}
+details a{color:var(--green);font-weight:600}
+details a:hover{text-decoration:underline}
+</style><link rel="stylesheet" href="../../shared/navigation.css"><link rel="stylesheet" href="../assets/flow.css"></head>
+<body data-root="../" data-page="Saída de dados" data-course="alp"><a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+<div class="app-frame"><aside class="sidebar" id="sidebar"><a class="portal-return" href="../../../index.html" aria-label="Voltar ao portal de materiais"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg><span>Todos os materiais</span></a><a class="brand" href="../index.html"><span class="brand-mark"><svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg></span><span><strong>ALP</strong><small>Algoritmos e Lógica</small></span></a><div class="sidebar-section-title">VOLUME I <span>16 CADERNOS</span></div><nav class="site-nav" aria-label="Cadernos de ALP"><div class="alp-nav-group">Pensar e representar</div><a class="nav-module " href="../cadernos/01_problemas_e_pensamento_computacional.html"><span class="nav-index">01</span><span class="nav-label">Problemas, algoritmos e pensamento computacional</span><span class="visit-dot" data-visited="01_problemas_e_pensamento_computacional" title="Caderno concluído"></span></a><a class="nav-module " href="../cadernos/02_sequencias_e_fluxogramas.html"><span class="nav-index">02</span><span class="nav-label">Sequência e primeiros fluxogramas</span><span class="visit-dot" data-visited="02_sequencias_e_fluxogramas" title="Caderno concluído"></span></a><div class="alp-nav-group">Dados e expressões</div><a class="nav-module " href="../cadernos/03_primeiros_programas_variaveis_e_estado.html"><span class="nav-index">03</span><span class="nav-label">Primeiros programas, variáveis e estado</span><span class="visit-dot" data-visited="03_primeiros_programas_variaveis_e_estado" title="Caderno concluído"></span></a><a class="nav-module " href="../cadernos/04_entrada_tipos_e_conversoes.html"><span class="nav-index">04</span><span class="nav-label">Entrada, tipos e conversões</span><span class="visit-dot" data-visited="04_entrada_tipos_e_conversoes" title="Caderno concluído"></span></a><a class="nav-module " href="../cadernos/05_expressoes_e_calculos.html"><span class="nav-index">05</span><span class="nav-label">Expressões e cálculos</span><span class="visit-dot" data-visited="05_expressoes_e_calculos" title="Caderno concluído"></span></a><a class="nav-module " href="../cadernos/06_comparacoes_e_logica.html"><span class="nav-index">06</span><span class="nav-label">Comparações e lógica booleana</span><span class="visit-dot" data-visited="06_comparacoes_e_logica" title="Caderno concluído"></span></a><div class="alp-nav-group">Decisões e repetições</div><a class="nav-module " href="../cadernos/07_decisao_simples_e_alternativa.html"><span class="nav-index">07</span><span class="nav-label">Decisão simples e alternativa</span><span class="visit-dot" data-visited="07_decisao_simples_e_alternativa" title="Caderno concluído"></span></a><a class="nav-module " href="../cadernos/08_multiplas_decisoes.html"><span class="nav-index">08</span><span class="nav-label">Múltiplas decisões e seleção</span><span class="visit-dot" data-visited="08_multiplas_decisoes" title="Caderno concluído"></span></a><a class="nav-module " href="../cadernos/09_repeticao_com_condicao.html"><span class="nav-index">09</span><span class="nav-label">Repetição com condição: while</span><span class="visit-dot" data-visited="09_repeticao_com_condicao" title="Caderno concluído"></span></a><a class="nav-module " href="../cadernos/10_repeticao_contada.html"><span class="nav-index">10</span><span class="nav-label">Repetição contada: for e range</span><span class="visit-dot" data-visited="10_repeticao_contada" title="Caderno concluído"></span></a><a class="nav-module " href="../cadernos/11_padroes_de_repeticao.html"><span class="nav-index">11</span><span class="nav-label">Padrões de repetição e processamento de lotes</span><span class="visit-dot" data-visited="11_padroes_de_repeticao" title="Caderno concluído"></span></a><a class="nav-module active" href="../cadernos/12_validacao_e_controle.html"><span class="nav-index">12</span><span class="nav-label">Validação e controle do fluxo</span><span class="visit-dot" data-visited="12_validacao_e_controle" title="Caderno concluído"></span></a><div class="alp-nav-group">Funções e integração</div><a class="nav-module " href="../cadernos/13_funcoes_e_subprogramas.html"><span class="nav-index">13</span><span class="nav-label">Funções e subprogramas</span><span class="visit-dot" data-visited="13_funcoes_e_subprogramas" title="Caderno concluído"></span></a><a class="nav-module " href="../cadernos/14_decomposicao_e_coordenacao.html"><span class="nav-index">14</span><span class="nav-label">Decomposição de problemas e coordenação</span><span class="visit-dot" data-visited="14_decomposicao_e_coordenacao" title="Caderno concluído"></span></a><a class="nav-module " href="../cadernos/15_construcao_de_algoritmos.html"><span class="nav-index">15</span><span class="nav-label">Construção e investigação de algoritmos</span><span class="visit-dot" data-visited="15_construcao_de_algoritmos" title="Caderno concluído"></span></a><a class="nav-module " href="../cadernos/16_projeto_integrado_e_revisao.html"><span class="nav-index">16</span><span class="nav-label">Projeto integrado e investigação de erros</span><span class="visit-dot" data-visited="16_projeto_integrado_e_revisao" title="Caderno concluído"></span></a></nav><div class="sidebar-foot"><div class="progress-title">Seu percurso <span id="progress-count">0/16</span></div><div class="progress-bar"><span id="progress-line" style="width:0%"></span></div><p>Seu progresso fica salvo apenas neste navegador.</p></div></aside>
+<div class="main-area"><header class="topbar"><div class="top-left"><button type="button" class="icon-button menu-toggle" id="menu-toggle" aria-label="Abrir menu" aria-controls="sidebar" aria-expanded="false"><svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><a href="../index.html" class="top-home">Volume I <span class="top-sep">/</span> <span class="top-current">Validação e controle do fluxo</span></a></div><div class="top-actions"><a class="icon-button portal-top" href="../../../index.html" aria-label="Voltar a todos os materiais" title="Todos os materiais"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg><span>Materiais</span></a><button type="button" class="search-open" id="search-open"><svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span>Buscar no material</span><kbd>Ctrl K</kbd></button><button type="button" class="icon-button theme-toggle" id="theme-toggle" aria-label="Alternar tema claro e escuro"><svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.1A8 8 0 0 1 9.9 3.5 8 8 0 1 0 20.5 14.1Z"/></svg></button></div></header>
+<main id="conteudo"><div class="reading-layout"><article class="article" id="article"><div class="article-header"><div class="article-path">ALP · LOJAS BLUE · CADERNO 12</div><h1>Validação e controle do fluxo</h1></div><div class="article-content"><p class="article-subtitle">Tratar dados recusados, conversões e novas tentativas sem confundir causas de falha.</p><aside class="callout"><div class="callout-label">UM PROBLEMA, VÁRIAS REPRESENTAÇÕES</div><p>Situação → dados e regras → algoritmo → fluxograma → teste de mesa → Python → revisão. O pensamento computacional participa de cada passagem; registre as escolhas no caderno.</p></aside><h2 id="ideia-1">1. Da precondição à verificação</h2><p>Antes, um exercício podia garantir que o texto representava um inteiro. Em F23, o programa assume a responsabilidade de verificar. Há duas perguntas: a conversão foi possível? O inteiro atende à faixa exigida? Texto malformado e zero não são a mesma causa de recusa.</p><p>O desenho identifica a falha de conversão com uma conexão ValueError, enquanto um losango verifica positividade depois da conversão. O estado só passa a válido no caminho aceito. Cada recusa retorna a uma nova leitura, não à repetição do mesmo dado incorreto.</p><h2 id="ideia-2">2. Escolher uma ação e repetir o atendimento</h2><p>F24 reúne um laço que mantém o menu e decisões que escolhem uma ação. Encerrar significa fazer a condição do laço deixar de permitir outra volta. Uma opção desconhecida informa erro e preserva o atendimento aberto.</p><p>Acompanhe a opção como texto e teste uma saída imediata. É fácil construir um menu que exige uma consulta antes de permitir sair por colocar a leitura ou a condição no lugar errado. O fluxograma torna essa diferença visível.</p><h2 id="ideia-3">3. break e continue com percurso explícito</h2><p>break encerra o laço mais próximo; continue passa à próxima volta desse laço. Use setas para mostrar o destino de cada um. Um continue colocado antes da única atualização de um while pode impedir progresso; um break numa repetição interna não encerra automaticamente a externa.</p><p>Compare versões com condição explícita e com interrupção. A melhor escolha para um exercício é a que permite explicar as regras e testar os caminhos com clareza. Não acrescente interrupções apenas para economizar uma linha de código.</p><h2 id="explicacoes">Aprofunde os conceitos e acompanhe os códigos</h2><p>Leia as explicações em ordem. Preveja a saída dos trechos antes de executar os arquivos completos do pacote.</p><h3 id="1-validacao-de-intervalo-e-opcoes-com-while">Validação de faixa e opções com while</h3><p>Para impedir que uma nota fora da faixa de 0 a 10 ou uma quantidade menor ou igual a zero avance para os cálculos da loja, colocamos um laço while logo após a leitura.</p><p>A condição do while de validação deve descrever quando o dado é INVÁLIDO (para continuar pedindo). Assim, se o intervalo válido é de 0 até 10 (nota &gt;= 0 and nota &lt;= 10), a condição de repetição do while é a negação: while nota &lt; 0 or nota &gt; 10:.</p><div class="code-shell"><div class="code-head"><span class="code-lang">Python</span><button type="button" class="copy-code" aria-label="Copiar código">Copiar</button></div><pre class="highlight"><code><span class="c1"># Simulando tentativas: -2 (inválida), 14 (inválida) e 8 (válida)</span>
+<span class="n">tentativa</span> <span class="o">=</span> <span class="mi">1</span>
+<span class="n">nota</span> <span class="o">=</span> <span class="o">-</span><span class="mi">2</span>
+
+<span class="k">while</span> <span class="n">nota</span> <span class="o">&lt;</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">nota</span> <span class="o">&gt;</span> <span class="mi">10</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span>f&quot;Nota <span class="p">{</span><span class="n">nota</span><span class="p">}</span> inválida! Digite um valor entre 0 e 10.&quot;<span class="p">)</span>
+    <span class="n">tentativa</span> <span class="o">=</span> <span class="n">tentativa</span> <span class="o">+</span> <span class="mi">1</span>
+    <span class="k">if</span> <span class="n">tentativa</span> <span class="o">==</span> <span class="mi">2</span><span class="p">:</span>
+        <span class="n">nota</span> <span class="o">=</span> <span class="mi">14</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">nota</span> <span class="o">=</span> <span class="mi">8</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Nota validada com sucesso:&quot;</span><span class="p">,</span> <span class="n">nota</span><span class="p">)</span>
+</code></pre></div><p><strong>Saída:</strong> <code>Nota -2 inválida! Digite um valor entre 0 e 10. / Nota 14 inválida! Digite um valor entre 0 e 10. / Nota validada com sucesso: 8</code></p><div class="table-scroll" tabindex="0" aria-label="Tabela com rolagem horizontal"><table><thead><tr><th>Regra para o dado ser VÁLIDO</th><th>Condição do while para REJEITAR e pedir de novo</th></tr></thead><tbody><tr><td>Quantidade positiva: qtd &gt; 0</td><td>while qtd &lt;= 0:</td></tr><tr><td>Nota de 0 a 10: nota &gt;= 0 and nota &lt;= 10</td><td>while nota &lt; 0 or nota &gt; 10:</td></tr><tr><td>Opção 1 ou 2: opcao == 1 or opcao == 2</td><td>while opcao != 1 and opcao != 2:</td></tr></tbody></table></div><h3 id="2-tratando-erros-de-conversao-com-try-except-valueerror">Protegendo conversões com try / except ValueError</h3><p>O laço while qtd &lt;= 0: funciona quando o usuário digita um número inteiro como -5. Mas se ele digitar a palavra &quot;dez&quot; ou pressionar Enter vazio, a chamada int(input(...)) levantará uma exceção ValueError e interromperá o programa imediatamente.</p><p>Para capturar essa falha com elegância, colocamos a tentativa de conversão dentro do bloco try: e tratamos o erro no bloco except ValueError:.</p><div class="code-shell"><div class="code-head"><span class="code-lang">Python</span><button type="button" class="copy-code" aria-label="Copiar código">Copiar</button></div><pre class="highlight"><code><span class="n">entrada_bruta</span> <span class="o">=</span> <span class="s2">&quot;abc&quot;</span>
+
+<span class="k">try</span><span class="p">:</span>
+    <span class="n">quantidade</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">entrada_bruta</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Quantidade convertida:&quot;</span><span class="p">,</span> <span class="n">quantidade</span><span class="p">)</span>
+<span class="k">except</span> <span class="nb">ValueError</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Erro: digite apenas algarismos inteiros, sem letras!&quot;</span><span class="p">)</span>
+    <span class="n">quantidade</span> <span class="o">=</span> <span class="mi">0</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Fluxo segue em segurança com quantidade =&quot;</span><span class="p">,</span> <span class="n">quantidade</span><span class="p">)</span>
+</code></pre></div><p><strong>Saída:</strong> <code>Erro: digite apenas algarismos inteiros, sem letras! / Fluxo segue em segurança com quantidade = 0</code></p><div class="table-scroll" tabindex="0" aria-label="Tabela com rolagem horizontal"><table><thead><tr><th>Texto recebido em int(texto)</th><th>O que acontece no bloco try</th><th>O bloco except ValueError executa?</th></tr></thead><tbody><tr><td>&quot;25&quot;</td><td>Converte para 25 normalmente e conclui o try.</td><td>Não (é pulado).</td></tr><tr><td>&quot;abc&quot; ou &quot;12,5&quot; ou &quot;&quot;</td><td>int() falha na hora e salta para o except.</td><td>Sim (exibe a mensagem e recupera o programa).</td></tr></tbody></table></div><h3 id="3-variaveis-sinalizadoras-flags-booleanas">Variáveis sinalizadoras (flags booleanas)</h3><p>Uma flag (bandeira sinalizadora) é uma variável booleana (True / False) usada para lembrar se uma condição foi cumprida ou se algum evento especial ocorreu durante um percurso.</p><p>Combinando uma flag entrada_valida = False com while not entrada_valida: e try/except, construímos um leitor à prova de letras e de valores fora de faixa.</p><div class="code-shell"><div class="code-head"><span class="code-lang">Python</span><button type="button" class="copy-code" aria-label="Copiar código">Copiar</button></div><pre class="highlight"><code><span class="n">entrada_valida</span> <span class="o">=</span> <span class="kc">False</span>
+<span class="n">tentativa</span> <span class="o">=</span> <span class="mi">1</span>
+
+<span class="k">while</span> <span class="ow">not</span> <span class="n">entrada_valida</span><span class="p">:</span>
+    <span class="n">texto</span> <span class="o">=</span> <span class="s2">&quot;erro&quot;</span> <span class="k">if</span> <span class="n">tentativa</span> <span class="o">==</span> <span class="mi">1</span> <span class="k">else</span> <span class="s2">&quot;15&quot;</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">qtd</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">texto</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">qtd</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">entrada_valida</span> <span class="o">=</span> <span class="kc">True</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;A quantidade deve ser maior que zero.&quot;</span><span class="p">)</span>
+    <span class="k">except</span> <span class="nb">ValueError</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span>f&quot;Tentativa <span class="p">{</span><span class="n">tentativa</span><span class="p">}</span> (&#x27;<span class="p">{</span><span class="n">texto</span><span class="p">}</span>&#x27;) rejeitada: não é inteiro.&quot;<span class="p">)</span>
+    <span class="n">tentativa</span> <span class="o">=</span> <span class="n">tentativa</span> <span class="o">+</span> <span class="mi">1</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Quantidade aceita:&quot;</span><span class="p">,</span> <span class="n">qtd</span><span class="p">)</span>
+</code></pre></div><p><strong>Saída:</strong> <code>Tentativa 1 (&#x27;erro&#x27;) rejeitada: não é inteiro. / Quantidade aceita: 15</code></p><h3 id="4-interrupcao-com-break-e-salto-com-continue">Controle fino de laços: break e continue</h3><p>Dentro de um laço while ou for, duas instruções permitem alterar o fluxo da repetição:</p><p>• break: interrompe o laço inteiro imediatamente e salta para a primeira linha após o laço.</p><p>• continue: ignora apenas as linhas restantes da volta atual e volta imediatamente para o topo do laço (para a próxima repetição).</p><div class="code-shell"><div class="code-head"><span class="code-lang">Python</span><button type="button" class="copy-code" aria-label="Copiar código">Copiar</button></div><pre class="highlight"><code><span class="c1"># Processando 4 lançamentos: 30, -5 (inválido -&gt; ignorar), 20, 0 (parar)</span>
+<span class="n">soma</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="n">validos</span> <span class="o">=</span> <span class="mi">0</span>
+
+<span class="k">for</span> <span class="n">passo</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span><span class="p">:</span>
+    <span class="n">valor</span> <span class="o">=</span> <span class="mi">30</span> <span class="k">if</span> <span class="n">passo</span> <span class="o">==</span> <span class="mi">1</span> <span class="k">else</span> <span class="p">(</span><span class="o">-</span><span class="mi">5</span> <span class="k">if</span> <span class="n">passo</span> <span class="o">==</span> <span class="mi">2</span> <span class="k">else</span> <span class="p">(</span><span class="mi">20</span> <span class="k">if</span> <span class="n">passo</span> <span class="o">==</span> <span class="mi">3</span> <span class="k">else</span> <span class="mi">0</span><span class="p">)</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">valor</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Código 0 encontrado: encerrando leitura com break.&quot;</span><span class="p">)</span>
+        <span class="k">break</span>
+    <span class="k">if</span> <span class="n">valor</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Valor negativo ignorado com continue:&quot;</span><span class="p">,</span> <span class="n">valor</span><span class="p">)</span>
+        <span class="k">continue</span>
+    <span class="n">soma</span> <span class="o">=</span> <span class="n">soma</span> <span class="o">+</span> <span class="n">valor</span>
+    <span class="n">validos</span> <span class="o">=</span> <span class="n">validos</span> <span class="o">+</span> <span class="mi">1</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Válidos somados:&quot;</span><span class="p">,</span> <span class="n">validos</span><span class="p">,</span> <span class="s2">&quot;| Total:&quot;</span><span class="p">,</span> <span class="n">soma</span><span class="p">)</span>
+</code></pre></div><p><strong>Saída:</strong> <code>Valor negativo ignorado com continue: -5 / Código 0 encontrado: encerrando leitura com break. / Válidos somados: 2 | Total: 50</code></p><div class="table-scroll" tabindex="0" aria-label="Tabela com rolagem horizontal"><table><thead><tr><th>Instrução</th><th>Efeito na volta atual</th><th>Efeito nas próximas voltas do laço</th><th>Uso típico</th></tr></thead><tbody><tr><td>continue</td><td>Interrompe a volta atual neste ponto.</td><td>Mantém o laço vivo e avança para a próxima volta.</td><td>Descartar lançamentos inválidos sem sair do laço.</td></tr><tr><td>break</td><td>Interrompe a volta atual neste ponto.</td><td>Cancela todas as voltas restantes e sai do laço.</td><td>Encerrar busca ou sair de um menu quando a opção é 0.</td></tr></tbody></table></div><h3 id="5-menus-interativos-persistentes">Menus interativos persistentes</h3><p>Um sistema de balcão da Lojas Blue não fecha após atender uma única consulta: ele exibe o menu de opções, executa a operação escolhida (com match/case ou if/elif/else) e volta a exibir o menu até que o operador escolha a opção 0 (Sair).</p><div class="code-shell"><div class="code-head"><span class="code-lang">Python</span><button type="button" class="copy-code" aria-label="Copiar código">Copiar</button></div><pre class="highlight"><code><span class="n">estoque</span> <span class="o">=</span> <span class="mi">20</span>
+<span class="c1"># Simulando duas escolhas no menu: opção 1 (vender 4) e depois opção 0 (sair)</span>
+<span class="n">passo</span> <span class="o">=</span> <span class="mi">1</span>
+
+<span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+    <span class="n">opcao</span> <span class="o">=</span> <span class="mi">1</span> <span class="k">if</span> <span class="n">passo</span> <span class="o">==</span> <span class="mi">1</span> <span class="k">else</span> <span class="mi">0</span>
+    <span class="k">match</span> <span class="n">opcao</span><span class="p">:</span>
+        <span class="k">case</span> <span class="mi">1</span><span class="p">:</span>
+            <span class="n">estoque</span> <span class="o">=</span> <span class="n">estoque</span> <span class="o">-</span> <span class="mi">4</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Venda registrada. Estoque atual:&quot;</span><span class="p">,</span> <span class="n">estoque</span><span class="p">)</span>
+        <span class="k">case</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Encerrando sistema do caixa.&quot;</span><span class="p">)</span>
+            <span class="k">break</span>
+        <span class="k">case</span> <span class="n">_</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Opção inválida!&quot;</span><span class="p">)</span>
+    <span class="n">passo</span> <span class="o">=</span> <span class="n">passo</span> <span class="o">+</span> <span class="mi">1</span>
+</code></pre></div><p><strong>Saída:</strong> <code>Venda registrada. Estoque atual: 16 / Encerrando sistema do caixa.</code></p><h3 id="6-boas-praticas-de-clareza-no-controle-de-fluxo">Boas práticas: quando usar condição explícita vs. break</h3><p>Evite espalhar vários break ocultos no meio de um laço longo. Sempre que a condição de parada for simples (como while opcao != 0: ou while tentativa &lt;= 3:), deixá-la visível no próprio cabeçalho do while torna o código mais fácil de ler e de testar no papel.</p><div class="code-shell"><div class="code-head"><span class="code-lang">Python</span><button type="button" class="copy-code" aria-label="Copiar código">Copiar</button></div><pre class="highlight"><code><span class="n">tentativas_restantes</span> <span class="o">=</span> <span class="mi">3</span>
+<span class="n">acesso_liberado</span> <span class="o">=</span> <span class="kc">False</span>
+
+<span class="k">while</span> <span class="n">tentativas_restantes</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">acesso_liberado</span><span class="p">:</span>
+    <span class="n">senha_digitada</span> <span class="o">=</span> <span class="s2">&quot;1234&quot;</span> <span class="k">if</span> <span class="n">tentativas_restantes</span> <span class="o">==</span> <span class="mi">2</span> <span class="k">else</span> <span class="s2">&quot;0000&quot;</span>
+    <span class="k">if</span> <span class="n">senha_digitada</span> <span class="o">==</span> <span class="s2">&quot;1234&quot;</span><span class="p">:</span>
+        <span class="n">acesso_liberado</span> <span class="o">=</span> <span class="kc">True</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">tentativas_restantes</span> <span class="o">=</span> <span class="n">tentativas_restantes</span> <span class="o">-</span> <span class="mi">1</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Acesso liberado?&quot;</span><span class="p">,</span> <span class="n">acesso_liberado</span><span class="p">)</span>
+</code></pre></div><p><strong>Saída:</strong> <code>Acesso liberado? True</code></p><h2 id="problema-F23">F23 · Insistir até receber um inteiro positivo</h2><p>Leia uma quantidade como texto e repita até receber inteiro maior que zero. Texto malformado deve produzir Digite um inteiro; inteiro não positivo deve produzir Use valor positivo. Somente a entrada aceita é exibida como quantidade final.</p><p><strong>Domínio e regras:</strong> Sequência de textos terminada por um inteiro positivo; até 10 tentativas na demonstração.</p><p><strong>Retoma:</strong> <a href="04_entrada_tipos_e_conversoes.html#problema-F08">F08</a>. Compare seu plano anterior antes de acrescentar a regra nova.</p><aside class="callout"><div class="callout-label">NO CADERNO, ANTES DA TELA</div><p>Resolva a ficha F23: escreva entradas, saídas e regras, desenhe seu fluxograma e registre dois testes. Cubra a solução durante essa primeira tentativa; depois use o laboratório para comparar.</p></aside><section class="alp-flow-lab" data-flow-lab="F23" data-representation="python" aria-label="Laboratório F23"><div class="alp-lab-heading"><h3>F23 · percorra e preveja</h3><button type="button" data-expand>Ampliar atividade</button></div><p>O bloco destacado já executou: observe a instrução, os valores e a saída. Preveja o próximo bloco antes de avançar. A conexão destacada indica o destino escolhido. Ajuste o tamanho ou role o desenho; use Localizar bloco atual para reencontrar a etapa. Voltar restaura um estado anterior, sem executar Python ao contrário.</p><div class="alp-controls"><label class="alp-field">Cenário<select data-scenario></select></label><label class="alp-field">Tamanho do fluxograma · <output data-zoom-label>90%</output><input type="range" data-zoom min="60" max="140" step="10" value="90"></label><label class="alp-check"><input type="checkbox" data-require-prediction checked> Exigir previsão para avançar</label></div><details><summary>Editar respostas do teclado</summary><p>Uma resposta por linha, na ordem das leituras daquele dado. Escreva <code>[vazio]</code> para representar Enter sem texto. Respeite o domínio do problema; a simulação usa inteiros decimais simples e tem limite de etapas.</p><div class="alp-inputs" data-inputs></div><div class="alp-actions"><button type="button" data-apply>Aplicar entradas</button><button type="button" data-default>Restaurar cenário</button></div></details><p class="alp-status" data-status role="status" aria-live="polite"></p><code class="alp-current-code" data-code></code><div class="alp-predict"><strong>Qual será o próximo bloco?</strong><div class="alp-actions" data-options></div><p data-feedback role="status" class="alp-feedback"></p></div><div class="alp-workbench"><div class="alp-flow-viewport" data-viewport tabindex="0" aria-label="Fluxograma; role para acompanhar os blocos"><svg xmlns="http://www.w3.org/2000/svg" width="976pt" height="779pt" viewBox="0.00 0.00 976.00 779.00" data-diagram="" role="img" aria-label="F23 · Insistir até receber um inteiro positivo" class="alp-flowchart">
+<g id="F23_graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 761.39)">
+<title>G</title>
+<polygon fill="#f7faf8" stroke="none" points="-18,18 -18,-761.39 958,-761.39 958,18 -18,18" />
+
+<g id="F23_node1" class="node flow-node terminal" data-node="n1">
+<title>Fim</title>
+<rect x="0.0" y="-307.4" width="180.0" height="59.4" rx="29.7" fill="#dcefe4" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="90" y="-272.6" font-family="Arial" font-size="17.00" fill="#18382d">Fim</text>
+</g>
+
+<g id="F23_node2" class="node flow-node display" data-node="n2">
+<title>Exibir 'Quantidade:', quantidade</title>
+<path d="M14.0,-410.8 L162.0,-410.8 Q192.0,-379.6 162.0,-348.4 L14.0,-348.4 L0.0,-379.6 Z" fill="#e8e1fa" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="90" y="-384.7" font-family="Arial" font-size="17.00" fill="#18382d">Exibir 'Quantidade:',</text>
+<text xml:space="preserve" text-anchor="middle" x="90" y="-364.3" font-family="Arial" font-size="17.00" fill="#18382d">quantidade</text>
+</g>
+
+<g id="F23_edge1" class="edge flow-edge" data-from="n2" data-to="n1">
+<title>n2-&gt;n1</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M90,-347.54C90,-338.56 90,-328.63 90,-319.17" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="92.8,-319.4 90,-311.4 87.2,-319.4 92.8,-319.4" />
+</g>
+
+<g id="F23_node3" class="node flow-node decision" data-node="n3">
+<title>(não valida)?</title>
+<polygon points="336.0,-551.6 460.19,-509.6 336.0,-467.6 211.81,-509.6" fill="#fff0cc" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="336" y="-504.5" font-family="Arial" font-size="17.00" fill="#18382d">(não valida)?</text>
+</g>
+
+<g id="F23_edge3" class="edge flow-edge" data-from="n3" data-to="n2">
+<title>n3-&gt;n2</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M280.22,-485.71C238.03,-468.4 187.32,-447.6 187.32,-447.6 187.32,-447.6 166.54,-433.29 144.18,-417.9" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="145.91,-415.69 137.74,-413.46 142.74,-420.3 145.91,-415.69" />
+<text xml:space="preserve" text-anchor="middle" x="200.16" y="-435" font-family="Arial" font-size="14.00" fill="#18382d">Não</text>
+</g>
+
+<g id="F23_node9" class="node flow-node manual" data-node="n9">
+<title>Ler texto</title>
+<path d="M404.0,-392.8 L584.0,-404.8 L584.0,-354.4 L404.0,-354.4 Z" fill="#dcecfb" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="494" y="-374.5" font-family="Arial" font-size="17.00" fill="#18382d">Ler texto</text>
+</g>
+
+<g id="F23_edge2" class="edge flow-edge" data-from="n3" data-to="n9">
+<title>n3-&gt;n9</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M372.25,-479.23C396.89,-459.27 429.46,-432.88 454.72,-412.42" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="456.18,-414.84 460.63,-407.63 452.65,-410.49 456.18,-414.84" />
+<text xml:space="preserve" text-anchor="middle" x="441.21" y="-435" font-family="Arial" font-size="14.00" fill="#18382d">Sim</text>
+</g>
+
+<g id="F23_node4" class="node flow-node display" data-node="n4">
+<title>Exibir 'Digite um inteiro'</title>
+<path d="M323.77,-174.4 L494.23,-174.4 Q524.23,-149.2 494.23,-124.0 L323.77,-124.0 L309.77,-149.2 Z" fill="#e8e1fa" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="411" y="-144.1" font-family="Arial" font-size="17.00" fill="#18382d">Exibir 'Digite um inteiro'</text>
+</g>
+
+<g id="F23_edge4" class="edge flow-edge" data-from="n4" data-to="n3">
+<title>n4-&gt;n3</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M403.02,-175.39C393.83,-204.36 380,-248 380,-248 380,-248 357.28,-382.56 344.49,-458.29" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="341.76,-457.68 343.19,-466.03 347.28,-458.61 341.76,-457.68" />
+</g>
+
+<g id="F23_node5" class="node flow-node process" data-node="n5">
+<title>valida ← True</title>
+<rect x="328.0" y="-50.4" width="180.0" height="50.4" rx="4" fill="#dcefe4" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="418" y="-20.1" font-family="Arial" font-size="17.00" fill="#18382d">valida ← True</text>
+</g>
+
+<g id="F23_edge5" class="edge flow-edge" data-from="n5" data-to="n3">
+<title>n5-&gt;n3</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M377.58,-51.38C339.42,-75.16 288,-107.2 288,-107.2 288,-107.2 245,-148.2 245,-148.2 245,-380.6 245,-380.6 245,-380.6 245,-380.6 279.39,-428.97 305.89,-466.25" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="303.42,-467.6 310.34,-472.5 307.98,-464.36 303.42,-467.6" />
+</g>
+
+<g id="F23_node6" class="node flow-node display" data-node="n6">
+<title>Exibir 'Use valor positivo'</title>
+<path d="M735.1,-50.4 L916.9,-50.4 Q946.9,-25.2 916.9,0.0 L735.1,0.0 L721.1,-25.2 Z" fill="#e8e1fa" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="828" y="-20.1" font-family="Arial" font-size="17.00" fill="#18382d">Exibir 'Use valor positivo'</text>
+</g>
+
+<g id="F23_edge6" class="edge flow-edge" data-from="n6" data-to="n3">
+<title>n6-&gt;n3</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M850.94,-51.18C883.7,-86.88 940,-148.2 940,-148.2 940,-380.6 940,-380.6 940,-380.6 940,-380.6 590.1,-454.75 422.93,-490.17" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="422.4,-487.43 415.15,-491.82 423.56,-492.9 422.4,-487.43" />
+</g>
+
+<g id="F23_node7" class="node flow-node decision" data-node="n7">
+<title>(quantidade &gt; 0)?</title>
+<polygon points="715.0,-191.2 874.66,-149.2 715.0,-107.2 555.34,-149.2" fill="#fff0cc" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="715" y="-144.1" font-family="Arial" font-size="17.00" fill="#18382d">(quantidade &gt; 0)?</text>
+</g>
+
+<g id="F23_edge7" class="edge flow-edge" data-from="n7" data-to="n5">
+<title>n7-&gt;n5</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M652.74,-122.62C605,-103.01 539.06,-75.93 489.22,-55.46" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="490.43,-52.92 481.96,-52.47 488.3,-58.1 490.43,-52.92" />
+<text xml:space="preserve" text-anchor="middle" x="578.56" y="-74.6" font-family="Arial" font-size="14.00" fill="#18382d">Sim</text>
+</g>
+
+<g id="F23_edge8" class="edge flow-edge" data-from="n7" data-to="n6">
+<title>n7-&gt;n6</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M746.18,-114.54C762.12,-97.33 781.46,-76.45 797.33,-59.31" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="799.37,-61.23 802.75,-53.46 795.26,-57.42 799.37,-61.23" />
+<text xml:space="preserve" text-anchor="middle" x="797.78" y="-74.6" font-family="Arial" font-size="14.00" fill="#18382d">Não</text>
+</g>
+
+<g id="F23_node8" class="node flow-node process" data-node="n8">
+<title>quantidade ← int(texto)</title>
+<rect x="401.1" y="-302.9" width="199.79999999999995" height="50.39999999999998" rx="4" fill="#dcefe4" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="501" y="-272.6" font-family="Arial" font-size="17.00" fill="#18382d">quantidade ← int(texto)</text>
+</g>
+
+<g id="F23_edge10" class="edge flow-edge" data-from="n8" data-to="n4">
+<title>n8-&gt;n4</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M483.22,-251.71C469.41,-232.3 450.13,-205.2 434.96,-183.88" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="437.42,-182.5 430.5,-177.61 432.86,-185.75 437.42,-182.5" />
+<text xml:space="preserve" text-anchor="middle" x="497.52" y="-215.4" font-family="Arial" font-size="14.00" fill="#18382d">ValueError</text>
+</g>
+
+<g id="F23_edge9" class="edge flow-edge" data-from="n8" data-to="n7">
+<title>n8-&gt;n7</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M543.54,-251.56C575.87,-232.44 620.73,-205.92 656.46,-184.81" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="657.73,-187.3 663.19,-180.82 654.88,-182.48 657.73,-187.3" />
+</g>
+
+<g id="F23_edge11" class="edge flow-edge" data-from="n9" data-to="n8">
+<title>n9-&gt;n8</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M495.75,-353.65C496.58,-341.85 497.58,-327.54 498.48,-314.6" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="501.27,-314.87 499.04,-306.7 495.69,-314.48 501.27,-314.87" />
+</g>
+
+<g id="F23_node10" class="node flow-node process" data-node="n10">
+<title>valida ← False</title>
+<rect x="246.0" y="-643.0" width="180.0" height="50.39999999999998" rx="4" fill="#dcefe4" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="336" y="-612.7" font-family="Arial" font-size="17.00" fill="#18382d">valida ← False</text>
+</g>
+
+<g id="F23_edge12" class="edge flow-edge" data-from="n10" data-to="n3">
+<title>n10-&gt;n3</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M336,-591.63C336,-583.16 336,-573.37 336,-563.58" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="338.8,-563.63 336,-555.63 333.2,-563.63 338.8,-563.63" />
+</g>
+
+<g id="F23_node11" class="node flow-node terminal" data-node="n11">
+<title>Início</title>
+<rect x="246.0" y="-743.4000000000001" width="180.0" height="59.4" rx="29.7" fill="#dcefe4" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="336" y="-708.6" font-family="Arial" font-size="17.00" fill="#18382d">Início</text>
+</g>
+
+<g id="F23_edge13" class="edge flow-edge" data-from="n11" data-to="n10">
+<title>n11-&gt;n10</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M336,-683.24C336,-674.12 336,-663.97 336,-654.47" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="338.8,-654.75 336,-646.75 333.2,-654.75 338.8,-654.75" />
+</g>
+</g>
+</svg></div><div class="alp-inspect"><h4>Estado após o bloco</h4><div class="table-scroll" tabindex="0"><table><thead><tr><th>Variável</th><th>Valor</th><th>Tipo</th><th>Alteração</th></tr></thead><tbody data-vars></tbody></table></div><h4>Saída acumulada</h4><pre class="alp-output" data-output></pre><p class="alp-call" data-call></p></div></div><div class="alp-actions"><button type="button" data-back>Bloco anterior</button><button type="button" data-next>Próximo bloco</button><button type="button" data-reset>Reiniciar percurso</button><button type="button" data-focus>Localizar bloco atual</button></div><p class="alp-small">Simulação conceitual dos roteiros deste curso, não um executor geral de Python. No for, o desenho explicita obtenção dos valores de range. As chamadas de função são mostradas como uma operação com argumentos e retorno.</p></section><h3>Do fluxograma ao Python</h3><p>As leituras numéricas foram separadas em receber texto e convertê-lo. Compare cada bloco com a instrução correspondente e acompanhe os valores depois de cada etapa.</p><div class="code-shell"><div class="code-head"><span class="code-lang">Python</span><button type="button" class="copy-code" aria-label="Copiar código Python">Copiar</button></div><pre class="highlight"><code>valida = <span class="k">False</span>
+<span class="k">while</span> (<span class="k">not</span> valida):
+    texto = <span class="nb">input</span>(<span class="s">&#x27;Texto: &#x27;</span>)
+    <span class="k">try</span>:
+        quantidade = <span class="nb">int</span>(texto)
+        <span class="k">if</span> (quantidade &gt; <span class="mi">0</span>):
+            valida = <span class="k">True</span>
+        <span class="k">else</span>:
+            <span class="nb">print</span>(<span class="s">&#x27;Use valor positivo&#x27;</span>)
+    <span class="k">except</span> <span class="nb">ValueError</span>:
+        <span class="nb">print</span>(<span class="s">&#x27;Digite um inteiro&#x27;</span>)
+<span class="nb">print</span>(<span class="s">&#x27;Quantidade:&#x27;</span>, quantidade)
+</code></pre></div><details class="alp-solution"><summary>Conferir as saídas dos cenários</summary><h4>Texto, zero e acerto</h4><p>Respostas: {&quot;texto&quot;: [&quot;abc&quot;, &quot;0&quot;, &quot;3&quot;]}</p><pre>Digite um inteiro
+Use valor positivo
+Quantidade: 3</pre><h4>Acerto na primeira</h4><p>Respostas: {&quot;texto&quot;: [&quot;2&quot;]}</p><pre>Quantidade: 2</pre><h4>Negativo e acerto</h4><p>Respostas: {&quot;texto&quot;: [&quot;-1&quot;, &quot;4&quot;]}</p><pre>Use valor positivo
+Quantidade: 4</pre></details><h3>Olhar de pensamento computacional</h3><p>Refinamento: a precondição de F08 passa a ser verificada por um algoritmo com novas tentativas e causas distintas de recusa.</p><p><strong>Conferência:</strong> explique o caminho de um cenário e a primeira mudança observada ao selecionar outro. Se o programa e o desenho divergirem, localize o primeiro bloco ou instrução em que isso acontece.</p><p><a href="../assets/fluxos/F23.svg">Abrir fluxograma vetorial</a> · <a href="../pratica/12_validacao_e_controle/exercicios/00_F23_implementar_fluxograma.py" download>Baixar exercício F23 em Python</a></p><h2 id="problema-F24">F24 · Um menu que permanece aberto</h2><p>Com saldo inicial 8, repita um menu: opção 1 consulta o saldo, opção 0 encerra, qualquer outra opção informa Opção inválida. A opção é texto. Não confunda escolher uma alternativa com repetir o atendimento.</p><p><strong>Domínio e regras:</strong> Sequência de opções textuais terminada por 0; até 10 opções na demonstração.</p><p><strong>Retoma:</strong> <a href="08_multiplas_decisoes.html#problema-F16">F16</a> · <a href="09_repeticao_com_condicao.html#problema-F17">F17</a>. Compare seu plano anterior antes de acrescentar a regra nova.</p><aside class="callout"><div class="callout-label">NO CADERNO, ANTES DA TELA</div><p>Resolva a ficha F24: escreva entradas, saídas e regras, desenhe seu fluxograma e registre dois testes. Cubra a solução durante essa primeira tentativa; depois use o laboratório para comparar.</p></aside><section class="alp-flow-lab" data-flow-lab="F24" data-representation="python" aria-label="Laboratório F24"><div class="alp-lab-heading"><h3>F24 · percorra e preveja</h3><button type="button" data-expand>Ampliar atividade</button></div><p>O bloco destacado já executou: observe a instrução, os valores e a saída. Preveja o próximo bloco antes de avançar. A conexão destacada indica o destino escolhido. Ajuste o tamanho ou role o desenho; use Localizar bloco atual para reencontrar a etapa. Voltar restaura um estado anterior, sem executar Python ao contrário.</p><div class="alp-controls"><label class="alp-field">Cenário<select data-scenario></select></label><label class="alp-field">Tamanho do fluxograma · <output data-zoom-label>90%</output><input type="range" data-zoom min="60" max="140" step="10" value="90"></label><label class="alp-check"><input type="checkbox" data-require-prediction checked> Exigir previsão para avançar</label></div><details><summary>Editar respostas do teclado</summary><p>Uma resposta por linha, na ordem das leituras daquele dado. Escreva <code>[vazio]</code> para representar Enter sem texto. Respeite o domínio do problema; a simulação usa inteiros decimais simples e tem limite de etapas.</p><div class="alp-inputs" data-inputs></div><div class="alp-actions"><button type="button" data-apply>Aplicar entradas</button><button type="button" data-default>Restaurar cenário</button></div></details><p class="alp-status" data-status role="status" aria-live="polite"></p><code class="alp-current-code" data-code></code><div class="alp-predict"><strong>Qual será o próximo bloco?</strong><div class="alp-actions" data-options></div><p data-feedback role="status" class="alp-feedback"></p></div><div class="alp-workbench"><div class="alp-flow-viewport" data-viewport tabindex="0" aria-label="Fluxograma; role para acompanhar os blocos"><svg xmlns="http://www.w3.org/2000/svg" width="845pt" height="904pt" viewBox="0.00 0.00 845.00 904.00" data-diagram="" role="img" aria-label="F24 · Um menu que permanece aberto" class="alp-flowchart">
+<g id="F24_graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 886.39)">
+<title>G</title>
+<polygon fill="#f7faf8" stroke="none" points="-18,18 -18,-886.39 826.52,-886.39 826.52,18 -18,18" />
+
+<g id="F24_node1" class="node flow-node terminal" data-node="n1">
+<title>Fim</title>
+<rect x="0.0" y="-444.4" width="180.0" height="59.4" rx="29.7" fill="#dcefe4" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="90" y="-409.6" font-family="Arial" font-size="17.00" fill="#18382d">Fim</text>
+</g>
+
+<g id="F24_node2" class="node flow-node decision" data-node="n2">
+<title>(opcao ≠ '0')?</title>
+<polygon points="438.0,-585.2 570.58,-543.2 438.0,-501.2 305.42,-543.2" fill="#fff0cc" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="438" y="-538.1" font-family="Arial" font-size="17.00" fill="#18382d">(opcao ≠ '0')?</text>
+</g>
+
+<g id="F24_edge2" class="edge flow-edge" data-from="n2" data-to="n1">
+<title>n2-&gt;n1</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M363.13,-523.98C289.26,-506 187.32,-481.2 187.32,-481.2 187.32,-481.2 162.9,-464.76 138.52,-448.35" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="140.3,-446.17 132.1,-444.03 137.17,-450.82 140.3,-446.17" />
+<text xml:space="preserve" text-anchor="middle" x="200.16" y="-468.6" font-family="Arial" font-size="14.00" fill="#18382d">Não</text>
+</g>
+
+<g id="F24_node8" class="node flow-node manual" data-node="n8">
+<title>Ler opcao</title>
+<path d="M348.0,-427.9 L528.0,-439.9 L528.0,-389.5 L348.0,-389.5 Z" fill="#dcecfb" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="438" y="-409.6" font-family="Arial" font-size="17.00" fill="#18382d">Ler opcao</text>
+</g>
+
+<g id="F24_edge1" class="edge flow-edge" data-from="n2" data-to="n8">
+<title>n2-&gt;n8</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M438,-500.43C438,-484.71 438,-466.99 438,-451.84" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="440.8,-451.85 438,-443.85 435.2,-451.85 440.8,-451.85" />
+<text xml:space="preserve" text-anchor="middle" x="450.06" y="-468.6" font-family="Arial" font-size="14.00" fill="#18382d">Sim</text>
+</g>
+
+<g id="F24_node3" class="node flow-node display" data-node="n3">
+<title>Exibir 'Saldo:', saldo</title>
+<path d="M101.0,-186.4 L249.0,-186.4 Q279.0,-161.2 249.0,-136.0 L101.0,-136.0 L87.0,-161.2 Z" fill="#e8e1fa" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="177" y="-156.1" font-family="Arial" font-size="17.00" fill="#18382d">Exibir 'Saldo:', saldo</text>
+</g>
+
+<g id="F24_edge3" class="edge flow-edge" data-from="n3" data-to="n2">
+<title>n3-&gt;n2</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M190.22,-187.24C226.69,-256.31 326,-444.4 326,-444.4 326,-444.4 363.1,-476.79 394.59,-504.29" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="392.72,-506.38 400.59,-509.53 396.41,-502.16 392.72,-506.38" />
+</g>
+
+<g id="F24_node4" class="node flow-node display" data-node="n4">
+<title>Exibir 'Atendimento encerrado'</title>
+<path d="M394.0,-62.4 L542.0,-62.4 Q572.0,-31.2 542.0,0.0 L394.0,0.0 L380.0,-31.2 Z" fill="#e8e1fa" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="470" y="-36.3" font-family="Arial" font-size="17.00" fill="#18382d">Exibir 'Atendimento</text>
+<text xml:space="preserve" text-anchor="middle" x="470" y="-15.9" font-family="Arial" font-size="17.00" fill="#18382d">encerrado'</text>
+</g>
+
+<g id="F24_edge4" class="edge flow-edge" data-from="n4" data-to="n2">
+<title>n4-&gt;n2</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M553.58,-63.28C581.19,-73.55 605,-82.4 605,-82.4 605,-82.4 631,-160.2 631,-160.2 631,-415.7 631,-415.7 631,-415.7 631,-415.7 546.93,-470.8 489.76,-508.27" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="488.52,-505.74 483.36,-512.46 491.59,-510.42 488.52,-505.74" />
+</g>
+
+<g id="F24_node5" class="node flow-node display" data-node="n5">
+<title>Exibir 'Opção inválida'</title>
+<path d="M629.48,-56.4 L790.52,-56.4 Q820.52,-31.2 790.52,-6.0 L629.48,-6.0 L615.48,-31.2 Z" fill="#e8e1fa" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="712" y="-26.1" font-family="Arial" font-size="17.00" fill="#18382d">Exibir 'Opção inválida'</text>
+</g>
+
+<g id="F24_edge5" class="edge flow-edge" data-from="n5" data-to="n2">
+<title>n5-&gt;n2</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M713.17,-57.18C714.92,-94.43 718,-160.2 718,-160.2 718,-415.7 718,-415.7 718,-415.7 718,-415.7 575,-481.2 575,-481.2 575,-481.2 538.28,-497.55 502.86,-513.32" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="501.87,-510.69 495.7,-516.51 504.15,-515.81 501.87,-510.69" />
+</g>
+
+<g id="F24_node6" class="node flow-node decision" data-node="n6">
+<title>(opcao = '0')?</title>
+<polygon points="438.0,-203.2 566.34,-161.2 438.0,-119.2 309.66,-161.2" fill="#fff0cc" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="438" y="-156.1" font-family="Arial" font-size="17.00" fill="#18382d">(opcao = '0')?</text>
+</g>
+
+<g id="F24_edge6" class="edge flow-edge" data-from="n6" data-to="n4">
+<title>n6-&gt;n4</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M447.69,-121.45C451.48,-106.26 455.85,-88.82 459.7,-73.4" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="462.31,-74.49 461.54,-66.05 456.88,-73.13 462.31,-74.49" />
+<text xml:space="preserve" text-anchor="middle" x="468.92" y="-86.6" font-family="Arial" font-size="14.00" fill="#18382d">Sim</text>
+</g>
+
+<g id="F24_edge7" class="edge flow-edge" data-from="n6" data-to="n5">
+<title>n6-&gt;n5</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M490.83,-135.52C535.84,-114.5 600.63,-84.23 648.46,-61.88" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="649.59,-64.44 655.65,-58.52 647.22,-59.37 649.59,-64.44" />
+<text xml:space="preserve" text-anchor="middle" x="612.38" y="-86.6" font-family="Arial" font-size="14.00" fill="#18382d">Não</text>
+</g>
+
+<g id="F24_node7" class="node flow-node decision" data-node="n7">
+<title>(opcao = '1')?</title>
+<polygon points="438.0,-344.0 566.34,-302.0 438.0,-260.0 309.66,-302.0" fill="#fff0cc" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="438" y="-296.9" font-family="Arial" font-size="17.00" fill="#18382d">(opcao = '1')?</text>
+</g>
+
+<g id="F24_edge8" class="edge flow-edge" data-from="n7" data-to="n3">
+<title>n7-&gt;n3</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M389.21,-275.06C345.14,-251.61 280.24,-217.11 233.84,-192.43" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="235.28,-190.02 226.9,-188.74 232.65,-194.97 235.28,-190.02" />
+<text xml:space="preserve" text-anchor="middle" x="335.18" y="-227.4" font-family="Arial" font-size="14.00" fill="#18382d">Sim</text>
+</g>
+
+<g id="F24_edge9" class="edge flow-edge" data-from="n7" data-to="n6">
+<title>n7-&gt;n6</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M438,-258.98C438,-245.12 438,-229.52 438,-214.96" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="440.8,-215.11 438,-207.11 435.2,-215.11 440.8,-215.11" />
+<text xml:space="preserve" text-anchor="middle" x="450.84" y="-227.4" font-family="Arial" font-size="14.00" fill="#18382d">Não</text>
+</g>
+
+<g id="F24_edge10" class="edge flow-edge" data-from="n8" data-to="n7">
+<title>n8-&gt;n7</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M438,-388.58C438,-378.81 438,-367.24 438,-355.81" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="440.8,-355.98 438,-347.98 435.2,-355.98 440.8,-355.98" />
+</g>
+
+<g id="F24_node9" class="node flow-node process" data-node="n9">
+<title>opcao ← ''</title>
+<rect x="348.0" y="-676.6" width="180.0" height="50.39999999999998" rx="4" fill="#dcefe4" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="438" y="-646.3" font-family="Arial" font-size="17.00" fill="#18382d">opcao ← ''</text>
+</g>
+
+<g id="F24_edge11" class="edge flow-edge" data-from="n9" data-to="n2">
+<title>n9-&gt;n2</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M438,-625.23C438,-616.76 438,-606.97 438,-597.18" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="440.8,-597.23 438,-589.23 435.2,-597.23 440.8,-597.23" />
+</g>
+
+<g id="F24_node10" class="node flow-node process" data-node="n10">
+<title>saldo ← 8</title>
+<rect x="348.0" y="-768.0" width="180.0" height="50.39999999999998" rx="4" fill="#dcefe4" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="438" y="-737.7" font-family="Arial" font-size="17.00" fill="#18382d">saldo ← 8</text>
+</g>
+
+<g id="F24_edge12" class="edge flow-edge" data-from="n10" data-to="n9">
+<title>n10-&gt;n9</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M438,-716.89C438,-708.06 438,-697.92 438,-688.35" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="440.8,-688.5 438,-680.5 435.2,-688.5 440.8,-688.5" />
+</g>
+
+<g id="F24_node11" class="node flow-node terminal" data-node="n11">
+<title>Início</title>
+<rect x="348.0" y="-868.4000000000001" width="180.0" height="59.4" rx="29.7" fill="#dcefe4" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="438" y="-833.6" font-family="Arial" font-size="17.00" fill="#18382d">Início</text>
+</g>
+
+<g id="F24_edge13" class="edge flow-edge" data-from="n11" data-to="n10">
+<title>n11-&gt;n10</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M438,-808.24C438,-799.12 438,-788.97 438,-779.47" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="440.8,-779.75 438,-771.75 435.2,-779.75 440.8,-779.75" />
+</g>
+</g>
+</svg></div><div class="alp-inspect"><h4>Estado após o bloco</h4><div class="table-scroll" tabindex="0"><table><thead><tr><th>Variável</th><th>Valor</th><th>Tipo</th><th>Alteração</th></tr></thead><tbody data-vars></tbody></table></div><h4>Saída acumulada</h4><pre class="alp-output" data-output></pre><p class="alp-call" data-call></p></div></div><div class="alp-actions"><button type="button" data-back>Bloco anterior</button><button type="button" data-next>Próximo bloco</button><button type="button" data-reset>Reiniciar percurso</button><button type="button" data-focus>Localizar bloco atual</button></div><p class="alp-small">Simulação conceitual dos roteiros deste curso, não um executor geral de Python. No for, o desenho explicita obtenção dos valores de range. As chamadas de função são mostradas como uma operação com argumentos e retorno.</p></section><h3>Do fluxograma ao Python</h3><p>As leituras numéricas foram separadas em receber texto e convertê-lo. Compare cada bloco com a instrução correspondente e acompanhe os valores depois de cada etapa.</p><div class="code-shell"><div class="code-head"><span class="code-lang">Python</span><button type="button" class="copy-code" aria-label="Copiar código Python">Copiar</button></div><pre class="highlight"><code>saldo = <span class="mi">8</span>
+opcao = <span class="s">&#x27;&#x27;</span>
+<span class="k">while</span> (opcao != <span class="s">&#x27;0&#x27;</span>):
+    opcao = <span class="nb">input</span>(<span class="s">&#x27;Opcao: &#x27;</span>)
+    <span class="k">if</span> (opcao == <span class="s">&#x27;1&#x27;</span>):
+        <span class="nb">print</span>(<span class="s">&#x27;Saldo:&#x27;</span>, saldo)
+    <span class="k">else</span>:
+        <span class="k">if</span> (opcao == <span class="s">&#x27;0&#x27;</span>):
+            <span class="nb">print</span>(<span class="s">&#x27;Atendimento encerrado&#x27;</span>)
+        <span class="k">else</span>:
+            <span class="nb">print</span>(<span class="s">&#x27;Opção inválida&#x27;</span>)
+</code></pre></div><details class="alp-solution"><summary>Conferir as saídas dos cenários</summary><h4>Erro, consulta e saída</h4><p>Respostas: {&quot;opcao&quot;: [&quot;x&quot;, &quot;1&quot;, &quot;0&quot;]}</p><pre>Opção inválida
+Saldo: 8
+Atendimento encerrado</pre><h4>Sair imediatamente</h4><p>Respostas: {&quot;opcao&quot;: [&quot;0&quot;]}</p><pre>Atendimento encerrado</pre><h4>Duas consultas</h4><p>Respostas: {&quot;opcao&quot;: [&quot;1&quot;, &quot;1&quot;, &quot;0&quot;]}</p><pre>Saldo: 8
+Saldo: 8
+Atendimento encerrado</pre></details><h3>Olhar de pensamento computacional</h3><p>Decomposição: uma estrutura mantém o menu; outra seleciona a ação. São responsabilidades diferentes.</p><p><strong>Conferência:</strong> explique o caminho de um cenário e a primeira mudança observada ao selecionar outro. Se o programa e o desenho divergirem, localize o primeiro bloco ou instrução em que isso acontece.</p><p><a href="../assets/fluxos/F24.svg">Abrir fluxograma vetorial</a> · <a href="../pratica/12_validacao_e_controle/exercicios/00_F24_implementar_fluxograma.py" download>Baixar exercício F24 em Python</a></p><h2 id="pratica">Prática em Python e no caderno</h2><p>Este assunto reúne 17 exemplos e 17 exercícios. Comece pelos arquivos 00_F..., ligados aos problemas do caderno, e depois pratique as variações 10_... da edição anterior.</p><p><a class="download-link" href="../arquivos/ALP_Lojas_Blue.zip" download>Baixar pacote completo de exemplos e exercícios</a> <a class="download-link" href="../arquivos/ALP_Caderno_Fluxogramas.pdf" download>Baixar caderno imprimível</a> <a class="download-link" href="../arquivos/ALP_Exercicios_Fluxogramas.zip" download>Baixar pacote de fluxogramas</a></p><h3>Sem computador · executar o plano de outra pessoa</h3><p>Troque o desenho com uma colega. Ela deve seguir somente as setas e os rótulos, registrando condição, valores e saída. Você observa sem completar instruções oralmente. Depois compare o resultado com as regras e revisem o primeiro ponto ambíguo.</p><h3>Critério para avançar</h3><p>Separe erro de formato, violação da regra e escolha de encerrar; proponha um teste para cada caminho.</p><p>Explique um cenário comum e um limite, sem apenas ler o código. Anexe ao caderno uma correção justificada, quando houver.</p><div class="article-finish"><h2>Concluiu esta etapa?</h2><p>Compare o plano, o percurso e o resultado antes de avançar.</p><button type="button" class="complete-btn" data-complete="12_validacao_e_controle"><span>Marcar como lido</span></button></div><nav class="pager" aria-label="Próximo e anterior"><a class="pager-link" href="11_padroes_de_repeticao.html">← Padrões de repetição e processamento de lotes</a><a class="pager-link pager-next" href="13_funcoes_e_subprogramas.html">Funções e subprogramas →</a></nav></div></article><aside class="page-toc" aria-label="Nesta página"><div class="toc-title">NESTE CADERNO</div><a class="toc-link" href="#ideia-1">Da precondição à verificação</a><a class="toc-link" href="#ideia-2">Escolher uma ação e repetir o atendimento</a><a class="toc-link" href="#ideia-3">break e continue com percurso explícito</a><a class="toc-link" href="#explicacoes">Explicações e códigos</a><a class="toc-link" href="#problema-F23">F23 · Insistir até receber um inteiro positivo</a><a class="toc-link" href="#problema-F24">F24 · Um menu que permanece aberto</a><a class="toc-link" href="#pratica">Prática completa</a></aside></div></main><footer class="site-footer"><span>ALP · Algoritmos e Lógica de Programação em Python</span><span>Material didático · Lojas Blue (cenário fictício)</span></footer></div></div><div class="sidebar-scrim" id="sidebar-scrim"></div>
+<div class="search-backdrop" id="search-backdrop" hidden><section class="search-dialog" role="dialog" aria-modal="true" aria-labelledby="search-title"><div class="search-dialog-head"><h2 id="search-title">Encontre um assunto</h2><button type="button" class="search-close" id="search-close" aria-label="Fechar busca">Esc ×</button></div><label class="search-input-wrap"><svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="search-input" type="search" autocomplete="off" placeholder="Ex.: input, resto da divisão, elif, while, sentinela, return…" aria-label="Buscar assuntos"></label><div class="search-results" id="search-results" aria-live="polite"></div><p class="search-tip">Pesquise por conceito, operador, comando ou palavra do texto. Funciona sem internet.</p></section></div><div id="toast" class="toast" role="status" aria-live="polite"></div><script src="../../shared/site.js" defer></script><script src="../../shared/navigation.js" defer></script><script src="../assets/flow-data.js" defer></script><script src="../assets/flow-model.js" defer></script><script src="../assets/flow-ui.js" defer></script></body></html>

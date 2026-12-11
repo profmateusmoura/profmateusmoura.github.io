@@ -1,0 +1,7 @@
+{
+  "private": true,
+  "description": "Layout vetorial dos fluxogramas de ALP",
+  "dependencies": {
+    "@viz-js/viz": "3.25.0"
+  }
+}

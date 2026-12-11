@@ -1,0 +1,29 @@
+digraph G {
+graph [rankdir=TB, bgcolor="#f7faf8", pad="0.25", nodesep="0.6", ranksep="0.55", splines=polyline];
+node [fontname="Arial", fontsize=17, color="#315c4e", penwidth=2, margin="0.18,0.15", width=2.5, height=0.7];
+edge [fontname="Arial", fontsize=14, color="#315c4e", fontcolor="#315c4e", penwidth=2, arrowsize=0.8];
+n1 [shape=ellipse, label="Fim"];
+n2 [shape=diamond, label="(opcao ≠ '0')?"];
+n3 [shape=box, label="Exibir 'Saldo:', saldo"];
+n4 [shape=box, label="Exibir 'Atendimento\nencerrado'"];
+n5 [shape=box, label="Exibir 'Opção inválida'"];
+n6 [shape=diamond, label="(opcao = '0')?"];
+n7 [shape=diamond, label="(opcao = '1')?"];
+n8 [shape=box, label="Ler opcao"];
+n9 [shape=box, label="opcao ← ''"];
+n10 [shape=box, label="saldo ← 8"];
+n11 [shape=ellipse, label="Início"];
+n2 -> n8 [label="Sim"];
+n2 -> n1 [label="Não"];
+n3 -> n2 [label=""];
+n4 -> n2 [label=""];
+n5 -> n2 [label=""];
+n6 -> n4 [label="Sim"];
+n6 -> n5 [label="Não"];
+n7 -> n3 [label="Sim"];
+n7 -> n6 [label="Não"];
+n8 -> n7 [label=""];
+n9 -> n2 [label=""];
+n10 -> n9 [label=""];
+n11 -> n10 [label=""];
+}

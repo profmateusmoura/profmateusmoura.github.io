@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="810pt" height="868pt" viewBox="0.00 0.00 810.00 868.00" data-diagram="" role="img" aria-label="F16 · Frete por região" class="alp-flowchart">
+<g id="F16_graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 850.19)">
+<title>G</title>
+<polygon fill="#f7faf8" stroke="none" points="-18,18 -18,-850.19 792.41,-850.19 792.41,18 -18,18" />
+
+<g id="F16_node1" class="node flow-node terminal" data-node="n1">
+<title>Fim</title>
+<rect x="176.83999999999997" y="-59.4" width="180.0" height="59.4" rx="29.7" fill="#dcefe4" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="266.84" y="-24.6" font-family="Arial" font-size="17.00" fill="#18382d">Fim</text>
+</g>
+
+<g id="F16_node2" class="node flow-node display" data-node="n2">
+<title>Exibir 'Frete:', 500</title>
+<path d="M58.84,-395.6 L206.84,-395.6 Q236.84,-370.4 206.84,-345.2 L58.84,-345.2 L44.84,-370.4 Z" fill="#e8e1fa" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="134.84" y="-365.3" font-family="Arial" font-size="17.00" fill="#18382d">Exibir 'Frete:', 500</text>
+</g>
+
+<g id="F16_edge1" class="edge flow-edge" data-from="n2" data-to="n1">
+<title>n2-&gt;n1</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M138.9,-344.24C147.51,-290.8 166.84,-170.8 166.84,-170.8 166.84,-170.8 210.47,-109.67 240.09,-68.17" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="242.24,-69.99 244.61,-61.85 237.68,-66.74 242.24,-69.99" />
+</g>
+
+<g id="F16_node3" class="node flow-node display" data-node="n3">
+<title>Exibir 'Frete:', 800</title>
+<path d="M191.84,-221.2 L339.84,-221.2 Q369.84,-196.0 339.84,-170.8 L191.84,-170.8 L177.84,-196.0 Z" fill="#e8e1fa" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="267.84" y="-190.9" font-family="Arial" font-size="17.00" fill="#18382d">Exibir 'Frete:', 800</text>
+</g>
+
+<g id="F16_edge2" class="edge flow-edge" data-from="n3" data-to="n1">
+<title>n3-&gt;n1</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M267.69,-170.04C267.53,-143.82 267.28,-102.16 267.09,-71.21" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="269.89,-71.35 267.04,-63.37 264.29,-71.39 269.89,-71.35" />
+</g>
+
+<g id="F16_node4" class="node flow-node display" data-node="n4">
+<title>Exibir 'Frete:', 0</title>
+<path d="M321.84,-150.8 L469.84,-150.8 Q499.84,-125.60000000000001 469.84,-100.4 L321.84,-100.4 L307.84,-125.60000000000001 Z" fill="#e8e1fa" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="397.84" y="-120.5" font-family="Arial" font-size="17.00" fill="#18382d">Exibir 'Frete:', 0</text>
+</g>
+
+<g id="F16_edge3" class="edge flow-edge" data-from="n4" data-to="n1">
+<title>n4-&gt;n1</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M362.74,-99.43C347.52,-88.52 329.49,-75.6 313.19,-63.92" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="314.94,-61.72 306.8,-59.34 311.67,-66.28 314.94,-61.72" />
+</g>
+
+<g id="F16_node5" class="node flow-node display" data-node="n5">
+<title>Exibir 'Região desconhecida'</title>
+<path d="M545.27,-150.8 L756.41,-150.8 Q786.41,-125.60000000000001 756.41,-100.4 L545.27,-100.4 L531.27,-125.60000000000001 Z" fill="#e8e1fa" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="652.84" y="-120.5" font-family="Arial" font-size="17.00" fill="#18382d">Exibir 'Região desconhecida'</text>
+</g>
+
+<g id="F16_edge4" class="edge flow-edge" data-from="n5" data-to="n1">
+<title>n5-&gt;n1</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M549.4,-99.43C486.86,-84.22 408.19,-65.08 349.76,-50.87" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="350.46,-48.16 342.03,-48.99 349.14,-53.6 350.46,-48.16" />
+</g>
+
+<g id="F16_node6" class="node flow-node decision" data-node="n6">
+<title>(regiao = 'Retirada')?</title>
+<polygon points="521.845,-325.2 705.92,-283.2 521.845,-241.2 337.77,-283.2" fill="#fff0cc" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="521.84" y="-278.1" font-family="Arial" font-size="17.00" fill="#18382d">(regiao = 'Retirada')?</text>
+</g>
+
+<g id="F16_edge5" class="edge flow-edge" data-from="n6" data-to="n4">
+<title>n6-&gt;n4</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M493.71,-246.89C473,-220.9 445.01,-185.79 424.63,-160.21" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="426.82,-158.47 419.65,-153.96 422.44,-161.96 426.82,-158.47" />
+<text xml:space="preserve" text-anchor="middle" x="483" y="-191.8" font-family="Arial" font-size="14.00" fill="#18382d">Sim</text>
+</g>
+
+<g id="F16_edge6" class="edge flow-edge" data-from="n6" data-to="n5">
+<title>n6-&gt;n5</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M551.24,-247.28C573.2,-221.19 603.03,-185.76 624.69,-160.04" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="626.73,-161.96 629.74,-154.03 622.45,-158.35 626.73,-161.96" />
+<text xml:space="preserve" text-anchor="middle" x="626.97" y="-191.8" font-family="Arial" font-size="14.00" fill="#18382d">Não</text>
+</g>
+
+<g id="F16_node7" class="node flow-node decision" data-node="n7">
+<title>(regiao = 'Norte')?</title>
+<polygon points="360.84000000000003,-499.6 522.23,-457.6 360.84000000000003,-415.6 199.45,-457.6" fill="#fff0cc" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="360.84" y="-452.5" font-family="Arial" font-size="17.00" fill="#18382d">(regiao = 'Norte')?</text>
+</g>
+
+<g id="F16_edge7" class="edge flow-edge" data-from="n7" data-to="n3">
+<title>n7-&gt;n3</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M347.12,-418.29C329.18,-368.2 297.98,-281.13 280.55,-232.48" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="283.2,-231.57 277.87,-224.98 277.93,-233.46 283.2,-231.57" />
+<text xml:space="preserve" text-anchor="middle" x="349.38" y="-366.2" font-family="Arial" font-size="14.00" fill="#18382d">Sim</text>
+</g>
+
+<g id="F16_edge8" class="edge flow-edge" data-from="n7" data-to="n6">
+<title>n7-&gt;n6</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M392.27,-422.95C418.06,-395.33 454.71,-356.08 482.46,-326.37" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="484.19,-328.62 487.61,-320.86 480.1,-324.8 484.19,-328.62" />
+<text xml:space="preserve" text-anchor="middle" x="473.34" y="-366.2" font-family="Arial" font-size="14.00" fill="#18382d">Não</text>
+</g>
+
+<g id="F16_node8" class="node flow-node decision" data-node="n8">
+<title>(regiao = 'Centro')?</title>
+<polygon points="170.845,-640.4 341.69,-598.4 170.845,-556.4 0.0,-598.4" fill="#fff0cc" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="170.84" y="-593.3" font-family="Arial" font-size="17.00" fill="#18382d">(regiao = 'Centro')?</text>
+</g>
+
+<g id="F16_edge9" class="edge flow-edge" data-from="n8" data-to="n2">
+<title>n8-&gt;n2</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M164.41,-556.99C157.62,-514.4 147.04,-447.95 140.54,-407.19" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="143.33,-406.86 139.3,-399.4 137.8,-407.74 143.33,-406.86" />
+<text xml:space="preserve" text-anchor="middle" x="173.1" y="-523.8" font-family="Arial" font-size="14.00" fill="#18382d">Sim</text>
+</g>
+
+<g id="F16_edge10" class="edge flow-edge" data-from="n8" data-to="n7">
+<title>n8-&gt;n7</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M213.48,-566.25C242.06,-545.37 279.84,-517.77 309.98,-495.75" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="311.42,-498.17 316.23,-491.19 308.12,-493.65 311.42,-498.17" />
+<text xml:space="preserve" text-anchor="middle" x="290.06" y="-523.8" font-family="Arial" font-size="14.00" fill="#18382d">Não</text>
+</g>
+
+<g id="F16_node9" class="node flow-node manual" data-node="n9">
+<title>Ler regiao</title>
+<path d="M80.84,-719.8 L260.84,-731.8 L260.84,-681.4 L80.84,-681.4 Z" fill="#dcecfb" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="170.84" y="-701.5" font-family="Arial" font-size="17.00" fill="#18382d">Ler regiao</text>
+</g>
+
+<g id="F16_edge11" class="edge flow-edge" data-from="n9" data-to="n8">
+<title>n9-&gt;n8</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M170.84,-680.43C170.84,-671.96 170.84,-662.17 170.84,-652.38" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="173.64,-652.43 170.84,-644.43 168.04,-652.43 173.64,-652.43" />
+</g>
+
+<g id="F16_node10" class="node flow-node terminal" data-node="n10">
+<title>Início</title>
+<rect x="80.84" y="-832.2" width="180.0" height="59.4" rx="29.7" fill="#dcefe4" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="170.84" y="-797.4" font-family="Arial" font-size="17.00" fill="#18382d">Início</text>
+</g>
+
+<g id="F16_edge12" class="edge flow-edge" data-from="n10" data-to="n9">
+<title>n10-&gt;n9</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M170.84,-772.04C170.84,-762.92 170.84,-752.77 170.84,-743.27" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="173.64,-743.55 170.84,-735.55 168.04,-743.55 173.64,-743.55" />
+</g>
+</g>
+</svg>

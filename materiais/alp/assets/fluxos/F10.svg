@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="266pt" height="1171pt" viewBox="0.00 0.00 266.00 1171.00" data-diagram="" role="img" aria-label="F10 · Do lote às caixas" class="alp-flowchart">
+<g id="F10_graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 1152.79)">
+<title>G</title>
+<polygon fill="#f7faf8" stroke="none" points="-18,18 -18,-1152.79 248.04,-1152.79 248.04,18 -18,18" />
+
+<g id="F10_node1" class="node flow-node terminal" data-node="n1">
+<title>Fim</title>
+<rect x="25.019999999999996" y="-59.4" width="180.0" height="59.4" rx="29.7" fill="#dcefe4" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="115.02" y="-24.6" font-family="Arial" font-size="17.00" fill="#18382d">Fim</text>
+</g>
+
+<g id="F10_node2" class="node flow-node display" data-node="n2">
+<title>Exibir 'Reconstruído:', reconstruido</title>
+<path d="M31.56,-161.8 L194.48,-161.8 Q224.48,-130.60000000000002 194.48,-99.4 L31.56,-99.4 L17.56,-130.60000000000002 Z" fill="#e8e1fa" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="115.02" y="-135.7" font-family="Arial" font-size="17.00" fill="#18382d">Exibir 'Reconstruído:',</text>
+<text xml:space="preserve" text-anchor="middle" x="115.02" y="-115.3" font-family="Arial" font-size="17.00" fill="#18382d">reconstruido</text>
+</g>
+
+<g id="F10_edge1" class="edge flow-edge" data-from="n2" data-to="n1">
+<title>n2-&gt;n1</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M115.02,-98.58C115.02,-89.88 115.02,-80.29 115.02,-71.13" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="117.82,-71.29 115.02,-63.29 112.22,-71.29 117.82,-71.29" />
+</g>
+
+<g id="F10_node3" class="node flow-node display" data-node="n3">
+<title>Exibir 'Sobras:', sobras</title>
+<path d="M29.67,-252.2 L196.37,-252.2 Q226.37,-227.0 196.37,-201.8 L29.67,-201.8 L15.67,-227.0 Z" fill="#e8e1fa" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="115.02" y="-221.9" font-family="Arial" font-size="17.00" fill="#18382d">Exibir 'Sobras:', sobras</text>
+</g>
+
+<g id="F10_edge2" class="edge flow-edge" data-from="n3" data-to="n2">
+<title>n3-&gt;n2</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M115.02,-201.19C115.02,-192.71 115.02,-182.98 115.02,-173.53" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="117.82,-173.68 115.02,-165.68 112.22,-173.68 117.82,-173.68" />
+</g>
+
+<g id="F10_node4" class="node flow-node display" data-node="n4">
+<title>Exibir 'Caixas:', caixas</title>
+<path d="M32.04,-342.6 L194.0,-342.6 Q224.0,-317.4 194.0,-292.2 L32.04,-292.2 L18.04,-317.4 Z" fill="#e8e1fa" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="115.02" y="-312.3" font-family="Arial" font-size="17.00" fill="#18382d">Exibir 'Caixas:', caixas</text>
+</g>
+
+<g id="F10_edge3" class="edge flow-edge" data-from="n4" data-to="n3">
+<title>n4-&gt;n3</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M115.02,-291.3C115.02,-282.81 115.02,-273.15 115.02,-263.98" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="117.82,-264.18 115.02,-256.18 112.22,-264.18 117.82,-264.18" />
+</g>
+
+<g id="F10_node5" class="node flow-node process" data-node="n5">
+<title>reconstruido ← ((caixas * capacidade) + sobras)</title>
+<rect x="8.06" y="-445.0" width="213.93" height="62.39999999999998" rx="4" fill="#dcefe4" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="115.02" y="-418.9" font-family="Arial" font-size="17.00" fill="#18382d">reconstruido ← ((caixas *</text>
+<text xml:space="preserve" text-anchor="middle" x="115.02" y="-398.5" font-family="Arial" font-size="17.00" fill="#18382d">capacidade) + sobras)</text>
+</g>
+
+<g id="F10_edge4" class="edge flow-edge" data-from="n5" data-to="n4">
+<title>n5-&gt;n4</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M115.02,-381.63C115.02,-372.94 115.02,-363.43 115.02,-354.49" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="117.82,-354.6 115.02,-346.6 112.22,-354.6 117.82,-354.6" />
+</g>
+
+<g id="F10_node6" class="node flow-node process" data-node="n6">
+<title>sobras ← (unidades % capacidade)</title>
+<rect x="17.49" y="-547.4" width="195.06" height="62.39999999999998" rx="4" fill="#dcefe4" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="115.02" y="-521.3" font-family="Arial" font-size="17.00" fill="#18382d">sobras ← (unidades %</text>
+<text xml:space="preserve" text-anchor="middle" x="115.02" y="-500.9" font-family="Arial" font-size="17.00" fill="#18382d">capacidade)</text>
+</g>
+
+<g id="F10_edge5" class="edge flow-edge" data-from="n6" data-to="n5">
+<title>n6-&gt;n5</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M115.02,-484.25C115.02,-475.57 115.02,-465.98 115.02,-456.77" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="117.82,-456.84 115.02,-448.84 112.22,-456.84 117.82,-456.84" />
+</g>
+
+<g id="F10_node7" class="node flow-node process" data-node="n7">
+<title>caixas ← (unidades // capacidade)</title>
+<rect x="21.74" y="-649.8" width="186.56" height="62.39999999999998" rx="4" fill="#dcefe4" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="115.02" y="-623.7" font-family="Arial" font-size="17.00" fill="#18382d">caixas ← (unidades //</text>
+<text xml:space="preserve" text-anchor="middle" x="115.02" y="-603.3" font-family="Arial" font-size="17.00" fill="#18382d">capacidade)</text>
+</g>
+
+<g id="F10_edge6" class="edge flow-edge" data-from="n7" data-to="n6">
+<title>n7-&gt;n6</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M115.02,-586.65C115.02,-577.97 115.02,-568.38 115.02,-559.17" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="117.82,-559.24 115.02,-551.24 112.22,-559.24 117.82,-559.24" />
+</g>
+
+<g id="F10_node8" class="node flow-node process" data-node="n8">
+<title>capacidade ← inteiro(texto_capacidade)</title>
+<rect x="6.62" y="-752.2" width="216.81" height="62.40000000000009" rx="4" fill="#dcefe4" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="115.02" y="-726.1" font-family="Arial" font-size="17.00" fill="#18382d">capacidade ←</text>
+<text xml:space="preserve" text-anchor="middle" x="115.02" y="-705.7" font-family="Arial" font-size="17.00" fill="#18382d">inteiro(texto_capacidade)</text>
+</g>
+
+<g id="F10_edge7" class="edge flow-edge" data-from="n8" data-to="n7">
+<title>n8-&gt;n7</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M115.02,-689.05C115.02,-680.37 115.02,-670.78 115.02,-661.57" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="117.82,-661.64 115.02,-653.64 112.22,-661.64 117.82,-661.64" />
+</g>
+
+<g id="F10_node9" class="node flow-node manual" data-node="n9">
+<title>Ler capacidade como texto</title>
+<path d="M0.0,-830.6 L230.04,-842.6 L230.04,-792.2 L0.0,-792.2 Z" fill="#dcecfb" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="115.02" y="-812.3" font-family="Arial" font-size="17.00" fill="#18382d">Ler capacidade como texto</text>
+</g>
+
+<g id="F10_edge8" class="edge flow-edge" data-from="n9" data-to="n8">
+<title>n9-&gt;n8</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M115.02,-791.59C115.02,-783.11 115.02,-773.38 115.02,-763.93" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="117.82,-764.08 115.02,-756.08 112.22,-764.08 117.82,-764.08" />
+</g>
+
+<g id="F10_node10" class="node flow-node process" data-node="n10">
+<title>unidades ← inteiro(texto_unidades)</title>
+<rect x="15.59" y="-945.0" width="198.85999999999999" height="62.39999999999998" rx="4" fill="#dcefe4" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="115.02" y="-918.9" font-family="Arial" font-size="17.00" fill="#18382d">unidades ←</text>
+<text xml:space="preserve" text-anchor="middle" x="115.02" y="-898.5" font-family="Arial" font-size="17.00" fill="#18382d">inteiro(texto_unidades)</text>
+</g>
+
+<g id="F10_edge9" class="edge flow-edge" data-from="n10" data-to="n9">
+<title>n10-&gt;n9</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M115.02,-881.63C115.02,-872.94 115.02,-863.43 115.02,-854.49" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="117.82,-854.6 115.02,-846.6 112.22,-854.6 117.82,-854.6" />
+</g>
+
+<g id="F10_node11" class="node flow-node manual" data-node="n11">
+<title>Ler unidades como texto</title>
+<path d="M8.98,-1023.4000000000001 L221.07,-1035.4 L221.07,-985.0 L8.98,-985.0 Z" fill="#dcecfb" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="115.02" y="-1005.1" font-family="Arial" font-size="17.00" fill="#18382d">Ler unidades como texto</text>
+</g>
+
+<g id="F10_edge10" class="edge flow-edge" data-from="n11" data-to="n10">
+<title>n11-&gt;n10</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M115.02,-984.39C115.02,-975.91 115.02,-966.18 115.02,-956.73" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="117.82,-956.88 115.02,-948.88 112.22,-956.88 117.82,-956.88" />
+</g>
+
+<g id="F10_node12" class="node flow-node terminal" data-node="n12">
+<title>Início</title>
+<rect x="25.019999999999996" y="-1134.8" width="180.0" height="59.4" rx="29.7" fill="#dcefe4" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="115.02" y="-1100" font-family="Arial" font-size="17.00" fill="#18382d">Início</text>
+</g>
+
+<g id="F10_edge11" class="edge flow-edge" data-from="n12" data-to="n11">
+<title>n12-&gt;n11</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M115.02,-1074.45C115.02,-1065.78 115.02,-1056.22 115.02,-1047.21" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="117.82,-1047.23 115.02,-1039.23 112.22,-1047.23 117.82,-1047.23" />
+</g>
+</g>
+</svg>

@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><meta name="description" content="Múltiplas decisões e seleção — pensamento computacional, fluxogramas, teste de mesa e Python."><title>Múltiplas decisões e seleção · ALP</title><link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../shared/style.css"><link rel="stylesheet" href="../../shared/pygments.css"><script>try{document.documentElement.dataset.theme=localStorage.getItem('pi-theme')||'light'}catch(e){}</script><style>
+.lr-lab{margin:2rem 0;padding:clamp(.85rem,3vw,1.45rem);border:1px solid var(--border);border-radius:1rem;background:var(--paper);color:var(--ink);box-shadow:var(--shadow)}
+.lr-lab h3{margin-top:0;color:var(--ink)}.lr-lab [hidden]{display:none!important}
+.lr-lab .lr-cards{display:flex;flex-wrap:wrap;gap:.55rem;margin:.85rem 0}
+.lr-lab .lr-card{display:flex;flex-direction:column;gap:.25rem;align-items:flex-start;min-width:6.2rem;padding:.6rem .8rem;border:1px solid var(--border);border-radius:.55rem;background:var(--bg);color:var(--ink);font:inherit}
+.lr-lab .lr-card strong{overflow-wrap:anywhere;font-size:13px}.lr-lab .lr-card small{font-size:11px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.lr-lab .lr-card[data-active]{background:var(--mint);color:var(--green);border-color:var(--green)}
+.lr-lab .lr-card[data-active] small{color:var(--green)}
+.lr-lab .lr-actions{display:flex;flex-wrap:wrap;align-items:end;gap:.65rem;margin:.75rem 0}
+.lr-lab button:not(.copy-code){font:inherit;max-width:100%;min-height:2.6rem;padding:.4rem .8rem;border:1px solid var(--border);border-radius:.55rem;background:var(--bg);color:var(--ink);font-size:13px;font-weight:600;transition:border-color .15s,background .15s}
+.lr-lab button:not(.copy-code):hover:enabled{border-color:var(--green);color:var(--green);background:var(--mint)}
+.lr-lab button:enabled{cursor:pointer}.lr-lab button:disabled{opacity:.48;cursor:not-allowed}.lr-lab :focus-visible{outline:3px solid #56a887;outline-offset:3px}
+.lr-lab .lr-feedback{min-height:1.5em;margin:.75rem 0 0;font-weight:700;color:var(--green)}.lr-lab code{overflow-wrap:anywhere}
+details{margin:.85rem 0;padding:.75rem 1.05rem;border:1px solid var(--border);border-radius:.75rem;background:var(--paper);color:var(--ink)}
+details summary{cursor:pointer;padding:.25rem 0;color:var(--green);font-weight:700}
+details ol{margin:.65rem 0 .25rem;padding-left:1.35rem}
+details li{margin:.35rem 0}
+details a{color:var(--green);font-weight:600}
+details a:hover{text-decoration:underline}
+</style><link rel="stylesheet" href="../../shared/navigation.css"><link rel="stylesheet" href="../assets/flow.css"></head>
+<body data-root="../" data-page="Saída de dados" data-course="alp"><a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+<div class="app-frame"><aside class="sidebar" id="sidebar"><a class="portal-return" href="../../../index.html" aria-label="Voltar ao portal de materiais"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg><span>Todos os materiais</span></a><a class="brand" href="../index.html"><span class="brand-mark"><svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg></span><span><strong>ALP</strong><small>Algoritmos e Lógica</small></span></a><div class="sidebar-section-title">VOLUME I <span>16 CADERNOS</span></div><nav class="site-nav" aria-label="Cadernos de ALP"><div class="alp-nav-group">Pensar e representar</div><a class="nav-module " href="../cadernos/01_problemas_e_pensamento_computacional.html"><span class="nav-index">01</span><span class="nav-label">Problemas, algoritmos e pensamento computacional</span><span class="visit-dot" data-visited="01_problemas_e_pensamento_computacional" title="Caderno concluído"></span></a><a class="nav-module " href="../cadernos/02_sequencias_e_fluxogramas.html"><span class="nav-index">02</span><span class="nav-label">Sequência e primeiros fluxogramas</span><span class="visit-dot" data-visited="02_sequencias_e_fluxogramas" title="Caderno concluído"></span></a><div class="alp-nav-group">Dados e expressões</div><a class="nav-module " href="../cadernos/03_primeiros_programas_variaveis_e_estado.html"><span class="nav-index">03</span><span class="nav-label">Primeiros programas, variáveis e estado</span><span class="visit-dot" data-visited="03_primeiros_programas_variaveis_e_estado" title="Caderno concluído"></span></a><a class="nav-module " href="../cadernos/04_entrada_tipos_e_conversoes.html"><span class="nav-index">04</span><span class="nav-label">Entrada, tipos e conversões</span><span class="visit-dot" data-visited="04_entrada_tipos_e_conversoes" title="Caderno concluído"></span></a><a class="nav-module " href="../cadernos/05_expressoes_e_calculos.html"><span class="nav-index">05</span><span class="nav-label">Expressões e cálculos</span><span class="visit-dot" data-visited="05_expressoes_e_calculos" title="Caderno concluído"></span></a><a class="nav-module " href="../cadernos/06_comparacoes_e_logica.html"><span class="nav-index">06</span><span class="nav-label">Comparações e lógica booleana</span><span class="visit-dot" data-visited="06_comparacoes_e_logica" title="Caderno concluído"></span></a><div class="alp-nav-group">Decisões e repetições</div><a class="nav-module " href="../cadernos/07_decisao_simples_e_alternativa.html"><span class="nav-index">07</span><span class="nav-label">Decisão simples e alternativa</span><span class="visit-dot" data-visited="07_decisao_simples_e_alternativa" title="Caderno concluído"></span></a><a class="nav-module active" href="../cadernos/08_multiplas_decisoes.html"><span class="nav-index">08</span><span class="nav-label">Múltiplas decisões e seleção</span><span class="visit-dot" data-visited="08_multiplas_decisoes" title="Caderno concluído"></span></a><a class="nav-module " href="../cadernos/09_repeticao_com_condicao.html"><span class="nav-index">09</span><span class="nav-label">Repetição com condição: while</span><span class="visit-dot" data-visited="09_repeticao_com_condicao" title="Caderno concluído"></span></a><a class="nav-module " href="../cadernos/10_repeticao_contada.html"><span class="nav-index">10</span><span class="nav-label">Repetição contada: for e range</span><span class="visit-dot" data-visited="10_repeticao_contada" title="Caderno concluído"></span></a><a class="nav-module " href="../cadernos/11_padroes_de_repeticao.html"><span class="nav-index">11</span><span class="nav-label">Padrões de repetição e processamento de lotes</span><span class="visit-dot" data-visited="11_padroes_de_repeticao" title="Caderno concluído"></span></a><a class="nav-module " href="../cadernos/12_validacao_e_controle.html"><span class="nav-index">12</span><span class="nav-label">Validação e controle do fluxo</span><span class="visit-dot" data-visited="12_validacao_e_controle" title="Caderno concluído"></span></a><div class="alp-nav-group">Funções e integração</div><a class="nav-module " href="../cadernos/13_funcoes_e_subprogramas.html"><span class="nav-index">13</span><span class="nav-label">Funções e subprogramas</span><span class="visit-dot" data-visited="13_funcoes_e_subprogramas" title="Caderno concluído"></span></a><a class="nav-module " href="../cadernos/14_decomposicao_e_coordenacao.html"><span class="nav-index">14</span><span class="nav-label">Decomposição de problemas e coordenação</span><span class="visit-dot" data-visited="14_decomposicao_e_coordenacao" title="Caderno concluído"></span></a><a class="nav-module " href="../cadernos/15_construcao_de_algoritmos.html"><span class="nav-index">15</span><span class="nav-label">Construção e investigação de algoritmos</span><span class="visit-dot" data-visited="15_construcao_de_algoritmos" title="Caderno concluído"></span></a><a class="nav-module " href="../cadernos/16_projeto_integrado_e_revisao.html"><span class="nav-index">16</span><span class="nav-label">Projeto integrado e investigação de erros</span><span class="visit-dot" data-visited="16_projeto_integrado_e_revisao" title="Caderno concluído"></span></a></nav><div class="sidebar-foot"><div class="progress-title">Seu percurso <span id="progress-count">0/16</span></div><div class="progress-bar"><span id="progress-line" style="width:0%"></span></div><p>Seu progresso fica salvo apenas neste navegador.</p></div></aside>
+<div class="main-area"><header class="topbar"><div class="top-left"><button type="button" class="icon-button menu-toggle" id="menu-toggle" aria-label="Abrir menu" aria-controls="sidebar" aria-expanded="false"><svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><a href="../index.html" class="top-home">Volume I <span class="top-sep">/</span> <span class="top-current">Múltiplas decisões e seleção</span></a></div><div class="top-actions"><a class="icon-button portal-top" href="../../../index.html" aria-label="Voltar a todos os materiais" title="Todos os materiais"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg><span>Materiais</span></a><button type="button" class="search-open" id="search-open"><svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span>Buscar no material</span><kbd>Ctrl K</kbd></button><button type="button" class="icon-button theme-toggle" id="theme-toggle" aria-label="Alternar tema claro e escuro"><svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.1A8 8 0 0 1 9.9 3.5 8 8 0 1 0 20.5 14.1Z"/></svg></button></div></header>
+<main id="conteudo"><div class="reading-layout"><article class="article" id="article"><div class="article-header"><div class="article-path">ALP · LOJAS BLUE · CADERNO 08</div><h1>Múltiplas decisões e seleção</h1></div><div class="article-content"><p class="article-subtitle">Construir alternativas exclusivas, ordenar regras e investigar valores de fronteira.</p><aside class="callout"><div class="callout-label">UM PROBLEMA, VÁRIAS REPRESENTAÇÕES</div><p>Situação → dados e regras → algoritmo → fluxograma → teste de mesa → Python → revisão. O pensamento computacional participa de cada passagem; registre as escolhas no caderno.</p></aside><h2 id="ideia-1">1. Uma classificação precisa cobrir suas faixas</h2><p>F15 distingue estoque zero, baixo e suficiente. Escreva as faixas antes do código e confira se algum valor ficou sem classificação ou recebeu duas categorias. Numa cadeia if/elif/else, a primeira condição verdadeira determina o bloco escolhido.</p><p>O fluxograma pode representar essa cadeia por losangos sucessivos. A saída Não de uma pergunta conduz à próxima; uma saída Sim conduz ao bloco correspondente. Testar a regra geral primeiro pode impedir alcançar uma regra específica que você pretendia priorizar.</p><h2 id="ideia-2">2. Testes independentes e alternativas exclusivas</h2><p>Dois if independentes podem executar dois blocos. Uma cadeia de alternativas escolhe no máximo um. A diferença é importante quando dois avisos podem coexistir ou quando as categorias devem ser exclusivas. Escolha a estrutura pela regra do problema.</p><p>Use cartões de condição e de mensagem para construir as duas versões. Para uma mesma entrada, registre quantos testes foram realizados e quantas mensagens apareceram. O experimento ajuda a explicar o efeito da organização do controle.</p><h2 id="ideia-3">3. Aprofundamento: seleção por valores com match/case</h2><p>Depois de dominar if/elif, compare F16 com uma seleção por textos conhecidos. match/case pode representar escolhas por valores discretos; não o usaremos como substituto genérico de testes de faixa. O recurso exige Python 3.10 ou superior.</p><p>O caso curinga _ recebe valores não previstos quando colocado como alternativa final. Os textos Centro e centro continuam diferentes neste contrato. A escrita alternativa deve preservar entradas aceitas, saídas e tratamento de opções desconhecidas. Este aprofundamento não é pré-requisito para começar os laços.</p><h2 id="explicacoes">Aprofunde os conceitos e acompanhe os códigos</h2><p>Leia as explicações em ordem. Preveja a saída dos trechos antes de executar os arquivos completos do pacote.</p><h3 id="3-multiplas-faixas-com-if-elif-e-else">Múltiplas faixas com if, elif e else</h3><p>Quando precisamos classificar um valor entre três ou mais categorias (como faixas de desconto por valor de compra), usamos a cadeia if / elif / else. A palavra elif é a abreviação de else if (&#x27;senão, se...&#x27;).</p><p>O Python testa as condições de cima para baixo. Assim que encontra a PRIMEIRA condição verdadeira, executa o bloco correspondente e pula todos os elif e else restantes da cadeia. Por isso, ao organizar faixas em ordem decrescente (primeiro &gt;= 200, depois &gt;= 100, depois &gt;= 50), cada elif já sabe implicitamente que o valor é menor que o limite anterior.</p><div class="code-shell"><div class="code-head"><span class="code-lang">Python</span><button type="button" class="copy-code" aria-label="Copiar código">Copiar</button></div><pre class="highlight"><code><span class="n">valor_compra</span> <span class="o">=</span> <span class="mf">140.0</span>
+
+<span class="k">if</span> <span class="n">valor_compra</span> <span class="o">&gt;=</span> <span class="mf">200.0</span><span class="p">:</span>
+    <span class="n">desconto</span> <span class="o">=</span> <span class="mi">25</span>
+<span class="k">elif</span> <span class="n">valor_compra</span> <span class="o">&gt;=</span> <span class="mf">100.0</span><span class="p">:</span>
+    <span class="n">desconto</span> <span class="o">=</span> <span class="mi">15</span>
+<span class="k">elif</span> <span class="n">valor_compra</span> <span class="o">&gt;=</span> <span class="mf">50.0</span><span class="p">:</span>
+    <span class="n">desconto</span> <span class="o">=</span> <span class="mi">5</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="n">desconto</span> <span class="o">=</span> <span class="mi">0</span>
+
+<span class="nb">print</span><span class="p">(</span>f&quot;Compra de R$ <span class="p">{</span><span class="n">valor_compra</span><span class="p">:</span>.2f<span class="p">}</span> -&gt; Desconto de R$ <span class="p">{</span><span class="n">desconto</span><span class="p">}</span>&quot;<span class="p">)</span>
+</code></pre></div><p><strong>Saída:</strong> <code>Compra de R$ 140.00 -&gt; Desconto de R$ 15</code></p><div class="table-scroll" tabindex="0" aria-label="Tabela com rolagem horizontal"><table><thead><tr><th>valor_compra</th><th>1º teste (&gt;= 200)</th><th>2º teste (&gt;= 100)</th><th>3º teste (&gt;= 50)</th><th>Ramo executado e desconto</th></tr></thead><tbody><tr><td>250.0</td><td>True</td><td>(não é testado)</td><td>(não é testado)</td><td>if → desconto = 25</td></tr><tr><td>140.0</td><td>False</td><td>True</td><td>(não é testado)</td><td>1º elif → desconto = 15</td></tr><tr><td>75.0</td><td>False</td><td>False</td><td>True</td><td>2º elif → desconto = 5</td></tr><tr><td>30.0</td><td>False</td><td>False</td><td>False</td><td>else → desconto = 0</td></tr></tbody></table></div><h3 id="4-if-independentes-versus-cadeia-elif">Diferença crítica: vários if independentes vs. elif</h3><p>Um erro muito comum é escrever vários if separados quando a intenção era escolher apenas uma faixa exclusiva. Quando escrevemos dois if consecutivos, o segundo if é uma estrutura nova e independente: ele será testado mesmo que o primeiro if tenha sido verdadeiro!</p><p>Use if independentes apenas quando mais de uma regra puder ser aplicada cumulativamente ao mesmo caso. Para faixas mutuamente exclusivas, use sempre if / elif / else.</p><div class="code-shell"><div class="code-head"><span class="code-lang">Python</span><button type="button" class="copy-code" aria-label="Copiar código">Copiar</button></div><pre class="highlight"><code><span class="n">estoque</span> <span class="o">=</span> <span class="mi">3</span>
+<span class="n">alertas</span> <span class="o">=</span> <span class="mi">0</span>
+
+<span class="c1"># Dois if independentes: ambos são testados!</span>
+<span class="k">if</span> <span class="n">estoque</span> <span class="o">&lt;</span> <span class="mi">10</span><span class="p">:</span>
+    <span class="n">alertas</span> <span class="o">=</span> <span class="n">alertas</span> <span class="o">+</span> <span class="mi">1</span>
+<span class="k">if</span> <span class="n">estoque</span> <span class="o">&lt;</span> <span class="mi">5</span><span class="p">:</span>
+    <span class="n">alertas</span> <span class="o">=</span> <span class="n">alertas</span> <span class="o">+</span> <span class="mi">1</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Total de alertas acumulados:&quot;</span><span class="p">,</span> <span class="n">alertas</span><span class="p">)</span>
+</code></pre></div><p><strong>Saída:</strong> <code>Total de alertas acumulados: 2</code></p><div class="table-scroll" tabindex="0" aria-label="Tabela com rolagem horizontal"><table><thead><tr><th>Estrutura</th><th>Comportamento quando a 1ª condição é True</th><th>Quando escolher</th></tr></thead><tbody><tr><td>if ... elif ... else</td><td>Executa apenas o 1º ramo e ignora os demais.</td><td>Classificar em uma única faixa (Ouro, Prata ou Bronze).</td></tr><tr><td>if ... seguido de outro if ...</td><td>Executa o 1º if e também testa o 2º if.</td><td>Regras independentes que podem somar efeitos (ex.: bônus de meta + bônus de assiduidade).</td></tr></tbody></table></div><h3 id="5-condicoes-compostas-e-cuidados-com-fronteiras">Condições compostas e cuidados com fronteiras</h3><p>Muitas decisões exigem combinar comparações com and e or ou verificar valores exatamente no limite entre duas faixas (valores de fronteira).</p><p>Cuidado com a ordem das faixas: se em um if/elif você testar primeiro if compra &gt;= 50: antes de elif compra &gt;= 200:, uma compra de R$ 250 entrará logo no primeiro ramo (&gt;= 50) e nunca chegará ao desconto maior!</p><div class="code-shell"><div class="code-head"><span class="code-lang">Python</span><button type="button" class="copy-code" aria-label="Copiar código">Copiar</button></div><pre class="highlight"><code><span class="n">total_compra</span> <span class="o">=</span> <span class="mf">100.0</span>
+<span class="n">cliente_cadastrado</span> <span class="o">=</span> <span class="kc">True</span>
+
+<span class="k">if</span> <span class="n">total_compra</span> <span class="o">&gt;=</span> <span class="mf">100.0</span> <span class="ow">and</span> <span class="n">cliente_cadastrado</span><span class="p">:</span>
+    <span class="n">frete</span> <span class="o">=</span> <span class="mf">0.0</span>
+<span class="k">elif</span> <span class="n">total_compra</span> <span class="o">&gt;=</span> <span class="mf">100.0</span> <span class="ow">or</span> <span class="n">cliente_cadastrado</span><span class="p">:</span>
+    <span class="n">frete</span> <span class="o">=</span> <span class="mf">9.90</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="n">frete</span> <span class="o">=</span> <span class="mf">19.90</span>
+
+<span class="nb">print</span><span class="p">(</span>f&quot;Frete calculado: R$ <span class="p">{</span><span class="n">frete</span><span class="p">:</span>.2f<span class="p">}</span>&quot;<span class="p">)</span>
+</code></pre></div><p><strong>Saída:</strong> <code>Frete calculado: R$ 0.00</code></p><aside class="callout"><div class="callout-label">CUIDADO CONCEITUAL</div><p>Ao encadear faixas com &gt;= (maior ou igual), ordene sempre do maior limite para o menor (200, depois 100, depois 50). Se ordenar do menor para o maior usando &lt;, comece pelo menor (&lt; 50, depois &lt; 100, depois &lt; 200).</p></aside><h3 id="6-decisoes-aninhadas">Decisões aninhadas (if dentro de if)</h3><p>Às vezes, uma segunda pergunta só faz sentido depois que uma primeira condição principal foi confirmada. Por exemplo: primeiro verificamos se há estoque disponível; somente se houver estoque, verificamos a forma de pagamento para calcular o valor final.</p><p>Colocar um if/else recuado dentro de outro if/else chama-se aninhamento. Mantenha o recuo consistente (4 espaços para o primeiro nível, 8 espaços para o nível interno).</p><div class="code-shell"><div class="code-head"><span class="code-lang">Python</span><button type="button" class="copy-code" aria-label="Copiar código">Copiar</button></div><pre class="highlight"><code><span class="n">estoque</span> <span class="o">=</span> <span class="mi">5</span>
+<span class="n">forma_pagamento</span> <span class="o">=</span> <span class="s2">&quot;PIX&quot;</span>
+<span class="n">preco</span> <span class="o">=</span> <span class="mf">100.0</span>
+
+<span class="k">if</span> <span class="n">estoque</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">forma_pagamento</span> <span class="o">==</span> <span class="s2">&quot;PIX&quot;</span><span class="p">:</span>
+        <span class="n">valor_final</span> <span class="o">=</span> <span class="n">preco</span> <span class="o">*</span> <span class="mf">0.90</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">valor_final</span> <span class="o">=</span> <span class="n">preco</span>
+    <span class="nb">print</span><span class="p">(</span>f&quot;Item disponível. Total: R$ <span class="p">{</span><span class="n">valor_final</span><span class="p">:</span>.2f<span class="p">}</span>&quot;<span class="p">)</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Produto indisponível no momento.&quot;</span><span class="p">)</span>
+</code></pre></div><p><strong>Saída:</strong> <code>Item disponível. Total: R$ 90.00</code></p><h3 id="1-selecao-por-valor-exato-com-match-case">Seleção por valor exato com match e case</h3><p>Quando temos um código numérico ou uma sigla e queremos executar uma ação específica para cada valor exato, escrevemos match variavel: e listamos abaixo as cláusulas case valor_literal:.</p><p>O Python compara o valor da expressão do match com cada case de cima para baixo. Ao encontrar o primeiro case que coincide, executa seu bloco indentado e encerra o match automaticamente (em Python não existe queda acidental para o próximo case, portanto não é preciso escrever break ao final de cada caso).</p><div class="code-shell"><div class="code-head"><span class="code-lang">Python</span><button type="button" class="copy-code" aria-label="Copiar código">Copiar</button></div><pre class="highlight"><code><span class="n">canal_entrega</span> <span class="o">=</span> <span class="mi">2</span>
+
+<span class="k">match</span> <span class="n">canal_entrega</span><span class="p">:</span>
+    <span class="k">case</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="n">modalidade</span> <span class="o">=</span> <span class="s2">&quot;Entrega padrão em domicílio&quot;</span>
+        <span class="n">prazo_horas</span> <span class="o">=</span> <span class="mi">48</span>
+    <span class="k">case</span> <span class="mi">2</span><span class="p">:</span>
+        <span class="n">modalidade</span> <span class="o">=</span> <span class="s2">&quot;Retirada rápida na loja&quot;</span>
+        <span class="n">prazo_horas</span> <span class="o">=</span> <span class="mi">2</span>
+    <span class="k">case</span> <span class="mi">3</span><span class="p">:</span>
+        <span class="n">modalidade</span> <span class="o">=</span> <span class="s2">&quot;Entrega expressa no mesmo dia&quot;</span>
+        <span class="n">prazo_horas</span> <span class="o">=</span> <span class="mi">6</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">modalidade</span><span class="p">,</span> <span class="s2">&quot;- Prazo:&quot;</span><span class="p">,</span> <span class="n">prazo_horas</span><span class="p">,</span> <span class="s2">&quot;h&quot;</span><span class="p">)</span>
+</code></pre></div><p><strong>Saída:</strong> <code>Retirada rápida na loja - Prazo: 2 h</code></p><div class="table-scroll" tabindex="0" aria-label="Tabela com rolagem horizontal"><table><thead><tr><th>Valor de canal_entrega</th><th>Comparação com case 1</th><th>Comparação com case 2</th><th>Comparação com case 3</th><th>Bloco executado</th></tr></thead><tbody><tr><td>1</td><td>Coincide!</td><td>(não testado)</td><td>(não testado)</td><td>Entrega padrão (48 h)</td></tr><tr><td>2</td><td>Não coincide</td><td>Coincide!</td><td>(não testado)</td><td>Retirada rápida (2 h)</td></tr><tr><td>3</td><td>Não coincide</td><td>Não coincide</td><td>Coincide!</td><td>Entrega expressa (6 h)</td></tr></tbody></table></div><h3 id="2-o-padrao-curinga-case-_">O padrão curinga: case _</h3><p>O que acontece se o operador digitar o código 99 em um menu que só prevê as opções 1, 2 e 3? Se nenhum case coincidir e não houver um caso padrão, o programa simplesmente passará pelo match sem executar nenhum bloco — e variáveis que deveriam ser criadas lá dentro poderão ficar indefinidas!</p><p>Para tratar qualquer valor não previsto, colocamos por último o caso curinga case _:. O sublinhado (_) captura qualquer valor restante, desempenhando exatamente o papel do else final.</p><div class="code-shell"><div class="code-head"><span class="code-lang">Python</span><button type="button" class="copy-code" aria-label="Copiar código">Copiar</button></div><pre class="highlight"><code><span class="n">codigo_setor</span> <span class="o">=</span> <span class="mi">99</span>
+
+<span class="k">match</span> <span class="n">codigo_setor</span><span class="p">:</span>
+    <span class="k">case</span> <span class="mi">10</span><span class="p">:</span>
+        <span class="n">nome_setor</span> <span class="o">=</span> <span class="s2">&quot;Perfumaria&quot;</span>
+        <span class="n">taxa</span> <span class="o">=</span> <span class="mi">5</span>
+    <span class="k">case</span> <span class="mi">20</span><span class="p">:</span>
+        <span class="n">nome_setor</span> <span class="o">=</span> <span class="s2">&quot;Dermocosméticos&quot;</span>
+        <span class="n">taxa</span> <span class="o">=</span> <span class="mi">8</span>
+    <span class="k">case</span> <span class="mi">30</span><span class="p">:</span>
+        <span class="n">nome_setor</span> <span class="o">=</span> <span class="s2">&quot;Higiene Pessoal&quot;</span>
+        <span class="n">taxa</span> <span class="o">=</span> <span class="mi">3</span>
+    <span class="k">case</span> <span class="n">_</span><span class="p">:</span>
+        <span class="n">nome_setor</span> <span class="o">=</span> <span class="s2">&quot;Setor não cadastrado&quot;</span>
+        <span class="n">taxa</span> <span class="o">=</span> <span class="mi">0</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">nome_setor</span><span class="p">,</span> <span class="s2">&quot;| Taxa interna:&quot;</span><span class="p">,</span> <span class="n">taxa</span><span class="p">)</span>
+</code></pre></div><p><strong>Saída:</strong> <code>Setor não cadastrado | Taxa interna: 0</code></p><aside class="callout"><div class="callout-label">REGRA DE POSIÇÃO</div><p>O padrão curinga case _: deve ser sempre o ÚLTIMO caso do match. Como ele aceita qualquer valor, nada abaixo dele seria alcançado.</p></aside><h3 id="3-selecao-com-textos-e-diferenciacao-de-maiusculas">Seleção com textos (str) e maiúsculas vs. minúsculas</h3><p>Além de números inteiros, match/case funciona muito bem com textos literais, como siglas de turno (&quot;M&quot;, &quot;T&quot;, &quot;N&quot;) ou formas de pagamento (&quot;PIX&quot;, &quot;CARTAO&quot;, &quot;DINHEIRO&quot;).</p><p>Lembre-se de que o Python diferencia letras maiúsculas de minúsculas: o texto &quot;m&quot; não coincide com case &quot;M&quot;:.</p><div class="code-shell"><div class="code-head"><span class="code-lang">Python</span><button type="button" class="copy-code" aria-label="Copiar código">Copiar</button></div><pre class="highlight"><code><span class="n">turno</span> <span class="o">=</span> <span class="s2">&quot;T&quot;</span>
+
+<span class="k">match</span> <span class="n">turno</span><span class="p">:</span>
+    <span class="k">case</span> <span class="s2">&quot;M&quot;</span><span class="p">:</span>
+        <span class="n">horario</span> <span class="o">=</span> <span class="s2">&quot;08h às 14h (Manhã)&quot;</span>
+    <span class="k">case</span> <span class="s2">&quot;T&quot;</span><span class="p">:</span>
+        <span class="n">horario</span> <span class="o">=</span> <span class="s2">&quot;14h às 20h (Tarde)&quot;</span>
+    <span class="k">case</span> <span class="s2">&quot;N&quot;</span><span class="p">:</span>
+        <span class="n">horario</span> <span class="o">=</span> <span class="s2">&quot;20h às 22h (Noite)&quot;</span>
+    <span class="k">case</span> <span class="n">_</span><span class="p">:</span>
+        <span class="n">horario</span> <span class="o">=</span> <span class="s2">&quot;Sigla de turno inválida&quot;</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Escala:&quot;</span><span class="p">,</span> <span class="n">horario</span><span class="p">)</span>
+</code></pre></div><p><strong>Saída:</strong> <code>Escala: 14h às 20h (Tarde)</code></p><h3 id="4-agrupando-alternativas-equivalentes-com-barra-vertical">Agrupando literais equivalentes com |</h3><p>Quando vários valores literais devem executar exatamente a mesma ação — por exemplo, aceitar tanto &quot;S&quot; quanto &quot;s&quot;, ou agrupar os dias úteis 2, 3, 4, 5 e 6 —, podemos uni-los no mesmo case usando a barra vertical (|), que significa &#x27;ou&#x27; entre padrões.</p><p>Isso evita duplicar linhas de código idênticas para variações do mesmo comando.</p><div class="code-shell"><div class="code-head"><span class="code-lang">Python</span><button type="button" class="copy-code" aria-label="Copiar código">Copiar</button></div><pre class="highlight"><code><span class="n">confirmacao</span> <span class="o">=</span> <span class="s2">&quot;s&quot;</span>
+
+<span class="k">match</span> <span class="n">confirmacao</span><span class="p">:</span>
+    <span class="k">case</span> <span class="s2">&quot;S&quot;</span> <span class="o">|</span> <span class="s2">&quot;s&quot;</span> <span class="o">|</span> <span class="s2">&quot;SIM&quot;</span> <span class="o">|</span> <span class="s2">&quot;sim&quot;</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Operação confirmada pelo caixa.&quot;</span><span class="p">)</span>
+    <span class="k">case</span> <span class="s2">&quot;N&quot;</span> <span class="o">|</span> <span class="s2">&quot;n&quot;</span> <span class="o">|</span> <span class="s2">&quot;NAO&quot;</span> <span class="o">|</span> <span class="s2">&quot;nao&quot;</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Operação cancelada.&quot;</span><span class="p">)</span>
+    <span class="k">case</span> <span class="n">_</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Resposta não reconhecida.&quot;</span><span class="p">)</span>
+</code></pre></div><p><strong>Saída:</strong> <code>Operação confirmada pelo caixa.</code></p><div class="table-scroll" tabindex="0" aria-label="Tabela com rolagem horizontal"><table><thead><tr><th>Padrão escrito no case</th><th>Valores que entram nesse bloco</th><th>Vantagem</th></tr></thead><tbody><tr><td>case &quot;S&quot; | &quot;s&quot;:</td><td>&quot;S&quot; maiúsculo ou &quot;s&quot; minúsculo</td><td>Aceita ambas as grafias sem repetir o bloco.</td></tr><tr><td>case 1 | 7:</td><td>Inteiro 1 (domingo) ou 7 (sábado)</td><td>Agrupa códigos de fim de semana em uma única regra.</td></tr><tr><td>case 2 | 3 | 4 | 5 | 6:</td><td>Inteiros de 2 a 6</td><td>Agrupa dias úteis com clareza.</td></tr></tbody></table></div><h3 id="5-quando-escolher-match-case-e-quando-preferir-if-elif-else">Quando usar match/case e quando preferir if/elif/else</h3><p>Embora muitas seleções possam ser escritas das duas maneiras, cada estrutura tem seu ponto forte claro:</p><p>• Escolha match/case quando a decisão comparar uma única expressão contra valores literais discretos e bem conhecidos (opções de menu 1, 2, 3; códigos de status; siglas).</p><p>• Escolha if/elif/else quando a decisão envolver intervalos numéricos (&lt;, &lt;=, &gt;, &gt;=), cálculos relacionais entre variáveis diferentes (pedido &lt;= estoque) ou condições booleanas combinadas.</p><div class="code-shell"><div class="code-head"><span class="code-lang">Python</span><button type="button" class="copy-code" aria-label="Copiar código">Copiar</button></div><pre class="highlight"><code><span class="c1"># Comparação lado a lado para códigos literais:</span>
+<span class="n">opcao</span> <span class="o">=</span> <span class="mi">1</span>
+
+<span class="k">match</span> <span class="n">opcao</span><span class="p">:</span>
+    <span class="k">case</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Consulta de preço&quot;</span><span class="p">)</span>
+    <span class="k">case</span> <span class="mi">2</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Baixa de estoque&quot;</span><span class="p">)</span>
+    <span class="k">case</span> <span class="n">_</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Opção inválida&quot;</span><span class="p">)</span>
+</code></pre></div><p><strong>Saída:</strong> <code>Consulta de preço</code></p><div class="table-scroll" tabindex="0" aria-label="Tabela com rolagem horizontal"><table><thead><tr><th>Natureza da regra de negócio</th><th>Estrutura recomendada</th><th>Exemplo</th></tr></thead><tbody><tr><td>Opções fixas de menu (1, 2, 3, 0)</td><td>match / case</td><td>match opcao: case 1: ...</td></tr><tr><td>Siglas de setor ou turno (&#x27;A&#x27;, &#x27;B&#x27;, &#x27;C&#x27;)</td><td>match / case</td><td>match setor: case &#x27;A&#x27; | &#x27;a&#x27;: ...</td></tr><tr><td>Faixas contínuas de preço ou nota</td><td>if / elif / else</td><td>if compra &gt;= 200: ... elif compra &gt;= 100: ...</td></tr><tr><td>Comparação entre duas variáveis dinâmicas</td><td>if / else</td><td>if retirada &lt;= saldo_atual: ...</td></tr></tbody></table></div><h3 id="6-integrando-match-case-com-calculo-de-atendimento">Estudo acompanhado: cálculo de frete por região</h3><p>Podemos usar o bloco de cada case para definir alíquotas ou taxas e, depois do match, realizar o cálculo final somente se o código informado for válido.</p><div class="code-shell"><div class="code-head"><span class="code-lang">Python</span><button type="button" class="copy-code" aria-label="Copiar código">Copiar</button></div><pre class="highlight"><code><span class="n">regiao</span> <span class="o">=</span> <span class="mi">2</span>
+<span class="n">valor_pedido</span> <span class="o">=</span> <span class="mf">120.0</span>
+
+<span class="k">match</span> <span class="n">regiao</span><span class="p">:</span>
+    <span class="k">case</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="n">nome_regiao</span> <span class="o">=</span> <span class="s2">&quot;Capital&quot;</span>
+        <span class="n">frete</span> <span class="o">=</span> <span class="mf">10.0</span>
+    <span class="k">case</span> <span class="mi">2</span><span class="p">:</span>
+        <span class="n">nome_regiao</span> <span class="o">=</span> <span class="s2">&quot;Interior&quot;</span>
+        <span class="n">frete</span> <span class="o">=</span> <span class="mf">22.0</span>
+    <span class="k">case</span> <span class="n">_</span><span class="p">:</span>
+        <span class="n">nome_regiao</span> <span class="o">=</span> <span class="s2">&quot;Inválida&quot;</span>
+        <span class="n">frete</span> <span class="o">=</span> <span class="o">-</span><span class="mf">1.0</span>
+
+<span class="k">if</span> <span class="n">frete</span> <span class="o">&gt;=</span> <span class="mi">0</span><span class="p">:</span>
+    <span class="n">total</span> <span class="o">=</span> <span class="n">valor_pedido</span> <span class="o">+</span> <span class="n">frete</span>
+    <span class="nb">print</span><span class="p">(</span>f&quot;Região: <span class="p">{</span><span class="n">nome_regiao</span><span class="p">}</span> | Total com frete: R$ <span class="p">{</span><span class="n">total</span><span class="p">:</span>.2f<span class="p">}</span>&quot;<span class="p">)</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Erro: código de região inexistente.&quot;</span><span class="p">)</span>
+</code></pre></div><p><strong>Saída:</strong> <code>Região: Interior | Total com frete: R$ 142.00</code></p><h2 id="problema-F15">F15 · Três situações de estoque</h2><p>Classifique um saldo: zero significa Sem estoque; de 1 a 4 significa Estoque baixo; 5 ou mais significa Estoque suficiente. Escolha uma única mensagem por execução. Investigue o efeito de testar a faixa geral antes do zero.</p><p><strong>Domínio e regras:</strong> Saldo inteiro não negativo.</p><p><strong>Retoma:</strong> <a href="07_decisao_simples_e_alternativa.html#problema-F13">F13</a>. Compare seu plano anterior antes de acrescentar a regra nova.</p><aside class="callout"><div class="callout-label">NO CADERNO, ANTES DA TELA</div><p>Resolva a ficha F15: escreva entradas, saídas e regras, desenhe seu fluxograma e registre dois testes. Cubra a solução durante essa primeira tentativa; depois use o laboratório para comparar.</p></aside><section class="alp-flow-lab" data-flow-lab="F15" data-representation="python" aria-label="Laboratório F15"><div class="alp-lab-heading"><h3>F15 · percorra e preveja</h3><button type="button" data-expand>Ampliar atividade</button></div><p>O bloco destacado já executou: observe a instrução, os valores e a saída. Preveja o próximo bloco antes de avançar. A conexão destacada indica o destino escolhido. Ajuste o tamanho ou role o desenho; use Localizar bloco atual para reencontrar a etapa. Voltar restaura um estado anterior, sem executar Python ao contrário.</p><div class="alp-controls"><label class="alp-field">Cenário<select data-scenario></select></label><label class="alp-field">Tamanho do fluxograma · <output data-zoom-label>90%</output><input type="range" data-zoom min="60" max="140" step="10" value="90"></label><label class="alp-check"><input type="checkbox" data-require-prediction checked> Exigir previsão para avançar</label></div><details><summary>Editar respostas do teclado</summary><p>Uma resposta por linha, na ordem das leituras daquele dado. Escreva <code>[vazio]</code> para representar Enter sem texto. Respeite o domínio do problema; a simulação usa inteiros decimais simples e tem limite de etapas.</p><div class="alp-inputs" data-inputs></div><div class="alp-actions"><button type="button" data-apply>Aplicar entradas</button><button type="button" data-default>Restaurar cenário</button></div></details><p class="alp-status" data-status role="status" aria-live="polite"></p><code class="alp-current-code" data-code></code><div class="alp-predict"><strong>Qual será o próximo bloco?</strong><div class="alp-actions" data-options></div><p data-feedback role="status" class="alp-feedback"></p></div><div class="alp-workbench"><div class="alp-flow-viewport" data-viewport tabindex="0" aria-label="Fluxograma; role para acompanhar os blocos"><svg xmlns="http://www.w3.org/2000/svg" width="640pt" height="785pt" viewBox="0.00 0.00 640.00 785.00" data-diagram="" role="img" aria-label="F15 · Três situações de estoque" class="alp-flowchart">
+<g id="F15_graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 767.19)">
+<title>G</title>
+<polygon fill="#f7faf8" stroke="none" points="-18,18 -18,-767.19 622.28,-767.19 622.28,18 -18,18" />
+
+<g id="F15_node1" class="node flow-node terminal" data-node="n1">
+<title>Fim</title>
+<rect x="159.0" y="-59.4" width="180.0" height="59.4" rx="29.7" fill="#dcefe4" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="249" y="-24.6" font-family="Arial" font-size="17.00" fill="#18382d">Fim</text>
+</g>
+
+<g id="F15_node2" class="node flow-node display" data-node="n2">
+<title>Exibir 'Sem estoque'</title>
+<path d="M14.0,-221.2 L162.0,-221.2 Q192.0,-196.0 162.0,-170.8 L14.0,-170.8 L0.0,-196.0 Z" fill="#e8e1fa" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="90" y="-190.9" font-family="Arial" font-size="17.00" fill="#18382d">Exibir 'Sem estoque'</text>
+</g>
+
+<g id="F15_edge1" class="edge flow-edge" data-from="n2" data-to="n1">
+<title>n2-&gt;n1</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M101.56,-170.14C114.6,-142.11 134,-100.4 134,-100.4 134,-100.4 166.43,-80.74 196.84,-62.31" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="198.2,-64.76 203.59,-58.22 195.3,-59.97 198.2,-64.76" />
+</g>
+
+<g id="F15_node3" class="node flow-node display" data-node="n3">
+<title>Exibir 'Estoque baixo'</title>
+<path d="M169.31,-150.8 L324.69,-150.8 Q354.69,-125.60000000000001 324.69,-100.4 L169.31,-100.4 L155.31,-125.60000000000001 Z" fill="#e8e1fa" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="249" y="-120.5" font-family="Arial" font-size="17.00" fill="#18382d">Exibir 'Estoque baixo'</text>
+</g>
+
+<g id="F15_edge2" class="edge flow-edge" data-from="n3" data-to="n1">
+<title>n3-&gt;n1</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M249,-99.43C249,-90.77 249,-80.82 249,-71.25" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="251.8,-71.29 249,-63.29 246.2,-71.29 251.8,-71.29" />
+</g>
+
+<g id="F15_node4" class="node flow-node display" data-node="n4">
+<title>Exibir 'Estoque suficiente'</title>
+<path d="M399.72,-150.8 L586.28,-150.8 Q616.28,-125.60000000000001 586.28,-100.4 L399.72,-100.4 L385.72,-125.60000000000001 Z" fill="#e8e1fa" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="495" y="-120.5" font-family="Arial" font-size="17.00" fill="#18382d">Exibir 'Estoque suficiente'</text>
+</g>
+
+<g id="F15_edge3" class="edge flow-edge" data-from="n4" data-to="n1">
+<title>n4-&gt;n1</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M429.08,-99.43C394.62,-86.28 352.49,-70.2 317.64,-56.9" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="318.85,-54.36 310.38,-54.13 316.85,-59.59 318.85,-54.36" />
+</g>
+
+<g id="F15_node5" class="node flow-node decision" data-node="n5">
+<title>(saldo &lt; 5)?</title>
+<polygon points="271.0,-325.2 387.17,-283.2 271.0,-241.2 154.83,-283.2" fill="#fff0cc" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="271" y="-278.1" font-family="Arial" font-size="17.00" fill="#18382d">(saldo &lt; 5)?</text>
+</g>
+
+<g id="F15_edge4" class="edge flow-edge" data-from="n5" data-to="n3">
+<title>n5-&gt;n3</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M265.39,-242.53C261.9,-217.81 257.44,-186.27 254.05,-162.33" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="256.85,-162.11 252.96,-154.58 251.3,-162.9 256.85,-162.11" />
+<text xml:space="preserve" text-anchor="middle" x="274.03" y="-191.8" font-family="Arial" font-size="14.00" fill="#18382d">Sim</text>
+</g>
+
+<g id="F15_edge5" class="edge flow-edge" data-from="n5" data-to="n4">
+<title>n5-&gt;n4</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M310.79,-254.56C349.83,-227.44 409.27,-186.15 450.01,-157.85" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="451.45,-160.26 456.43,-153.39 448.26,-155.66 451.45,-160.26" />
+<text xml:space="preserve" text-anchor="middle" x="441.65" y="-191.8" font-family="Arial" font-size="14.00" fill="#18382d">Não</text>
+</g>
+
+<g id="F15_node6" class="node flow-node decision" data-node="n6">
+<title>(saldo = 0)?</title>
+<polygon points="125.99999999999999,-466.0 242.17,-424.0 125.99999999999999,-382.0 9.83,-424.0" fill="#fff0cc" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="126" y="-418.9" font-family="Arial" font-size="17.00" fill="#18382d">(saldo = 0)?</text>
+</g>
+
+<g id="F15_edge6" class="edge flow-edge" data-from="n6" data-to="n2">
+<title>n6-&gt;n2</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M119.69,-383.37C112.92,-340.91 102.28,-274.08 95.74,-233.04" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="98.51,-232.64 94.49,-225.19 92.98,-233.53 98.51,-232.64" />
+<text xml:space="preserve" text-anchor="middle" x="128.26" y="-349.4" font-family="Arial" font-size="14.00" fill="#18382d">Sim</text>
+</g>
+
+<g id="F15_edge7" class="edge flow-edge" data-from="n6" data-to="n5">
+<title>n6-&gt;n5</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M157.82,-392.54C179.45,-371.84 208.21,-344.3 231.33,-322.17" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="233.22,-324.23 237.07,-316.68 229.35,-320.19 233.22,-324.23" />
+<text xml:space="preserve" text-anchor="middle" x="220.02" y="-349.4" font-family="Arial" font-size="14.00" fill="#18382d">Não</text>
+</g>
+
+<g id="F15_node7" class="node flow-node process" data-node="n7">
+<title>saldo ← inteiro(texto_saldo)</title>
+<rect x="8.62" y="-557.4" width="234.76" height="50.39999999999998" rx="4" fill="#dcefe4" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="126" y="-527.1" font-family="Arial" font-size="17.00" fill="#18382d">saldo ← inteiro(texto_saldo)</text>
+</g>
+
+<g id="F15_edge8" class="edge flow-edge" data-from="n7" data-to="n6">
+<title>n7-&gt;n6</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M126,-506.03C126,-497.56 126,-487.77 126,-477.98" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="128.8,-478.03 126,-470.03 123.2,-478.03 128.8,-478.03" />
+</g>
+
+<g id="F15_node8" class="node flow-node manual" data-node="n8">
+<title>Ler saldo como texto</title>
+<path d="M34.14,-636.8 L217.86,-648.8 L217.86,-598.4 L34.14,-598.4 Z" fill="#dcecfb" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="126" y="-618.5" font-family="Arial" font-size="17.00" fill="#18382d">Ler saldo como texto</text>
+</g>
+
+<g id="F15_edge9" class="edge flow-edge" data-from="n8" data-to="n7">
+<title>n8-&gt;n7</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M126,-597.69C126,-588.86 126,-578.72 126,-569.15" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="128.8,-569.3 126,-561.3 123.2,-569.3 128.8,-569.3" />
+</g>
+
+<g id="F15_node9" class="node flow-node terminal" data-node="n9">
+<title>Início</title>
+<rect x="36.0" y="-749.2" width="180.0" height="59.4" rx="29.7" fill="#dcefe4" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="126" y="-714.4" font-family="Arial" font-size="17.00" fill="#18382d">Início</text>
+</g>
+
+<g id="F15_edge10" class="edge flow-edge" data-from="n9" data-to="n8">
+<title>n9-&gt;n8</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M126,-689.04C126,-679.92 126,-669.77 126,-660.27" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="128.8,-660.55 126,-652.55 123.2,-660.55 128.8,-660.55" />
+</g>
+</g>
+</svg></div><div class="alp-inspect"><h4>Estado após o bloco</h4><div class="table-scroll" tabindex="0"><table><thead><tr><th>Variável</th><th>Valor</th><th>Tipo</th><th>Alteração</th></tr></thead><tbody data-vars></tbody></table></div><h4>Saída acumulada</h4><pre class="alp-output" data-output></pre><p class="alp-call" data-call></p></div></div><div class="alp-actions"><button type="button" data-back>Bloco anterior</button><button type="button" data-next>Próximo bloco</button><button type="button" data-reset>Reiniciar percurso</button><button type="button" data-focus>Localizar bloco atual</button></div><p class="alp-small">Simulação conceitual dos roteiros deste curso, não um executor geral de Python. No for, o desenho explicita obtenção dos valores de range. As chamadas de função são mostradas como uma operação com argumentos e retorno.</p></section><h3>Do fluxograma ao Python</h3><p>As leituras numéricas foram separadas em receber texto e convertê-lo. Compare cada bloco com a instrução correspondente e acompanhe os valores depois de cada etapa.</p><div class="code-shell"><div class="code-head"><span class="code-lang">Python</span><button type="button" class="copy-code" aria-label="Copiar código Python">Copiar</button></div><pre class="highlight"><code>texto_saldo = <span class="nb">input</span>(<span class="s">&#x27;Saldo: &#x27;</span>)
+saldo = <span class="nb">int</span>(texto_saldo)
+<span class="k">if</span> (saldo == <span class="mi">0</span>):
+    <span class="nb">print</span>(<span class="s">&#x27;Sem estoque&#x27;</span>)
+<span class="k">else</span>:
+    <span class="k">if</span> (saldo &lt; <span class="mi">5</span>):
+        <span class="nb">print</span>(<span class="s">&#x27;Estoque baixo&#x27;</span>)
+    <span class="k">else</span>:
+        <span class="nb">print</span>(<span class="s">&#x27;Estoque suficiente&#x27;</span>)
+</code></pre></div><details class="alp-solution"><summary>Conferir as saídas dos cenários</summary><h4>Zerado</h4><p>Respostas: {&quot;saldo&quot;: [0]}</p><pre>Sem estoque</pre><h4>Último valor baixo</h4><p>Respostas: {&quot;saldo&quot;: [4]}</p><pre>Estoque baixo</pre><h4>Fronteira suficiente</h4><p>Respostas: {&quot;saldo&quot;: [5]}</p><pre>Estoque suficiente</pre></details><h3>Olhar de pensamento computacional</h3><p>Decomposição de uma classificação: construir faixas exclusivas e conferir seus limites.</p><p><strong>Conferência:</strong> explique o caminho de um cenário e a primeira mudança observada ao selecionar outro. Se o programa e o desenho divergirem, localize o primeiro bloco ou instrução em que isso acontece.</p><p><a href="../assets/fluxos/F15.svg">Abrir fluxograma vetorial</a> · <a href="../pratica/08_multiplas_decisoes/exercicios/00_F15_implementar_fluxograma.py" download>Baixar exercício F15 em Python</a></p><h2 id="problema-F16">F16 · Frete por região</h2><p>Receba a região: Centro custa 500 centavos, Norte custa 800 e Retirada custa zero. Para qualquer outro texto, informe Região desconhecida. Escreva os caminhos e compare depois as versões com if/elif e match/case.</p><p><strong>Domínio e regras:</strong> Textos comparados exatamente, com a primeira letra maiúscula. Opção desconhecida não recebe tarifa padrão.</p><p><strong>Retoma:</strong> <a href="06_comparacoes_e_logica.html#problema-F12">F12</a>. Compare seu plano anterior antes de acrescentar a regra nova.</p><aside class="callout"><div class="callout-label">NO CADERNO, ANTES DA TELA</div><p>Resolva a ficha F16: escreva entradas, saídas e regras, desenhe seu fluxograma e registre dois testes. Cubra a solução durante essa primeira tentativa; depois use o laboratório para comparar.</p></aside><section class="alp-flow-lab" data-flow-lab="F16" data-representation="python" aria-label="Laboratório F16"><div class="alp-lab-heading"><h3>F16 · percorra e preveja</h3><button type="button" data-expand>Ampliar atividade</button></div><p>O bloco destacado já executou: observe a instrução, os valores e a saída. Preveja o próximo bloco antes de avançar. A conexão destacada indica o destino escolhido. Ajuste o tamanho ou role o desenho; use Localizar bloco atual para reencontrar a etapa. Voltar restaura um estado anterior, sem executar Python ao contrário.</p><div class="alp-controls"><label class="alp-field">Cenário<select data-scenario></select></label><label class="alp-field">Tamanho do fluxograma · <output data-zoom-label>90%</output><input type="range" data-zoom min="60" max="140" step="10" value="90"></label><label class="alp-check"><input type="checkbox" data-require-prediction checked> Exigir previsão para avançar</label></div><details><summary>Editar respostas do teclado</summary><p>Uma resposta por linha, na ordem das leituras daquele dado. Escreva <code>[vazio]</code> para representar Enter sem texto. Respeite o domínio do problema; a simulação usa inteiros decimais simples e tem limite de etapas.</p><div class="alp-inputs" data-inputs></div><div class="alp-actions"><button type="button" data-apply>Aplicar entradas</button><button type="button" data-default>Restaurar cenário</button></div></details><p class="alp-status" data-status role="status" aria-live="polite"></p><code class="alp-current-code" data-code></code><div class="alp-predict"><strong>Qual será o próximo bloco?</strong><div class="alp-actions" data-options></div><p data-feedback role="status" class="alp-feedback"></p></div><div class="alp-workbench"><div class="alp-flow-viewport" data-viewport tabindex="0" aria-label="Fluxograma; role para acompanhar os blocos"><svg xmlns="http://www.w3.org/2000/svg" width="810pt" height="868pt" viewBox="0.00 0.00 810.00 868.00" data-diagram="" role="img" aria-label="F16 · Frete por região" class="alp-flowchart">
+<g id="F16_graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 850.19)">
+<title>G</title>
+<polygon fill="#f7faf8" stroke="none" points="-18,18 -18,-850.19 792.41,-850.19 792.41,18 -18,18" />
+
+<g id="F16_node1" class="node flow-node terminal" data-node="n1">
+<title>Fim</title>
+<rect x="176.83999999999997" y="-59.4" width="180.0" height="59.4" rx="29.7" fill="#dcefe4" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="266.84" y="-24.6" font-family="Arial" font-size="17.00" fill="#18382d">Fim</text>
+</g>
+
+<g id="F16_node2" class="node flow-node display" data-node="n2">
+<title>Exibir 'Frete:', 500</title>
+<path d="M58.84,-395.6 L206.84,-395.6 Q236.84,-370.4 206.84,-345.2 L58.84,-345.2 L44.84,-370.4 Z" fill="#e8e1fa" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="134.84" y="-365.3" font-family="Arial" font-size="17.00" fill="#18382d">Exibir 'Frete:', 500</text>
+</g>
+
+<g id="F16_edge1" class="edge flow-edge" data-from="n2" data-to="n1">
+<title>n2-&gt;n1</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M138.9,-344.24C147.51,-290.8 166.84,-170.8 166.84,-170.8 166.84,-170.8 210.47,-109.67 240.09,-68.17" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="242.24,-69.99 244.61,-61.85 237.68,-66.74 242.24,-69.99" />
+</g>
+
+<g id="F16_node3" class="node flow-node display" data-node="n3">
+<title>Exibir 'Frete:', 800</title>
+<path d="M191.84,-221.2 L339.84,-221.2 Q369.84,-196.0 339.84,-170.8 L191.84,-170.8 L177.84,-196.0 Z" fill="#e8e1fa" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="267.84" y="-190.9" font-family="Arial" font-size="17.00" fill="#18382d">Exibir 'Frete:', 800</text>
+</g>
+
+<g id="F16_edge2" class="edge flow-edge" data-from="n3" data-to="n1">
+<title>n3-&gt;n1</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M267.69,-170.04C267.53,-143.82 267.28,-102.16 267.09,-71.21" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="269.89,-71.35 267.04,-63.37 264.29,-71.39 269.89,-71.35" />
+</g>
+
+<g id="F16_node4" class="node flow-node display" data-node="n4">
+<title>Exibir 'Frete:', 0</title>
+<path d="M321.84,-150.8 L469.84,-150.8 Q499.84,-125.60000000000001 469.84,-100.4 L321.84,-100.4 L307.84,-125.60000000000001 Z" fill="#e8e1fa" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="397.84" y="-120.5" font-family="Arial" font-size="17.00" fill="#18382d">Exibir 'Frete:', 0</text>
+</g>
+
+<g id="F16_edge3" class="edge flow-edge" data-from="n4" data-to="n1">
+<title>n4-&gt;n1</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M362.74,-99.43C347.52,-88.52 329.49,-75.6 313.19,-63.92" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="314.94,-61.72 306.8,-59.34 311.67,-66.28 314.94,-61.72" />
+</g>
+
+<g id="F16_node5" class="node flow-node display" data-node="n5">
+<title>Exibir 'Região desconhecida'</title>
+<path d="M545.27,-150.8 L756.41,-150.8 Q786.41,-125.60000000000001 756.41,-100.4 L545.27,-100.4 L531.27,-125.60000000000001 Z" fill="#e8e1fa" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="652.84" y="-120.5" font-family="Arial" font-size="17.00" fill="#18382d">Exibir 'Região desconhecida'</text>
+</g>
+
+<g id="F16_edge4" class="edge flow-edge" data-from="n5" data-to="n1">
+<title>n5-&gt;n1</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M549.4,-99.43C486.86,-84.22 408.19,-65.08 349.76,-50.87" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="350.46,-48.16 342.03,-48.99 349.14,-53.6 350.46,-48.16" />
+</g>
+
+<g id="F16_node6" class="node flow-node decision" data-node="n6">
+<title>(regiao = 'Retirada')?</title>
+<polygon points="521.845,-325.2 705.92,-283.2 521.845,-241.2 337.77,-283.2" fill="#fff0cc" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="521.84" y="-278.1" font-family="Arial" font-size="17.00" fill="#18382d">(regiao = 'Retirada')?</text>
+</g>
+
+<g id="F16_edge5" class="edge flow-edge" data-from="n6" data-to="n4">
+<title>n6-&gt;n4</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M493.71,-246.89C473,-220.9 445.01,-185.79 424.63,-160.21" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="426.82,-158.47 419.65,-153.96 422.44,-161.96 426.82,-158.47" />
+<text xml:space="preserve" text-anchor="middle" x="483" y="-191.8" font-family="Arial" font-size="14.00" fill="#18382d">Sim</text>
+</g>
+
+<g id="F16_edge6" class="edge flow-edge" data-from="n6" data-to="n5">
+<title>n6-&gt;n5</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M551.24,-247.28C573.2,-221.19 603.03,-185.76 624.69,-160.04" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="626.73,-161.96 629.74,-154.03 622.45,-158.35 626.73,-161.96" />
+<text xml:space="preserve" text-anchor="middle" x="626.97" y="-191.8" font-family="Arial" font-size="14.00" fill="#18382d">Não</text>
+</g>
+
+<g id="F16_node7" class="node flow-node decision" data-node="n7">
+<title>(regiao = 'Norte')?</title>
+<polygon points="360.84000000000003,-499.6 522.23,-457.6 360.84000000000003,-415.6 199.45,-457.6" fill="#fff0cc" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="360.84" y="-452.5" font-family="Arial" font-size="17.00" fill="#18382d">(regiao = 'Norte')?</text>
+</g>
+
+<g id="F16_edge7" class="edge flow-edge" data-from="n7" data-to="n3">
+<title>n7-&gt;n3</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M347.12,-418.29C329.18,-368.2 297.98,-281.13 280.55,-232.48" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="283.2,-231.57 277.87,-224.98 277.93,-233.46 283.2,-231.57" />
+<text xml:space="preserve" text-anchor="middle" x="349.38" y="-366.2" font-family="Arial" font-size="14.00" fill="#18382d">Sim</text>
+</g>
+
+<g id="F16_edge8" class="edge flow-edge" data-from="n7" data-to="n6">
+<title>n7-&gt;n6</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M392.27,-422.95C418.06,-395.33 454.71,-356.08 482.46,-326.37" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="484.19,-328.62 487.61,-320.86 480.1,-324.8 484.19,-328.62" />
+<text xml:space="preserve" text-anchor="middle" x="473.34" y="-366.2" font-family="Arial" font-size="14.00" fill="#18382d">Não</text>
+</g>
+
+<g id="F16_node8" class="node flow-node decision" data-node="n8">
+<title>(regiao = 'Centro')?</title>
+<polygon points="170.845,-640.4 341.69,-598.4 170.845,-556.4 0.0,-598.4" fill="#fff0cc" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="170.84" y="-593.3" font-family="Arial" font-size="17.00" fill="#18382d">(regiao = 'Centro')?</text>
+</g>
+
+<g id="F16_edge9" class="edge flow-edge" data-from="n8" data-to="n2">
+<title>n8-&gt;n2</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M164.41,-556.99C157.62,-514.4 147.04,-447.95 140.54,-407.19" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="143.33,-406.86 139.3,-399.4 137.8,-407.74 143.33,-406.86" />
+<text xml:space="preserve" text-anchor="middle" x="173.1" y="-523.8" font-family="Arial" font-size="14.00" fill="#18382d">Sim</text>
+</g>
+
+<g id="F16_edge10" class="edge flow-edge" data-from="n8" data-to="n7">
+<title>n8-&gt;n7</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M213.48,-566.25C242.06,-545.37 279.84,-517.77 309.98,-495.75" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="311.42,-498.17 316.23,-491.19 308.12,-493.65 311.42,-498.17" />
+<text xml:space="preserve" text-anchor="middle" x="290.06" y="-523.8" font-family="Arial" font-size="14.00" fill="#18382d">Não</text>
+</g>
+
+<g id="F16_node9" class="node flow-node manual" data-node="n9">
+<title>Ler regiao</title>
+<path d="M80.84,-719.8 L260.84,-731.8 L260.84,-681.4 L80.84,-681.4 Z" fill="#dcecfb" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="170.84" y="-701.5" font-family="Arial" font-size="17.00" fill="#18382d">Ler regiao</text>
+</g>
+
+<g id="F16_edge11" class="edge flow-edge" data-from="n9" data-to="n8">
+<title>n9-&gt;n8</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M170.84,-680.43C170.84,-671.96 170.84,-662.17 170.84,-652.38" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="173.64,-652.43 170.84,-644.43 168.04,-652.43 173.64,-652.43" />
+</g>
+
+<g id="F16_node10" class="node flow-node terminal" data-node="n10">
+<title>Início</title>
+<rect x="80.84" y="-832.2" width="180.0" height="59.4" rx="29.7" fill="#dcefe4" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="170.84" y="-797.4" font-family="Arial" font-size="17.00" fill="#18382d">Início</text>
+</g>
+
+<g id="F16_edge12" class="edge flow-edge" data-from="n10" data-to="n9">
+<title>n10-&gt;n9</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M170.84,-772.04C170.84,-762.92 170.84,-752.77 170.84,-743.27" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="173.64,-743.55 170.84,-735.55 168.04,-743.55 173.64,-743.55" />
+</g>
+</g>
+</svg></div><div class="alp-inspect"><h4>Estado após o bloco</h4><div class="table-scroll" tabindex="0"><table><thead><tr><th>Variável</th><th>Valor</th><th>Tipo</th><th>Alteração</th></tr></thead><tbody data-vars></tbody></table></div><h4>Saída acumulada</h4><pre class="alp-output" data-output></pre><p class="alp-call" data-call></p></div></div><div class="alp-actions"><button type="button" data-back>Bloco anterior</button><button type="button" data-next>Próximo bloco</button><button type="button" data-reset>Reiniciar percurso</button><button type="button" data-focus>Localizar bloco atual</button></div><p class="alp-small">Simulação conceitual dos roteiros deste curso, não um executor geral de Python. No for, o desenho explicita obtenção dos valores de range. As chamadas de função são mostradas como uma operação com argumentos e retorno.</p></section><h3>Do fluxograma ao Python</h3><p>As leituras numéricas foram separadas em receber texto e convertê-lo. Compare cada bloco com a instrução correspondente e acompanhe os valores depois de cada etapa.</p><div class="code-shell"><div class="code-head"><span class="code-lang">Python</span><button type="button" class="copy-code" aria-label="Copiar código Python">Copiar</button></div><pre class="highlight"><code>regiao = <span class="nb">input</span>(<span class="s">&#x27;Regiao: &#x27;</span>)
+<span class="k">if</span> (regiao == <span class="s">&#x27;Centro&#x27;</span>):
+    <span class="nb">print</span>(<span class="s">&#x27;Frete:&#x27;</span>, <span class="mi">500</span>)
+<span class="k">else</span>:
+    <span class="k">if</span> (regiao == <span class="s">&#x27;Norte&#x27;</span>):
+        <span class="nb">print</span>(<span class="s">&#x27;Frete:&#x27;</span>, <span class="mi">800</span>)
+    <span class="k">else</span>:
+        <span class="k">if</span> (regiao == <span class="s">&#x27;Retirada&#x27;</span>):
+            <span class="nb">print</span>(<span class="s">&#x27;Frete:&#x27;</span>, <span class="mi">0</span>)
+        <span class="k">else</span>:
+            <span class="nb">print</span>(<span class="s">&#x27;Região desconhecida&#x27;</span>)
+</code></pre></div><details class="alp-solution"><summary>Conferir as saídas dos cenários</summary><h4>Centro</h4><p>Respostas: {&quot;regiao&quot;: [&quot;Centro&quot;]}</p><pre>Frete: 500</pre><h4>Retirada</h4><p>Respostas: {&quot;regiao&quot;: [&quot;Retirada&quot;]}</p><pre>Frete: 0</pre><h4>Outra região</h4><p>Respostas: {&quot;regiao&quot;: [&quot;Sul&quot;]}</p><pre>Região desconhecida</pre></details><h3>Olhar de pensamento computacional</h3><p>Abstração e representação: o mesmo conjunto de alternativas pode ter mais de uma escrita, preservando o contrato.</p><p><strong>Conferência:</strong> explique o caminho de um cenário e a primeira mudança observada ao selecionar outro. Se o programa e o desenho divergirem, localize o primeiro bloco ou instrução em que isso acontece.</p><p><a href="../assets/fluxos/F16.svg">Abrir fluxograma vetorial</a> · <a href="../pratica/08_multiplas_decisoes/exercicios/00_F16_implementar_fluxograma.py" download>Baixar exercício F16 em Python</a></p><h2 id="pratica">Prática em Python e no caderno</h2><p>Este assunto reúne 20 exemplos e 60 exercícios. Comece pelos arquivos 00_F..., ligados aos problemas do caderno, e depois pratique as variações 10_... da edição anterior.</p><p><a class="download-link" href="../arquivos/ALP_Lojas_Blue.zip" download>Baixar pacote completo de exemplos e exercícios</a> <a class="download-link" href="../arquivos/ALP_Caderno_Fluxogramas.pdf" download>Baixar caderno imprimível</a> <a class="download-link" href="../arquivos/ALP_Exercicios_Fluxogramas.zip" download>Baixar pacote de fluxogramas</a></p><h3>Sem computador · executar o plano de outra pessoa</h3><p>Troque o desenho com uma colega. Ela deve seguir somente as setas e os rótulos, registrando condição, valores e saída. Você observa sem completar instruções oralmente. Depois compare o resultado com as regras e revisem o primeiro ponto ambíguo.</p><h3>Critério para avançar</h3><p>Desenhe um caso em que trocar a ordem das condições muda o resultado e explique a causa.</p><p>Explique um cenário comum e um limite, sem apenas ler o código. Anexe ao caderno uma correção justificada, quando houver.</p><div class="article-finish"><h2>Concluiu esta etapa?</h2><p>Compare o plano, o percurso e o resultado antes de avançar.</p><button type="button" class="complete-btn" data-complete="08_multiplas_decisoes"><span>Marcar como lido</span></button></div><nav class="pager" aria-label="Próximo e anterior"><a class="pager-link" href="07_decisao_simples_e_alternativa.html">← Decisão simples e alternativa</a><a class="pager-link pager-next" href="09_repeticao_com_condicao.html">Repetição com condição: while →</a></nav></div></article><aside class="page-toc" aria-label="Nesta página"><div class="toc-title">NESTE CADERNO</div><a class="toc-link" href="#ideia-1">Uma classificação precisa cobrir suas faixas</a><a class="toc-link" href="#ideia-2">Testes independentes e alternativas exclusivas</a><a class="toc-link" href="#ideia-3">Aprofundamento: seleção por valores com match/case</a><a class="toc-link" href="#explicacoes">Explicações e códigos</a><a class="toc-link" href="#problema-F15">F15 · Três situações de estoque</a><a class="toc-link" href="#problema-F16">F16 · Frete por região</a><a class="toc-link" href="#pratica">Prática completa</a></aside></div></main><footer class="site-footer"><span>ALP · Algoritmos e Lógica de Programação em Python</span><span>Material didático · Lojas Blue (cenário fictício)</span></footer></div></div><div class="sidebar-scrim" id="sidebar-scrim"></div>
+<div class="search-backdrop" id="search-backdrop" hidden><section class="search-dialog" role="dialog" aria-modal="true" aria-labelledby="search-title"><div class="search-dialog-head"><h2 id="search-title">Encontre um assunto</h2><button type="button" class="search-close" id="search-close" aria-label="Fechar busca">Esc ×</button></div><label class="search-input-wrap"><svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="search-input" type="search" autocomplete="off" placeholder="Ex.: input, resto da divisão, elif, while, sentinela, return…" aria-label="Buscar assuntos"></label><div class="search-results" id="search-results" aria-live="polite"></div><p class="search-tip">Pesquise por conceito, operador, comando ou palavra do texto. Funciona sem internet.</p></section></div><div id="toast" class="toast" role="status" aria-live="polite"></div><script src="../../shared/site.js" defer></script><script src="../../shared/navigation.js" defer></script><script src="../assets/flow-data.js" defer></script><script src="../assets/flow-model.js" defer></script><script src="../assets/flow-ui.js" defer></script></body></html>
