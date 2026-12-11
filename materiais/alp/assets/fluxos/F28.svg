@@ -1,0 +1,187 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="602pt" height="1378pt" viewBox="0.00 0.00 602.00 1378.00" data-diagram="" role="img" aria-label="F28 · Relatório de vários itens" class="alp-flowchart">
+<g id="F28_graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 1359.99)">
+<title>G</title>
+<polygon fill="#f7faf8" stroke="none" points="-18,18 -18,-1359.99 584.39,-1359.99 584.39,18 -18,18" />
+
+<g id="F28_node1" class="node flow-node terminal" data-node="n1">
+<title>Fim</title>
+<rect x="0.0" y="-631.8000000000001" width="180.0" height="59.4" rx="29.7" fill="#dcefe4" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="90" y="-597" font-family="Arial" font-size="17.00" fill="#18382d">Fim</text>
+</g>
+
+<g id="F28_node2" class="node flow-node display" data-node="n2">
+<title>Exibir 'Total:', total</title>
+<path d="M14.0,-729.2 L162.0,-729.2 Q192.0,-704.0 162.0,-678.8 L14.0,-678.8 L0.0,-704.0 Z" fill="#e8e1fa" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="90" y="-698.9" font-family="Arial" font-size="17.00" fill="#18382d">Exibir 'Total:', total</text>
+</g>
+
+<g id="F28_edge1" class="edge flow-edge" data-from="n2" data-to="n1">
+<title>n2-&gt;n1</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M90,-678.05C90,-667.62 90,-655.24 90,-643.58" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="92.8,-643.73 90,-635.73 87.2,-643.73 92.8,-643.73" />
+</g>
+
+<g id="F28_node3" class="node flow-node decision" data-node="n3">
+<title>Há próximo valor em range?</title>
+<polygon points="326.0,-876.0 566.39,-834.0 326.0,-792.0 85.61,-834.0" fill="#fff0cc" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="326" y="-828.9" font-family="Arial" font-size="17.00" fill="#18382d">Há próximo valor em range?</text>
+</g>
+
+<g id="F28_edge3" class="edge flow-edge" data-from="n3" data-to="n2">
+<title>n3-&gt;n2</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M267.66,-801.36C230.45,-781.17 182.49,-755.16 145.78,-735.25" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="147.26,-732.87 138.89,-731.51 144.59,-737.79 147.26,-732.87" />
+<text xml:space="preserve" text-anchor="middle" x="220.84" y="-759.4" font-family="Arial" font-size="14.00" fill="#18382d">Não</text>
+</g>
+
+<g id="F28_node11" class="node flow-node process" data-node="n11">
+<title>indice recebe o próximo valor</title>
+<rect x="222.8" y="-735.2" width="206.39999999999998" height="62.40000000000009" rx="4" fill="#dcefe4" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="326" y="-709.1" font-family="Arial" font-size="17.00" fill="#18382d">indice recebe o próximo</text>
+<text xml:space="preserve" text-anchor="middle" x="326" y="-688.7" font-family="Arial" font-size="17.00" fill="#18382d">valor</text>
+</g>
+
+<g id="F28_edge2" class="edge flow-edge" data-from="n3" data-to="n11">
+<title>n3-&gt;n11</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M326,-791.08C326,-776.93 326,-761.14 326,-746.98" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="328.8,-747.07 326,-739.07 323.2,-747.07 328.8,-747.07" />
+<text xml:space="preserve" text-anchor="middle" x="338.06" y="-759.4" font-family="Arial" font-size="14.00" fill="#18382d">Sim</text>
+</g>
+
+<g id="F28_node4" class="node flow-node display" data-node="n4">
+<title>Exibir 'Item:', parcial</title>
+<path d="M338.0,-50.4 L486.0,-50.4 Q516.0,-25.2 486.0,0.0 L338.0,0.0 L324.0,-25.2 Z" fill="#e8e1fa" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="414" y="-20.1" font-family="Arial" font-size="17.00" fill="#18382d">Exibir 'Item:', parcial</text>
+</g>
+
+<g id="F28_edge4" class="edge flow-edge" data-from="n4" data-to="n3">
+<title>n4-&gt;n3</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M437.12,-51.1C461.68,-77.56 497,-115.6 497,-115.6 497,-705 497,-705 497,-705 497,-705 430.29,-754.93 380.2,-792.43" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="378.53,-790.18 373.8,-797.22 381.88,-794.66 378.53,-790.18" />
+</g>
+
+<g id="F28_node5" class="node flow-node process" data-node="n5">
+<title>total ← (total + parcial)</title>
+<rect x="234.71" y="-141.8" width="194.58" height="50.400000000000006" rx="4" fill="#dcefe4" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="332" y="-111.5" font-family="Arial" font-size="17.00" fill="#18382d">total ← (total + parcial)</text>
+</g>
+
+<g id="F28_edge5" class="edge flow-edge" data-from="n5" data-to="n4">
+<title>n5-&gt;n4</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M354.84,-90.7C363.74,-80.99 374.07,-69.73 383.58,-59.36" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="385.61,-61.3 388.95,-53.51 381.48,-57.51 385.61,-61.3" />
+</g>
+
+<g id="F28_node6" class="node flow-node subprogram" data-node="n6">
+<title>parcial ← subtotal(preco, quantidade)</title>
+<rect x="218.97" y="-245.2" width="212.05999999999997" height="62.39999999999998" rx="4" fill="#dcecfb" stroke="#315c4e" stroke-width="2" /><path d="M421.03,-245.2 V-182.8" stroke="#315c4e" stroke-width="2" fill="none" /><path d="M228.97,-245.2 V-182.8" stroke="#315c4e" stroke-width="2" fill="none" /><text xml:space="preserve" text-anchor="middle" x="325" y="-219.1" font-family="Arial" font-size="17.00" fill="#18382d">parcial ← subtotal(preco,</text>
+<text xml:space="preserve" text-anchor="middle" x="325" y="-198.7" font-family="Arial" font-size="17.00" fill="#18382d">quantidade)</text>
+</g>
+
+<g id="F28_edge6" class="edge flow-edge" data-from="n6" data-to="n5">
+<title>n6-&gt;n5</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M327.27,-182.03C327.94,-172.98 328.67,-163 329.35,-153.67" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="332.14,-153.9 329.94,-145.71 326.56,-153.49 332.14,-153.9" />
+</g>
+
+<g id="F28_node7" class="node flow-node process" data-node="n7">
+<title>quantidade ← inteiro(texto_quantidade)</title>
+<rect x="216.0" y="-348.6" width="214.0" height="62.400000000000034" rx="4" fill="#dcefe4" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="323" y="-322.5" font-family="Arial" font-size="17.00" fill="#18382d">quantidade ←</text>
+<text xml:space="preserve" text-anchor="middle" x="323" y="-302.1" font-family="Arial" font-size="17.00" fill="#18382d">inteiro(texto_quantidade)</text>
+</g>
+
+<g id="F28_edge7" class="edge flow-edge" data-from="n7" data-to="n6">
+<title>n7-&gt;n6</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M323.61,-285.43C323.79,-276.47 323.98,-266.54 324.17,-257.02" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="326.97,-257.21 324.33,-249.16 321.37,-257.1 326.97,-257.21" />
+</g>
+
+<g id="F28_node8" class="node flow-node manual" data-node="n8">
+<title>Ler quantidade como texto</title>
+<path d="M203.39,-428.0 L430.61,-440.0 L430.61,-389.6 L203.39,-389.6 Z" fill="#dcecfb" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="317" y="-409.7" font-family="Arial" font-size="17.00" fill="#18382d">Ler quantidade como texto</text>
+</g>
+
+<g id="F28_edge8" class="edge flow-edge" data-from="n8" data-to="n7">
+<title>n8-&gt;n7</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M318.58,-388.73C319.13,-379.99 319.76,-369.93 320.37,-360.19" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="323.15,-360.62 320.86,-352.46 317.56,-360.27 323.15,-360.62" />
+</g>
+
+<g id="F28_node9" class="node flow-node process" data-node="n9">
+<title>preco ← inteiro(texto_preco)</title>
+<rect x="193.74" y="-531.4" width="238.51999999999998" height="50.39999999999998" rx="4" fill="#dcefe4" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="313" y="-501.1" font-family="Arial" font-size="17.00" fill="#18382d">preco ← inteiro(texto_preco)</text>
+</g>
+
+<g id="F28_edge9" class="edge flow-edge" data-from="n9" data-to="n8">
+<title>n9-&gt;n8</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M314.11,-480.3C314.51,-471.46 314.96,-461.33 315.39,-451.75" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="318.18,-452.02 315.74,-443.9 312.59,-451.77 318.18,-452.02" />
+</g>
+
+<g id="F28_node10" class="node flow-node manual" data-node="n10">
+<title>Ler preco como texto</title>
+<path d="M228.19,-615.3 L413.81,-627.3 L413.81,-576.9 L228.19,-576.9 Z" fill="#dcecfb" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="321" y="-597" font-family="Arial" font-size="17.00" fill="#18382d">Ler preco como texto</text>
+</g>
+
+<g id="F28_edge10" class="edge flow-edge" data-from="n10" data-to="n9">
+<title>n10-&gt;n9</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M318.86,-575.94C317.99,-565.75 316.97,-553.81 316.03,-542.76" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="318.85,-542.86 315.38,-535.12 313.27,-543.33 318.85,-542.86" />
+</g>
+
+<g id="F28_edge11" class="edge flow-edge" data-from="n11" data-to="n10">
+<title>n11-&gt;n10</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M324.45,-671.94C323.92,-661.48 323.33,-649.73 322.79,-638.93" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="325.6,-639 322.4,-631.15 320.01,-639.28 325.6,-639" />
+</g>
+
+<g id="F28_node12" class="node flow-node process" data-node="n12">
+<title>Preparar range(0, itens, 1)</title>
+<rect x="213.35" y="-967.4" width="225.29999999999998" height="50.39999999999998" rx="4" fill="#dcefe4" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="326" y="-937.1" font-family="Arial" font-size="17.00" fill="#18382d">Preparar range(0, itens, 1)</text>
+</g>
+
+<g id="F28_edge12" class="edge flow-edge" data-from="n12" data-to="n3">
+<title>n12-&gt;n3</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M326,-916.03C326,-907.56 326,-897.77 326,-887.98" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="328.8,-888.03 326,-880.03 323.2,-888.03 328.8,-888.03" />
+</g>
+
+<g id="F28_node13" class="node flow-node process" data-node="n13">
+<title>total ← 0</title>
+<rect x="236.0" y="-1058.8" width="180.0" height="50.39999999999998" rx="4" fill="#dcefe4" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="326" y="-1028.5" font-family="Arial" font-size="17.00" fill="#18382d">total ← 0</text>
+</g>
+
+<g id="F28_edge13" class="edge flow-edge" data-from="n13" data-to="n12">
+<title>n13-&gt;n12</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M326,-1007.69C326,-998.86 326,-988.72 326,-979.15" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="328.8,-979.3 326,-971.3 323.2,-979.3 328.8,-979.3" />
+</g>
+
+<g id="F28_node14" class="node flow-node process" data-node="n14">
+<title>itens ← inteiro(texto_itens)</title>
+<rect x="213.36" y="-1150.2" width="225.27999999999997" height="50.40000000000009" rx="4" fill="#dcefe4" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="326" y="-1119.9" font-family="Arial" font-size="17.00" fill="#18382d">itens ← inteiro(texto_itens)</text>
+</g>
+
+<g id="F28_edge14" class="edge flow-edge" data-from="n14" data-to="n13">
+<title>n14-&gt;n13</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M326,-1099.09C326,-1090.26 326,-1080.12 326,-1070.55" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="328.8,-1070.7 326,-1062.7 323.2,-1070.7 328.8,-1070.7" />
+</g>
+
+<g id="F28_node15" class="node flow-node manual" data-node="n15">
+<title>Ler itens como texto</title>
+<path d="M236.0,-1229.6 L416.0,-1241.6 L416.0,-1191.2 L236.0,-1191.2 Z" fill="#dcecfb" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="326" y="-1211.3" font-family="Arial" font-size="17.00" fill="#18382d">Ler itens como texto</text>
+</g>
+
+<g id="F28_edge15" class="edge flow-edge" data-from="n15" data-to="n14">
+<title>n15-&gt;n14</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M326,-1190.49C326,-1181.66 326,-1171.52 326,-1161.95" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="328.8,-1162.1 326,-1154.1 323.2,-1162.1 328.8,-1162.1" />
+</g>
+
+<g id="F28_node16" class="node flow-node terminal" data-node="n16">
+<title>Início</title>
+<rect x="236.0" y="-1342.0" width="180.0" height="59.4" rx="29.7" fill="#dcefe4" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="326" y="-1307.2" font-family="Arial" font-size="17.00" fill="#18382d">Início</text>
+</g>
+
+<g id="F28_edge16" class="edge flow-edge" data-from="n16" data-to="n15">
+<title>n16-&gt;n15</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M326,-1281.84C326,-1272.72 326,-1262.57 326,-1253.07" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="328.8,-1253.35 326,-1245.35 323.2,-1253.35 328.8,-1253.35" />
+</g>
+</g>
+</svg>

@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><meta name="description" content="Expressões e cálculos — pensamento computacional, fluxogramas, teste de mesa e Python."><title>Expressões e cálculos · ALP</title><link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../shared/style.css"><link rel="stylesheet" href="../../shared/pygments.css"><script>try{document.documentElement.dataset.theme=localStorage.getItem('pi-theme')||'light'}catch(e){}</script><style>
+.lr-lab{margin:2rem 0;padding:clamp(.85rem,3vw,1.45rem);border:1px solid var(--border);border-radius:1rem;background:var(--paper);color:var(--ink);box-shadow:var(--shadow)}
+.lr-lab h3{margin-top:0;color:var(--ink)}.lr-lab [hidden]{display:none!important}
+.lr-lab .lr-cards{display:flex;flex-wrap:wrap;gap:.55rem;margin:.85rem 0}
+.lr-lab .lr-card{display:flex;flex-direction:column;gap:.25rem;align-items:flex-start;min-width:6.2rem;padding:.6rem .8rem;border:1px solid var(--border);border-radius:.55rem;background:var(--bg);color:var(--ink);font:inherit}
+.lr-lab .lr-card strong{overflow-wrap:anywhere;font-size:13px}.lr-lab .lr-card small{font-size:11px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.lr-lab .lr-card[data-active]{background:var(--mint);color:var(--green);border-color:var(--green)}
+.lr-lab .lr-card[data-active] small{color:var(--green)}
+.lr-lab .lr-actions{display:flex;flex-wrap:wrap;align-items:end;gap:.65rem;margin:.75rem 0}
+.lr-lab button:not(.copy-code){font:inherit;max-width:100%;min-height:2.6rem;padding:.4rem .8rem;border:1px solid var(--border);border-radius:.55rem;background:var(--bg);color:var(--ink);font-size:13px;font-weight:600;transition:border-color .15s,background .15s}
+.lr-lab button:not(.copy-code):hover:enabled{border-color:var(--green);color:var(--green);background:var(--mint)}
+.lr-lab button:enabled{cursor:pointer}.lr-lab button:disabled{opacity:.48;cursor:not-allowed}.lr-lab :focus-visible{outline:3px solid #56a887;outline-offset:3px}
+.lr-lab .lr-feedback{min-height:1.5em;margin:.75rem 0 0;font-weight:700;color:var(--green)}.lr-lab code{overflow-wrap:anywhere}
+details{margin:.85rem 0;padding:.75rem 1.05rem;border:1px solid var(--border);border-radius:.75rem;background:var(--paper);color:var(--ink)}
+details summary{cursor:pointer;padding:.25rem 0;color:var(--green);font-weight:700}
+details ol{margin:.65rem 0 .25rem;padding-left:1.35rem}
+details li{margin:.35rem 0}
+details a{color:var(--green);font-weight:600}
+details a:hover{text-decoration:underline}
+</style><link rel="stylesheet" href="../../shared/navigation.css"><link rel="stylesheet" href="../assets/flow.css"></head>
+<body data-root="../" data-page="Saída de dados" data-course="alp"><a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+<div class="app-frame"><aside class="sidebar" id="sidebar"><a class="portal-return" href="../../../index.html" aria-label="Voltar ao portal de materiais"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg><span>Todos os materiais</span></a><a class="brand" href="../index.html"><span class="brand-mark"><svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg></span><span><strong>ALP</strong><small>Algoritmos e Lógica</small></span></a><div class="sidebar-section-title">VOLUME I <span>16 CADERNOS</span></div><nav class="site-nav" aria-label="Cadernos de ALP"><div class="alp-nav-group">Pensar e representar</div><a class="nav-module " href="../cadernos/01_problemas_e_pensamento_computacional.html"><span class="nav-index">01</span><span class="nav-label">Problemas, algoritmos e pensamento computacional</span><span class="visit-dot" data-visited="01_problemas_e_pensamento_computacional" title="Caderno concluído"></span></a><a class="nav-module " href="../cadernos/02_sequencias_e_fluxogramas.html"><span class="nav-index">02</span><span class="nav-label">Sequência e primeiros fluxogramas</span><span class="visit-dot" data-visited="02_sequencias_e_fluxogramas" title="Caderno concluído"></span></a><div class="alp-nav-group">Dados e expressões</div><a class="nav-module " href="../cadernos/03_primeiros_programas_variaveis_e_estado.html"><span class="nav-index">03</span><span class="nav-label">Primeiros programas, variáveis e estado</span><span class="visit-dot" data-visited="03_primeiros_programas_variaveis_e_estado" title="Caderno concluído"></span></a><a class="nav-module " href="../cadernos/04_entrada_tipos_e_conversoes.html"><span class="nav-index">04</span><span class="nav-label">Entrada, tipos e conversões</span><span class="visit-dot" data-visited="04_entrada_tipos_e_conversoes" title="Caderno concluído"></span></a><a class="nav-module active" href="../cadernos/05_expressoes_e_calculos.html"><span class="nav-index">05</span><span class="nav-label">Expressões e cálculos</span><span class="visit-dot" data-visited="05_expressoes_e_calculos" title="Caderno concluído"></span></a><a class="nav-module " href="../cadernos/06_comparacoes_e_logica.html"><span class="nav-index">06</span><span class="nav-label">Comparações e lógica booleana</span><span class="visit-dot" data-visited="06_comparacoes_e_logica" title="Caderno concluído"></span></a><div class="alp-nav-group">Decisões e repetições</div><a class="nav-module " href="../cadernos/07_decisao_simples_e_alternativa.html"><span class="nav-index">07</span><span class="nav-label">Decisão simples e alternativa</span><span class="visit-dot" data-visited="07_decisao_simples_e_alternativa" title="Caderno concluído"></span></a><a class="nav-module " href="../cadernos/08_multiplas_decisoes.html"><span class="nav-index">08</span><span class="nav-label">Múltiplas decisões e seleção</span><span class="visit-dot" data-visited="08_multiplas_decisoes" title="Caderno concluído"></span></a><a class="nav-module " href="../cadernos/09_repeticao_com_condicao.html"><span class="nav-index">09</span><span class="nav-label">Repetição com condição: while</span><span class="visit-dot" data-visited="09_repeticao_com_condicao" title="Caderno concluído"></span></a><a class="nav-module " href="../cadernos/10_repeticao_contada.html"><span class="nav-index">10</span><span class="nav-label">Repetição contada: for e range</span><span class="visit-dot" data-visited="10_repeticao_contada" title="Caderno concluído"></span></a><a class="nav-module " href="../cadernos/11_padroes_de_repeticao.html"><span class="nav-index">11</span><span class="nav-label">Padrões de repetição e processamento de lotes</span><span class="visit-dot" data-visited="11_padroes_de_repeticao" title="Caderno concluído"></span></a><a class="nav-module " href="../cadernos/12_validacao_e_controle.html"><span class="nav-index">12</span><span class="nav-label">Validação e controle do fluxo</span><span class="visit-dot" data-visited="12_validacao_e_controle" title="Caderno concluído"></span></a><div class="alp-nav-group">Funções e integração</div><a class="nav-module " href="../cadernos/13_funcoes_e_subprogramas.html"><span class="nav-index">13</span><span class="nav-label">Funções e subprogramas</span><span class="visit-dot" data-visited="13_funcoes_e_subprogramas" title="Caderno concluído"></span></a><a class="nav-module " href="../cadernos/14_decomposicao_e_coordenacao.html"><span class="nav-index">14</span><span class="nav-label">Decomposição de problemas e coordenação</span><span class="visit-dot" data-visited="14_decomposicao_e_coordenacao" title="Caderno concluído"></span></a><a class="nav-module " href="../cadernos/15_construcao_de_algoritmos.html"><span class="nav-index">15</span><span class="nav-label">Construção e investigação de algoritmos</span><span class="visit-dot" data-visited="15_construcao_de_algoritmos" title="Caderno concluído"></span></a><a class="nav-module " href="../cadernos/16_projeto_integrado_e_revisao.html"><span class="nav-index">16</span><span class="nav-label">Projeto integrado e investigação de erros</span><span class="visit-dot" data-visited="16_projeto_integrado_e_revisao" title="Caderno concluído"></span></a></nav><div class="sidebar-foot"><div class="progress-title">Seu percurso <span id="progress-count">0/16</span></div><div class="progress-bar"><span id="progress-line" style="width:0%"></span></div><p>Seu progresso fica salvo apenas neste navegador.</p></div></aside>
+<div class="main-area"><header class="topbar"><div class="top-left"><button type="button" class="icon-button menu-toggle" id="menu-toggle" aria-label="Abrir menu" aria-controls="sidebar" aria-expanded="false"><svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><a href="../index.html" class="top-home">Volume I <span class="top-sep">/</span> <span class="top-current">Expressões e cálculos</span></a></div><div class="top-actions"><a class="icon-button portal-top" href="../../../index.html" aria-label="Voltar a todos os materiais" title="Todos os materiais"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg><span>Materiais</span></a><button type="button" class="search-open" id="search-open"><svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span>Buscar no material</span><kbd>Ctrl K</kbd></button><button type="button" class="icon-button theme-toggle" id="theme-toggle" aria-label="Alternar tema claro e escuro"><svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.1A8 8 0 0 1 9.9 3.5 8 8 0 1 0 20.5 14.1Z"/></svg></button></div></header>
+<main id="conteudo"><div class="reading-layout"><article class="article" id="article"><div class="article-header"><div class="article-path">ALP · LOJAS BLUE · CADERNO 05</div><h1>Expressões e cálculos</h1></div><div class="article-content"><p class="article-subtitle">Construir fórmulas com unidades claras e interpretar seus resultados.</p><aside class="callout"><div class="callout-label">UM PROBLEMA, VÁRIAS REPRESENTAÇÕES</div><p>Situação → dados e regras → algoritmo → fluxograma → teste de mesa → Python → revisão. O pensamento computacional participa de cada passagem; registre as escolhas no caderno.</p></aside><h2 id="ideia-1">1. Da pergunta à fórmula</h2><p>Antes de escolher um operador, diga o que o resultado representa. Preço em centavos multiplicado por quantidade produz subtotal em centavos. No cálculo de troco, o subtotal precisa existir antes da diferença entre pagamento e compra. Nomeie esses resultados intermediários para facilitar a leitura.</p><p>F03 reaparece agora como programa. Confira os valores do seu fluxograma original e explique cada correspondência: leituras, conversões, cálculo e exibição. O fato de uma expressão caber numa linha não elimina as etapas do raciocínio.</p><h2 id="ideia-2">2. Divisão real, caixas completas e sobras</h2><p>A divisão real informa uma razão; a divisão inteira e o resto respondem às perguntas de F04. Para quantidades não negativas e capacidade positiva, caixas × capacidade + sobras deve reconstruir o lote inicial. Esse relacionamento ajuda a avaliar os resultados.</p><p>Com números negativos, divisão inteira usa arredondamento para baixo. Não transporte automaticamente a interpretação física de caixas para um domínio em que quantidades negativas não fazem sentido. Declare o domínio e escolha testes compatíveis com ele.</p><h2 id="ideia-3">3. Revisar por relações, não só por uma resposta</h2><p>Um exemplo correto é evidência sobre aquele cenário. Para investigar a regra, varie quantidade, use pagamento exato e teste lotes menores que uma caixa. Registre a previsão antes de executar. A comparação ajuda a descobrir se a fórmula representa a pergunta ou apenas coincidiu com um número esperado.</p><p>Trabalharemos com centavos inteiros nos problemas novos para manter as unidades explícitas. Os exemplos complementares também discutem float e formatação: exibir duas casas controla a apresentação, não transforma uma aproximação binária em um valor monetário exato.</p><h2 id="explicacoes">Aprofunde os conceitos e acompanhe os códigos</h2><p>Leia as explicações em ordem. Preveja a saída dos trechos antes de executar os arquivos completos do pacote.</p><h3 id="1-operadores-aritmeticos-fundamentais">Operadores aritméticos fundamentais</h3><p>Os operadores aritméticos combinam números literais ou variáveis numéricas para produzir um novo valor. Calcular preco * quantidade não altera as variáveis originais; para guardar o resultado, precisamos atribuí-lo a uma variável.</p><p>Observe uma regra importante do Python: a divisão comum com barra simples (/) sempre devolve um float, mesmo quando a divisão é exata (como 10 / 2, que resulta em 5.0).</p><div class="code-shell"><div class="code-head"><span class="code-lang">Python</span><button type="button" class="copy-code" aria-label="Copiar código">Copiar</button></div><pre class="highlight"><code><span class="n">preco_unitario</span> <span class="o">=</span> <span class="mf">25.0</span>
+<span class="n">quantidade</span> <span class="o">=</span> <span class="mi">4</span>
+<span class="n">desconto</span> <span class="o">=</span> <span class="mf">12.5</span>
+
+<span class="n">bruto</span> <span class="o">=</span> <span class="n">preco_unitario</span> <span class="o">*</span> <span class="n">quantidade</span>
+<span class="n">liquido</span> <span class="o">=</span> <span class="n">bruto</span> <span class="o">-</span> <span class="n">desconto</span>
+<span class="n">parcela</span> <span class="o">=</span> <span class="n">liquido</span> <span class="o">/</span> <span class="mi">2</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Bruto:&quot;</span><span class="p">,</span> <span class="n">bruto</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Líquido:&quot;</span><span class="p">,</span> <span class="n">liquido</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Cada parcela (2x):&quot;</span><span class="p">,</span> <span class="n">parcela</span><span class="p">)</span>
+</code></pre></div><p><strong>Saída:</strong> <code>Bruto: 100.0 / Líquido: 87.5 / Cada parcela (2x): 43.75</code></p><div class="table-scroll" tabindex="0" aria-label="Tabela com rolagem horizontal"><table><thead><tr><th>Operador</th><th>Operação</th><th>Exemplo</th><th>Resultado</th><th>Tipo do resultado</th></tr></thead><tbody><tr><td>+</td><td>Adição</td><td>15 + 4</td><td>19</td><td>int (ou float se houver algum float)</td></tr><tr><td>-</td><td>Subtração</td><td>15 - 4</td><td>11</td><td>int (ou float se houver algum float)</td></tr><tr><td>*</td><td>Multiplicação</td><td>15 * 4</td><td>60</td><td>int (ou float se houver algum float)</td></tr><tr><td>/</td><td>Divisão real</td><td>15 / 2 e 8 / 2</td><td>7.5 e 4.0</td><td>Sempre float</td></tr><tr><td>**</td><td>Potenciação</td><td>2 ** 3</td><td>8</td><td>int (ou float)</td></tr></tbody></table></div><aside class="callout"><div class="callout-label">ATENÇÃO</div><p>Não confunda o operador de potenciação em Python (**) com o circunflexo (^). Em Python, 2 ** 3 calcula 2 elevado a 3 (8).</p></aside><h3 id="2-divisao-inteira-e-resto">Divisão inteira (//) e resto da divisão (%)</h3><p>Em logística e operação de caixa, muitas vezes não queremos quebrar objetos ao meio com números decimais. Se temos 23 frascos de perfume e cada caixa de transporte comporta 5 frascos, queremos saber duas coisas inteiras: quantas caixas ficam completas e quantos frascos sobram avulsos.</p><p>O operador // (divisão inteira) devolve o quociente inteiro da divisão, enquanto o operador % (módulo ou resto) devolve exatamente o que sobrou. Esse mesmo par resolve conversão de minutos em horas e minutos, distribuição de cédulas de troco e teste de paridade (n % 2 == 0).</p><div class="code-shell"><div class="code-head"><span class="code-lang">Python</span><button type="button" class="copy-code" aria-label="Copiar código">Copiar</button></div><pre class="highlight"><code><span class="n">unidades</span> <span class="o">=</span> <span class="mi">23</span>
+<span class="n">capacidade_caixa</span> <span class="o">=</span> <span class="mi">5</span>
+
+<span class="n">caixas_completas</span> <span class="o">=</span> <span class="n">unidades</span> <span class="o">//</span> <span class="n">capacidade_caixa</span>
+<span class="n">avulsas</span> <span class="o">=</span> <span class="n">unidades</span> <span class="o">%</span> <span class="n">capacidade_caixa</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Caixas completas:&quot;</span><span class="p">,</span> <span class="n">caixas_completas</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Unidades avulsas:&quot;</span><span class="p">,</span> <span class="n">avulsas</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Conferência:&quot;</span><span class="p">,</span> <span class="n">caixas_completas</span> <span class="o">*</span> <span class="n">capacidade_caixa</span> <span class="o">+</span> <span class="n">avulsas</span><span class="p">)</span>
+</code></pre></div><p><strong>Saída:</strong> <code>Caixas completas: 4 / Unidades avulsas: 3 / Conferência: 23</code></p><div class="table-scroll" tabindex="0" aria-label="Tabela com rolagem horizontal"><table><thead><tr><th>Problema prático na loja</th><th>Quociente inteiro (//)</th><th>Resto da divisão (%)</th></tr></thead><tbody><tr><td>Empacotar 23 itens em caixas de 5</td><td>23 // 5 → 4 caixas cheias</td><td>23 % 5 → 3 itens avulsos</td></tr><tr><td>Converter 135 minutos em horas e minutos</td><td>135 // 60 → 2 horas</td><td>135 % 60 → 15 minutos</td></tr><tr><td>Verificar se o código 48 é par ou ímpar</td><td>48 // 2 → 24</td><td>48 % 2 → 0 (resto 0 indica par; resto 1 indica ímpar)</td></tr><tr><td>Extrair o último dígito do número 479</td><td>479 // 10 → 47 (remove o último)</td><td>479 % 10 → 9 (isola o último dígito)</td></tr></tbody></table></div><h3 id="3-precedencia-e-uso-de-parenteses">Precedência e uso de parênteses</h3><p>Quando uma expressão combina vários operadores, o Python não calcula simplesmente da esquerda para a direita: ele respeita uma hierarquia de precedência, assim como na matemática.</p><p>Ao calcular a média de duas vendas (venda1 + venda2) / 2, os parênteses são indispensáveis. Sem eles, venda1 + venda2 / 2 dividiria apenas venda2 por 2 antes de somar com venda1.</p><div class="code-shell"><div class="code-head"><span class="code-lang">Python</span><button type="button" class="copy-code" aria-label="Copiar código">Copiar</button></div><pre class="highlight"><code><span class="n">sem_parenteses</span> <span class="o">=</span> <span class="mi">20</span> <span class="o">+</span> <span class="mi">10</span> <span class="o">*</span> <span class="mi">2</span>
+<span class="n">com_parenteses</span> <span class="o">=</span> <span class="p">(</span><span class="mi">20</span> <span class="o">+</span> <span class="mi">10</span><span class="p">)</span> <span class="o">*</span> <span class="mi">2</span>
+
+<span class="n">venda_manha</span> <span class="o">=</span> <span class="mf">80.0</span>
+<span class="n">venda_tarde</span> <span class="o">=</span> <span class="mf">120.0</span>
+<span class="n">media_correta</span> <span class="o">=</span> <span class="p">(</span><span class="n">venda_manha</span> <span class="o">+</span> <span class="n">venda_tarde</span><span class="p">)</span> <span class="o">/</span> <span class="mi">2</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Sem parênteses:&quot;</span><span class="p">,</span> <span class="n">sem_parenteses</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Com parênteses:&quot;</span><span class="p">,</span> <span class="n">com_parenteses</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Média do dia:&quot;</span><span class="p">,</span> <span class="n">media_correta</span><span class="p">)</span>
+</code></pre></div><p><strong>Saída:</strong> <code>Sem parênteses: 40 / Com parênteses: 60 / Média do dia: 100.0</code></p><div class="table-scroll" tabindex="0" aria-label="Tabela com rolagem horizontal"><table><thead><tr><th>Nível de prioridade (do mais alto ao mais baixo)</th><th>Operadores</th><th>Observação</th></tr></thead><tbody><tr><td>1º (mais forte)</td><td>( ... )</td><td>Parênteses sempre são resolvidos primeiro, de dentro para fora.</td></tr><tr><td>2º</td><td>**</td><td>Potenciação.</td></tr><tr><td>3º</td><td>*, /, //, %</td><td>Multiplicação, divisões e resto (avaliados da esquerda para a direita entre si).</td></tr><tr><td>4º</td><td>+, -</td><td>Adição e subtração.</td></tr><tr><td>5º</td><td>==, !=, &lt;, &lt;=, &gt;, &gt;=</td><td>Operadores relacionais (comparações).</td></tr><tr><td>6º (mais baixo)</td><td>not, depois and, depois or</td><td>Operadores lógicos.</td></tr></tbody></table></div><h3 id="6-atualizacao-acumulada-e-expressoes-completas">Atualização de variáveis e expressões combinadas</h3><p>Uma operação muito frequente em algoritmos é atualizar uma variável a partir do valor que ela já possui, como saldo = saldo + entrada ou estoque = estoque - venda.</p><p>Python também oferece formas abreviadas equivalentes: estoque += 5 significa exatamente estoque = estoque + 5, e estoque -= 2 significa estoque = estoque - 2.</p><div class="code-shell"><div class="code-head"><span class="code-lang">Python</span><button type="button" class="copy-code" aria-label="Copiar código">Copiar</button></div><pre class="highlight"><code><span class="n">estoque</span> <span class="o">=</span> <span class="mi">20</span>
+<span class="n">estoque</span> <span class="o">=</span> <span class="n">estoque</span> <span class="o">+</span> <span class="mi">10</span>  <span class="c1"># chegaram 10 unidades (passa a 30)</span>
+<span class="n">estoque</span> <span class="o">-=</span> <span class="mi">4</span>            <span class="c1"># saíram 4 unidades (passa a 26)</span>
+
+<span class="n">meta_atingida</span> <span class="o">=</span> <span class="n">estoque</span> <span class="o">&gt;=</span> <span class="mi">25</span> <span class="ow">and</span> <span class="n">estoque</span> <span class="o">%</span> <span class="mi">2</span> <span class="o">==</span> <span class="mi">0</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Estoque final:&quot;</span><span class="p">,</span> <span class="n">estoque</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Meta par atingida?&quot;</span><span class="p">,</span> <span class="n">meta_atingida</span><span class="p">)</span>
+</code></pre></div><p><strong>Saída:</strong> <code>Estoque final: 26 / Meta par atingida? True</code></p><h2 id="problema-F09">F09 · O troco da compra</h2><p>Receba preço em centavos, quantidade e valor pago. Calcule subtotal e troco e apresente ambos. O problema garante que o pagamento cobre a compra; depois compare com uma versão que verifica essa condição.</p><p><strong>Domínio e regras:</strong> Preço não negativo, quantidade positiva e pago &gt;= preço × quantidade, todos inteiros.</p><p><strong>Retoma:</strong> <a href="02_sequencias_e_fluxogramas.html#problema-F03">F03</a>. Compare seu plano anterior antes de acrescentar a regra nova.</p><aside class="callout"><div class="callout-label">NO CADERNO, ANTES DA TELA</div><p>Resolva a ficha F09: escreva entradas, saídas e regras, desenhe seu fluxograma e registre dois testes. Cubra a solução durante essa primeira tentativa; depois use o laboratório para comparar.</p></aside><section class="alp-flow-lab" data-flow-lab="F09" data-representation="python" aria-label="Laboratório F09"><div class="alp-lab-heading"><h3>F09 · percorra e preveja</h3><button type="button" data-expand>Ampliar atividade</button></div><p>O bloco destacado já executou: observe a instrução, os valores e a saída. Preveja o próximo bloco antes de avançar. A conexão destacada indica o destino escolhido. Ajuste o tamanho ou role o desenho; use Localizar bloco atual para reencontrar a etapa. Voltar restaura um estado anterior, sem executar Python ao contrário.</p><div class="alp-controls"><label class="alp-field">Cenário<select data-scenario></select></label><label class="alp-field">Tamanho do fluxograma · <output data-zoom-label>90%</output><input type="range" data-zoom min="60" max="140" step="10" value="90"></label><label class="alp-check"><input type="checkbox" data-require-prediction checked> Exigir previsão para avançar</label></div><details><summary>Editar respostas do teclado</summary><p>Uma resposta por linha, na ordem das leituras daquele dado. Escreva <code>[vazio]</code> para representar Enter sem texto. Respeite o domínio do problema; a simulação usa inteiros decimais simples e tem limite de etapas.</p><div class="alp-inputs" data-inputs></div><div class="alp-actions"><button type="button" data-apply>Aplicar entradas</button><button type="button" data-default>Restaurar cenário</button></div></details><p class="alp-status" data-status role="status" aria-live="polite"></p><code class="alp-current-code" data-code></code><div class="alp-predict"><strong>Qual será o próximo bloco?</strong><div class="alp-actions" data-options></div><p data-feedback role="status" class="alp-feedback"></p></div><div class="alp-workbench"><div class="alp-flow-viewport" data-viewport tabindex="0" aria-label="Fluxograma; role para acompanhar os blocos"><svg xmlns="http://www.w3.org/2000/svg" width="275pt" height="1123pt" viewBox="0.00 0.00 275.00 1123.00" data-diagram="" role="img" aria-label="F09 · O troco da compra" class="alp-flowchart">
+<g id="F09_graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 1104.79)">
+<title>G</title>
+<polygon fill="#f7faf8" stroke="none" points="-18,18 -18,-1104.79 256.52,-1104.79 256.52,18 -18,18" />
+
+<g id="F09_node1" class="node flow-node terminal" data-node="n1">
+<title>Fim</title>
+<rect x="29.260000000000005" y="-59.4" width="180.0" height="59.4" rx="29.7" fill="#dcefe4" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="119.26" y="-24.6" font-family="Arial" font-size="17.00" fill="#18382d">Fim</text>
+</g>
+
+<g id="F09_node2" class="node flow-node display" data-node="n2">
+<title>Exibir 'Troco:', troco</title>
+<path d="M43.260000000000005,-149.8 L191.26,-149.8 Q221.26,-124.60000000000001 191.26,-99.4 L43.260000000000005,-99.4 L29.26,-124.60000000000001 Z" fill="#e8e1fa" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="119.26" y="-119.5" font-family="Arial" font-size="17.00" fill="#18382d">Exibir 'Troco:', troco</text>
+</g>
+
+<g id="F09_edge1" class="edge flow-edge" data-from="n2" data-to="n1">
+<title>n2-&gt;n1</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M119.26,-98.7C119.26,-90.2 119.26,-80.47 119.26,-71.07" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="122.06,-71.31 119.26,-63.31 116.46,-71.31 122.06,-71.31" />
+</g>
+
+<g id="F09_node3" class="node flow-node display" data-node="n3">
+<title>Exibir 'Subtotal:', subtotal</title>
+<path d="M25.39,-240.2 L209.13,-240.2 Q239.13,-215.0 209.13,-189.8 L25.39,-189.8 L11.39,-215.0 Z" fill="#e8e1fa" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="119.26" y="-209.9" font-family="Arial" font-size="17.00" fill="#18382d">Exibir 'Subtotal:', subtotal</text>
+</g>
+
+<g id="F09_edge2" class="edge flow-edge" data-from="n3" data-to="n2">
+<title>n3-&gt;n2</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M119.26,-188.9C119.26,-180.41 119.26,-170.75 119.26,-161.58" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="122.06,-161.78 119.26,-153.78 116.46,-161.78 122.06,-161.78" />
+</g>
+
+<g id="F09_node4" class="node flow-node process" data-node="n4">
+<title>troco ← (pago - subtotal)</title>
+<rect x="13.7" y="-330.6" width="211.12" height="50.400000000000034" rx="4" fill="#dcefe4" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="119.26" y="-300.3" font-family="Arial" font-size="17.00" fill="#18382d">troco ← (pago - subtotal)</text>
+</g>
+
+<g id="F09_edge3" class="edge flow-edge" data-from="n4" data-to="n3">
+<title>n4-&gt;n3</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M119.26,-279.3C119.26,-270.81 119.26,-261.15 119.26,-251.98" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="122.06,-252.18 119.26,-244.18 116.46,-252.18 122.06,-252.18" />
+</g>
+
+<g id="F09_node5" class="node flow-node process" data-node="n5">
+<title>subtotal ← (preco * quantidade)</title>
+<rect x="29.26" y="-433.0" width="180.0" height="62.39999999999998" rx="4" fill="#dcefe4" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="119.26" y="-406.9" font-family="Arial" font-size="17.00" fill="#18382d">subtotal ← (preco *</text>
+<text xml:space="preserve" text-anchor="middle" x="119.26" y="-386.5" font-family="Arial" font-size="17.00" fill="#18382d">quantidade)</text>
+</g>
+
+<g id="F09_edge4" class="edge flow-edge" data-from="n5" data-to="n4">
+<title>n5-&gt;n4</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M119.26,-369.63C119.26,-360.94 119.26,-351.43 119.26,-342.49" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="122.06,-342.6 119.26,-334.6 116.46,-342.6 122.06,-342.6" />
+</g>
+
+<g id="F09_node6" class="node flow-node process" data-node="n6">
+<title>pago ← inteiro(texto_pago)</title>
+<rect x="4.71" y="-523.4" width="229.1" height="50.39999999999998" rx="4" fill="#dcefe4" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="119.26" y="-493.1" font-family="Arial" font-size="17.00" fill="#18382d">pago ← inteiro(texto_pago)</text>
+</g>
+
+<g id="F09_edge5" class="edge flow-edge" data-from="n6" data-to="n5">
+<title>n6-&gt;n5</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M119.26,-472.39C119.26,-463.91 119.26,-454.18 119.26,-444.73" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="122.06,-444.88 119.26,-436.88 116.46,-444.88 122.06,-444.88" />
+</g>
+
+<g id="F09_node7" class="node flow-node manual" data-node="n7">
+<title>Ler pago como texto</title>
+<path d="M28.81,-601.8 L209.71,-613.8 L209.71,-563.4 L28.81,-563.4 Z" fill="#dcecfb" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="119.26" y="-583.5" font-family="Arial" font-size="17.00" fill="#18382d">Ler pago como texto</text>
+</g>
+
+<g id="F09_edge6" class="edge flow-edge" data-from="n7" data-to="n6">
+<title>n7-&gt;n6</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M119.26,-562.5C119.26,-554.01 119.26,-544.35 119.26,-535.18" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="122.06,-535.38 119.26,-527.38 116.46,-535.38 122.06,-535.38" />
+</g>
+
+<g id="F09_node8" class="node flow-node process" data-node="n8">
+<title>quantidade ← inteiro(texto_quantidade)</title>
+<rect x="12.26" y="-716.2" width="214.0" height="62.40000000000009" rx="4" fill="#dcefe4" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="119.26" y="-690.1" font-family="Arial" font-size="17.00" fill="#18382d">quantidade ←</text>
+<text xml:space="preserve" text-anchor="middle" x="119.26" y="-669.7" font-family="Arial" font-size="17.00" fill="#18382d">inteiro(texto_quantidade)</text>
+</g>
+
+<g id="F09_edge7" class="edge flow-edge" data-from="n8" data-to="n7">
+<title>n8-&gt;n7</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M119.26,-652.83C119.26,-644.14 119.26,-634.63 119.26,-625.69" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="122.06,-625.8 119.26,-617.8 116.46,-625.8 122.06,-625.8" />
+</g>
+
+<g id="F09_node9" class="node flow-node manual" data-node="n9">
+<title>Ler quantidade como texto</title>
+<path d="M5.65,-794.6 L232.87,-806.6 L232.87,-756.2 L5.65,-756.2 Z" fill="#dcecfb" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="119.26" y="-776.3" font-family="Arial" font-size="17.00" fill="#18382d">Ler quantidade como texto</text>
+</g>
+
+<g id="F09_edge8" class="edge flow-edge" data-from="n9" data-to="n8">
+<title>n9-&gt;n8</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M119.26,-755.59C119.26,-747.11 119.26,-737.38 119.26,-727.93" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="122.06,-728.08 119.26,-720.08 116.46,-728.08 122.06,-728.08" />
+</g>
+
+<g id="F09_node10" class="node flow-node process" data-node="n10">
+<title>preco ← inteiro(texto_preco)</title>
+<rect x="0.0" y="-897.0" width="238.52" height="50.39999999999998" rx="4" fill="#dcefe4" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="119.26" y="-866.7" font-family="Arial" font-size="17.00" fill="#18382d">preco ← inteiro(texto_preco)</text>
+</g>
+
+<g id="F09_edge9" class="edge flow-edge" data-from="n10" data-to="n9">
+<title>n10-&gt;n9</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M119.26,-845.7C119.26,-837.21 119.26,-827.55 119.26,-818.38" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="122.06,-818.58 119.26,-810.58 116.46,-818.58 122.06,-818.58" />
+</g>
+
+<g id="F09_node11" class="node flow-node manual" data-node="n11">
+<title>Ler preco como texto</title>
+<path d="M26.45,-975.4 L212.07,-987.4 L212.07,-937.0 L26.45,-937.0 Z" fill="#dcecfb" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="119.26" y="-957.1" font-family="Arial" font-size="17.00" fill="#18382d">Ler preco como texto</text>
+</g>
+
+<g id="F09_edge10" class="edge flow-edge" data-from="n11" data-to="n10">
+<title>n11-&gt;n10</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M119.26,-936.1C119.26,-927.61 119.26,-917.95 119.26,-908.78" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="122.06,-908.98 119.26,-900.98 116.46,-908.98 122.06,-908.98" />
+</g>
+
+<g id="F09_node12" class="node flow-node terminal" data-node="n12">
+<title>Início</title>
+<rect x="29.260000000000005" y="-1086.8" width="180.0" height="59.4" rx="29.7" fill="#dcefe4" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="119.26" y="-1052" font-family="Arial" font-size="17.00" fill="#18382d">Início</text>
+</g>
+
+<g id="F09_edge11" class="edge flow-edge" data-from="n12" data-to="n11">
+<title>n12-&gt;n11</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M119.26,-1026.45C119.26,-1017.78 119.26,-1008.22 119.26,-999.21" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="122.06,-999.23 119.26,-991.23 116.46,-999.23 122.06,-999.23" />
+</g>
+</g>
+</svg></div><div class="alp-inspect"><h4>Estado após o bloco</h4><div class="table-scroll" tabindex="0"><table><thead><tr><th>Variável</th><th>Valor</th><th>Tipo</th><th>Alteração</th></tr></thead><tbody data-vars></tbody></table></div><h4>Saída acumulada</h4><pre class="alp-output" data-output></pre><p class="alp-call" data-call></p></div></div><div class="alp-actions"><button type="button" data-back>Bloco anterior</button><button type="button" data-next>Próximo bloco</button><button type="button" data-reset>Reiniciar percurso</button><button type="button" data-focus>Localizar bloco atual</button></div><p class="alp-small">Simulação conceitual dos roteiros deste curso, não um executor geral de Python. No for, o desenho explicita obtenção dos valores de range. As chamadas de função são mostradas como uma operação com argumentos e retorno.</p></section><h3>Do fluxograma ao Python</h3><p>As leituras numéricas foram separadas em receber texto e convertê-lo. Compare cada bloco com a instrução correspondente e acompanhe os valores depois de cada etapa.</p><div class="code-shell"><div class="code-head"><span class="code-lang">Python</span><button type="button" class="copy-code" aria-label="Copiar código Python">Copiar</button></div><pre class="highlight"><code>texto_preco = <span class="nb">input</span>(<span class="s">&#x27;Preco: &#x27;</span>)
+preco = <span class="nb">int</span>(texto_preco)
+texto_quantidade = <span class="nb">input</span>(<span class="s">&#x27;Quantidade: &#x27;</span>)
+quantidade = <span class="nb">int</span>(texto_quantidade)
+texto_pago = <span class="nb">input</span>(<span class="s">&#x27;Pago: &#x27;</span>)
+pago = <span class="nb">int</span>(texto_pago)
+subtotal = (preco * quantidade)
+troco = (pago - subtotal)
+<span class="nb">print</span>(<span class="s">&#x27;Subtotal:&#x27;</span>, subtotal)
+<span class="nb">print</span>(<span class="s">&#x27;Troco:&#x27;</span>, troco)
+</code></pre></div><details class="alp-solution"><summary>Conferir as saídas dos cenários</summary><h4>Com troco</h4><p>Respostas: {&quot;preco&quot;: [1200], &quot;quantidade&quot;: [3], &quot;pago&quot;: [4000]}</p><pre>Subtotal: 3600
+Troco: 400</pre><h4>Pagamento exato</h4><p>Respostas: {&quot;preco&quot;: [1200], &quot;quantidade&quot;: [3], &quot;pago&quot;: [3600]}</p><pre>Subtotal: 3600
+Troco: 0</pre></details><h3>Olhar de pensamento computacional</h3><p>Decomposição em etapas dependentes: o cálculo de troco usa um resultado intermediário, o subtotal.</p><p><strong>Conferência:</strong> explique o caminho de um cenário e a primeira mudança observada ao selecionar outro. Se o programa e o desenho divergirem, localize o primeiro bloco ou instrução em que isso acontece.</p><p><a href="../assets/fluxos/F09.svg">Abrir fluxograma vetorial</a> · <a href="../pratica/05_expressoes_e_calculos/exercicios/00_F09_implementar_fluxograma.py" download>Baixar exercício F09 em Python</a></p><h2 id="problema-F10">F10 · Do lote às caixas</h2><p>Retome o plano de caixas e sobras. Implemente a distribuição e confira a relação caixas × capacidade + sobras = unidades. Explique por que uma divisão real não responde sozinha às duas perguntas.</p><p><strong>Domínio e regras:</strong> Unidades inteiras não negativas e capacidade inteira positiva.</p><p><strong>Retoma:</strong> <a href="02_sequencias_e_fluxogramas.html#problema-F04">F04</a>. Compare seu plano anterior antes de acrescentar a regra nova.</p><aside class="callout"><div class="callout-label">NO CADERNO, ANTES DA TELA</div><p>Resolva a ficha F10: escreva entradas, saídas e regras, desenhe seu fluxograma e registre dois testes. Cubra a solução durante essa primeira tentativa; depois use o laboratório para comparar.</p></aside><section class="alp-flow-lab" data-flow-lab="F10" data-representation="python" aria-label="Laboratório F10"><div class="alp-lab-heading"><h3>F10 · percorra e preveja</h3><button type="button" data-expand>Ampliar atividade</button></div><p>O bloco destacado já executou: observe a instrução, os valores e a saída. Preveja o próximo bloco antes de avançar. A conexão destacada indica o destino escolhido. Ajuste o tamanho ou role o desenho; use Localizar bloco atual para reencontrar a etapa. Voltar restaura um estado anterior, sem executar Python ao contrário.</p><div class="alp-controls"><label class="alp-field">Cenário<select data-scenario></select></label><label class="alp-field">Tamanho do fluxograma · <output data-zoom-label>90%</output><input type="range" data-zoom min="60" max="140" step="10" value="90"></label><label class="alp-check"><input type="checkbox" data-require-prediction checked> Exigir previsão para avançar</label></div><details><summary>Editar respostas do teclado</summary><p>Uma resposta por linha, na ordem das leituras daquele dado. Escreva <code>[vazio]</code> para representar Enter sem texto. Respeite o domínio do problema; a simulação usa inteiros decimais simples e tem limite de etapas.</p><div class="alp-inputs" data-inputs></div><div class="alp-actions"><button type="button" data-apply>Aplicar entradas</button><button type="button" data-default>Restaurar cenário</button></div></details><p class="alp-status" data-status role="status" aria-live="polite"></p><code class="alp-current-code" data-code></code><div class="alp-predict"><strong>Qual será o próximo bloco?</strong><div class="alp-actions" data-options></div><p data-feedback role="status" class="alp-feedback"></p></div><div class="alp-workbench"><div class="alp-flow-viewport" data-viewport tabindex="0" aria-label="Fluxograma; role para acompanhar os blocos"><svg xmlns="http://www.w3.org/2000/svg" width="266pt" height="1171pt" viewBox="0.00 0.00 266.00 1171.00" data-diagram="" role="img" aria-label="F10 · Do lote às caixas" class="alp-flowchart">
+<g id="F10_graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 1152.79)">
+<title>G</title>
+<polygon fill="#f7faf8" stroke="none" points="-18,18 -18,-1152.79 248.04,-1152.79 248.04,18 -18,18" />
+
+<g id="F10_node1" class="node flow-node terminal" data-node="n1">
+<title>Fim</title>
+<rect x="25.019999999999996" y="-59.4" width="180.0" height="59.4" rx="29.7" fill="#dcefe4" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="115.02" y="-24.6" font-family="Arial" font-size="17.00" fill="#18382d">Fim</text>
+</g>
+
+<g id="F10_node2" class="node flow-node display" data-node="n2">
+<title>Exibir 'Reconstruído:', reconstruido</title>
+<path d="M31.56,-161.8 L194.48,-161.8 Q224.48,-130.60000000000002 194.48,-99.4 L31.56,-99.4 L17.56,-130.60000000000002 Z" fill="#e8e1fa" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="115.02" y="-135.7" font-family="Arial" font-size="17.00" fill="#18382d">Exibir 'Reconstruído:',</text>
+<text xml:space="preserve" text-anchor="middle" x="115.02" y="-115.3" font-family="Arial" font-size="17.00" fill="#18382d">reconstruido</text>
+</g>
+
+<g id="F10_edge1" class="edge flow-edge" data-from="n2" data-to="n1">
+<title>n2-&gt;n1</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M115.02,-98.58C115.02,-89.88 115.02,-80.29 115.02,-71.13" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="117.82,-71.29 115.02,-63.29 112.22,-71.29 117.82,-71.29" />
+</g>
+
+<g id="F10_node3" class="node flow-node display" data-node="n3">
+<title>Exibir 'Sobras:', sobras</title>
+<path d="M29.67,-252.2 L196.37,-252.2 Q226.37,-227.0 196.37,-201.8 L29.67,-201.8 L15.67,-227.0 Z" fill="#e8e1fa" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="115.02" y="-221.9" font-family="Arial" font-size="17.00" fill="#18382d">Exibir 'Sobras:', sobras</text>
+</g>
+
+<g id="F10_edge2" class="edge flow-edge" data-from="n3" data-to="n2">
+<title>n3-&gt;n2</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M115.02,-201.19C115.02,-192.71 115.02,-182.98 115.02,-173.53" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="117.82,-173.68 115.02,-165.68 112.22,-173.68 117.82,-173.68" />
+</g>
+
+<g id="F10_node4" class="node flow-node display" data-node="n4">
+<title>Exibir 'Caixas:', caixas</title>
+<path d="M32.04,-342.6 L194.0,-342.6 Q224.0,-317.4 194.0,-292.2 L32.04,-292.2 L18.04,-317.4 Z" fill="#e8e1fa" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="115.02" y="-312.3" font-family="Arial" font-size="17.00" fill="#18382d">Exibir 'Caixas:', caixas</text>
+</g>
+
+<g id="F10_edge3" class="edge flow-edge" data-from="n4" data-to="n3">
+<title>n4-&gt;n3</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M115.02,-291.3C115.02,-282.81 115.02,-273.15 115.02,-263.98" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="117.82,-264.18 115.02,-256.18 112.22,-264.18 117.82,-264.18" />
+</g>
+
+<g id="F10_node5" class="node flow-node process" data-node="n5">
+<title>reconstruido ← ((caixas * capacidade) + sobras)</title>
+<rect x="8.06" y="-445.0" width="213.93" height="62.39999999999998" rx="4" fill="#dcefe4" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="115.02" y="-418.9" font-family="Arial" font-size="17.00" fill="#18382d">reconstruido ← ((caixas *</text>
+<text xml:space="preserve" text-anchor="middle" x="115.02" y="-398.5" font-family="Arial" font-size="17.00" fill="#18382d">capacidade) + sobras)</text>
+</g>
+
+<g id="F10_edge4" class="edge flow-edge" data-from="n5" data-to="n4">
+<title>n5-&gt;n4</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M115.02,-381.63C115.02,-372.94 115.02,-363.43 115.02,-354.49" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="117.82,-354.6 115.02,-346.6 112.22,-354.6 117.82,-354.6" />
+</g>
+
+<g id="F10_node6" class="node flow-node process" data-node="n6">
+<title>sobras ← (unidades % capacidade)</title>
+<rect x="17.49" y="-547.4" width="195.06" height="62.39999999999998" rx="4" fill="#dcefe4" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="115.02" y="-521.3" font-family="Arial" font-size="17.00" fill="#18382d">sobras ← (unidades %</text>
+<text xml:space="preserve" text-anchor="middle" x="115.02" y="-500.9" font-family="Arial" font-size="17.00" fill="#18382d">capacidade)</text>
+</g>
+
+<g id="F10_edge5" class="edge flow-edge" data-from="n6" data-to="n5">
+<title>n6-&gt;n5</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M115.02,-484.25C115.02,-475.57 115.02,-465.98 115.02,-456.77" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="117.82,-456.84 115.02,-448.84 112.22,-456.84 117.82,-456.84" />
+</g>
+
+<g id="F10_node7" class="node flow-node process" data-node="n7">
+<title>caixas ← (unidades // capacidade)</title>
+<rect x="21.74" y="-649.8" width="186.56" height="62.39999999999998" rx="4" fill="#dcefe4" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="115.02" y="-623.7" font-family="Arial" font-size="17.00" fill="#18382d">caixas ← (unidades //</text>
+<text xml:space="preserve" text-anchor="middle" x="115.02" y="-603.3" font-family="Arial" font-size="17.00" fill="#18382d">capacidade)</text>
+</g>
+
+<g id="F10_edge6" class="edge flow-edge" data-from="n7" data-to="n6">
+<title>n7-&gt;n6</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M115.02,-586.65C115.02,-577.97 115.02,-568.38 115.02,-559.17" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="117.82,-559.24 115.02,-551.24 112.22,-559.24 117.82,-559.24" />
+</g>
+
+<g id="F10_node8" class="node flow-node process" data-node="n8">
+<title>capacidade ← inteiro(texto_capacidade)</title>
+<rect x="6.62" y="-752.2" width="216.81" height="62.40000000000009" rx="4" fill="#dcefe4" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="115.02" y="-726.1" font-family="Arial" font-size="17.00" fill="#18382d">capacidade ←</text>
+<text xml:space="preserve" text-anchor="middle" x="115.02" y="-705.7" font-family="Arial" font-size="17.00" fill="#18382d">inteiro(texto_capacidade)</text>
+</g>
+
+<g id="F10_edge7" class="edge flow-edge" data-from="n8" data-to="n7">
+<title>n8-&gt;n7</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M115.02,-689.05C115.02,-680.37 115.02,-670.78 115.02,-661.57" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="117.82,-661.64 115.02,-653.64 112.22,-661.64 117.82,-661.64" />
+</g>
+
+<g id="F10_node9" class="node flow-node manual" data-node="n9">
+<title>Ler capacidade como texto</title>
+<path d="M0.0,-830.6 L230.04,-842.6 L230.04,-792.2 L0.0,-792.2 Z" fill="#dcecfb" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="115.02" y="-812.3" font-family="Arial" font-size="17.00" fill="#18382d">Ler capacidade como texto</text>
+</g>
+
+<g id="F10_edge8" class="edge flow-edge" data-from="n9" data-to="n8">
+<title>n9-&gt;n8</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M115.02,-791.59C115.02,-783.11 115.02,-773.38 115.02,-763.93" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="117.82,-764.08 115.02,-756.08 112.22,-764.08 117.82,-764.08" />
+</g>
+
+<g id="F10_node10" class="node flow-node process" data-node="n10">
+<title>unidades ← inteiro(texto_unidades)</title>
+<rect x="15.59" y="-945.0" width="198.85999999999999" height="62.39999999999998" rx="4" fill="#dcefe4" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="115.02" y="-918.9" font-family="Arial" font-size="17.00" fill="#18382d">unidades ←</text>
+<text xml:space="preserve" text-anchor="middle" x="115.02" y="-898.5" font-family="Arial" font-size="17.00" fill="#18382d">inteiro(texto_unidades)</text>
+</g>
+
+<g id="F10_edge9" class="edge flow-edge" data-from="n10" data-to="n9">
+<title>n10-&gt;n9</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M115.02,-881.63C115.02,-872.94 115.02,-863.43 115.02,-854.49" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="117.82,-854.6 115.02,-846.6 112.22,-854.6 117.82,-854.6" />
+</g>
+
+<g id="F10_node11" class="node flow-node manual" data-node="n11">
+<title>Ler unidades como texto</title>
+<path d="M8.98,-1023.4000000000001 L221.07,-1035.4 L221.07,-985.0 L8.98,-985.0 Z" fill="#dcecfb" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="115.02" y="-1005.1" font-family="Arial" font-size="17.00" fill="#18382d">Ler unidades como texto</text>
+</g>
+
+<g id="F10_edge10" class="edge flow-edge" data-from="n11" data-to="n10">
+<title>n11-&gt;n10</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M115.02,-984.39C115.02,-975.91 115.02,-966.18 115.02,-956.73" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="117.82,-956.88 115.02,-948.88 112.22,-956.88 117.82,-956.88" />
+</g>
+
+<g id="F10_node12" class="node flow-node terminal" data-node="n12">
+<title>Início</title>
+<rect x="25.019999999999996" y="-1134.8" width="180.0" height="59.4" rx="29.7" fill="#dcefe4" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="115.02" y="-1100" font-family="Arial" font-size="17.00" fill="#18382d">Início</text>
+</g>
+
+<g id="F10_edge11" class="edge flow-edge" data-from="n12" data-to="n11">
+<title>n12-&gt;n11</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M115.02,-1074.45C115.02,-1065.78 115.02,-1056.22 115.02,-1047.21" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="117.82,-1047.23 115.02,-1039.23 112.22,-1047.23 117.82,-1047.23" />
+</g>
+</g>
+</svg></div><div class="alp-inspect"><h4>Estado após o bloco</h4><div class="table-scroll" tabindex="0"><table><thead><tr><th>Variável</th><th>Valor</th><th>Tipo</th><th>Alteração</th></tr></thead><tbody data-vars></tbody></table></div><h4>Saída acumulada</h4><pre class="alp-output" data-output></pre><p class="alp-call" data-call></p></div></div><div class="alp-actions"><button type="button" data-back>Bloco anterior</button><button type="button" data-next>Próximo bloco</button><button type="button" data-reset>Reiniciar percurso</button><button type="button" data-focus>Localizar bloco atual</button></div><p class="alp-small">Simulação conceitual dos roteiros deste curso, não um executor geral de Python. No for, o desenho explicita obtenção dos valores de range. As chamadas de função são mostradas como uma operação com argumentos e retorno.</p></section><h3>Do fluxograma ao Python</h3><p>As leituras numéricas foram separadas em receber texto e convertê-lo. Compare cada bloco com a instrução correspondente e acompanhe os valores depois de cada etapa.</p><div class="code-shell"><div class="code-head"><span class="code-lang">Python</span><button type="button" class="copy-code" aria-label="Copiar código Python">Copiar</button></div><pre class="highlight"><code>texto_unidades = <span class="nb">input</span>(<span class="s">&#x27;Unidades: &#x27;</span>)
+unidades = <span class="nb">int</span>(texto_unidades)
+texto_capacidade = <span class="nb">input</span>(<span class="s">&#x27;Capacidade: &#x27;</span>)
+capacidade = <span class="nb">int</span>(texto_capacidade)
+caixas = (unidades // capacidade)
+sobras = (unidades % capacidade)
+reconstruido = ((caixas * capacidade) + sobras)
+<span class="nb">print</span>(<span class="s">&#x27;Caixas:&#x27;</span>, caixas)
+<span class="nb">print</span>(<span class="s">&#x27;Sobras:&#x27;</span>, sobras)
+<span class="nb">print</span>(<span class="s">&#x27;Reconstruído:&#x27;</span>, reconstruido)
+</code></pre></div><details class="alp-solution"><summary>Conferir as saídas dos cenários</summary><h4>Dezessete em caixas de cinco</h4><p>Respostas: {&quot;unidades&quot;: [17], &quot;capacidade&quot;: [5]}</p><pre>Caixas: 3
+Sobras: 2
+Reconstruído: 17</pre><h4>Lote menor que uma caixa</h4><p>Respostas: {&quot;unidades&quot;: [3], &quot;capacidade&quot;: [5]}</p><pre>Caixas: 0
+Sobras: 3
+Reconstruído: 3</pre><h4>Lote exato</h4><p>Respostas: {&quot;unidades&quot;: [20], &quot;capacidade&quot;: [5]}</p><pre>Caixas: 4
+Sobras: 0
+Reconstruído: 20</pre></details><h3>Olhar de pensamento computacional</h3><p>Reconhecimento de padrão e verificação: reconstrua a quantidade inicial a partir dos resultados.</p><p><strong>Conferência:</strong> explique o caminho de um cenário e a primeira mudança observada ao selecionar outro. Se o programa e o desenho divergirem, localize o primeiro bloco ou instrução em que isso acontece.</p><p><a href="../assets/fluxos/F10.svg">Abrir fluxograma vetorial</a> · <a href="../pratica/05_expressoes_e_calculos/exercicios/00_F10_implementar_fluxograma.py" download>Baixar exercício F10 em Python</a></p><h2 id="reencontros">Reencontro com os planos iniciais</h2><h3>F03 · Planejar o subtotal</h3><p>Retome sua ficha original e compare com esta implementação. Execute os cenários e registre as alterações que seu desenho precisa receber.</p><div class="code-shell"><div class="code-head"><span class="code-lang">Python</span><button type="button" class="copy-code" aria-label="Copiar código Python">Copiar</button></div><pre class="highlight"><code>texto_preco = <span class="nb">input</span>(<span class="s">&#x27;Preco: &#x27;</span>)
+preco = <span class="nb">int</span>(texto_preco)
+texto_quantidade = <span class="nb">input</span>(<span class="s">&#x27;Quantidade: &#x27;</span>)
+quantidade = <span class="nb">int</span>(texto_quantidade)
+subtotal = (preco * quantidade)
+<span class="nb">print</span>(<span class="s">&#x27;Subtotal:&#x27;</span>, subtotal)
+</code></pre></div><p><a href="../pratica/05_expressoes_e_calculos/exercicios/00_F03_implementar_fluxograma.py" download>Exercício F03</a></p><h3>F04 · Planejar caixas e sobras</h3><p>Retome sua ficha original e compare com esta implementação. Execute os cenários e registre as alterações que seu desenho precisa receber.</p><div class="code-shell"><div class="code-head"><span class="code-lang">Python</span><button type="button" class="copy-code" aria-label="Copiar código Python">Copiar</button></div><pre class="highlight"><code>texto_unidades = <span class="nb">input</span>(<span class="s">&#x27;Unidades: &#x27;</span>)
+unidades = <span class="nb">int</span>(texto_unidades)
+texto_capacidade = <span class="nb">input</span>(<span class="s">&#x27;Capacidade: &#x27;</span>)
+capacidade = <span class="nb">int</span>(texto_capacidade)
+caixas = (unidades // capacidade)
+sobras = (unidades % capacidade)
+<span class="nb">print</span>(<span class="s">&#x27;Caixas:&#x27;</span>, caixas)
+<span class="nb">print</span>(<span class="s">&#x27;Sobras:&#x27;</span>, sobras)
+</code></pre></div><p><a href="../pratica/05_expressoes_e_calculos/exercicios/00_F04_implementar_fluxograma.py" download>Exercício F04</a></p><h2 id="pratica">Prática em Python e no caderno</h2><p>Este assunto reúne 11 exemplos e 8 exercícios. Comece pelos arquivos 00_F..., ligados aos problemas do caderno, e depois pratique as variações 10_... da edição anterior.</p><p><a class="download-link" href="../arquivos/ALP_Lojas_Blue.zip" download>Baixar pacote completo de exemplos e exercícios</a> <a class="download-link" href="../arquivos/ALP_Caderno_Fluxogramas.pdf" download>Baixar caderno imprimível</a> <a class="download-link" href="../arquivos/ALP_Exercicios_Fluxogramas.zip" download>Baixar pacote de fluxogramas</a></p><h3>Sem computador · executar o plano de outra pessoa</h3><p>Troque o desenho com uma colega. Ela deve seguir somente as setas e os rótulos, registrando condição, valores e saída. Você observa sem completar instruções oralmente. Depois compare o resultado com as regras e revisem o primeiro ponto ambíguo.</p><h3>Critério para avançar</h3><p>Explique as unidades de cada expressão e use uma relação para conferir o cálculo.</p><p>Explique um cenário comum e um limite, sem apenas ler o código. Anexe ao caderno uma correção justificada, quando houver.</p><div class="article-finish"><h2>Concluiu esta etapa?</h2><p>Compare o plano, o percurso e o resultado antes de avançar.</p><button type="button" class="complete-btn" data-complete="05_expressoes_e_calculos"><span>Marcar como lido</span></button></div><nav class="pager" aria-label="Próximo e anterior"><a class="pager-link" href="04_entrada_tipos_e_conversoes.html">← Entrada, tipos e conversões</a><a class="pager-link pager-next" href="06_comparacoes_e_logica.html">Comparações e lógica booleana →</a></nav></div></article><aside class="page-toc" aria-label="Nesta página"><div class="toc-title">NESTE CADERNO</div><a class="toc-link" href="#ideia-1">Da pergunta à fórmula</a><a class="toc-link" href="#ideia-2">Divisão real, caixas completas e sobras</a><a class="toc-link" href="#ideia-3">Revisar por relações, não só por uma resposta</a><a class="toc-link" href="#explicacoes">Explicações e códigos</a><a class="toc-link" href="#problema-F09">F09 · O troco da compra</a><a class="toc-link" href="#problema-F10">F10 · Do lote às caixas</a><a class="toc-link" href="#reencontros">Implementar planos anteriores</a><a class="toc-link" href="#pratica">Prática completa</a></aside></div></main><footer class="site-footer"><span>ALP · Algoritmos e Lógica de Programação em Python</span><span>Material didático · Lojas Blue (cenário fictício)</span></footer></div></div><div class="sidebar-scrim" id="sidebar-scrim"></div>
+<div class="search-backdrop" id="search-backdrop" hidden><section class="search-dialog" role="dialog" aria-modal="true" aria-labelledby="search-title"><div class="search-dialog-head"><h2 id="search-title">Encontre um assunto</h2><button type="button" class="search-close" id="search-close" aria-label="Fechar busca">Esc ×</button></div><label class="search-input-wrap"><svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="search-input" type="search" autocomplete="off" placeholder="Ex.: input, resto da divisão, elif, while, sentinela, return…" aria-label="Buscar assuntos"></label><div class="search-results" id="search-results" aria-live="polite"></div><p class="search-tip">Pesquise por conceito, operador, comando ou palavra do texto. Funciona sem internet.</p></section></div><div id="toast" class="toast" role="status" aria-live="polite"></div><script src="../../shared/site.js" defer></script><script src="../../shared/navigation.js" defer></script><script src="../assets/flow-data.js" defer></script><script src="../assets/flow-model.js" defer></script><script src="../assets/flow-ui.js" defer></script></body></html>

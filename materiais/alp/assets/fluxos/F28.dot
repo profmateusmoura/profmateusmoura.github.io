@@ -1,0 +1,37 @@
+digraph G {
+graph [rankdir=TB, bgcolor="#f7faf8", pad="0.25", nodesep="0.6", ranksep="0.55", splines=polyline];
+node [fontname="Arial", fontsize=17, color="#315c4e", penwidth=2, margin="0.18,0.15", width=2.5, height=0.7];
+edge [fontname="Arial", fontsize=14, color="#315c4e", fontcolor="#315c4e", penwidth=2, arrowsize=0.8];
+n1 [shape=ellipse, label="Fim"];
+n2 [shape=box, label="Exibir 'Total:', total"];
+n3 [shape=diamond, label="Há próximo valor em range?"];
+n4 [shape=box, label="Exibir 'Item:', parcial"];
+n5 [shape=box, label="total ← (total + parcial)"];
+n6 [shape=box, label="parcial ← subtotal(preco,\nquantidade)"];
+n7 [shape=box, label="quantidade ←\ninteiro(texto_quantidade)"];
+n8 [shape=box, label="Ler quantidade como texto"];
+n9 [shape=box, label="preco ← inteiro(texto_preco)"];
+n10 [shape=box, label="Ler preco como texto"];
+n11 [shape=box, label="indice recebe o próximo\nvalor"];
+n12 [shape=box, label="Preparar range(0, itens, 1)"];
+n13 [shape=box, label="total ← 0"];
+n14 [shape=box, label="itens ← inteiro(texto_itens)"];
+n15 [shape=box, label="Ler itens como texto"];
+n16 [shape=ellipse, label="Início"];
+n2 -> n1 [label=""];
+n3 -> n11 [label="Sim"];
+n3 -> n2 [label="Não"];
+n4 -> n3 [label=""];
+n5 -> n4 [label=""];
+n6 -> n5 [label=""];
+n7 -> n6 [label=""];
+n8 -> n7 [label=""];
+n9 -> n8 [label=""];
+n10 -> n9 [label=""];
+n11 -> n10 [label=""];
+n12 -> n3 [label=""];
+n13 -> n12 [label=""];
+n14 -> n13 [label=""];
+n15 -> n14 [label=""];
+n16 -> n15 [label=""];
+}

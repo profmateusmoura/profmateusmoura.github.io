@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="845pt" height="904pt" viewBox="0.00 0.00 845.00 904.00" data-diagram="" role="img" aria-label="F24 · Um menu que permanece aberto" class="alp-flowchart">
+<g id="F24_graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 886.39)">
+<title>G</title>
+<polygon fill="#f7faf8" stroke="none" points="-18,18 -18,-886.39 826.52,-886.39 826.52,18 -18,18" />
+
+<g id="F24_node1" class="node flow-node terminal" data-node="n1">
+<title>Fim</title>
+<rect x="0.0" y="-444.4" width="180.0" height="59.4" rx="29.7" fill="#dcefe4" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="90" y="-409.6" font-family="Arial" font-size="17.00" fill="#18382d">Fim</text>
+</g>
+
+<g id="F24_node2" class="node flow-node decision" data-node="n2">
+<title>(opcao ≠ '0')?</title>
+<polygon points="438.0,-585.2 570.58,-543.2 438.0,-501.2 305.42,-543.2" fill="#fff0cc" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="438" y="-538.1" font-family="Arial" font-size="17.00" fill="#18382d">(opcao ≠ '0')?</text>
+</g>
+
+<g id="F24_edge2" class="edge flow-edge" data-from="n2" data-to="n1">
+<title>n2-&gt;n1</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M363.13,-523.98C289.26,-506 187.32,-481.2 187.32,-481.2 187.32,-481.2 162.9,-464.76 138.52,-448.35" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="140.3,-446.17 132.1,-444.03 137.17,-450.82 140.3,-446.17" />
+<text xml:space="preserve" text-anchor="middle" x="200.16" y="-468.6" font-family="Arial" font-size="14.00" fill="#18382d">Não</text>
+</g>
+
+<g id="F24_node8" class="node flow-node manual" data-node="n8">
+<title>Ler opcao</title>
+<path d="M348.0,-427.9 L528.0,-439.9 L528.0,-389.5 L348.0,-389.5 Z" fill="#dcecfb" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="438" y="-409.6" font-family="Arial" font-size="17.00" fill="#18382d">Ler opcao</text>
+</g>
+
+<g id="F24_edge1" class="edge flow-edge" data-from="n2" data-to="n8">
+<title>n2-&gt;n8</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M438,-500.43C438,-484.71 438,-466.99 438,-451.84" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="440.8,-451.85 438,-443.85 435.2,-451.85 440.8,-451.85" />
+<text xml:space="preserve" text-anchor="middle" x="450.06" y="-468.6" font-family="Arial" font-size="14.00" fill="#18382d">Sim</text>
+</g>
+
+<g id="F24_node3" class="node flow-node display" data-node="n3">
+<title>Exibir 'Saldo:', saldo</title>
+<path d="M101.0,-186.4 L249.0,-186.4 Q279.0,-161.2 249.0,-136.0 L101.0,-136.0 L87.0,-161.2 Z" fill="#e8e1fa" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="177" y="-156.1" font-family="Arial" font-size="17.00" fill="#18382d">Exibir 'Saldo:', saldo</text>
+</g>
+
+<g id="F24_edge3" class="edge flow-edge" data-from="n3" data-to="n2">
+<title>n3-&gt;n2</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M190.22,-187.24C226.69,-256.31 326,-444.4 326,-444.4 326,-444.4 363.1,-476.79 394.59,-504.29" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="392.72,-506.38 400.59,-509.53 396.41,-502.16 392.72,-506.38" />
+</g>
+
+<g id="F24_node4" class="node flow-node display" data-node="n4">
+<title>Exibir 'Atendimento encerrado'</title>
+<path d="M394.0,-62.4 L542.0,-62.4 Q572.0,-31.2 542.0,0.0 L394.0,0.0 L380.0,-31.2 Z" fill="#e8e1fa" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="470" y="-36.3" font-family="Arial" font-size="17.00" fill="#18382d">Exibir 'Atendimento</text>
+<text xml:space="preserve" text-anchor="middle" x="470" y="-15.9" font-family="Arial" font-size="17.00" fill="#18382d">encerrado'</text>
+</g>
+
+<g id="F24_edge4" class="edge flow-edge" data-from="n4" data-to="n2">
+<title>n4-&gt;n2</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M553.58,-63.28C581.19,-73.55 605,-82.4 605,-82.4 605,-82.4 631,-160.2 631,-160.2 631,-415.7 631,-415.7 631,-415.7 631,-415.7 546.93,-470.8 489.76,-508.27" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="488.52,-505.74 483.36,-512.46 491.59,-510.42 488.52,-505.74" />
+</g>
+
+<g id="F24_node5" class="node flow-node display" data-node="n5">
+<title>Exibir 'Opção inválida'</title>
+<path d="M629.48,-56.4 L790.52,-56.4 Q820.52,-31.2 790.52,-6.0 L629.48,-6.0 L615.48,-31.2 Z" fill="#e8e1fa" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="712" y="-26.1" font-family="Arial" font-size="17.00" fill="#18382d">Exibir 'Opção inválida'</text>
+</g>
+
+<g id="F24_edge5" class="edge flow-edge" data-from="n5" data-to="n2">
+<title>n5-&gt;n2</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M713.17,-57.18C714.92,-94.43 718,-160.2 718,-160.2 718,-415.7 718,-415.7 718,-415.7 718,-415.7 575,-481.2 575,-481.2 575,-481.2 538.28,-497.55 502.86,-513.32" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="501.87,-510.69 495.7,-516.51 504.15,-515.81 501.87,-510.69" />
+</g>
+
+<g id="F24_node6" class="node flow-node decision" data-node="n6">
+<title>(opcao = '0')?</title>
+<polygon points="438.0,-203.2 566.34,-161.2 438.0,-119.2 309.66,-161.2" fill="#fff0cc" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="438" y="-156.1" font-family="Arial" font-size="17.00" fill="#18382d">(opcao = '0')?</text>
+</g>
+
+<g id="F24_edge6" class="edge flow-edge" data-from="n6" data-to="n4">
+<title>n6-&gt;n4</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M447.69,-121.45C451.48,-106.26 455.85,-88.82 459.7,-73.4" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="462.31,-74.49 461.54,-66.05 456.88,-73.13 462.31,-74.49" />
+<text xml:space="preserve" text-anchor="middle" x="468.92" y="-86.6" font-family="Arial" font-size="14.00" fill="#18382d">Sim</text>
+</g>
+
+<g id="F24_edge7" class="edge flow-edge" data-from="n6" data-to="n5">
+<title>n6-&gt;n5</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M490.83,-135.52C535.84,-114.5 600.63,-84.23 648.46,-61.88" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="649.59,-64.44 655.65,-58.52 647.22,-59.37 649.59,-64.44" />
+<text xml:space="preserve" text-anchor="middle" x="612.38" y="-86.6" font-family="Arial" font-size="14.00" fill="#18382d">Não</text>
+</g>
+
+<g id="F24_node7" class="node flow-node decision" data-node="n7">
+<title>(opcao = '1')?</title>
+<polygon points="438.0,-344.0 566.34,-302.0 438.0,-260.0 309.66,-302.0" fill="#fff0cc" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="438" y="-296.9" font-family="Arial" font-size="17.00" fill="#18382d">(opcao = '1')?</text>
+</g>
+
+<g id="F24_edge8" class="edge flow-edge" data-from="n7" data-to="n3">
+<title>n7-&gt;n3</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M389.21,-275.06C345.14,-251.61 280.24,-217.11 233.84,-192.43" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="235.28,-190.02 226.9,-188.74 232.65,-194.97 235.28,-190.02" />
+<text xml:space="preserve" text-anchor="middle" x="335.18" y="-227.4" font-family="Arial" font-size="14.00" fill="#18382d">Sim</text>
+</g>
+
+<g id="F24_edge9" class="edge flow-edge" data-from="n7" data-to="n6">
+<title>n7-&gt;n6</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M438,-258.98C438,-245.12 438,-229.52 438,-214.96" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="440.8,-215.11 438,-207.11 435.2,-215.11 440.8,-215.11" />
+<text xml:space="preserve" text-anchor="middle" x="450.84" y="-227.4" font-family="Arial" font-size="14.00" fill="#18382d">Não</text>
+</g>
+
+<g id="F24_edge10" class="edge flow-edge" data-from="n8" data-to="n7">
+<title>n8-&gt;n7</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M438,-388.58C438,-378.81 438,-367.24 438,-355.81" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="440.8,-355.98 438,-347.98 435.2,-355.98 440.8,-355.98" />
+</g>
+
+<g id="F24_node9" class="node flow-node process" data-node="n9">
+<title>opcao ← ''</title>
+<rect x="348.0" y="-676.6" width="180.0" height="50.39999999999998" rx="4" fill="#dcefe4" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="438" y="-646.3" font-family="Arial" font-size="17.00" fill="#18382d">opcao ← ''</text>
+</g>
+
+<g id="F24_edge11" class="edge flow-edge" data-from="n9" data-to="n2">
+<title>n9-&gt;n2</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M438,-625.23C438,-616.76 438,-606.97 438,-597.18" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="440.8,-597.23 438,-589.23 435.2,-597.23 440.8,-597.23" />
+</g>
+
+<g id="F24_node10" class="node flow-node process" data-node="n10">
+<title>saldo ← 8</title>
+<rect x="348.0" y="-768.0" width="180.0" height="50.39999999999998" rx="4" fill="#dcefe4" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="438" y="-737.7" font-family="Arial" font-size="17.00" fill="#18382d">saldo ← 8</text>
+</g>
+
+<g id="F24_edge12" class="edge flow-edge" data-from="n10" data-to="n9">
+<title>n10-&gt;n9</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M438,-716.89C438,-708.06 438,-697.92 438,-688.35" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="440.8,-688.5 438,-680.5 435.2,-688.5 440.8,-688.5" />
+</g>
+
+<g id="F24_node11" class="node flow-node terminal" data-node="n11">
+<title>Início</title>
+<rect x="348.0" y="-868.4000000000001" width="180.0" height="59.4" rx="29.7" fill="#dcefe4" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="438" y="-833.6" font-family="Arial" font-size="17.00" fill="#18382d">Início</text>
+</g>
+
+<g id="F24_edge13" class="edge flow-edge" data-from="n11" data-to="n10">
+<title>n11-&gt;n10</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M438,-808.24C438,-799.12 438,-788.97 438,-779.47" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="440.8,-779.75 438,-771.75 435.2,-779.75 440.8,-779.75" />
+</g>
+</g>
+</svg>

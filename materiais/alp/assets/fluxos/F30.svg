@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="516pt" height="976pt" viewBox="0.00 0.00 516.00 976.00" data-diagram="" role="img" aria-label="F30 · Agrupar dois lotes por uma medida comum" class="alp-flowchart">
+<g id="F30_graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 958.39)">
+<title>G</title>
+<polygon fill="#f7faf8" stroke="none" points="-18,18 -18,-958.39 498,-958.39 498,18 -18,18" />
+
+<g id="F30_node1" class="node flow-node terminal" data-node="n1">
+<title>Fim</title>
+<rect x="0.0" y="-242.2" width="180.0" height="59.4" rx="29.7" fill="#dcefe4" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="90" y="-207.4" font-family="Arial" font-size="17.00" fill="#18382d">Fim</text>
+</g>
+
+<g id="F30_node2" class="node flow-node display" data-node="n2">
+<title>Exibir 'MDC:', a</title>
+<path d="M14.0,-333.6 L162.0,-333.6 Q192.0,-308.4 162.0,-283.2 L14.0,-283.2 L0.0,-308.4 Z" fill="#e8e1fa" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="90" y="-303.3" font-family="Arial" font-size="17.00" fill="#18382d">Exibir 'MDC:', a</text>
+</g>
+
+<g id="F30_edge1" class="edge flow-edge" data-from="n2" data-to="n1">
+<title>n2-&gt;n1</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M90,-282.23C90,-273.57 90,-263.62 90,-254.05" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="92.8,-254.09 90,-246.09 87.2,-254.09 92.8,-254.09" />
+</g>
+
+<g id="F30_node3" class="node flow-node decision" data-node="n3">
+<title>(b ≠ 0)?</title>
+<polygon points="313.0,-474.4 403.0,-432.4 313.0,-390.4 223.0,-432.4" fill="#fff0cc" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="313" y="-427.3" font-family="Arial" font-size="17.00" fill="#18382d">(b ≠ 0)?</text>
+</g>
+
+<g id="F30_edge3" class="edge flow-edge" data-from="n3" data-to="n2">
+<title>n3-&gt;n2</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M271.58,-408.74C236.05,-389.3 184.55,-361.12 145.46,-339.74" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="146.83,-337.3 138.47,-335.91 144.14,-342.21 146.83,-337.3" />
+<text xml:space="preserve" text-anchor="middle" x="214.34" y="-357.8" font-family="Arial" font-size="14.00" fill="#18382d">Não</text>
+</g>
+
+<g id="F30_node7" class="node flow-node process" data-node="n7">
+<title>resto ← (a % b)</title>
+<rect x="223.0" y="-333.6" width="180.0" height="50.400000000000034" rx="4" fill="#dcefe4" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="313" y="-303.3" font-family="Arial" font-size="17.00" fill="#18382d">resto ← (a % b)</text>
+</g>
+
+<g id="F30_edge2" class="edge flow-edge" data-from="n3" data-to="n7">
+<title>n3-&gt;n7</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M313,-389.41C313,-374.94 313,-358.89 313,-344.99" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="315.8,-345.39 313,-337.39 310.2,-345.39 315.8,-345.39" />
+<text xml:space="preserve" text-anchor="middle" x="325.06" y="-357.8" font-family="Arial" font-size="14.00" fill="#18382d">Sim</text>
+</g>
+
+<g id="F30_node4" class="node flow-node display" data-node="n4">
+<title>Exibir 'Estado:', a, b</title>
+<path d="M314.0,-50.4 L462.0,-50.4 Q492.0,-25.2 462.0,0.0 L314.0,0.0 L300.0,-25.2 Z" fill="#e8e1fa" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="390" y="-20.1" font-family="Arial" font-size="17.00" fill="#18382d">Exibir 'Estado:', a, b</text>
+</g>
+
+<g id="F30_edge4" class="edge flow-edge" data-from="n4" data-to="n3">
+<title>n4-&gt;n3</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M411.73,-51.1C434.81,-77.56 468,-115.6 468,-115.6 468,-309.4 468,-309.4 468,-309.4 468,-309.4 400.74,-362.33 354.84,-398.47" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="353.18,-396.2 348.63,-403.35 356.65,-400.6 353.18,-396.2" />
+</g>
+
+<g id="F30_node5" class="node flow-node process" data-node="n5">
+<title>b ← resto</title>
+<rect x="223.0" y="-141.8" width="180.0" height="50.400000000000006" rx="4" fill="#dcefe4" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="313" y="-111.5" font-family="Arial" font-size="17.00" fill="#18382d">b ← resto</text>
+</g>
+
+<g id="F30_edge5" class="edge flow-edge" data-from="n5" data-to="n4">
+<title>n5-&gt;n4</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M334.45,-90.7C342.81,-80.99 352.51,-69.73 361.44,-59.36" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="363.32,-61.46 366.42,-53.57 359.08,-57.81 363.32,-61.46" />
+</g>
+
+<g id="F30_node6" class="node flow-node process" data-node="n6">
+<title>a ← b</title>
+<rect x="223.0" y="-237.7" width="180.0" height="50.39999999999998" rx="4" fill="#dcefe4" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="313" y="-207.4" font-family="Arial" font-size="17.00" fill="#18382d">a ← b</text>
+</g>
+
+<g id="F30_edge6" class="edge flow-edge" data-from="n6" data-to="n5">
+<title>n6-&gt;n5</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M313,-186.34C313,-176.26 313,-164.45 313,-153.5" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="315.8,-153.53 313,-145.53 310.2,-153.53 315.8,-153.53" />
+</g>
+
+<g id="F30_edge7" class="edge flow-edge" data-from="n7" data-to="n6">
+<title>n7-&gt;n6</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M313,-282.23C313,-272.15 313,-260.35 313,-249.4" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="315.8,-249.43 313,-241.43 310.2,-249.43 315.8,-249.43" />
+</g>
+
+<g id="F30_node8" class="node flow-node process" data-node="n8">
+<title>b ← inteiro(texto_b)</title>
+<rect x="223.0" y="-565.8" width="180.0" height="50.39999999999998" rx="4" fill="#dcefe4" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="313" y="-535.5" font-family="Arial" font-size="17.00" fill="#18382d">b ← inteiro(texto_b)</text>
+</g>
+
+<g id="F30_edge8" class="edge flow-edge" data-from="n8" data-to="n3">
+<title>n8-&gt;n3</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M313,-514.43C313,-505.96 313,-496.17 313,-486.38" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="315.8,-486.43 313,-478.43 310.2,-486.43 315.8,-486.43" />
+</g>
+
+<g id="F30_node9" class="node flow-node manual" data-node="n9">
+<title>Ler b como texto</title>
+<path d="M223.0,-645.2 L403.0,-657.2 L403.0,-606.8 L223.0,-606.8 Z" fill="#dcecfb" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="313" y="-626.9" font-family="Arial" font-size="17.00" fill="#18382d">Ler b como texto</text>
+</g>
+
+<g id="F30_edge9" class="edge flow-edge" data-from="n9" data-to="n8">
+<title>n9-&gt;n8</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M313,-606.09C313,-597.26 313,-587.12 313,-577.55" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="315.8,-577.7 313,-569.7 310.2,-577.7 315.8,-577.7" />
+</g>
+
+<g id="F30_node10" class="node flow-node process" data-node="n10">
+<title>a ← inteiro(texto_a)</title>
+<rect x="223.0" y="-748.6" width="180.0" height="50.39999999999998" rx="4" fill="#dcefe4" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="313" y="-718.3" font-family="Arial" font-size="17.00" fill="#18382d">a ← inteiro(texto_a)</text>
+</g>
+
+<g id="F30_edge10" class="edge flow-edge" data-from="n10" data-to="n9">
+<title>n10-&gt;n9</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M313,-697.49C313,-688.66 313,-678.52 313,-668.95" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="315.8,-669.1 313,-661.1 310.2,-669.1 315.8,-669.1" />
+</g>
+
+<g id="F30_node11" class="node flow-node manual" data-node="n11">
+<title>Ler a como texto</title>
+<path d="M223.0,-828.0 L403.0,-840.0 L403.0,-789.6 L223.0,-789.6 Z" fill="#dcecfb" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="313" y="-809.7" font-family="Arial" font-size="17.00" fill="#18382d">Ler a como texto</text>
+</g>
+
+<g id="F30_edge11" class="edge flow-edge" data-from="n11" data-to="n10">
+<title>n11-&gt;n10</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M313,-788.89C313,-780.06 313,-769.92 313,-760.35" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="315.8,-760.5 313,-752.5 310.2,-760.5 315.8,-760.5" />
+</g>
+
+<g id="F30_node12" class="node flow-node terminal" data-node="n12">
+<title>Início</title>
+<rect x="223.0" y="-940.4000000000001" width="180.0" height="59.4" rx="29.7" fill="#dcefe4" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="313" y="-905.6" font-family="Arial" font-size="17.00" fill="#18382d">Início</text>
+</g>
+
+<g id="F30_edge12" class="edge flow-edge" data-from="n12" data-to="n11">
+<title>n12-&gt;n11</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M313,-880.24C313,-871.12 313,-860.97 313,-851.47" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="315.8,-851.75 313,-843.75 310.2,-851.75 315.8,-851.75" />
+</g>
+</g>
+</svg>

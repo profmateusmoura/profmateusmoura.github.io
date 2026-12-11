@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="275pt" height="683pt" viewBox="0.00 0.00 275.00 683.00" data-diagram="" role="img" aria-label="F12 · Investigar a regra de frete" class="alp-flowchart">
+<g id="F12_graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 664.79)">
+<title>G</title>
+<polygon fill="#f7faf8" stroke="none" points="-18,18 -18,-664.79 256.52,-664.79 256.52,18 -18,18" />
+
+<g id="F12_node1" class="node flow-node terminal" data-node="n1">
+<title>Fim</title>
+<rect x="29.260000000000005" y="-59.4" width="180.0" height="59.4" rx="29.7" fill="#dcefe4" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="119.26" y="-24.6" font-family="Arial" font-size="17.00" fill="#18382d">Fim</text>
+</g>
+
+<g id="F12_node2" class="node flow-node display" data-node="n2">
+<title>Exibir 'Frete grátis:', gratis</title>
+<path d="M43.260000000000005,-161.8 L191.26,-161.8 Q221.26,-130.60000000000002 191.26,-99.4 L43.260000000000005,-99.4 L29.26,-130.60000000000002 Z" fill="#e8e1fa" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="119.26" y="-135.7" font-family="Arial" font-size="17.00" fill="#18382d">Exibir 'Frete grátis:',</text>
+<text xml:space="preserve" text-anchor="middle" x="119.26" y="-115.3" font-family="Arial" font-size="17.00" fill="#18382d">gratis</text>
+</g>
+
+<g id="F12_edge1" class="edge flow-edge" data-from="n2" data-to="n1">
+<title>n2-&gt;n1</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M119.26,-98.58C119.26,-89.88 119.26,-80.29 119.26,-71.13" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="122.06,-71.29 119.26,-63.29 116.46,-71.29 122.06,-71.29" />
+</g>
+
+<g id="F12_node3" class="node flow-node process" data-node="n3">
+<title>gratis ← ((subtotal ≥ 10000) ou (retirada = 'sim'))</title>
+<rect x="0.0" y="-264.2" width="238.52" height="62.39999999999998" rx="4" fill="#dcefe4" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="119.26" y="-238.1" font-family="Arial" font-size="17.00" fill="#18382d">gratis ← ((subtotal ≥ 10000)</text>
+<text xml:space="preserve" text-anchor="middle" x="119.26" y="-217.7" font-family="Arial" font-size="17.00" fill="#18382d">ou (retirada = 'sim'))</text>
+</g>
+
+<g id="F12_edge2" class="edge flow-edge" data-from="n3" data-to="n2">
+<title>n3-&gt;n2</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M119.26,-201.05C119.26,-192.37 119.26,-182.78 119.26,-173.57" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="122.06,-173.64 119.26,-165.64 116.46,-173.64 122.06,-173.64" />
+</g>
+
+<g id="F12_node4" class="node flow-node manual" data-node="n4">
+<title>Ler retirada</title>
+<path d="M29.26,-342.6 L209.26,-354.6 L209.26,-304.2 L29.26,-304.2 Z" fill="#dcecfb" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="119.26" y="-324.3" font-family="Arial" font-size="17.00" fill="#18382d">Ler retirada</text>
+</g>
+
+<g id="F12_edge3" class="edge flow-edge" data-from="n4" data-to="n3">
+<title>n4-&gt;n3</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M119.26,-303.59C119.26,-295.11 119.26,-285.38 119.26,-275.93" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="122.06,-276.08 119.26,-268.08 116.46,-276.08 122.06,-276.08" />
+</g>
+
+<g id="F12_node5" class="node flow-node process" data-node="n5">
+<title>subtotal ← inteiro(texto_subtotal)</title>
+<rect x="24.56" y="-457.0" width="189.4" height="62.39999999999998" rx="4" fill="#dcefe4" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="119.26" y="-430.9" font-family="Arial" font-size="17.00" fill="#18382d">subtotal ←</text>
+<text xml:space="preserve" text-anchor="middle" x="119.26" y="-410.5" font-family="Arial" font-size="17.00" fill="#18382d">inteiro(texto_subtotal)</text>
+</g>
+
+<g id="F12_edge4" class="edge flow-edge" data-from="n5" data-to="n4">
+<title>n5-&gt;n4</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M119.26,-393.63C119.26,-384.94 119.26,-375.43 119.26,-366.49" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="122.06,-366.6 119.26,-358.6 116.46,-366.6 122.06,-366.6" />
+</g>
+
+<g id="F12_node6" class="node flow-node manual" data-node="n6">
+<title>Ler subtotal como texto</title>
+<path d="M17.95,-535.4 L220.57,-547.4 L220.57,-497.0 L17.95,-497.0 Z" fill="#dcecfb" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="119.26" y="-517.1" font-family="Arial" font-size="17.00" fill="#18382d">Ler subtotal como texto</text>
+</g>
+
+<g id="F12_edge5" class="edge flow-edge" data-from="n6" data-to="n5">
+<title>n6-&gt;n5</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M119.26,-496.39C119.26,-487.91 119.26,-478.18 119.26,-468.73" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="122.06,-468.88 119.26,-460.88 116.46,-468.88 122.06,-468.88" />
+</g>
+
+<g id="F12_node7" class="node flow-node terminal" data-node="n7">
+<title>Início</title>
+<rect x="29.260000000000005" y="-646.8000000000001" width="180.0" height="59.4" rx="29.7" fill="#dcefe4" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="119.26" y="-612" font-family="Arial" font-size="17.00" fill="#18382d">Início</text>
+</g>
+
+<g id="F12_edge6" class="edge flow-edge" data-from="n7" data-to="n6">
+<title>n7-&gt;n6</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M119.26,-586.45C119.26,-577.78 119.26,-568.22 119.26,-559.21" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="122.06,-559.23 119.26,-551.23 116.46,-559.23 122.06,-559.23" />
+</g>
+</g>
+</svg>

@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><meta name="description" content="Padrões de repetição e processamento de lotes — pensamento computacional, fluxogramas, teste de mesa e Python."><title>Padrões de repetição e processamento de lotes · ALP</title><link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../shared/style.css"><link rel="stylesheet" href="../../shared/pygments.css"><script>try{document.documentElement.dataset.theme=localStorage.getItem('pi-theme')||'light'}catch(e){}</script><style>
+.lr-lab{margin:2rem 0;padding:clamp(.85rem,3vw,1.45rem);border:1px solid var(--border);border-radius:1rem;background:var(--paper);color:var(--ink);box-shadow:var(--shadow)}
+.lr-lab h3{margin-top:0;color:var(--ink)}.lr-lab [hidden]{display:none!important}
+.lr-lab .lr-cards{display:flex;flex-wrap:wrap;gap:.55rem;margin:.85rem 0}
+.lr-lab .lr-card{display:flex;flex-direction:column;gap:.25rem;align-items:flex-start;min-width:6.2rem;padding:.6rem .8rem;border:1px solid var(--border);border-radius:.55rem;background:var(--bg);color:var(--ink);font:inherit}
+.lr-lab .lr-card strong{overflow-wrap:anywhere;font-size:13px}.lr-lab .lr-card small{font-size:11px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.lr-lab .lr-card[data-active]{background:var(--mint);color:var(--green);border-color:var(--green)}
+.lr-lab .lr-card[data-active] small{color:var(--green)}
+.lr-lab .lr-actions{display:flex;flex-wrap:wrap;align-items:end;gap:.65rem;margin:.75rem 0}
+.lr-lab button:not(.copy-code){font:inherit;max-width:100%;min-height:2.6rem;padding:.4rem .8rem;border:1px solid var(--border);border-radius:.55rem;background:var(--bg);color:var(--ink);font-size:13px;font-weight:600;transition:border-color .15s,background .15s}
+.lr-lab button:not(.copy-code):hover:enabled{border-color:var(--green);color:var(--green);background:var(--mint)}
+.lr-lab button:enabled{cursor:pointer}.lr-lab button:disabled{opacity:.48;cursor:not-allowed}.lr-lab :focus-visible{outline:3px solid #56a887;outline-offset:3px}
+.lr-lab .lr-feedback{min-height:1.5em;margin:.75rem 0 0;font-weight:700;color:var(--green)}.lr-lab code{overflow-wrap:anywhere}
+details{margin:.85rem 0;padding:.75rem 1.05rem;border:1px solid var(--border);border-radius:.75rem;background:var(--paper);color:var(--ink)}
+details summary{cursor:pointer;padding:.25rem 0;color:var(--green);font-weight:700}
+details ol{margin:.65rem 0 .25rem;padding-left:1.35rem}
+details li{margin:.35rem 0}
+details a{color:var(--green);font-weight:600}
+details a:hover{text-decoration:underline}
+</style><link rel="stylesheet" href="../../shared/navigation.css"><link rel="stylesheet" href="../assets/flow.css"></head>
+<body data-root="../" data-page="Saída de dados" data-course="alp"><a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+<div class="app-frame"><aside class="sidebar" id="sidebar"><a class="portal-return" href="../../../index.html" aria-label="Voltar ao portal de materiais"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg><span>Todos os materiais</span></a><a class="brand" href="../index.html"><span class="brand-mark"><svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg></span><span><strong>ALP</strong><small>Algoritmos e Lógica</small></span></a><div class="sidebar-section-title">VOLUME I <span>16 CADERNOS</span></div><nav class="site-nav" aria-label="Cadernos de ALP"><div class="alp-nav-group">Pensar e representar</div><a class="nav-module " href="../cadernos/01_problemas_e_pensamento_computacional.html"><span class="nav-index">01</span><span class="nav-label">Problemas, algoritmos e pensamento computacional</span><span class="visit-dot" data-visited="01_problemas_e_pensamento_computacional" title="Caderno concluído"></span></a><a class="nav-module " href="../cadernos/02_sequencias_e_fluxogramas.html"><span class="nav-index">02</span><span class="nav-label">Sequência e primeiros fluxogramas</span><span class="visit-dot" data-visited="02_sequencias_e_fluxogramas" title="Caderno concluído"></span></a><div class="alp-nav-group">Dados e expressões</div><a class="nav-module " href="../cadernos/03_primeiros_programas_variaveis_e_estado.html"><span class="nav-index">03</span><span class="nav-label">Primeiros programas, variáveis e estado</span><span class="visit-dot" data-visited="03_primeiros_programas_variaveis_e_estado" title="Caderno concluído"></span></a><a class="nav-module " href="../cadernos/04_entrada_tipos_e_conversoes.html"><span class="nav-index">04</span><span class="nav-label">Entrada, tipos e conversões</span><span class="visit-dot" data-visited="04_entrada_tipos_e_conversoes" title="Caderno concluído"></span></a><a class="nav-module " href="../cadernos/05_expressoes_e_calculos.html"><span class="nav-index">05</span><span class="nav-label">Expressões e cálculos</span><span class="visit-dot" data-visited="05_expressoes_e_calculos" title="Caderno concluído"></span></a><a class="nav-module " href="../cadernos/06_comparacoes_e_logica.html"><span class="nav-index">06</span><span class="nav-label">Comparações e lógica booleana</span><span class="visit-dot" data-visited="06_comparacoes_e_logica" title="Caderno concluído"></span></a><div class="alp-nav-group">Decisões e repetições</div><a class="nav-module " href="../cadernos/07_decisao_simples_e_alternativa.html"><span class="nav-index">07</span><span class="nav-label">Decisão simples e alternativa</span><span class="visit-dot" data-visited="07_decisao_simples_e_alternativa" title="Caderno concluído"></span></a><a class="nav-module " href="../cadernos/08_multiplas_decisoes.html"><span class="nav-index">08</span><span class="nav-label">Múltiplas decisões e seleção</span><span class="visit-dot" data-visited="08_multiplas_decisoes" title="Caderno concluído"></span></a><a class="nav-module " href="../cadernos/09_repeticao_com_condicao.html"><span class="nav-index">09</span><span class="nav-label">Repetição com condição: while</span><span class="visit-dot" data-visited="09_repeticao_com_condicao" title="Caderno concluído"></span></a><a class="nav-module " href="../cadernos/10_repeticao_contada.html"><span class="nav-index">10</span><span class="nav-label">Repetição contada: for e range</span><span class="visit-dot" data-visited="10_repeticao_contada" title="Caderno concluído"></span></a><a class="nav-module active" href="../cadernos/11_padroes_de_repeticao.html"><span class="nav-index">11</span><span class="nav-label">Padrões de repetição e processamento de lotes</span><span class="visit-dot" data-visited="11_padroes_de_repeticao" title="Caderno concluído"></span></a><a class="nav-module " href="../cadernos/12_validacao_e_controle.html"><span class="nav-index">12</span><span class="nav-label">Validação e controle do fluxo</span><span class="visit-dot" data-visited="12_validacao_e_controle" title="Caderno concluído"></span></a><div class="alp-nav-group">Funções e integração</div><a class="nav-module " href="../cadernos/13_funcoes_e_subprogramas.html"><span class="nav-index">13</span><span class="nav-label">Funções e subprogramas</span><span class="visit-dot" data-visited="13_funcoes_e_subprogramas" title="Caderno concluído"></span></a><a class="nav-module " href="../cadernos/14_decomposicao_e_coordenacao.html"><span class="nav-index">14</span><span class="nav-label">Decomposição de problemas e coordenação</span><span class="visit-dot" data-visited="14_decomposicao_e_coordenacao" title="Caderno concluído"></span></a><a class="nav-module " href="../cadernos/15_construcao_de_algoritmos.html"><span class="nav-index">15</span><span class="nav-label">Construção e investigação de algoritmos</span><span class="visit-dot" data-visited="15_construcao_de_algoritmos" title="Caderno concluído"></span></a><a class="nav-module " href="../cadernos/16_projeto_integrado_e_revisao.html"><span class="nav-index">16</span><span class="nav-label">Projeto integrado e investigação de erros</span><span class="visit-dot" data-visited="16_projeto_integrado_e_revisao" title="Caderno concluído"></span></a></nav><div class="sidebar-foot"><div class="progress-title">Seu percurso <span id="progress-count">0/16</span></div><div class="progress-bar"><span id="progress-line" style="width:0%"></span></div><p>Seu progresso fica salvo apenas neste navegador.</p></div></aside>
+<div class="main-area"><header class="topbar"><div class="top-left"><button type="button" class="icon-button menu-toggle" id="menu-toggle" aria-label="Abrir menu" aria-controls="sidebar" aria-expanded="false"><svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><a href="../index.html" class="top-home">Volume I <span class="top-sep">/</span> <span class="top-current">Padrões de repetição e processamento de lotes</span></a></div><div class="top-actions"><a class="icon-button portal-top" href="../../../index.html" aria-label="Voltar a todos os materiais" title="Todos os materiais"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg><span>Materiais</span></a><button type="button" class="search-open" id="search-open"><svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span>Buscar no material</span><kbd>Ctrl K</kbd></button><button type="button" class="icon-button theme-toggle" id="theme-toggle" aria-label="Alternar tema claro e escuro"><svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.1A8 8 0 0 1 9.9 3.5 8 8 0 1 0 20.5 14.1Z"/></svg></button></div></header>
+<main id="conteudo"><div class="reading-layout"><article class="article" id="article"><div class="article-header"><div class="article-path">ALP · LOJAS BLUE · CADERNO 11</div><h1>Padrões de repetição e processamento de lotes</h1></div><div class="article-content"><p class="article-subtitle">Reconhecer contadores, acumuladores, sentinelas, médias e seleção de maior valor.</p><aside class="callout"><div class="callout-label">UM PROBLEMA, VÁRIAS REPRESENTAÇÕES</div><p>Situação → dados e regras → algoritmo → fluxograma → teste de mesa → Python → revisão. O pensamento computacional participa de cada passagem; registre as escolhas no caderno.</p></aside><h2 id="ideia-1">1. Reconhecer uma estrutura para reutilizá-la</h2><p>Muitos problemas percorrem dados, fazem uma pergunta e atualizam um resultado parcial. Contar ocorrências e somar quantidades têm desenhos parecidos, mas atualizações diferentes. Nomeie o papel de cada variável e a operação que a modifica.</p><p>Reutilizar um padrão não significa copiar nomes sem compreender o contrato. Um contador de itens e um acumulador de unidades podem ter valores diferentes após o mesmo lote. A tabela deve permitir explicar o que cada número representa.</p><h2 id="ideia-2">2. Sentinela não é mais um item</h2><p>F21 usa zero para encerrar. A leitura acontece antes do teste e volta a acontecer ao final do corpo. Como a soma e a contagem só ocorrem dentro do corpo autorizado, o zero não entra nos resultados.</p><p>Teste uma sequência com dois dados, outra com um e outra em que o primeiro valor é a sentinela. Calcular média exige contagem positiva; o caso vazio segue um caminho próprio, evitando uma divisão sem significado.</p><h2 id="ideia-3">3. Guardar o melhor valor visto</h2><p>F22 mantém um recorde e o compara com cada quantidade recebida. Se a nova for maior, substitui; se não, preserva. O algoritmo não precisa guardar todos os dados numa lista para responder à pergunta do maior.</p><p>O valor inicial escolhido depende do domínio. Zero funciona aqui porque as quantidades são não negativas e há pelo menos um lote. Se ampliar o domínio para números negativos, precisará rever essa escolha. Esse é um exemplo de como uma precondição participa do algoritmo.</p><h2 id="explicacoes">Aprofunde os conceitos e acompanhe os códigos</h2><p>Leia as explicações em ordem. Preveja a saída dos trechos antes de executar os arquivos completos do pacote.</p><h3 id="3-contadores-e-acumuladores">Contadores e acumuladores</h3><p>Em problemas de fechamento de caixa, costumamos usar dois papéis de variáveis dentro do mesmo laço:</p><p>• Contador: soma uma constante fixa (geralmente +1) a cada repetição ou a cada item que cumpre uma condição.</p><p>• Acumulador (somatório): começa em 0 antes do laço e soma valores variáveis (como o preço de cada produto vendido) a cada volta.</p><div class="code-shell"><div class="code-head"><span class="code-lang">Python</span><button type="button" class="copy-code" aria-label="Copiar código">Copiar</button></div><pre class="highlight"><code><span class="n">item</span> <span class="o">=</span> <span class="mi">1</span>
+<span class="n">soma_vendas</span> <span class="o">=</span> <span class="mf">0.0</span>
+
+<span class="k">while</span> <span class="n">item</span> <span class="o">&lt;=</span> <span class="mi">3</span><span class="p">:</span>
+    <span class="n">preco</span> <span class="o">=</span> <span class="n">item</span> <span class="o">*</span> <span class="mf">15.0</span>
+    <span class="n">soma_vendas</span> <span class="o">=</span> <span class="n">soma_vendas</span> <span class="o">+</span> <span class="n">preco</span>
+    <span class="nb">print</span><span class="p">(</span>f&quot;Item <span class="p">{</span><span class="n">item</span><span class="p">}</span>: R$ <span class="p">{</span><span class="n">preco</span><span class="p">:</span>.2f<span class="p">}</span> | Subtotal acumulado: R$ <span class="p">{</span><span class="n">soma_vendas</span><span class="p">:</span>.2f<span class="p">}</span>&quot;<span class="p">)</span>
+    <span class="n">item</span> <span class="o">=</span> <span class="n">item</span> <span class="o">+</span> <span class="mi">1</span>
+
+<span class="nb">print</span><span class="p">(</span>f&quot;Total final das 3 vendas: R$ <span class="p">{</span><span class="n">soma_vendas</span><span class="p">:</span>.2f<span class="p">}</span>&quot;<span class="p">)</span>
+</code></pre></div><p><strong>Saída:</strong> <code>Item 1: R$ 15.00 | Subtotal acumulado: R$ 15.00 / Item 2: R$ 30.00 | Subtotal acumulado: R$ 45.00 / Item 3: R$ 45.00 | Subtotal acumulado: R$ 90.00 / Total final das 3 vendas: R$ 90.00</code></p><div class="table-scroll" tabindex="0" aria-label="Tabela com rolagem horizontal"><table><thead><tr><th>Papel da variável</th><th>Valor inicial típico</th><th>Como é atualizada dentro do laço</th><th>Para que serve</th></tr></thead><tbody><tr><td>Contador</td><td>0 ou 1</td><td>cont = cont + 1</td><td>Contar quantas voltas ou quantos itens atenderam a um critério.</td></tr><tr><td>Acumulador (soma)</td><td>0 ou 0.0</td><td>soma = soma + valor_atual</td><td>Somar preços, pesos, quantidades ou pontos ao longo das repetições.</td></tr></tbody></table></div><aside class="callout"><div class="callout-label">ERRO CLÁSSICO</div><p>Nunca inicialize soma = 0 DENTRO do bloco do while! Se fizer isso, o acumulador será zerado a cada volta e guardará apenas o último valor.</p></aside><h3 id="4-repeticao-controlada-por-sentinela">Repetição controlada por valor sentinela</h3><p>Muitas vezes não sabemos de antemão quantos produtos um cliente vai comprar: podem ser 2 itens, 15 itens ou nenhum. Nesses casos, definimos um valor especial chamado sentinela (por exemplo, digitar 0 para encerrar).</p><p>O padrão clássico de leitura com sentinela faz a primeira leitura ANTES do while e a leitura seguinte na ÚLTIMA LINHA dentro do while. Assim, se o usuário digitar 0 logo de início, o laço nem entra; e quando digitar 0 após vários produtos, o 0 encerra o while imediatamente sem ser somado nem contado como produto!</p><div class="code-shell"><div class="code-head"><span class="code-lang">Python</span><button type="button" class="copy-code" aria-label="Copiar código">Copiar</button></div><pre class="highlight"><code><span class="c1"># Simulação com valores lidos: 25, depois 15, depois 0 (sentinela)</span>
+<span class="c1"># Em um programa interativo:</span>
+<span class="c1"># valor = int(input(&quot;Valor do item (0 para encerrar): &quot;))</span>
+<span class="n">valor</span> <span class="o">=</span> <span class="mi">25</span>
+<span class="n">soma</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="n">itens</span> <span class="o">=</span> <span class="mi">0</span>
+
+<span class="k">while</span> <span class="n">valor</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
+    <span class="n">soma</span> <span class="o">=</span> <span class="n">soma</span> <span class="o">+</span> <span class="n">valor</span>
+    <span class="n">itens</span> <span class="o">=</span> <span class="n">itens</span> <span class="o">+</span> <span class="mi">1</span>
+    <span class="c1"># Próxima leitura no fim do bloco:</span>
+    <span class="k">if</span> <span class="n">itens</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="n">valor</span> <span class="o">=</span> <span class="mi">15</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">valor</span> <span class="o">=</span> <span class="mi">0</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Itens registrados:&quot;</span><span class="p">,</span> <span class="n">itens</span><span class="p">,</span> <span class="s2">&quot;| Soma R$:&quot;</span><span class="p">,</span> <span class="n">soma</span><span class="p">)</span>
+</code></pre></div><p><strong>Saída:</strong> <code>Itens registrados: 2 | Soma R$: 40</code></p><h3 id="5-contagem-condicional-dentro-do-laco">Contagem condicional (if dentro de while)</h3><p>Podemos colocar uma estrutura if/else dentro do bloco do while para filtrar ou classificar cada elemento processado. Por exemplo, ao ler 4 vendas, podemos contar separadamente quantas foram de alto valor (&gt;= 100) e quantas foram comuns.</p><div class="code-shell"><div class="code-head"><span class="code-lang">Python</span><button type="button" class="copy-code" aria-label="Copiar código">Copiar</button></div><pre class="highlight"><code><span class="n">venda_num</span> <span class="o">=</span> <span class="mi">1</span>
+<span class="n">altas</span> <span class="o">=</span> <span class="mi">0</span>
+
+<span class="k">while</span> <span class="n">venda_num</span> <span class="o">&lt;=</span> <span class="mi">4</span><span class="p">:</span>
+    <span class="n">valor</span> <span class="o">=</span> <span class="n">venda_num</span> <span class="o">*</span> <span class="mi">40</span>  <span class="c1"># gera 40, 80, 120, 160</span>
+    <span class="k">if</span> <span class="n">valor</span> <span class="o">&gt;=</span> <span class="mi">100</span><span class="p">:</span>
+        <span class="n">altas</span> <span class="o">=</span> <span class="n">altas</span> <span class="o">+</span> <span class="mi">1</span>
+    <span class="n">venda_num</span> <span class="o">=</span> <span class="n">venda_num</span> <span class="o">+</span> <span class="mi">1</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Vendas a partir de R$ 100:&quot;</span><span class="p">,</span> <span class="n">altas</span><span class="p">)</span>
+</code></pre></div><p><strong>Saída:</strong> <code>Vendas a partir de R$ 100: 2</code></p><h3 id="6-calculando-media-com-protecao-contra-divisao-por-zero">Média após laço com proteção contra divisão por zero</h3><p>Em um programa com sentinela, o usuário pode digitar 0 logo na primeira leitura. Nesse caso, o contador de itens válidos permanece 0.</p><p>Antes de calcular media = soma / quantidade após o término do while, sempre verifique if quantidade &gt; 0: para evitar o erro ZeroDivisionError.</p><div class="code-shell"><div class="code-head"><span class="code-lang">Python</span><button type="button" class="copy-code" aria-label="Copiar código">Copiar</button></div><pre class="highlight"><code><span class="n">soma</span> <span class="o">=</span> <span class="mf">0.0</span>
+<span class="n">quantidade</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="c1"># Suponha que o caixa foi encerrado imediatamente com 0 vendas:</span>
+
+<span class="k">if</span> <span class="n">quantidade</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+    <span class="n">media</span> <span class="o">=</span> <span class="n">soma</span> <span class="o">/</span> <span class="n">quantidade</span>
+    <span class="nb">print</span><span class="p">(</span>f&quot;Ticket médio: R$ <span class="p">{</span><span class="n">media</span><span class="p">:</span>.2f<span class="p">}</span>&quot;<span class="p">)</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Nenhuma venda registrada no período.&quot;</span><span class="p">)</span>
+</code></pre></div><p><strong>Saída:</strong> <code>Nenhuma venda registrada no período.</code></p><h2 id="problema-F21">F21 · Um lote terminado por sentinela</h2><p>Leia quantidades positivas até receber 0. O zero encerra e não entra no total nem na contagem. Exiba total, quantidade de leituras úteis e média; se não houver leitura útil, informe Nenhum item.</p><p><strong>Domínio e regras:</strong> Inteiros não negativos; a sequência deve terminar em 0. Até 12 leituras na demonstração.</p><p><strong>Retoma:</strong> <a href="09_repeticao_com_condicao.html#problema-F17">F17</a>. Compare seu plano anterior antes de acrescentar a regra nova.</p><aside class="callout"><div class="callout-label">NO CADERNO, ANTES DA TELA</div><p>Resolva a ficha F21: escreva entradas, saídas e regras, desenhe seu fluxograma e registre dois testes. Cubra a solução durante essa primeira tentativa; depois use o laboratório para comparar.</p></aside><section class="alp-flow-lab" data-flow-lab="F21" data-representation="python" aria-label="Laboratório F21"><div class="alp-lab-heading"><h3>F21 · percorra e preveja</h3><button type="button" data-expand>Ampliar atividade</button></div><p>O bloco destacado já executou: observe a instrução, os valores e a saída. Preveja o próximo bloco antes de avançar. A conexão destacada indica o destino escolhido. Ajuste o tamanho ou role o desenho; use Localizar bloco atual para reencontrar a etapa. Voltar restaura um estado anterior, sem executar Python ao contrário.</p><div class="alp-controls"><label class="alp-field">Cenário<select data-scenario></select></label><label class="alp-field">Tamanho do fluxograma · <output data-zoom-label>90%</output><input type="range" data-zoom min="60" max="140" step="10" value="90"></label><label class="alp-check"><input type="checkbox" data-require-prediction checked> Exigir previsão para avançar</label></div><details><summary>Editar respostas do teclado</summary><p>Uma resposta por linha, na ordem das leituras daquele dado. Escreva <code>[vazio]</code> para representar Enter sem texto. Respeite o domínio do problema; a simulação usa inteiros decimais simples e tem limite de etapas.</p><div class="alp-inputs" data-inputs></div><div class="alp-actions"><button type="button" data-apply>Aplicar entradas</button><button type="button" data-default>Restaurar cenário</button></div></details><p class="alp-status" data-status role="status" aria-live="polite"></p><code class="alp-current-code" data-code></code><div class="alp-predict"><strong>Qual será o próximo bloco?</strong><div class="alp-actions" data-options></div><p data-feedback role="status" class="alp-feedback"></p></div><div class="alp-workbench"><div class="alp-flow-viewport" data-viewport tabindex="0" aria-label="Fluxograma; role para acompanhar os blocos"><svg xmlns="http://www.w3.org/2000/svg" width="820pt" height="1282pt" viewBox="0.00 0.00 820.00 1282.00" data-diagram="" role="img" aria-label="F21 · Um lote terminado por sentinela" class="alp-flowchart">
+<g id="F21_graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 1263.99)">
+<title>G</title>
+<polygon fill="#f7faf8" stroke="none" points="-18,18 -18,-1263.99 802.05,-1263.99 802.05,18 -18,18" />
+
+<g id="F21_node1" class="node flow-node terminal" data-node="n1">
+<title>Fim</title>
+<rect x="121.06" y="-59.4" width="180.0" height="59.4" rx="29.7" fill="#dcefe4" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="211.06" y="-24.6" font-family="Arial" font-size="17.00" fill="#18382d">Fim</text>
+</g>
+
+<g id="F21_node2" class="node flow-node display" data-node="n2">
+<title>Exibir 'Média:', media</title>
+<path d="M49.86,-150.8 L204.26,-150.8 Q234.26,-125.60000000000001 204.26,-100.4 L49.86,-100.4 L35.86,-125.60000000000001 Z" fill="#e8e1fa" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="129.06" y="-120.5" font-family="Arial" font-size="17.00" fill="#18382d">Exibir 'Média:', media</text>
+</g>
+
+<g id="F21_edge1" class="edge flow-edge" data-from="n2" data-to="n1">
+<title>n2-&gt;n1</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M151.03,-99.43C159.73,-89.48 169.89,-77.84 179.35,-67" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="181.28,-69.06 184.43,-61.19 177.06,-65.38 181.28,-69.06" />
+</g>
+
+<g id="F21_node3" class="node flow-node process" data-node="n3">
+<title>media ← (total / contagem)</title>
+<rect x="0.0" y="-297.6" width="228.12" height="50.400000000000034" rx="4" fill="#dcefe4" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="114.06" y="-267.3" font-family="Arial" font-size="17.00" fill="#18382d">media ← (total / contagem)</text>
+</g>
+
+<g id="F21_edge2" class="edge flow-edge" data-from="n3" data-to="n2">
+<title>n3-&gt;n2</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M116.64,-246.5C119.04,-223.3 122.65,-188.43 125.36,-162.27" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="128.11,-162.91 126.15,-154.66 122.54,-162.33 128.11,-162.91" />
+</g>
+
+<g id="F21_node4" class="node flow-node display" data-node="n4">
+<title>Exibir 'Nenhum item'</title>
+<path d="M214.69,-221.2 L363.43,-221.2 Q393.43,-196.0 363.43,-170.8 L214.69,-170.8 L200.69,-196.0 Z" fill="#e8e1fa" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="291.06" y="-190.9" font-family="Arial" font-size="17.00" fill="#18382d">Exibir 'Nenhum item'</text>
+</g>
+
+<g id="F21_edge3" class="edge flow-edge" data-from="n4" data-to="n1">
+<title>n4-&gt;n1</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M278.91,-170.04C265.89,-143.31 245.07,-100.54 229.92,-69.43" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="232.56,-68.46 226.54,-62.49 227.53,-70.91 232.56,-68.46" />
+</g>
+
+<g id="F21_node5" class="node flow-node decision" data-node="n5">
+<title>(contagem &gt; 0)?</title>
+<polygon points="248.06,-444.4 398.24,-402.4 248.06,-360.4 97.88,-402.4" fill="#fff0cc" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="248.06" y="-397.3" font-family="Arial" font-size="17.00" fill="#18382d">(contagem &gt; 0)?</text>
+</g>
+
+<g id="F21_edge4" class="edge flow-edge" data-from="n5" data-to="n3">
+<title>n5-&gt;n3</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M214.25,-369.1C193.99,-349.74 168.31,-325.22 148.02,-305.84" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="150.16,-304.01 142.44,-300.51 146.29,-308.06 150.16,-304.01" />
+<text xml:space="preserve" text-anchor="middle" x="193.11" y="-327.8" font-family="Arial" font-size="14.00" fill="#18382d">Sim</text>
+</g>
+
+<g id="F21_edge5" class="edge flow-edge" data-from="n5" data-to="n4">
+<title>n5-&gt;n4</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M256.35,-361.99C264.22,-324.56 275.96,-268.79 283.56,-232.65" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="286.25,-233.48 285.15,-225.07 280.77,-232.33 286.25,-233.48" />
+<text xml:space="preserve" text-anchor="middle" x="276.92" y="-327.8" font-family="Arial" font-size="14.00" fill="#18382d">Não</text>
+</g>
+
+<g id="F21_node6" class="node flow-node display" data-node="n6">
+<title>Exibir 'Contagem:', contagem</title>
+<path d="M149.61,-535.8 L364.51,-535.8 Q394.51,-510.59999999999997 364.51,-485.4 L149.61,-485.4 L135.61,-510.59999999999997 Z" fill="#e8e1fa" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="259.06" y="-505.5" font-family="Arial" font-size="17.00" fill="#18382d">Exibir 'Contagem:', contagem</text>
+</g>
+
+<g id="F21_edge6" class="edge flow-edge" data-from="n6" data-to="n5">
+<title>n6-&gt;n5</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M256.45,-484.43C255.53,-475.51 254.45,-465.11 253.38,-454.8" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="256.2,-454.84 252.59,-447.17 250.63,-455.41 256.2,-454.84" />
+</g>
+
+<g id="F21_node7" class="node flow-node display" data-node="n7">
+<title>Exibir 'Total:', total</title>
+<path d="M214.06,-627.2 L362.06,-627.2 Q392.06,-602.0 362.06,-576.8 L214.06,-576.8 L200.06,-602.0 Z" fill="#e8e1fa" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="290.06" y="-596.9" font-family="Arial" font-size="17.00" fill="#18382d">Exibir 'Total:', total</text>
+</g>
+
+<g id="F21_edge7" class="edge flow-edge" data-from="n7" data-to="n6">
+<title>n7-&gt;n6</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M281.42,-576.09C278.29,-567.06 274.69,-556.68 271.31,-546.93" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="274.01,-546.18 268.75,-539.54 268.72,-548.01 274.01,-546.18" />
+</g>
+
+<g id="F21_node8" class="node flow-node decision" data-node="n8">
+<title>(quantidade ≠ 0)?</title>
+<polygon points="549.0600000000001,-768.0 712.96,-726.0 549.0600000000001,-684.0 385.16,-726.0" fill="#fff0cc" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="549.06" y="-720.9" font-family="Arial" font-size="17.00" fill="#18382d">(quantidade ≠ 0)?</text>
+</g>
+
+<g id="F21_edge9" class="edge flow-edge" data-from="n8" data-to="n7">
+<title>n8-&gt;n7</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M491.58,-697.92C450.6,-678.62 395.52,-652.67 353.3,-632.79" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="354.57,-630.29 346.14,-629.42 352.19,-635.36 354.57,-630.29" />
+<text xml:space="preserve" text-anchor="middle" x="432.4" y="-651.4" font-family="Arial" font-size="14.00" fill="#18382d">Não</text>
+</g>
+
+<g id="F21_node12" class="node flow-node process" data-node="n12">
+<title>total ← (total + quantidade)</title>
+<rect x="434.74" y="-627.2" width="228.64" height="50.40000000000009" rx="4" fill="#dcefe4" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="549.06" y="-596.9" font-family="Arial" font-size="17.00" fill="#18382d">total ← (total + quantidade)</text>
+</g>
+
+<g id="F21_edge8" class="edge flow-edge" data-from="n8" data-to="n12">
+<title>n8-&gt;n12</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M549.06,-683.01C549.06,-668.54 549.06,-652.49 549.06,-638.59" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="551.86,-638.99 549.06,-630.99 546.26,-638.99 551.86,-638.99" />
+<text xml:space="preserve" text-anchor="middle" x="561.11" y="-651.4" font-family="Arial" font-size="14.00" fill="#18382d">Sim</text>
+</g>
+
+<g id="F21_node9" class="node flow-node process" data-node="n9">
+<title>quantidade ← inteiro(texto_quantidade)</title>
+<rect x="570.06" y="-303.6" width="213.99" height="62.400000000000034" rx="4" fill="#dcefe4" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="677.06" y="-277.5" font-family="Arial" font-size="17.00" fill="#18382d">quantidade ←</text>
+<text xml:space="preserve" text-anchor="middle" x="677.06" y="-257.1" font-family="Arial" font-size="17.00" fill="#18382d">inteiro(texto_quantidade)</text>
+</g>
+
+<g id="F21_edge10" class="edge flow-edge" data-from="n9" data-to="n8">
+<title>n9-&gt;n8</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M690.86,-304.38C707.73,-342.26 734.06,-401.4 734.06,-401.4 734.06,-603 734.06,-603 734.06,-603 734.06,-603 658.25,-652.99 603.69,-688.97" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="602.45,-686.43 597.32,-693.17 605.54,-691.11 602.45,-686.43" />
+</g>
+
+<g id="F21_node10" class="node flow-node manual" data-node="n10">
+<title>Ler quantidade como texto</title>
+<path d="M441.45,-415.6 L668.67,-427.6 L668.67,-377.2 L441.45,-377.2 Z" fill="#dcecfb" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="555.06" y="-397.3" font-family="Arial" font-size="17.00" fill="#18382d">Ler quantidade como texto</text>
+</g>
+
+<g id="F21_edge11" class="edge flow-edge" data-from="n10" data-to="n9">
+<title>n10-&gt;n9</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M578.87,-376.41C596.33,-358.09 620.37,-332.87 640.29,-311.97" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="642.12,-314.11 645.62,-306.39 638.07,-310.25 642.12,-314.11" />
+</g>
+
+<g id="F21_node11" class="node flow-node process" data-node="n11">
+<title>contagem ← (contagem + 1)</title>
+<rect x="429.56" y="-535.8" width="238.99999999999994" height="50.39999999999998" rx="4" fill="#dcefe4" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="549.06" y="-505.5" font-family="Arial" font-size="17.00" fill="#18382d">contagem ← (contagem + 1)</text>
+</g>
+
+<g id="F21_edge12" class="edge flow-edge" data-from="n11" data-to="n10">
+<title>n11-&gt;n10</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M550.48,-484.43C551.24,-470.94 552.2,-454.09 553.03,-439.25" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="555.82,-439.55 553.48,-431.41 550.23,-439.24 555.82,-439.55" />
+</g>
+
+<g id="F21_edge13" class="edge flow-edge" data-from="n12" data-to="n11">
+<title>n12-&gt;n11</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M549.06,-576.09C549.06,-567.26 549.06,-557.12 549.06,-547.55" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="551.86,-547.7 549.06,-539.7 546.26,-547.7 551.86,-547.7" />
+</g>
+
+<g id="F21_node13" class="node flow-node process" data-node="n13">
+<title>quantidade ← inteiro(texto_quantidade)</title>
+<rect x="442.06" y="-871.4" width="213.98999999999995" height="62.39999999999998" rx="4" fill="#dcefe4" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="549.06" y="-845.3" font-family="Arial" font-size="17.00" fill="#18382d">quantidade ←</text>
+<text xml:space="preserve" text-anchor="middle" x="549.06" y="-824.9" font-family="Arial" font-size="17.00" fill="#18382d">inteiro(texto_quantidade)</text>
+</g>
+
+<g id="F21_edge14" class="edge flow-edge" data-from="n13" data-to="n8">
+<title>n13-&gt;n8</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M549.06,-808.24C549.06,-799.38 549.06,-789.47 549.06,-779.69" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="551.86,-779.8 549.06,-771.8 546.26,-779.8 551.86,-779.8" />
+</g>
+
+<g id="F21_node14" class="node flow-node manual" data-node="n14">
+<title>Ler quantidade como texto</title>
+<path d="M435.45,-950.8 L662.67,-962.8 L662.67,-912.4 L435.45,-912.4 Z" fill="#dcecfb" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="549.06" y="-932.5" font-family="Arial" font-size="17.00" fill="#18382d">Ler quantidade como texto</text>
+</g>
+
+<g id="F21_edge15" class="edge flow-edge" data-from="n14" data-to="n13">
+<title>n14-&gt;n13</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M549.06,-911.53C549.06,-902.79 549.06,-892.72 549.06,-882.99" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="551.86,-883.26 549.06,-875.26 546.26,-883.26 551.86,-883.26" />
+</g>
+
+<g id="F21_node15" class="node flow-node process" data-node="n15">
+<title>contagem ← 0</title>
+<rect x="459.06" y="-1054.2" width="179.99999999999994" height="50.40000000000009" rx="4" fill="#dcefe4" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="549.06" y="-1023.9" font-family="Arial" font-size="17.00" fill="#18382d">contagem ← 0</text>
+</g>
+
+<g id="F21_edge16" class="edge flow-edge" data-from="n15" data-to="n14">
+<title>n15-&gt;n14</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M549.06,-1003.09C549.06,-994.26 549.06,-984.12 549.06,-974.55" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="551.86,-974.7 549.06,-966.7 546.26,-974.7 551.86,-974.7" />
+</g>
+
+<g id="F21_node16" class="node flow-node process" data-node="n16">
+<title>total ← 0</title>
+<rect x="459.06" y="-1145.6" width="179.99999999999994" height="50.399999999999864" rx="4" fill="#dcefe4" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="549.06" y="-1115.3" font-family="Arial" font-size="17.00" fill="#18382d">total ← 0</text>
+</g>
+
+<g id="F21_edge17" class="edge flow-edge" data-from="n16" data-to="n15">
+<title>n16-&gt;n15</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M549.06,-1094.49C549.06,-1085.66 549.06,-1075.52 549.06,-1065.95" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="551.86,-1066.1 549.06,-1058.1 546.26,-1066.1 551.86,-1066.1" />
+</g>
+
+<g id="F21_node17" class="node flow-node terminal" data-node="n17">
+<title>Início</title>
+<rect x="459.05999999999995" y="-1246.0" width="180.0" height="59.4" rx="29.7" fill="#dcefe4" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="549.06" y="-1211.2" font-family="Arial" font-size="17.00" fill="#18382d">Início</text>
+</g>
+
+<g id="F21_edge18" class="edge flow-edge" data-from="n17" data-to="n16">
+<title>n17-&gt;n16</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M549.06,-1185.84C549.06,-1176.72 549.06,-1166.57 549.06,-1157.07" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="551.86,-1157.35 549.06,-1149.35 546.26,-1157.35 551.86,-1157.35" />
+</g>
+</g>
+</svg></div><div class="alp-inspect"><h4>Estado após o bloco</h4><div class="table-scroll" tabindex="0"><table><thead><tr><th>Variável</th><th>Valor</th><th>Tipo</th><th>Alteração</th></tr></thead><tbody data-vars></tbody></table></div><h4>Saída acumulada</h4><pre class="alp-output" data-output></pre><p class="alp-call" data-call></p></div></div><div class="alp-actions"><button type="button" data-back>Bloco anterior</button><button type="button" data-next>Próximo bloco</button><button type="button" data-reset>Reiniciar percurso</button><button type="button" data-focus>Localizar bloco atual</button></div><p class="alp-small">Simulação conceitual dos roteiros deste curso, não um executor geral de Python. No for, o desenho explicita obtenção dos valores de range. As chamadas de função são mostradas como uma operação com argumentos e retorno.</p></section><h3>Do fluxograma ao Python</h3><p>As leituras numéricas foram separadas em receber texto e convertê-lo. Compare cada bloco com a instrução correspondente e acompanhe os valores depois de cada etapa.</p><div class="code-shell"><div class="code-head"><span class="code-lang">Python</span><button type="button" class="copy-code" aria-label="Copiar código Python">Copiar</button></div><pre class="highlight"><code>total = <span class="mi">0</span>
+contagem = <span class="mi">0</span>
+texto_quantidade = <span class="nb">input</span>(<span class="s">&#x27;Quantidade: &#x27;</span>)
+quantidade = <span class="nb">int</span>(texto_quantidade)
+<span class="k">while</span> (quantidade != <span class="mi">0</span>):
+    total = (total + quantidade)
+    contagem = (contagem + <span class="mi">1</span>)
+    texto_quantidade = <span class="nb">input</span>(<span class="s">&#x27;Quantidade: &#x27;</span>)
+    quantidade = <span class="nb">int</span>(texto_quantidade)
+<span class="nb">print</span>(<span class="s">&#x27;Total:&#x27;</span>, total)
+<span class="nb">print</span>(<span class="s">&#x27;Contagem:&#x27;</span>, contagem)
+<span class="k">if</span> (contagem &gt; <span class="mi">0</span>):
+    media = (total / contagem)
+    <span class="nb">print</span>(<span class="s">&#x27;Média:&#x27;</span>, media)
+<span class="k">else</span>:
+    <span class="nb">print</span>(<span class="s">&#x27;Nenhum item&#x27;</span>)
+</code></pre></div><details class="alp-solution"><summary>Conferir as saídas dos cenários</summary><h4>Duas leituras úteis</h4><p>Respostas: {&quot;quantidade&quot;: [4, 8, 0]}</p><pre>Total: 12
+Contagem: 2
+Média: 6.0</pre><h4>Somente sentinela</h4><p>Respostas: {&quot;quantidade&quot;: [0]}</p><pre>Total: 0
+Contagem: 0
+Nenhum item</pre><h4>Uma leitura útil</h4><p>Respostas: {&quot;quantidade&quot;: [5, 0]}</p><pre>Total: 5
+Contagem: 1
+Média: 5.0</pre></details><h3>Olhar de pensamento computacional</h3><p>Abstração: distinguir dado de controle e dado a acumular. O teste anterior à soma impede incluir a sentinela.</p><p><strong>Conferência:</strong> explique o caminho de um cenário e a primeira mudança observada ao selecionar outro. Se o programa e o desenho divergirem, localize o primeiro bloco ou instrução em que isso acontece.</p><p><a href="../assets/fluxos/F21.svg">Abrir fluxograma vetorial</a> · <a href="../pratica/11_padroes_de_repeticao/exercicios/00_F21_implementar_fluxograma.py" download>Baixar exercício F21 em Python</a></p><h2 id="problema-F22">F22 · O maior lote observado</h2><p>Leia o número de lotes e depois uma quantidade para cada um. Exiba a maior quantidade. O conjunto sempre contém pelo menos um lote; quantidades são não negativas. Mostre quando o recorde é atualizado e quando é preservado.</p><p><strong>Domínio e regras:</strong> Número de lotes entre 1 e 8; quantidades inteiras não negativas.</p><p><strong>Retoma:</strong> <a href="10_repeticao_contada.html#problema-F20">F20</a>. Compare seu plano anterior antes de acrescentar a regra nova.</p><aside class="callout"><div class="callout-label">NO CADERNO, ANTES DA TELA</div><p>Resolva a ficha F22: escreva entradas, saídas e regras, desenhe seu fluxograma e registre dois testes. Cubra a solução durante essa primeira tentativa; depois use o laboratório para comparar.</p></aside><section class="alp-flow-lab" data-flow-lab="F22" data-representation="python" aria-label="Laboratório F22"><div class="alp-lab-heading"><h3>F22 · percorra e preveja</h3><button type="button" data-expand>Ampliar atividade</button></div><p>O bloco destacado já executou: observe a instrução, os valores e a saída. Preveja o próximo bloco antes de avançar. A conexão destacada indica o destino escolhido. Ajuste o tamanho ou role o desenho; use Localizar bloco atual para reencontrar a etapa. Voltar restaura um estado anterior, sem executar Python ao contrário.</p><div class="alp-controls"><label class="alp-field">Cenário<select data-scenario></select></label><label class="alp-field">Tamanho do fluxograma · <output data-zoom-label>90%</output><input type="range" data-zoom min="60" max="140" step="10" value="90"></label><label class="alp-check"><input type="checkbox" data-require-prediction checked> Exigir previsão para avançar</label></div><details><summary>Editar respostas do teclado</summary><p>Uma resposta por linha, na ordem das leituras daquele dado. Escreva <code>[vazio]</code> para representar Enter sem texto. Respeite o domínio do problema; a simulação usa inteiros decimais simples e tem limite de etapas.</p><div class="alp-inputs" data-inputs></div><div class="alp-actions"><button type="button" data-apply>Aplicar entradas</button><button type="button" data-default>Restaurar cenário</button></div></details><p class="alp-status" data-status role="status" aria-live="polite"></p><code class="alp-current-code" data-code></code><div class="alp-predict"><strong>Qual será o próximo bloco?</strong><div class="alp-actions" data-options></div><p data-feedback role="status" class="alp-feedback"></p></div><div class="alp-workbench"><div class="alp-flow-viewport" data-viewport tabindex="0" aria-label="Fluxograma; role para acompanhar os blocos"><svg xmlns="http://www.w3.org/2000/svg" width="768pt" height="1141pt" viewBox="0.00 0.00 768.00 1141.00" data-diagram="" role="img" aria-label="F22 · O maior lote observado" class="alp-flowchart">
+<g id="F22_graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 1123.19)">
+<title>G</title>
+<polygon fill="#f7faf8" stroke="none" points="-18,18 -18,-1123.19 750.39,-1123.19 750.39,18 -18,18" />
+
+<g id="F22_node1" class="node flow-node terminal" data-node="n1">
+<title>Fim</title>
+<rect x="0.0" y="-395.0" width="180.0" height="59.4" rx="29.7" fill="#dcefe4" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="90" y="-360.2" font-family="Arial" font-size="17.00" fill="#18382d">Fim</text>
+</g>
+
+<g id="F22_node2" class="node flow-node display" data-node="n2">
+<title>Exibir 'Maior:', maior</title>
+<path d="M25.0,-492.4 L173.0,-492.4 Q203.0,-467.2 173.0,-442.0 L25.0,-442.0 L11.0,-467.2 Z" fill="#e8e1fa" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="101" y="-462.1" font-family="Arial" font-size="17.00" fill="#18382d">Exibir 'Maior:', maior</text>
+</g>
+
+<g id="F22_edge1" class="edge flow-edge" data-from="n2" data-to="n1">
+<title>n2-&gt;n1</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M98.25,-441.25C97.1,-430.82 95.74,-418.44 94.46,-406.78" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="97.25,-406.55 93.59,-398.91 91.68,-407.17 97.25,-406.55" />
+</g>
+
+<g id="F22_node3" class="node flow-node decision" data-node="n3">
+<title>Há próximo valor em range?</title>
+<polygon points="492.0,-639.2 732.39,-597.2 492.0,-555.2 251.61,-597.2" fill="#fff0cc" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="492" y="-592.1" font-family="Arial" font-size="17.00" fill="#18382d">Há próximo valor em range?</text>
+</g>
+
+<g id="F22_edge3" class="edge flow-edge" data-from="n3" data-to="n2">
+<title>n3-&gt;n2</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M408.6,-568.89C343.77,-547.67 254.11,-518.32 188.31,-496.78" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="189.32,-494.16 180.84,-494.33 187.57,-499.48 189.32,-494.16" />
+<text xml:space="preserve" text-anchor="middle" x="309.34" y="-522.6" font-family="Arial" font-size="14.00" fill="#18382d">Não</text>
+</g>
+
+<g id="F22_node8" class="node flow-node process" data-node="n8">
+<title>indice recebe o próximo valor</title>
+<rect x="254.8" y="-498.4" width="206.39999999999998" height="62.39999999999998" rx="4" fill="#dcefe4" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="358" y="-472.3" font-family="Arial" font-size="17.00" fill="#18382d">indice recebe o próximo</text>
+<text xml:space="preserve" text-anchor="middle" x="358" y="-451.9" font-family="Arial" font-size="17.00" fill="#18382d">valor</text>
+</g>
+
+<g id="F22_edge2" class="edge flow-edge" data-from="n3" data-to="n8">
+<title>n3-&gt;n8</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M455.03,-560.88C437.27,-543.92 415.96,-523.56 397.84,-506.26" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="400.2,-504.64 392.48,-501.13 396.33,-508.68 400.2,-504.64" />
+<text xml:space="preserve" text-anchor="middle" x="437.06" y="-522.6" font-family="Arial" font-size="14.00" fill="#18382d">Sim</text>
+</g>
+
+<g id="F22_node4" class="node flow-node process" data-node="n4">
+<title>maior ← quantidade</title>
+<rect x="409.0" y="-50.4" width="180.0" height="50.4" rx="4" fill="#dcefe4" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="499" y="-20.1" font-family="Arial" font-size="17.00" fill="#18382d">maior ← quantidade</text>
+</g>
+
+<g id="F22_edge4" class="edge flow-edge" data-from="n4" data-to="n3">
+<title>n4-&gt;n3</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M525.42,-51.18C563.16,-86.88 628,-148.2 628,-148.2 628,-468.2 628,-468.2 628,-468.2 628,-468.2 576.83,-516.36 537.26,-553.6" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="535.63,-551.29 531.73,-558.81 539.47,-555.36 535.63,-551.29" />
+</g>
+
+<g id="F22_node5" class="node flow-node decision" data-node="n5">
+<title>(quantidade &gt; maior)?</title>
+<polygon points="370.0,-191.2 562.72,-149.2 370.0,-107.2 177.28,-149.2" fill="#fff0cc" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="370" y="-144.1" font-family="Arial" font-size="17.00" fill="#18382d">(quantidade &gt; maior)?</text>
+</g>
+
+<g id="F22_edge6" class="edge flow-edge" data-from="n5" data-to="n3">
+<title>n5-&gt;n3</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M416.96,-181.75C466.36,-214.94 537,-262.4 537,-262.4 537,-468.2 537,-468.2 537,-468.2 537,-468.2 522.04,-510.76 509.37,-546.8" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="506.88,-545.42 506.87,-553.89 512.17,-547.27 506.88,-545.42" />
+<text xml:space="preserve" text-anchor="middle" x="549.84" y="-361.1" font-family="Arial" font-size="14.00" fill="#18382d">Não</text>
+</g>
+
+<g id="F22_edge5" class="edge flow-edge" data-from="n5" data-to="n4">
+<title>n5-&gt;n4</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M405.93,-114.22C424.46,-96.7 446.93,-75.45 465.14,-58.22" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="466.58,-60.72 470.47,-53.18 462.73,-56.65 466.58,-60.72" />
+<text xml:space="preserve" text-anchor="middle" x="461.9" y="-74.6" font-family="Arial" font-size="14.00" fill="#18382d">Sim</text>
+</g>
+
+<g id="F22_node6" class="node flow-node process" data-node="n6">
+<title>quantidade ← inteiro(texto_quantidade)</title>
+<rect x="242.0" y="-294.6" width="214.0" height="62.400000000000034" rx="4" fill="#dcefe4" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="349" y="-268.5" font-family="Arial" font-size="17.00" fill="#18382d">quantidade ←</text>
+<text xml:space="preserve" text-anchor="middle" x="349" y="-248.1" font-family="Arial" font-size="17.00" fill="#18382d">inteiro(texto_quantidade)</text>
+</g>
+
+<g id="F22_edge7" class="edge flow-edge" data-from="n6" data-to="n5">
+<title>n6-&gt;n5</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M354.79,-231.44C356.56,-222.01 358.55,-211.38 360.49,-200.99" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="363.22,-201.67 361.94,-193.29 357.71,-200.64 363.22,-201.67" />
+</g>
+
+<g id="F22_node7" class="node flow-node manual" data-node="n7">
+<title>Ler quantidade como texto</title>
+<path d="M223.39,-378.5 L450.61,-390.5 L450.61,-340.1 L223.39,-340.1 Z" fill="#dcecfb" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="337" y="-360.2" font-family="Arial" font-size="17.00" fill="#18382d">Ler quantidade como texto</text>
+</g>
+
+<g id="F22_edge8" class="edge flow-edge" data-from="n7" data-to="n6">
+<title>n7-&gt;n6</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M340,-339.35C341.19,-329.38 342.61,-317.62 343.95,-306.41" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="346.73,-306.75 344.91,-298.47 341.17,-306.08 346.73,-306.75" />
+</g>
+
+<g id="F22_edge9" class="edge flow-edge" data-from="n8" data-to="n7">
+<title>n8-&gt;n7</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M351.47,-435.14C349.25,-424.57 346.75,-412.68 344.46,-401.79" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="347.27,-401.54 342.88,-394.29 341.79,-402.69 347.27,-401.54" />
+</g>
+
+<g id="F22_node9" class="node flow-node process" data-node="n9">
+<title>Preparar range(0, lotes, 1)</title>
+<rect x="379.35" y="-730.6" width="225.29999999999995" height="50.39999999999998" rx="4" fill="#dcefe4" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="492" y="-700.3" font-family="Arial" font-size="17.00" fill="#18382d">Preparar range(0, lotes, 1)</text>
+</g>
+
+<g id="F22_edge10" class="edge flow-edge" data-from="n9" data-to="n3">
+<title>n9-&gt;n3</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M492,-679.23C492,-670.76 492,-660.97 492,-651.18" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="494.8,-651.23 492,-643.23 489.2,-651.23 494.8,-651.23" />
+</g>
+
+<g id="F22_node10" class="node flow-node process" data-node="n10">
+<title>maior ← 0</title>
+<rect x="402.0" y="-822.0" width="180.0" height="50.39999999999998" rx="4" fill="#dcefe4" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="492" y="-791.7" font-family="Arial" font-size="17.00" fill="#18382d">maior ← 0</text>
+</g>
+
+<g id="F22_edge11" class="edge flow-edge" data-from="n10" data-to="n9">
+<title>n10-&gt;n9</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M492,-770.89C492,-762.06 492,-751.92 492,-742.35" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="494.8,-742.5 492,-734.5 489.2,-742.5 494.8,-742.5" />
+</g>
+
+<g id="F22_node11" class="node flow-node process" data-node="n11">
+<title>lotes ← inteiro(texto_lotes)</title>
+<rect x="379.36" y="-913.4" width="225.27999999999997" height="50.39999999999998" rx="4" fill="#dcefe4" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="492" y="-883.1" font-family="Arial" font-size="17.00" fill="#18382d">lotes ← inteiro(texto_lotes)</text>
+</g>
+
+<g id="F22_edge12" class="edge flow-edge" data-from="n11" data-to="n10">
+<title>n11-&gt;n10</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M492,-862.29C492,-853.46 492,-843.32 492,-833.75" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="494.8,-833.9 492,-825.9 489.2,-833.9 494.8,-833.9" />
+</g>
+
+<g id="F22_node12" class="node flow-node manual" data-node="n12">
+<title>Ler lotes como texto</title>
+<path d="M402.0,-992.8 L582.0,-1004.8 L582.0,-954.4 L402.0,-954.4 Z" fill="#dcecfb" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="492" y="-974.5" font-family="Arial" font-size="17.00" fill="#18382d">Ler lotes como texto</text>
+</g>
+
+<g id="F22_edge13" class="edge flow-edge" data-from="n12" data-to="n11">
+<title>n12-&gt;n11</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M492,-953.69C492,-944.86 492,-934.72 492,-925.15" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="494.8,-925.3 492,-917.3 489.2,-925.3 494.8,-925.3" />
+</g>
+
+<g id="F22_node13" class="node flow-node terminal" data-node="n13">
+<title>Início</title>
+<rect x="402.0" y="-1105.2" width="180.0" height="59.4" rx="29.7" fill="#dcefe4" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="492" y="-1070.4" font-family="Arial" font-size="17.00" fill="#18382d">Início</text>
+</g>
+
+<g id="F22_edge14" class="edge flow-edge" data-from="n13" data-to="n12">
+<title>n13-&gt;n12</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M492,-1045.04C492,-1035.92 492,-1025.77 492,-1016.27" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="494.8,-1016.55 492,-1008.55 489.2,-1016.55 494.8,-1016.55" />
+</g>
+</g>
+</svg></div><div class="alp-inspect"><h4>Estado após o bloco</h4><div class="table-scroll" tabindex="0"><table><thead><tr><th>Variável</th><th>Valor</th><th>Tipo</th><th>Alteração</th></tr></thead><tbody data-vars></tbody></table></div><h4>Saída acumulada</h4><pre class="alp-output" data-output></pre><p class="alp-call" data-call></p></div></div><div class="alp-actions"><button type="button" data-back>Bloco anterior</button><button type="button" data-next>Próximo bloco</button><button type="button" data-reset>Reiniciar percurso</button><button type="button" data-focus>Localizar bloco atual</button></div><p class="alp-small">Simulação conceitual dos roteiros deste curso, não um executor geral de Python. No for, o desenho explicita obtenção dos valores de range. As chamadas de função são mostradas como uma operação com argumentos e retorno.</p></section><h3>Do fluxograma ao Python</h3><p>As leituras numéricas foram separadas em receber texto e convertê-lo. Compare cada bloco com a instrução correspondente e acompanhe os valores depois de cada etapa.</p><div class="code-shell"><div class="code-head"><span class="code-lang">Python</span><button type="button" class="copy-code" aria-label="Copiar código Python">Copiar</button></div><pre class="highlight"><code>texto_lotes = <span class="nb">input</span>(<span class="s">&#x27;Lotes: &#x27;</span>)
+lotes = <span class="nb">int</span>(texto_lotes)
+maior = <span class="mi">0</span>
+<span class="k">for</span> indice <span class="k">in</span> <span class="nb">range</span>(<span class="mi">0</span>, lotes):
+    texto_quantidade = <span class="nb">input</span>(<span class="s">&#x27;Quantidade: &#x27;</span>)
+    quantidade = <span class="nb">int</span>(texto_quantidade)
+    <span class="k">if</span> (quantidade &gt; maior):
+        maior = quantidade
+<span class="nb">print</span>(<span class="s">&#x27;Maior:&#x27;</span>, maior)
+</code></pre></div><details class="alp-solution"><summary>Conferir as saídas dos cenários</summary><h4>Recorde no meio</h4><p>Respostas: {&quot;lotes&quot;: [3], &quot;quantidade&quot;: [2, 8, 5]}</p><pre>Maior: 8</pre><h4>Um lote zero</h4><p>Respostas: {&quot;lotes&quot;: [1], &quot;quantidade&quot;: [0]}</p><pre>Maior: 0</pre><h4>Empate</h4><p>Respostas: {&quot;lotes&quot;: [3], &quot;quantidade&quot;: [5, 5, 5]}</p><pre>Maior: 5</pre></details><h3>Olhar de pensamento computacional</h3><p>Padrão de seleção: manter apenas o melhor valor visto, sem guardar toda a sequência em uma coleção.</p><p><strong>Conferência:</strong> explique o caminho de um cenário e a primeira mudança observada ao selecionar outro. Se o programa e o desenho divergirem, localize o primeiro bloco ou instrução em que isso acontece.</p><p><a href="../assets/fluxos/F22.svg">Abrir fluxograma vetorial</a> · <a href="../pratica/11_padroes_de_repeticao/exercicios/00_F22_implementar_fluxograma.py" download>Baixar exercício F22 em Python</a></p><h2 id="pratica">Prática em Python e no caderno</h2><p>Este assunto reúne 15 exemplos e 47 exercícios. Comece pelos arquivos 00_F..., ligados aos problemas do caderno, e depois pratique as variações 10_... da edição anterior.</p><p><a class="download-link" href="../arquivos/ALP_Lojas_Blue.zip" download>Baixar pacote completo de exemplos e exercícios</a> <a class="download-link" href="../arquivos/ALP_Caderno_Fluxogramas.pdf" download>Baixar caderno imprimível</a> <a class="download-link" href="../arquivos/ALP_Exercicios_Fluxogramas.zip" download>Baixar pacote de fluxogramas</a></p><h3>Sem computador · executar o plano de outra pessoa</h3><p>Troque o desenho com uma colega. Ela deve seguir somente as setas e os rótulos, registrando condição, valores e saída. Você observa sem completar instruções oralmente. Depois compare o resultado com as regras e revisem o primeiro ponto ambíguo.</p><h3>Critério para avançar</h3><p>Compare contagem e soma e explique por que o caso vazio exige um tratamento explícito.</p><p>Explique um cenário comum e um limite, sem apenas ler o código. Anexe ao caderno uma correção justificada, quando houver.</p><div class="article-finish"><h2>Concluiu esta etapa?</h2><p>Compare o plano, o percurso e o resultado antes de avançar.</p><button type="button" class="complete-btn" data-complete="11_padroes_de_repeticao"><span>Marcar como lido</span></button></div><nav class="pager" aria-label="Próximo e anterior"><a class="pager-link" href="10_repeticao_contada.html">← Repetição contada: for e range</a><a class="pager-link pager-next" href="12_validacao_e_controle.html">Validação e controle do fluxo →</a></nav></div></article><aside class="page-toc" aria-label="Nesta página"><div class="toc-title">NESTE CADERNO</div><a class="toc-link" href="#ideia-1">Reconhecer uma estrutura para reutilizá-la</a><a class="toc-link" href="#ideia-2">Sentinela não é mais um item</a><a class="toc-link" href="#ideia-3">Guardar o melhor valor visto</a><a class="toc-link" href="#explicacoes">Explicações e códigos</a><a class="toc-link" href="#problema-F21">F21 · Um lote terminado por sentinela</a><a class="toc-link" href="#problema-F22">F22 · O maior lote observado</a><a class="toc-link" href="#pratica">Prática completa</a></aside></div></main><footer class="site-footer"><span>ALP · Algoritmos e Lógica de Programação em Python</span><span>Material didático · Lojas Blue (cenário fictício)</span></footer></div></div><div class="sidebar-scrim" id="sidebar-scrim"></div>
+<div class="search-backdrop" id="search-backdrop" hidden><section class="search-dialog" role="dialog" aria-modal="true" aria-labelledby="search-title"><div class="search-dialog-head"><h2 id="search-title">Encontre um assunto</h2><button type="button" class="search-close" id="search-close" aria-label="Fechar busca">Esc ×</button></div><label class="search-input-wrap"><svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="search-input" type="search" autocomplete="off" placeholder="Ex.: input, resto da divisão, elif, while, sentinela, return…" aria-label="Buscar assuntos"></label><div class="search-results" id="search-results" aria-live="polite"></div><p class="search-tip">Pesquise por conceito, operador, comando ou palavra do texto. Funciona sem internet.</p></section></div><div id="toast" class="toast" role="status" aria-live="polite"></div><script src="../../shared/site.js" defer></script><script src="../../shared/navigation.js" defer></script><script src="../assets/flow-data.js" defer></script><script src="../assets/flow-model.js" defer></script><script src="../assets/flow-ui.js" defer></script></body></html>

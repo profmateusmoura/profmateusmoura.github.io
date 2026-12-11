@@ -1,0 +1,161 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="768pt" height="1141pt" viewBox="0.00 0.00 768.00 1141.00" data-diagram="" role="img" aria-label="F22 · O maior lote observado" class="alp-flowchart">
+<g id="F22_graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 1123.19)">
+<title>G</title>
+<polygon fill="#f7faf8" stroke="none" points="-18,18 -18,-1123.19 750.39,-1123.19 750.39,18 -18,18" />
+
+<g id="F22_node1" class="node flow-node terminal" data-node="n1">
+<title>Fim</title>
+<rect x="0.0" y="-395.0" width="180.0" height="59.4" rx="29.7" fill="#dcefe4" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="90" y="-360.2" font-family="Arial" font-size="17.00" fill="#18382d">Fim</text>
+</g>
+
+<g id="F22_node2" class="node flow-node display" data-node="n2">
+<title>Exibir 'Maior:', maior</title>
+<path d="M25.0,-492.4 L173.0,-492.4 Q203.0,-467.2 173.0,-442.0 L25.0,-442.0 L11.0,-467.2 Z" fill="#e8e1fa" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="101" y="-462.1" font-family="Arial" font-size="17.00" fill="#18382d">Exibir 'Maior:', maior</text>
+</g>
+
+<g id="F22_edge1" class="edge flow-edge" data-from="n2" data-to="n1">
+<title>n2-&gt;n1</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M98.25,-441.25C97.1,-430.82 95.74,-418.44 94.46,-406.78" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="97.25,-406.55 93.59,-398.91 91.68,-407.17 97.25,-406.55" />
+</g>
+
+<g id="F22_node3" class="node flow-node decision" data-node="n3">
+<title>Há próximo valor em range?</title>
+<polygon points="492.0,-639.2 732.39,-597.2 492.0,-555.2 251.61,-597.2" fill="#fff0cc" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="492" y="-592.1" font-family="Arial" font-size="17.00" fill="#18382d">Há próximo valor em range?</text>
+</g>
+
+<g id="F22_edge3" class="edge flow-edge" data-from="n3" data-to="n2">
+<title>n3-&gt;n2</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M408.6,-568.89C343.77,-547.67 254.11,-518.32 188.31,-496.78" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="189.32,-494.16 180.84,-494.33 187.57,-499.48 189.32,-494.16" />
+<text xml:space="preserve" text-anchor="middle" x="309.34" y="-522.6" font-family="Arial" font-size="14.00" fill="#18382d">Não</text>
+</g>
+
+<g id="F22_node8" class="node flow-node process" data-node="n8">
+<title>indice recebe o próximo valor</title>
+<rect x="254.8" y="-498.4" width="206.39999999999998" height="62.39999999999998" rx="4" fill="#dcefe4" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="358" y="-472.3" font-family="Arial" font-size="17.00" fill="#18382d">indice recebe o próximo</text>
+<text xml:space="preserve" text-anchor="middle" x="358" y="-451.9" font-family="Arial" font-size="17.00" fill="#18382d">valor</text>
+</g>
+
+<g id="F22_edge2" class="edge flow-edge" data-from="n3" data-to="n8">
+<title>n3-&gt;n8</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M455.03,-560.88C437.27,-543.92 415.96,-523.56 397.84,-506.26" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="400.2,-504.64 392.48,-501.13 396.33,-508.68 400.2,-504.64" />
+<text xml:space="preserve" text-anchor="middle" x="437.06" y="-522.6" font-family="Arial" font-size="14.00" fill="#18382d">Sim</text>
+</g>
+
+<g id="F22_node4" class="node flow-node process" data-node="n4">
+<title>maior ← quantidade</title>
+<rect x="409.0" y="-50.4" width="180.0" height="50.4" rx="4" fill="#dcefe4" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="499" y="-20.1" font-family="Arial" font-size="17.00" fill="#18382d">maior ← quantidade</text>
+</g>
+
+<g id="F22_edge4" class="edge flow-edge" data-from="n4" data-to="n3">
+<title>n4-&gt;n3</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M525.42,-51.18C563.16,-86.88 628,-148.2 628,-148.2 628,-468.2 628,-468.2 628,-468.2 628,-468.2 576.83,-516.36 537.26,-553.6" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="535.63,-551.29 531.73,-558.81 539.47,-555.36 535.63,-551.29" />
+</g>
+
+<g id="F22_node5" class="node flow-node decision" data-node="n5">
+<title>(quantidade &gt; maior)?</title>
+<polygon points="370.0,-191.2 562.72,-149.2 370.0,-107.2 177.28,-149.2" fill="#fff0cc" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="370" y="-144.1" font-family="Arial" font-size="17.00" fill="#18382d">(quantidade &gt; maior)?</text>
+</g>
+
+<g id="F22_edge6" class="edge flow-edge" data-from="n5" data-to="n3">
+<title>n5-&gt;n3</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M416.96,-181.75C466.36,-214.94 537,-262.4 537,-262.4 537,-468.2 537,-468.2 537,-468.2 537,-468.2 522.04,-510.76 509.37,-546.8" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="506.88,-545.42 506.87,-553.89 512.17,-547.27 506.88,-545.42" />
+<text xml:space="preserve" text-anchor="middle" x="549.84" y="-361.1" font-family="Arial" font-size="14.00" fill="#18382d">Não</text>
+</g>
+
+<g id="F22_edge5" class="edge flow-edge" data-from="n5" data-to="n4">
+<title>n5-&gt;n4</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M405.93,-114.22C424.46,-96.7 446.93,-75.45 465.14,-58.22" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="466.58,-60.72 470.47,-53.18 462.73,-56.65 466.58,-60.72" />
+<text xml:space="preserve" text-anchor="middle" x="461.9" y="-74.6" font-family="Arial" font-size="14.00" fill="#18382d">Sim</text>
+</g>
+
+<g id="F22_node6" class="node flow-node process" data-node="n6">
+<title>quantidade ← inteiro(texto_quantidade)</title>
+<rect x="242.0" y="-294.6" width="214.0" height="62.400000000000034" rx="4" fill="#dcefe4" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="349" y="-268.5" font-family="Arial" font-size="17.00" fill="#18382d">quantidade ←</text>
+<text xml:space="preserve" text-anchor="middle" x="349" y="-248.1" font-family="Arial" font-size="17.00" fill="#18382d">inteiro(texto_quantidade)</text>
+</g>
+
+<g id="F22_edge7" class="edge flow-edge" data-from="n6" data-to="n5">
+<title>n6-&gt;n5</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M354.79,-231.44C356.56,-222.01 358.55,-211.38 360.49,-200.99" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="363.22,-201.67 361.94,-193.29 357.71,-200.64 363.22,-201.67" />
+</g>
+
+<g id="F22_node7" class="node flow-node manual" data-node="n7">
+<title>Ler quantidade como texto</title>
+<path d="M223.39,-378.5 L450.61,-390.5 L450.61,-340.1 L223.39,-340.1 Z" fill="#dcecfb" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="337" y="-360.2" font-family="Arial" font-size="17.00" fill="#18382d">Ler quantidade como texto</text>
+</g>
+
+<g id="F22_edge8" class="edge flow-edge" data-from="n7" data-to="n6">
+<title>n7-&gt;n6</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M340,-339.35C341.19,-329.38 342.61,-317.62 343.95,-306.41" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="346.73,-306.75 344.91,-298.47 341.17,-306.08 346.73,-306.75" />
+</g>
+
+<g id="F22_edge9" class="edge flow-edge" data-from="n8" data-to="n7">
+<title>n8-&gt;n7</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M351.47,-435.14C349.25,-424.57 346.75,-412.68 344.46,-401.79" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="347.27,-401.54 342.88,-394.29 341.79,-402.69 347.27,-401.54" />
+</g>
+
+<g id="F22_node9" class="node flow-node process" data-node="n9">
+<title>Preparar range(0, lotes, 1)</title>
+<rect x="379.35" y="-730.6" width="225.29999999999995" height="50.39999999999998" rx="4" fill="#dcefe4" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="492" y="-700.3" font-family="Arial" font-size="17.00" fill="#18382d">Preparar range(0, lotes, 1)</text>
+</g>
+
+<g id="F22_edge10" class="edge flow-edge" data-from="n9" data-to="n3">
+<title>n9-&gt;n3</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M492,-679.23C492,-670.76 492,-660.97 492,-651.18" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="494.8,-651.23 492,-643.23 489.2,-651.23 494.8,-651.23" />
+</g>
+
+<g id="F22_node10" class="node flow-node process" data-node="n10">
+<title>maior ← 0</title>
+<rect x="402.0" y="-822.0" width="180.0" height="50.39999999999998" rx="4" fill="#dcefe4" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="492" y="-791.7" font-family="Arial" font-size="17.00" fill="#18382d">maior ← 0</text>
+</g>
+
+<g id="F22_edge11" class="edge flow-edge" data-from="n10" data-to="n9">
+<title>n10-&gt;n9</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M492,-770.89C492,-762.06 492,-751.92 492,-742.35" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="494.8,-742.5 492,-734.5 489.2,-742.5 494.8,-742.5" />
+</g>
+
+<g id="F22_node11" class="node flow-node process" data-node="n11">
+<title>lotes ← inteiro(texto_lotes)</title>
+<rect x="379.36" y="-913.4" width="225.27999999999997" height="50.39999999999998" rx="4" fill="#dcefe4" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="492" y="-883.1" font-family="Arial" font-size="17.00" fill="#18382d">lotes ← inteiro(texto_lotes)</text>
+</g>
+
+<g id="F22_edge12" class="edge flow-edge" data-from="n11" data-to="n10">
+<title>n11-&gt;n10</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M492,-862.29C492,-853.46 492,-843.32 492,-833.75" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="494.8,-833.9 492,-825.9 489.2,-833.9 494.8,-833.9" />
+</g>
+
+<g id="F22_node12" class="node flow-node manual" data-node="n12">
+<title>Ler lotes como texto</title>
+<path d="M402.0,-992.8 L582.0,-1004.8 L582.0,-954.4 L402.0,-954.4 Z" fill="#dcecfb" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="492" y="-974.5" font-family="Arial" font-size="17.00" fill="#18382d">Ler lotes como texto</text>
+</g>
+
+<g id="F22_edge13" class="edge flow-edge" data-from="n12" data-to="n11">
+<title>n12-&gt;n11</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M492,-953.69C492,-944.86 492,-934.72 492,-925.15" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="494.8,-925.3 492,-917.3 489.2,-925.3 494.8,-925.3" />
+</g>
+
+<g id="F22_node13" class="node flow-node terminal" data-node="n13">
+<title>Início</title>
+<rect x="402.0" y="-1105.2" width="180.0" height="59.4" rx="29.7" fill="#dcefe4" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="492" y="-1070.4" font-family="Arial" font-size="17.00" fill="#18382d">Início</text>
+</g>
+
+<g id="F22_edge14" class="edge flow-edge" data-from="n13" data-to="n12">
+<title>n13-&gt;n12</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M492,-1045.04C492,-1035.92 492,-1025.77 492,-1016.27" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="494.8,-1016.55 492,-1008.55 489.2,-1016.55 494.8,-1016.55" />
+</g>
+</g>
+</svg>

@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640pt" height="785pt" viewBox="0.00 0.00 640.00 785.00" data-diagram="" role="img" aria-label="F15 · Três situações de estoque" class="alp-flowchart">
+<g id="F15_graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 767.19)">
+<title>G</title>
+<polygon fill="#f7faf8" stroke="none" points="-18,18 -18,-767.19 622.28,-767.19 622.28,18 -18,18" />
+
+<g id="F15_node1" class="node flow-node terminal" data-node="n1">
+<title>Fim</title>
+<rect x="159.0" y="-59.4" width="180.0" height="59.4" rx="29.7" fill="#dcefe4" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="249" y="-24.6" font-family="Arial" font-size="17.00" fill="#18382d">Fim</text>
+</g>
+
+<g id="F15_node2" class="node flow-node display" data-node="n2">
+<title>Exibir 'Sem estoque'</title>
+<path d="M14.0,-221.2 L162.0,-221.2 Q192.0,-196.0 162.0,-170.8 L14.0,-170.8 L0.0,-196.0 Z" fill="#e8e1fa" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="90" y="-190.9" font-family="Arial" font-size="17.00" fill="#18382d">Exibir 'Sem estoque'</text>
+</g>
+
+<g id="F15_edge1" class="edge flow-edge" data-from="n2" data-to="n1">
+<title>n2-&gt;n1</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M101.56,-170.14C114.6,-142.11 134,-100.4 134,-100.4 134,-100.4 166.43,-80.74 196.84,-62.31" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="198.2,-64.76 203.59,-58.22 195.3,-59.97 198.2,-64.76" />
+</g>
+
+<g id="F15_node3" class="node flow-node display" data-node="n3">
+<title>Exibir 'Estoque baixo'</title>
+<path d="M169.31,-150.8 L324.69,-150.8 Q354.69,-125.60000000000001 324.69,-100.4 L169.31,-100.4 L155.31,-125.60000000000001 Z" fill="#e8e1fa" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="249" y="-120.5" font-family="Arial" font-size="17.00" fill="#18382d">Exibir 'Estoque baixo'</text>
+</g>
+
+<g id="F15_edge2" class="edge flow-edge" data-from="n3" data-to="n1">
+<title>n3-&gt;n1</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M249,-99.43C249,-90.77 249,-80.82 249,-71.25" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="251.8,-71.29 249,-63.29 246.2,-71.29 251.8,-71.29" />
+</g>
+
+<g id="F15_node4" class="node flow-node display" data-node="n4">
+<title>Exibir 'Estoque suficiente'</title>
+<path d="M399.72,-150.8 L586.28,-150.8 Q616.28,-125.60000000000001 586.28,-100.4 L399.72,-100.4 L385.72,-125.60000000000001 Z" fill="#e8e1fa" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="495" y="-120.5" font-family="Arial" font-size="17.00" fill="#18382d">Exibir 'Estoque suficiente'</text>
+</g>
+
+<g id="F15_edge3" class="edge flow-edge" data-from="n4" data-to="n1">
+<title>n4-&gt;n1</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M429.08,-99.43C394.62,-86.28 352.49,-70.2 317.64,-56.9" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="318.85,-54.36 310.38,-54.13 316.85,-59.59 318.85,-54.36" />
+</g>
+
+<g id="F15_node5" class="node flow-node decision" data-node="n5">
+<title>(saldo &lt; 5)?</title>
+<polygon points="271.0,-325.2 387.17,-283.2 271.0,-241.2 154.83,-283.2" fill="#fff0cc" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="271" y="-278.1" font-family="Arial" font-size="17.00" fill="#18382d">(saldo &lt; 5)?</text>
+</g>
+
+<g id="F15_edge4" class="edge flow-edge" data-from="n5" data-to="n3">
+<title>n5-&gt;n3</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M265.39,-242.53C261.9,-217.81 257.44,-186.27 254.05,-162.33" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="256.85,-162.11 252.96,-154.58 251.3,-162.9 256.85,-162.11" />
+<text xml:space="preserve" text-anchor="middle" x="274.03" y="-191.8" font-family="Arial" font-size="14.00" fill="#18382d">Sim</text>
+</g>
+
+<g id="F15_edge5" class="edge flow-edge" data-from="n5" data-to="n4">
+<title>n5-&gt;n4</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M310.79,-254.56C349.83,-227.44 409.27,-186.15 450.01,-157.85" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="451.45,-160.26 456.43,-153.39 448.26,-155.66 451.45,-160.26" />
+<text xml:space="preserve" text-anchor="middle" x="441.65" y="-191.8" font-family="Arial" font-size="14.00" fill="#18382d">Não</text>
+</g>
+
+<g id="F15_node6" class="node flow-node decision" data-node="n6">
+<title>(saldo = 0)?</title>
+<polygon points="125.99999999999999,-466.0 242.17,-424.0 125.99999999999999,-382.0 9.83,-424.0" fill="#fff0cc" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="126" y="-418.9" font-family="Arial" font-size="17.00" fill="#18382d">(saldo = 0)?</text>
+</g>
+
+<g id="F15_edge6" class="edge flow-edge" data-from="n6" data-to="n2">
+<title>n6-&gt;n2</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M119.69,-383.37C112.92,-340.91 102.28,-274.08 95.74,-233.04" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="98.51,-232.64 94.49,-225.19 92.98,-233.53 98.51,-232.64" />
+<text xml:space="preserve" text-anchor="middle" x="128.26" y="-349.4" font-family="Arial" font-size="14.00" fill="#18382d">Sim</text>
+</g>
+
+<g id="F15_edge7" class="edge flow-edge" data-from="n6" data-to="n5">
+<title>n6-&gt;n5</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M157.82,-392.54C179.45,-371.84 208.21,-344.3 231.33,-322.17" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="233.22,-324.23 237.07,-316.68 229.35,-320.19 233.22,-324.23" />
+<text xml:space="preserve" text-anchor="middle" x="220.02" y="-349.4" font-family="Arial" font-size="14.00" fill="#18382d">Não</text>
+</g>
+
+<g id="F15_node7" class="node flow-node process" data-node="n7">
+<title>saldo ← inteiro(texto_saldo)</title>
+<rect x="8.62" y="-557.4" width="234.76" height="50.39999999999998" rx="4" fill="#dcefe4" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="126" y="-527.1" font-family="Arial" font-size="17.00" fill="#18382d">saldo ← inteiro(texto_saldo)</text>
+</g>
+
+<g id="F15_edge8" class="edge flow-edge" data-from="n7" data-to="n6">
+<title>n7-&gt;n6</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M126,-506.03C126,-497.56 126,-487.77 126,-477.98" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="128.8,-478.03 126,-470.03 123.2,-478.03 128.8,-478.03" />
+</g>
+
+<g id="F15_node8" class="node flow-node manual" data-node="n8">
+<title>Ler saldo como texto</title>
+<path d="M34.14,-636.8 L217.86,-648.8 L217.86,-598.4 L34.14,-598.4 Z" fill="#dcecfb" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="126" y="-618.5" font-family="Arial" font-size="17.00" fill="#18382d">Ler saldo como texto</text>
+</g>
+
+<g id="F15_edge9" class="edge flow-edge" data-from="n8" data-to="n7">
+<title>n8-&gt;n7</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M126,-597.69C126,-588.86 126,-578.72 126,-569.15" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="128.8,-569.3 126,-561.3 123.2,-569.3 128.8,-569.3" />
+</g>
+
+<g id="F15_node9" class="node flow-node terminal" data-node="n9">
+<title>Início</title>
+<rect x="36.0" y="-749.2" width="180.0" height="59.4" rx="29.7" fill="#dcefe4" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="126" y="-714.4" font-family="Arial" font-size="17.00" fill="#18382d">Início</text>
+</g>
+
+<g id="F15_edge10" class="edge flow-edge" data-from="n9" data-to="n8">
+<title>n9-&gt;n8</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M126,-689.04C126,-679.92 126,-669.77 126,-660.27" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="128.8,-660.55 126,-652.55 123.2,-660.55 128.8,-660.55" />
+</g>
+</g>
+</svg>

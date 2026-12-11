@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="610pt" height="729pt" viewBox="0.00 0.00 610.00 729.00" data-diagram="" role="img" aria-label="F19 · Etiquetas com for" class="alp-flowchart">
+<g id="F19_graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 711.2)">
+<title>G</title>
+<polygon fill="#f7faf8" stroke="none" points="-18,18 -18,-711.2 592.39,-711.2 592.39,18 -18,18" />
+
+<g id="F19_node1" class="node flow-node terminal" data-node="n1">
+<title>Fim</title>
+<rect x="0.0" y="-152.29999999999998" width="180.0" height="59.4" rx="29.7" fill="#dcefe4" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="90" y="-117.5" font-family="Arial" font-size="17.00" fill="#18382d">Fim</text>
+</g>
+
+<g id="F19_node2" class="node flow-node decision" data-node="n2">
+<title>Há próximo valor em range?</title>
+<polygon points="334.0,-294.6 574.39,-252.60000000000002 334.0,-210.6 93.61,-252.60000000000002" fill="#fff0cc" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="334" y="-247.5" font-family="Arial" font-size="17.00" fill="#18382d">Há próximo valor em range?</text>
+</g>
+
+<g id="F19_edge2" class="edge flow-edge" data-from="n2" data-to="n1">
+<title>n2-&gt;n1</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M274,-220.12C235.23,-199.79 185.1,-173.49 146.95,-153.48" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="148.59,-151.17 140.2,-149.94 145.99,-156.13 148.59,-151.17" />
+<text xml:space="preserve" text-anchor="middle" x="224.84" y="-178" font-family="Arial" font-size="14.00" fill="#18382d">Não</text>
+</g>
+
+<g id="F19_node4" class="node flow-node process" data-node="n4">
+<title>etiqueta recebe o próximo valor</title>
+<rect x="222.76" y="-153.8" width="222.48000000000002" height="62.400000000000006" rx="4" fill="#dcefe4" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="334" y="-127.7" font-family="Arial" font-size="17.00" fill="#18382d">etiqueta recebe o próximo</text>
+<text xml:space="preserve" text-anchor="middle" x="334" y="-107.3" font-family="Arial" font-size="17.00" fill="#18382d">valor</text>
+</g>
+
+<g id="F19_edge1" class="edge flow-edge" data-from="n2" data-to="n4">
+<title>n2-&gt;n4</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M334,-209.69C334,-195.54 334,-179.74 334,-165.58" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="336.8,-165.67 334,-157.67 331.2,-165.67 336.8,-165.67" />
+<text xml:space="preserve" text-anchor="middle" x="346.06" y="-178" font-family="Arial" font-size="14.00" fill="#18382d">Sim</text>
+</g>
+
+<g id="F19_node3" class="node flow-node display" data-node="n3">
+<title>Exibir 'Etiqueta:', etiqueta</title>
+<path d="M327.66,-50.4 L512.34,-50.4 Q542.34,-25.2 512.34,0.0 L327.66,0.0 L313.66,-25.2 Z" fill="#e8e1fa" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="422" y="-20.1" font-family="Arial" font-size="17.00" fill="#18382d">Exibir 'Etiqueta:', etiqueta</text>
+</g>
+
+<g id="F19_edge3" class="edge flow-edge" data-from="n3" data-to="n2">
+<title>n3-&gt;n2</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M439.27,-51.22C451.96,-69.61 467,-91.4 467,-91.4 467,-91.4 467,-153.8 467,-153.8 467,-153.8 425.48,-184.33 388.84,-211.28" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="387.37,-208.88 382.58,-215.88 390.69,-213.39 387.37,-208.88" />
+</g>
+
+<g id="F19_edge4" class="edge flow-edge" data-from="n4" data-to="n3">
+<title>n4-&gt;n3</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M362.57,-90.63C371.84,-80.58 382.15,-69.4 391.55,-59.21" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="393.43,-61.3 396.8,-53.52 389.32,-57.5 393.43,-61.3" />
+</g>
+
+<g id="F19_node5" class="node flow-node process" data-node="n5">
+<title>Preparar range(1, (limite + 1), 1)</title>
+<rect x="221.6" y="-398.0" width="224.79999999999998" height="62.39999999999998" rx="4" fill="#dcefe4" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="334" y="-371.9" font-family="Arial" font-size="17.00" fill="#18382d">Preparar range(1, (limite +</text>
+<text xml:space="preserve" text-anchor="middle" x="334" y="-351.5" font-family="Arial" font-size="17.00" fill="#18382d">1), 1)</text>
+</g>
+
+<g id="F19_edge5" class="edge flow-edge" data-from="n5" data-to="n2">
+<title>n5-&gt;n2</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M334,-334.84C334,-325.98 334,-316.07 334,-306.29" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="336.8,-306.4 334,-298.4 331.2,-306.4 336.8,-306.4" />
+</g>
+
+<g id="F19_node6" class="node flow-node process" data-node="n6">
+<title>limite ← inteiro(texto_limite)</title>
+<rect x="244.0" y="-501.4" width="180.0" height="62.39999999999998" rx="4" fill="#dcefe4" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="334" y="-475.3" font-family="Arial" font-size="17.00" fill="#18382d">limite ←</text>
+<text xml:space="preserve" text-anchor="middle" x="334" y="-454.9" font-family="Arial" font-size="17.00" fill="#18382d">inteiro(texto_limite)</text>
+</g>
+
+<g id="F19_edge6" class="edge flow-edge" data-from="n6" data-to="n5">
+<title>n6-&gt;n5</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M334,-438.23C334,-429.27 334,-419.34 334,-409.82" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="336.8,-409.96 334,-401.96 331.2,-409.96 336.8,-409.96" />
+</g>
+
+<g id="F19_node7" class="node flow-node manual" data-node="n7">
+<title>Ler limite como texto</title>
+<path d="M242.62,-580.8 L425.38,-592.8 L425.38,-542.4 L242.62,-542.4 Z" fill="#dcecfb" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="334" y="-562.5" font-family="Arial" font-size="17.00" fill="#18382d">Ler limite como texto</text>
+</g>
+
+<g id="F19_edge7" class="edge flow-edge" data-from="n7" data-to="n6">
+<title>n7-&gt;n6</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M334,-541.53C334,-532.79 334,-522.73 334,-512.99" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="336.8,-513.26 334,-505.26 331.2,-513.26 336.8,-513.26" />
+</g>
+
+<g id="F19_node8" class="node flow-node terminal" data-node="n8">
+<title>Início</title>
+<rect x="244.0" y="-693.2" width="180.0" height="59.4" rx="29.7" fill="#dcefe4" stroke="#315c4e" stroke-width="2" /><text xml:space="preserve" text-anchor="middle" x="334" y="-658.4" font-family="Arial" font-size="17.00" fill="#18382d">Início</text>
+</g>
+
+<g id="F19_edge8" class="edge flow-edge" data-from="n8" data-to="n7">
+<title>n8-&gt;n7</title>
+<path fill="none" stroke="#315c4e" stroke-width="2" d="M334,-633.05C334,-623.92 334,-613.77 334,-604.27" />
+<polygon fill="#315c4e" stroke="#315c4e" stroke-width="2" points="336.8,-604.55 334,-596.55 331.2,-604.55 336.8,-604.55" />
+</g>
+</g>
+</svg>
