@@ -1,0 +1,414 @@
+[
+  {
+    "path": "01_do_registro_ao_objeto/exemplos/01_retirada_valida.py",
+    "expected": "5"
+  },
+  {
+    "path": "01_do_registro_ao_objeto/exemplos/02_retirada_recusada.py",
+    "expected": "Saldo insuficiente\n2"
+  },
+  {
+    "path": "01_do_registro_ao_objeto/exemplos/03_retirar_todo_saldo.py",
+    "expected": "0"
+  },
+  {
+    "path": "01_do_registro_ao_objeto/exemplos/04_limite_exato.py",
+    "expected": "Retirada total: OK"
+  },
+  {
+    "path": "01_do_registro_ao_objeto/exemplos/05_referencia_ao_registro.py",
+    "expected": "6 True"
+  },
+  {
+    "path": "01_do_registro_ao_objeto/exemplos/06_entrada_invalida.py",
+    "expected": "0 recusado 4\n-1 recusado 4\nTrue recusado 4"
+  },
+  {
+    "path": "02_classes_e_instancias/exemplos/01_primeiro_objeto.py",
+    "expected": "Shampoo 8"
+  },
+  {
+    "path": "02_classes_e_instancias/exemplos/02_duas_instancias.py",
+    "expected": "5 3"
+  },
+  {
+    "path": "02_classes_e_instancias/exemplos/03_mesmos_valores_objetos_distintos.py",
+    "expected": "False"
+  },
+  {
+    "path": "02_classes_e_instancias/exemplos/04_alias_de_instancia.py",
+    "expected": "2 True"
+  },
+  {
+    "path": "02_classes_e_instancias/exemplos/05_atributo_de_classe.py",
+    "expected": "cuidados cosmético cosmético"
+  },
+  {
+    "path": "02_classes_e_instancias/exemplos/06_listas_independentes.py",
+    "expected": "['Shampoo'] []"
+  },
+  {
+    "path": "03_metodos_e_self/exemplos/01_consulta.py",
+    "expected": "False\n4"
+  },
+  {
+    "path": "03_metodos_e_self/exemplos/02_comando.py",
+    "expected": "7"
+  },
+  {
+    "path": "03_metodos_e_self/exemplos/03_sequencia.py",
+    "expected": "False\nTrue"
+  },
+  {
+    "path": "03_metodos_e_self/exemplos/04_chamada_explicita.py",
+    "expected": "5"
+  },
+  {
+    "path": "03_metodos_e_self/exemplos/05_retorno_e_efeito.py",
+    "expected": "None 5"
+  },
+  {
+    "path": "03_metodos_e_self/exemplos/06_metodos_de_classe.py",
+    "expected": "0 True\nFalse"
+  },
+  {
+    "path": "04_inicializacao_e_ciclo_de_vida/exemplos/01_inicializar.py",
+    "expected": "Creme 4"
+  },
+  {
+    "path": "04_inicializacao_e_ciclo_de_vida/exemplos/02_recusar_nascimento.py",
+    "expected": "Saldo inválido"
+  },
+  {
+    "path": "04_inicializacao_e_ciclo_de_vida/exemplos/03_del_remove_nome.py",
+    "expected": "Batom 3"
+  },
+  {
+    "path": "04_inicializacao_e_ciclo_de_vida/exemplos/04_fechar_com_with.py",
+    "expected": "Lojas Blue False\nTrue"
+  },
+  {
+    "path": "04_inicializacao_e_ciclo_de_vida/exemplos/05_excecao_tambem_fecha.py",
+    "expected": "Bloco interrompido\nRecurso fechado: True"
+  },
+  {
+    "path": "04_inicializacao_e_ciclo_de_vida/exemplos/06_observar_new.py",
+    "expected": "1 criar\n2 inicializar\n3 usar True"
+  },
+  {
+    "path": "05_encapsulamento/exemplos/01_retirada_total.py",
+    "expected": "0"
+  },
+  {
+    "path": "05_encapsulamento/exemplos/02_falha_preserva.py",
+    "expected": "Saldo insuficiente\n4"
+  },
+  {
+    "path": "05_encapsulamento/exemplos/03_booleano_recusado.py",
+    "expected": "Quantidade inválida\n4"
+  },
+  {
+    "path": "05_encapsulamento/exemplos/04_consultar_preco.py",
+    "expected": "2490"
+  },
+  {
+    "path": "05_encapsulamento/exemplos/05_alterar_preco.py",
+    "expected": "1990"
+  },
+  {
+    "path": "05_encapsulamento/exemplos/06_recusar_preco.py",
+    "expected": "Preço inválido\n2490"
+  },
+  {
+    "path": "06_composicao/exemplos/01_subtotal.py",
+    "expected": "3000"
+  },
+  {
+    "path": "06_composicao/exemplos/02_preco_preservado.py",
+    "expected": "2000"
+  },
+  {
+    "path": "06_composicao/exemplos/03_novas_linhas.py",
+    "expected": "1000 1500"
+  },
+  {
+    "path": "06_composicao/exemplos/04_dois_itens.py",
+    "expected": "3000"
+  },
+  {
+    "path": "06_composicao/exemplos/05_objetos_colaboram.py",
+    "expected": "True\n2000"
+  },
+  {
+    "path": "06_composicao/exemplos/06_teste_captura.py",
+    "expected": "Preço capturado: OK"
+  },
+  {
+    "path": "07_identidade_e_representacao/exemplos/01_igualdade.py",
+    "expected": "True\nFalse"
+  },
+  {
+    "path": "07_identidade_e_representacao/exemplos/02_alias.py",
+    "expected": "True"
+  },
+  {
+    "path": "07_identidade_e_representacao/exemplos/03_representacao.py",
+    "expected": "Etiqueta(codigo=2, nome='Batom')"
+  },
+  {
+    "path": "07_identidade_e_representacao/exemplos/04_campos_diferentes.py",
+    "expected": "False"
+  },
+  {
+    "path": "07_identidade_e_representacao/exemplos/05_imutabilidade.py",
+    "expected": "Atribuição recusada\nCreme"
+  },
+  {
+    "path": "07_identidade_e_representacao/exemplos/06_chave_de_valor.py",
+    "expected": "1000 False"
+  },
+  {
+    "path": "08_heranca/exemplos/01_prazo_padrao.py",
+    "expected": "5"
+  },
+  {
+    "path": "08_heranca/exemplos/02_prazo_especializado.py",
+    "expected": "2"
+  },
+  {
+    "path": "08_heranca/exemplos/03_mesma_interface.py",
+    "expected": "5\n2"
+  },
+  {
+    "path": "08_heranca/exemplos/04_super_inicializa.py",
+    "expected": "Norte 1"
+  },
+  {
+    "path": "08_heranca/exemplos/05_substituicao.py",
+    "expected": "Contrato mantido"
+  },
+  {
+    "path": "08_heranca/exemplos/06_tipo_e_comportamento.py",
+    "expected": "True 2"
+  },
+  {
+    "path": "09_polimorfismo/exemplos/01_frete_fixo.py",
+    "expected": "2500"
+  },
+  {
+    "path": "09_polimorfismo/exemplos/02_retirada.py",
+    "expected": "2000"
+  },
+  {
+    "path": "09_polimorfismo/exemplos/03_cliente_inalterado.py",
+    "expected": "1500\n1000"
+  },
+  {
+    "path": "09_polimorfismo/exemplos/04_nova_capacidade.py",
+    "expected": "2200"
+  },
+  {
+    "path": "09_polimorfismo/exemplos/05_teste_de_contrato.py",
+    "expected": "Dois contratos conferidos"
+  },
+  {
+    "path": "09_polimorfismo/exemplos/06_sem_operacao.py",
+    "expected": "Colaborador sem a operação esperada"
+  },
+  {
+    "path": "10_abstracoes_e_interfaces/exemplos/01_concreto.py",
+    "expected": "500"
+  },
+  {
+    "path": "10_abstracoes_e_interfaces/exemplos/02_base_incompleta.py",
+    "expected": "Base abstrata não instanciável"
+  },
+  {
+    "path": "10_abstracoes_e_interfaces/exemplos/03_subclasse_incompleta.py",
+    "expected": "Falta implementar o contrato"
+  },
+  {
+    "path": "10_abstracoes_e_interfaces/exemplos/04_protocol_estrutural.py",
+    "expected": "2200"
+  },
+  {
+    "path": "10_abstracoes_e_interfaces/exemplos/05_contrato_semantico.py",
+    "expected": "False"
+  },
+  {
+    "path": "10_abstracoes_e_interfaces/exemplos/06_teste_conjunto.py",
+    "expected": "Implementações válidas"
+  },
+  {
+    "path": "11_inversao_de_dependencia/exemplos/01_montagem_externa.py",
+    "expected": "2500"
+  },
+  {
+    "path": "11_inversao_de_dependencia/exemplos/02_objeto_de_teste.py",
+    "expected": "Regra testada sem infraestrutura"
+  },
+  {
+    "path": "11_inversao_de_dependencia/exemplos/03_outra_implementacao.py",
+    "expected": "2000"
+  },
+  {
+    "path": "11_inversao_de_dependencia/exemplos/04_valor_incompativel.py",
+    "expected": "Frete inválido"
+  },
+  {
+    "path": "11_inversao_de_dependencia/exemplos/05_registrar_colaboracao.py",
+    "expected": "1050 1"
+  },
+  {
+    "path": "11_inversao_de_dependencia/exemplos/06_teste_unittest.py",
+    "expected": "Testes: 1 OK"
+  },
+  {
+    "path": "12_strategy/exemplos/01_frete_500.py",
+    "expected": "2500"
+  },
+  {
+    "path": "12_strategy/exemplos/02_retirada.py",
+    "expected": "2000"
+  },
+  {
+    "path": "12_strategy/exemplos/03_parametros.py",
+    "expected": "2000\n2500\n2800"
+  },
+  {
+    "path": "12_strategy/exemplos/04_trocar_peca.py",
+    "expected": "2500\n2000"
+  },
+  {
+    "path": "12_strategy/exemplos/05_estrategia_funcao.py",
+    "expected": "2500"
+  },
+  {
+    "path": "12_strategy/exemplos/06_limites.py",
+    "expected": "Frete inválido\nFronteira zero: OK"
+  },
+  {
+    "path": "13_factory/exemplos/01_fabrica_simples.py",
+    "expected": "500"
+  },
+  {
+    "path": "13_factory/exemplos/02_selecionar_retirada.py",
+    "expected": "0"
+  },
+  {
+    "path": "13_factory/exemplos/03_opcao_desconhecida.py",
+    "expected": "Opção desconhecida"
+  },
+  {
+    "path": "13_factory/exemplos/04_factory_method.py",
+    "expected": "2000"
+  },
+  {
+    "path": "13_factory/exemplos/05_novo_criador.py",
+    "expected": "2500"
+  },
+  {
+    "path": "13_factory/exemplos/06_identidades.py",
+    "expected": "True False"
+  },
+  {
+    "path": "14_observer/exemplos/01_dois_observadores.py",
+    "expected": "[{'antes': 8, 'depois': 5}] [{'antes': 8, 'depois': 5}]"
+  },
+  {
+    "path": "14_observer/exemplos/02_cancelar.py",
+    "expected": "1 6"
+  },
+  {
+    "path": "14_observer/exemplos/03_sem_duplicata.py",
+    "expected": "1"
+  },
+  {
+    "path": "14_observer/exemplos/04_falha_nao_impede_proximo.py",
+    "expected": "['RuntimeError']\n5 1"
+  },
+  {
+    "path": "14_observer/exemplos/05_recusa_sem_evento.py",
+    "expected": "Recusa sem notificação"
+  },
+  {
+    "path": "14_observer/exemplos/06_fotografias_isoladas.py",
+    "expected": "5 5"
+  },
+  {
+    "path": "15_singleton/exemplos/01_mesma_instancia.py",
+    "expected": "True"
+  },
+  {
+    "path": "15_singleton/exemplos/02_inicializar_uma_vez.py",
+    "expected": "claro claro"
+  },
+  {
+    "path": "15_singleton/exemplos/03_efeito_compartilhado.py",
+    "expected": "escuro"
+  },
+  {
+    "path": "15_singleton/exemplos/04_alternativa_injetada.py",
+    "expected": "False claro escuro"
+  },
+  {
+    "path": "15_singleton/exemplos/05_compartilhar_sem_singleton.py",
+    "expected": "True"
+  },
+  {
+    "path": "15_singleton/exemplos/06_testar_politica.py",
+    "expected": "Identidade e inicialização preservadas"
+  },
+  {
+    "path": "16_objetos_e_json/exemplos/01_serializar.py",
+    "expected": "{\"nome\": \"Creme\", \"preco_centavos\": 1200}"
+  },
+  {
+    "path": "16_objetos_e_json/exemplos/02_reconstruir.py",
+    "expected": "Batom 800"
+  },
+  {
+    "path": "16_objetos_e_json/exemplos/03_recusar_documento.py",
+    "expected": "Preço inválido"
+  },
+  {
+    "path": "16_objetos_e_json/exemplos/04_arquivo_temporario.py",
+    "expected": "Creme 1200"
+  },
+  {
+    "path": "16_objetos_e_json/exemplos/05_sintaxe_invalida.py",
+    "expected": "Texto JSON malformado"
+  },
+  {
+    "path": "16_objetos_e_json/exemplos/06_ida_e_volta.py",
+    "expected": "True True False"
+  },
+  {
+    "path": "17_projeto_integrado/exemplos/01_transferencia.py",
+    "expected": "5 5"
+  },
+  {
+    "path": "17_projeto_integrado/exemplos/02_recusa.py",
+    "expected": "Saldo insuficiente\n8 2"
+  },
+  {
+    "path": "17_projeto_integrado/exemplos/03_conservacao.py",
+    "expected": "0 10\nTrue"
+  },
+  {
+    "path": "17_projeto_integrado/exemplos/04_mesma_posicao.py",
+    "expected": "Posições devem ser distintas\n8"
+  },
+  {
+    "path": "17_projeto_integrado/exemplos/05_sequencia.py",
+    "expected": "6 4"
+  },
+  {
+    "path": "17_projeto_integrado/exemplos/06_suite_do_projeto.py",
+    "expected": "2 testes OK"
+  },
+  {
+    "path": "17_projeto_integrado/exemplos/07_projeto_com_colaboradores.py",
+    "expected": "5 5\n1 evento(s); 0 falha(s)\nRecusada: Limite da política\n5 5\nJSON recuperado: Centro 5"
+  }
+]

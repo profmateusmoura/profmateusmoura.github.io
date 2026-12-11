@@ -1,9 +1,11 @@
 # Classes e instâncias — mesmos valores objetos distintos
 # Objetivo: Criar objetos a partir de uma definição comum e distinguir classe de instância.
-# Execução: Python 3.10+, sem entrada e sem bibliotecas externas.
-# Os dados são sintéticos e não alteram bases de outros cursos.
-# Antes de executar, preveja o estado e a saída.
-# Confira:
+# Domínio: valores e limites declarados no código; preços em centavos quando presentes.
+# Execução: Python 3.10+, biblioteca padrão, sem input e sem rede.
+# Dados sintéticos das Lojas Blue. Não altera bases de ALP ou PED.
+# O exemplo de arquivo usa diretório temporário isolado.
+# Antes de executar, desenhe os objetos e preveja a saída.
+# Saída esperada:
 # False
 
 class Produto:
@@ -13,7 +15,6 @@ class Produto:
         """Inicializa o estado desta instância."""
         self.nome = nome
         self.estoque = estoque
-
 
 a = Produto("Creme", 2)
 b = Produto("Creme", 2)

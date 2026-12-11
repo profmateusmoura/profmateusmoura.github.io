@@ -1,3 +1,7 @@
 # POO
 
-12 cadernos autorais com exemplos curtos, sequência interativa, busca e prática em ZIP. 36 exemplos e 72 exercícios. Interface comum em ../shared/. Execute por servidor HTTP para usar a busca.
+17 cadernos, 103 exemplos executáveis e 170 exercícios. Um laboratório conceitual por caderno, com cenários modificáveis e três desafios de previsão. Componentes de navegação, tema, busca, cópia e progresso em ../shared/.
+
+Pacote completo: arquivos/POO_Lojas_Blue.zip. As rotas antigas de cadernos são preservadas como redirecionamentos; os antigos ZIPs por assunto são atualizados por compatibilidade.
+
+Gerador e conteúdo em ferramentas/. Validação: python ferramentas/verify.py --repo ../.. (a partir de materiais/poo, prefira passar o caminho absoluto da raiz).

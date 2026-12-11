@@ -1,230 +1,175 @@
 # Guia docente — POO
 
-Use a sequência: situação, contrato, código curto, previsão, execução e prática. Os exemplos de cada pasta são independentes e repetem a definição da classe para poderem ser executados isoladamente. Os exercícios não incluem soluções. Os dados são didáticos; os preços são inteiros em centavos.
+Ciclo sugerido: situação → previsão individual → desenho com cartões → código → experimento → teste → prática.
 
-## Do registro ao objeto — 01
+Use números de instância (#1, #2) no lugar de endereços de memória. Dados sintéticos das Lojas Blue; preços em centavos.
 
-```text
-5
-```
+## 01 — Estado, responsabilidade e abstração
 
-## Do registro ao objeto — 02
+Abertura: Uma situação que você já conhece. Use o diagrama e o laboratório para comparar cenários.
 
-```text
-Saldo insuficiente
-2
-```
+Pergunta de fechamento: Uma retirada recusada deve diminuir o estoque?
 
-## Do registro ao objeto — 03
+Referência: Não. A validação acontece antes da alteração; o estado anterior deve ser preservado.
 
-```text
-0
-```
+Prática: dez exercícios; conferir justificativa e limites, além do resultado.
 
-## Classes e instâncias — 01
+## 02 — Classes e instâncias
 
-```text
-Shampoo 8
-```
+Abertura: Uma descrição e dois objetos. Use o diagrama e o laboratório para comparar cenários.
 
-## Classes e instâncias — 02
+Pergunta de fechamento: Duas instâncias da mesma classe precisam ter o mesmo estado?
 
-```text
-5 3
-```
+Referência: Não. Elas compartilham a definição da classe, mas podem guardar valores diferentes.
 
-## Classes e instâncias — 03
+Prática: dez exercícios; conferir justificativa e limites, além do resultado.
 
-```text
-False
-```
+## 03 — Métodos, self e formas de chamada
 
-## Métodos e self — 01
+Abertura: Chamar uma operação pelo objeto. Use o diagrama e o laboratório para comparar cenários.
 
-```text
-False
-4
-```
+Pergunta de fechamento: Um método que consulta disponibilidade precisa alterar o saldo?
 
-## Métodos e self — 02
+Referência: Não. Uma consulta pode retornar uma resposta sem modificar o estado.
 
-```text
-7
-```
+Prática: dez exercícios; conferir justificativa e limites, além do resultado.
 
-## Métodos e self — 03
+## 04 — Inicialização e ciclo de vida
 
-```text
-False
-True
-```
+Abertura: Antes de usar, estabelecer um estado válido. Use o diagrama e o laboratório para comparar cenários.
 
-## Invariantes e validação — 01
+Pergunta de fechamento: del a garante destruir imediatamente o objeto?
 
-```text
-0
-```
+Referência: Não. Remove a ligação de a; outras referências podem manter o objeto acessível.
 
-## Invariantes e validação — 02
+Prática: dez exercícios; conferir justificativa e limites, além do resultado.
 
-```text
-Saldo insuficiente
-4
-```
+## 05 — Encapsulamento, invariantes e propriedades
 
-## Invariantes e validação — 03
+Abertura: Uma regra que deve continuar verdadeira. Use o diagrama e o laboratório para comparar cenários.
 
-```text
-Quantidade inválida
-4
-```
+Pergunta de fechamento: Validar apenas na criação garante a regra para sempre?
 
-## Propriedades e interfaces — 01
+Referência: Não. Cada operação que altera o estado também precisa preservar a invariante.
 
-```text
-2490
-```
+Prática: dez exercícios; conferir justificativa e limites, além do resultado.
 
-## Propriedades e interfaces — 02
+## 06 — Composição de objetos
 
-```text
-1990
-```
+Abertura: Um objeto pode usar outro. Use o diagrama e o laboratório para comparar cenários.
 
-## Propriedades e interfaces — 03
+Pergunta de fechamento: Uma linha de pedido é uma subclasse natural de Produto?
 
-```text
-Preço inválido
-2490
-```
+Referência: Não. Ela usa um produto e uma quantidade; a relação é de colaboração, não de substituição.
 
-## Composição de objetos — 01
+Prática: dez exercícios; conferir justificativa e limites, além do resultado.
 
-```text
-3000
-```
+## 07 — Identidade, representação e dados
 
-## Composição de objetos — 02
+Abertura: is pergunta sobre identidade. Use o diagrama e o laboratório para comparar cenários.
 
-```text
-2000
-```
+Pergunta de fechamento: Anotar um campo como int valida automaticamente seu valor em execução?
 
-## Composição de objetos — 03
+Referência: Não. A anotação é informação de tipo; o contrato pode exigir validação explícita.
 
-```text
-1000 1500
-```
+Prática: dez exercícios; conferir justificativa e limites, além do resultado.
 
-## Herança e especialização — 01
+## 08 — Herança e especialização
 
-```text
-5
-```
+Abertura: Uma especialização preserva um contrato. Use o diagrama e o laboratório para comparar cenários.
 
-## Herança e especialização — 02
+Pergunta de fechamento: Reaproveitar código é motivo suficiente para criar herança?
 
-```text
-2
-```
+Referência: Não. A relação também precisa preservar o significado e o contrato esperado pelos clientes.
 
-## Herança e especialização — 03
+Prática: dez exercícios; conferir justificativa e limites, além do resultado.
 
-```text
-5
-2
-```
+## 09 — Polimorfismo e contratos
 
-## Polimorfismo e estratégias — 01
+Abertura: Uma pergunta, respostas implementadas de formas diferentes. Use o diagrama e o laboratório para comparar cenários.
 
-```text
-2500
-```
+Pergunta de fechamento: É necessário testar isinstance para cada estratégia no cliente?
 
-## Polimorfismo e estratégias — 02
+Referência: Não. O cliente pode usar a operação contratada; testes de tipo para cada variante eliminariam parte dessa flexibilidade.
 
-```text
-2000
-```
+Prática: dez exercícios; conferir justificativa e limites, além do resultado.
 
-## Polimorfismo e estratégias — 03
+## 10 — Classes abstratas e interfaces
 
-```text
-1500
-1000
-```
+Abertura: Uma tomada com nome, entradas e resultado. Use o diagrama e o laboratório para comparar cenários.
 
-## Identidade, representação e dados — 01
+Pergunta de fechamento: ABC garante que um cálculo devolva um preço válido?
 
-```text
-True
-False
-```
+Referência: Não. Exige a implementação dos métodos abstratos; as regras dos valores precisam de validação e testes.
 
-## Identidade, representação e dados — 02
+Prática: dez exercícios; conferir justificativa e limites, além do resultado.
 
-```text
-True
-```
+## 11 — Acoplamento e inversão de dependência
 
-## Identidade, representação e dados — 03
+Abertura: A regra principal e o detalhe que pode mudar. Use o diagrama e o laboratório para comparar cenários.
 
-```text
-Etiqueta(codigo=2, nome='Batom')
-```
+Pergunta de fechamento: Receber um objeto no construtor é suficiente para aplicar todo o princípio?
 
-## Objetos, arquivos e JSON — 01
+Referência: Não. É injeção; a inversão exige que o cliente se apoie numa abstração adequada, sem conhecer detalhes exclusivos.
 
-```text
-{"nome": "Creme", "preco_centavos": 1200}
-```
+Prática: dez exercícios; conferir justificativa e limites, além do resultado.
 
-## Objetos, arquivos e JSON — 02
+## 12 — Strategy: variar uma regra
 
-```text
-Batom 800
-```
+Abertura: A variação que já conhecemos. Use o diagrama e o laboratório para comparar cenários.
 
-## Objetos, arquivos e JSON — 03
+Pergunta de fechamento: Strategy exige uma subclasse para cada valor de frete?
 
-```text
-Preço inválido
-```
+Referência: Não. Uma mesma estratégia parametrizada pode atender vários valores; a classe representa a regra, não cada número.
 
-## Testar comportamentos de objetos — 01
+Prática: dez exercícios; conferir justificativa e limites, além do resultado.
 
-```text
-Caso comum: OK
-```
+## 13 — Factory: decidir como criar
 
-## Testar comportamentos de objetos — 02
+Abertura: O problema é escolher a construção. Use o diagrama e o laboratório para comparar cenários.
 
-```text
-Fronteira: OK
-```
+Pergunta de fechamento: Uma função criar_frete com if já é Factory Method?
 
-## Testar comportamentos de objetos — 03
+Referência: É uma fábrica simples. Factory Method organiza um criador com um método de criação especializado por subclasses.
 
-```text
-Falha preserva estado: OK
-```
+Prática: dez exercícios; conferir justificativa e limites, além do resultado.
 
-## Projeto: reposição entre unidades — 01
+## 14 — Observer: acompanhar acontecimentos
 
-```text
-5 5
-```
+Abertura: Um acontecimento, vários interessados. Use o diagrama e o laboratório para comparar cenários.
 
-## Projeto: reposição entre unidades — 02
+Pergunta de fechamento: Cancelar uma inscrição apaga notificações já recebidas?
 
-```text
-Saldo insuficiente
-8 2
-```
+Referência: Não. Impede chamadas futuras; o histórico que o observador já guardou continua existindo.
 
-## Projeto: reposição entre unidades — 03
+Prática: dez exercícios; conferir justificativa e limites, além do resultado.
 
-```text
-0 10
-True
-```
+## 15 — Singleton: uma instância e suas consequências
+
+Abertura: Uma instância não é apenas um nome global. Use o diagrama e o laboratório para comparar cenários.
+
+Pergunta de fechamento: Singleton de um processo garante unicidade entre vários processos?
+
+Referência: Não. O escopo do exemplo é o processo; outros processos têm memória e instâncias próprias.
+
+Prática: dez exercícios; conferir justificativa e limites, além do resultado.
+
+## 16 — Objetos, arquivos e JSON
+
+Abertura: JSON não guarda uma instância Python diretamente. Use o diagrama e o laboratório para comparar cenários.
+
+Pergunta de fechamento: Um JSON válido garante um Produto válido?
+
+Referência: Não. A sintaxe do documento e as regras do domínio são verificações diferentes.
+
+Prática: dez exercícios; conferir justificativa e limites, além do resultado.
+
+## 17 — Projeto integrado: reposição e contratos
+
+Abertura: Uma operação envolve duas posições de estoque. Use o diagrama e o laboratório para comparar cenários.
+
+Pergunta de fechamento: Validar antes de alterar torna o exemplo uma transação persistente?
+
+Referência: Não. Aqui a garantia é limitada ao fluxo didático em memória; concorrência e persistência exigem outros mecanismos.
+
+Prática: dez exercícios; conferir justificativa e limites, além do resultado.

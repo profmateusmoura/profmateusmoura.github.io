@@ -30,3 +30,7 @@ Use Python 3.10 ou superior, UTF-8 e nenhuma biblioteca externa. Os exemplos sã
 - Complexidade e recursão: 6 exemplos e 13 exercícios.
 - Árvores: 6 exemplos e 13 exercícios.
 - Grafos: 6 exemplos e 13 exercícios.
+
+## Navegação offline
+
+Após extrair o pacote completo, abra [INDICE_OFFLINE.html](INDICE_OFFLINE.html) para navegar pelos exemplos e exercícios sem depender do site ou de servidor local.
