@@ -5,6 +5,7 @@ from chapters import chapters,legacy_map
 from legacy import sections,copy_practice
 from problems import problems
 from engine import python_code
+from complementos import sections as extra_sections, BADGES
 HERE=Path(__file__).parent;root=HERE/'generated';original=HERE/'original'
 esc=html.escape
 for d in ['cadernos','assets','arquivos','pratica','fluxogramas','ferramentas','tests']:(root/d).mkdir(parents=True,exist_ok=True)
@@ -62,7 +63,7 @@ counts=dict(examples=sum(c['examples'] for c in chapters),exercises=sum(c['exerc
 # Os dados publicados não incluem soluções prontas de exercícios no caderno imprimível.
 public={g['id']:{k:g[k] for k in ['id','title','nodes','start','end','functions','scenarios']} for g in graphs}
 (root/'assets/flow-data.js').write_text('window.ALP_FLOW_DATA = '+json.dumps(public,ensure_ascii=False).replace('</',r'<\/')+';\n',encoding='utf-8')
-for a,b in [('flow-model.js','flow-model.js'),('flow-ui.js','flow-ui.js'),('flow.css','flow.css')]:shutil.copyfile(HERE/a,root/'assets'/b)
+for a,b in [('flow-model.js','flow-model.js'),('flow-ui.js','flow-ui.js'),('flow.css','flow.css'),('extras-model.js','extras-model.js'),('extras-ui.js','extras-ui.js'),('extras.css','extras.css')]:shutil.copyfile(HERE/a,root/'assets'/b)
 shutil.copyfile(original/'assets/favicon.svg',root/'assets/favicon.svg')
 
 template=(original/'cadernos/01_output.html').read_text(encoding='utf-8')
@@ -83,8 +84,8 @@ def shell(title,body,current=None,toc=()):
     s=re.sub(r'<aside class="page-toc".*?</aside>','<aside class="page-toc" aria-label="Nesta página"><div class="toc-title">NESTE CADERNO</div>'+''.join(f'<a class="toc-link" href="#{key}">{esc(label)}</a>' for key,label in toc)+'</aside>',s,flags=re.S)
     s=re.sub(r'<script src="[^"]*assets/(?:pratica-data|pratica|alp-labs)\.js" defer></script>','',s)
     s=re.sub(r'<link rel="stylesheet" href="[^"]*assets/pratica\.css">','',s)
-    s=s.replace('</head>','<link rel="stylesheet" href="../assets/flow.css"></head>')
-    s=s.replace('</body>','<script src="../assets/flow-data.js" defer></script><script src="../assets/flow-model.js" defer></script><script src="../assets/flow-ui.js" defer></script></body>')
+    s=s.replace('</head>','<link rel="stylesheet" href="../assets/flow.css"><link rel="stylesheet" href="../assets/extras.css"></head>')
+    s=s.replace('</body>','<script src="../assets/flow-data.js" defer></script><script src="../assets/flow-model.js" defer></script><script src="../assets/flow-ui.js" defer></script><script src="../assets/extras-model.js" defer></script><script src="../assets/extras-ui.js" defer></script></body>')
     if current is None:
         s=s.replace('../../../index.html','../../index.html').replace('../../shared/','../shared/').replace('../assets/','./assets/').replace('href="../index.html"','href="./index.html"').replace('data-root="../"','data-root="./"')
     return s
@@ -100,7 +101,10 @@ for i,c in enumerate(chapters):
     for j,(title,text) in enumerate(c['sections'],1):
         key=f'ideia-{j}';toc.append((key,title));body+=f'<h2 id="{key}">{j}. {esc(title)}</h2>'+paras(text)
         search.append(dict(module='ALP',num=f'{i+1:02}',title=title,url=f'cadernos/{c["slug"]}.html#{key}',text=text))
-    if i<2:
+    for key,title,content in extra_sections(i+1,codebox):
+        body+=f'<h2 id="{key}">{esc(title)}</h2>'+content;toc.append((key,title))
+        search.append(dict(module='ALP',num=f'{i+1:02}',title=title,url=f'cadernos/{c["slug"]}.html#{key}',text=re.sub('<[^>]+>',' ',content)))
+    if i==0:
         body+='<h2 id="legenda">Leia os símbolos antes de percorrer</h2><figure class="alp-legend"><img src="../assets/fluxos/legenda.svg" width="900" height="420" alt="Terminal; entrada manual com topo inclinado; saída na tela com lateral curva; processamento; decisão; subprograma."></figure><p>Use o formato e o rótulo, além da cor. Setas indicam percurso e os ramos de decisão são identificados. Leitura, conversão e exibição têm símbolos próprios.</p>'
         toc.append(('legenda','Símbolos do fluxograma'))
     if i==1:
@@ -150,7 +154,7 @@ for i,c in enumerate(chapters):
     (root/'cadernos'/f'{c["slug"]}.html').write_text(shell(c['title'],body,i,toc),encoding='utf-8')
 
 body=f'<p class="article-subtitle">Compreenda o problema, represente a solução e só então implemente. Pensamento computacional acompanha o percurso inteiro.</p><aside class="callout"><div class="callout-label">COMECE AQUI</div><p>16 cadernos · 32 problemas conectados · {counts["examples"]} exemplos Python · {counts["exercises"]} exercícios. Os dois primeiros cadernos começam pela interpretação e pelo planejamento no papel.</p></aside><h2 id="percurso">Um problema, várias formas de compreender</h2><p>Os mesmos problemas F01 a F32 aparecem no caderno imprimível, nas explicações, nos fluxogramas interativos e nos exercícios Python. Guarde seus primeiros desenhos e retome-os ao estudar novos recursos. Teste de mesa e revisão começam na primeira aula.</p><p><a class="download-link" href="arquivos/ALP_Lojas_Blue.zip" download>Baixar pacote completo · {counts["examples"]} exemplos e {counts["exercises"]} exercícios</a> <a class="download-link" href="arquivos/ALP_Caderno_Fluxogramas.pdf" download>Baixar caderno de fluxogramas</a> <a class="download-link" href="arquivos/ALP_Exercicios_Fluxogramas.zip" download>Baixar pacote de exercícios de fluxogramas</a></p><div class="module-grid">'
-for i,c in enumerate(chapters):body+=f'<a class="module-card" href="cadernos/{c["slug"]}.html"><span class="nav-index">{i+1:02}</span><h3>{esc(c["title"])}</h3><p>{esc(c["goal"])}</p><small>{"Planejamento no papel" if i<2 else str(c["examples"])+" exemplos · "+str(c["exercises"])+" exercícios"}</small></a>'
+for i,c in enumerate(chapters):body+=f'<a class="module-card" href="cadernos/{c["slug"]}.html"><span class="nav-index">{i+1:02}</span><h3>{esc(c["title"])}</h3><span class="x-ementa" data-ementa>{esc(BADGES[i])}</span><p>{esc(c["goal"])}</p><small>{"Planejamento no papel" if i<2 else str(c["examples"])+" exemplos · "+str(c["exercises"])+" exercícios"}</small></a>'
 body+='</div><h2 id="caderno">Como usar o caderno de problemas</h2><ol><li>Leia a situação e declare dados, saída e regras.</li><li>Desenhe sua primeira solução sem consultar o fluxo pronto.</li><li>Execute no papel dois cenários e explique o percurso.</li><li>Compare com o laboratório e implemente o exercício de mesmo identificador.</li><li>Revise desenho, teste de mesa e programa com a mesma regra.</li></ol><p><a href="fluxogramas/index.html">Consultar todas as fichas F01–F32</a> · <a href="pratica/INDICE_OFFLINE.html">Catálogo completo de exemplos e exercícios</a> · <a href="../ped/index.html">Continuar depois em PED</a></p>'
 (root/'index.html').write_text(shell('Algoritmos e Lógica de Programação',body,None,[('percurso','Percurso'),('caderno','Caderno de problemas')]),encoding='utf-8')
 
