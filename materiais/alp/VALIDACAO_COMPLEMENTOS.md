@@ -25,8 +25,20 @@ Runtime: HTML, SVG, CSS e JavaScript puro; sem bibliotecas, fontes remotas, serv
 - 34 páginas e 2.128 links locais verificados; nenhum script ou folha de estilos remota acrescentado.
 - Regressão dos 32 laboratórios anteriores e equivalência dos 89 cenários/1.021 estados.
 
-## Limitação da verificação
+## Conferência real no navegador
 
-DOM mínimo verifica eventos e estados; não substitui inspeção real das páginas em navegador, nos temas claro/escuro e nas larguras móvel/desktop. Essa conferência visual permanece pendente até haver acesso ao preview da branch.
+Preview remoto da branch aberto no navegador integrado, carregando HTML, CSS, SVG e os scripts do repositório:
+
+- Memória: avançar, voltar e reiniciar; saldo 6 e anterior 8; prints correspondentes; código com quebras de linha preservadas e ação de copiar.
+- Decisão simples: caminhos V/F, mensagens distintas e correspondência acionada com Enter.
+- Montagem: sete pares corretos, prévias geométricas e retorno 7/7; rótulos acessíveis exatos dos seletores.
+- Conversões: texto 105, inteiro 15, ValueError para abc/10,50 e float 15.5 após correção.
+- Fronteiras: saída da retirada aprovada, ausência de saldo no bug lógico recusado, caminho F atualizado e IndentationError antes de qualquer atribuição; alternância de fronteiras.
+- Subprograma: retorno 1500, total 8500 e correspondência por teclado.
+- Início: 16 badges presentes.
+- Leitura em temas claro/escuro; viewport móvel de 390 × 844, com rolagem dos desenhos contida na atividade e sem transbordamento horizontal do documento nos casos conferidos.
+- Verificação final da largura mínima de 650px dos desenhos, reposicionamento ao reiniciar, quantidade atual no desenho e ausência de erros de console nas páginas consultadas.
+
+O serviço de preview reescreve links para apresentar os arquivos de uma branch. Por isso, a conferência das novas interações é separada da navegação da publicação definitiva no GitHub Pages. Não foi feito merge nem alterada a publicação em produção.
 
 Os modelos JavaScript aceitam somente os roteiros e domínios declarados. O comparador numérico usa uma faixa finita didática, distinta dos limites de int em Python.
