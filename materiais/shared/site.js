@@ -3,7 +3,7 @@
 const body=document.body,root=body.dataset.root||'./',slug=location.pathname.split('/').pop().replace(/\.html$/,'');
 const $=(s)=>document.querySelector(s),$$=(s)=>[...document.querySelectorAll(s)];
 const get=(k)=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch{return null}},set=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
-const course=body.dataset.course||'ped',readKey=course==='ped'?'pi-read':'pi-'+course+'-read';
+const course=body.dataset.course||'ped',readKey=body.dataset.progressKey||(course==='ped'?'pi-read':'pi-'+course+'-read');
 const validSlugs=new Set($$('[data-visited]').map(el=>el.dataset.visited));
 const saved=get(readKey),read=new Set((Array.isArray(saved)?saved:[]).filter(value=>validSlugs.has(value))),total=validSlugs.size;
 function refreshProgress(){const n=read.size;if($('#progress-count'))$('#progress-count').textContent=n+'/'+total;if($('#progress-line'))$('#progress-line').style.width=(total?n/total*100:0)+'%';$$('[data-visited]').forEach(el=>el.classList.toggle('visited',read.has(el.dataset.visited)));$$('[data-visited-label]').forEach(el=>{if(read.has(el.dataset.visitedLabel))el.innerHTML='Concluído ✓'});$$('[data-complete]').forEach(el=>{let ok=read.has(el.dataset.complete);el.classList.toggle('completed',ok);el.querySelector('span').textContent=ok?'Concluído · desfazer':'Marcar como lido'});}
@@ -13,7 +13,7 @@ const menu=$('#sidebar'),scrim=$('#sidebar-scrim'),toggle=$('#menu-toggle');func
 const theme=$('#theme-toggle');function themeLabel(){if(theme)theme.setAttribute('aria-label',document.documentElement.dataset.theme==='dark'?'Ativar tema claro':'Ativar tema escuro')}themeLabel();if(theme)theme.addEventListener('click',()=>{const val=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=val;try{localStorage.setItem('pi-theme',val)}catch{}themeLabel()});
 let toastTimer;function toast(msg){let t=$('#toast');if(!t)return;t.textContent=msg;t.classList.add('visible');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('visible'),1850)}
 $$('.copy-code').forEach(b=>b.addEventListener('click',async()=>{const txt=b.closest('.code-shell').querySelector('code').textContent;try{await navigator.clipboard.writeText(txt);toast('Código copiado!')}catch{const t=document.createElement('textarea');t.value=txt;document.body.appendChild(t);t.select();const copied=document.execCommand('copy');t.remove();toast(copied?'Código copiado!':'Não foi possível copiar. Selecione o código e use Copiar.')}}));
-const backdrop=$('#search-backdrop'),searchInput=$('#search-input'),results=$('#search-results');let index=null;let previousFocus=null;
+const backdrop=$('#search-backdrop'),searchInput=$('#search-input'),results=$('#search-results');let index=Array.isArray(window.COURSE_SEARCH_INDEX)?window.COURSE_SEARCH_INDEX:null;let previousFocus=null;
 function normal(s){return (s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function snippet(text,query){const n=normal(text),q=normal(query),pos=n.indexOf(q);const i=Math.max(0,pos-65),cut=text.slice(i,i+190).replace(/\s+/g,' ').trim();return (i?'…':'')+cut+(i+190<text.length?'…':'')}

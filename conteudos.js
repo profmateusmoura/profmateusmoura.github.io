@@ -26,7 +26,7 @@ window.CATALOGO_MATERIAIS = [
     subtitulo: 'Programação e Estruturas de Dados',
     descricao: 'Listas, tuplas, dicionários, conjuntos, JSON, buscas, cinco métodos de ordenação, pilhas, filas, árvores e grafos.',
     categoria: 'Programação', nivel: 'Básico a intermediário',
-    detalhes: '6 cadernos · conteúdo completo · PDFs', destaque: 'PED',
+    detalhes: '10 cadernos · 91 exemplos · 188 exercícios · simuladores', destaque: 'PED',
     caminho: 'materiais/ped/index.html', cor: 'verde', disponivel: true,
     temas: ['Listas', 'Dicionários', 'JSON', 'Busca binária', 'Merge Sort', 'Quick Sort', 'Big O']
   },

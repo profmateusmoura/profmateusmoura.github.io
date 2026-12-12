@@ -1,10 +1,197 @@
 <!doctype html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><meta name="description" content="Apostila online de PED e Estruturas de Dados em Python, com exemplos contextualizados."><title>Início · PED</title><link rel="icon" href="./assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../shared/style.css"><link rel="stylesheet" href="../shared/pygments.css"><script>try{document.documentElement.dataset.theme=localStorage.getItem('pi-theme')||'light'}catch(e){}</script><link rel="stylesheet" href="../shared/navigation.css"></head>
-<body data-root="./" data-page="Início" data-course="ped"><a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
-<div class="app-frame"><aside class="sidebar" id="sidebar"><a class="portal-return" href="../../index.html" aria-label="Voltar ao portal de materiais"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg><span>Todos os materiais</span></a><a class="brand" href="./index.html"><span class="brand-mark"><svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg></span><span><strong>PED</strong><small>Estruturas de Dados</small></span></a><div class="sidebar-section-title">VOLUME II <span>06 CADERNOS</span></div><nav class="site-nav" aria-label="Cadernos do volume"><a href="./cadernos/listas.html" class="nav-module "><span class="nav-index">01</span><span class="nav-label">Listas</span><span class="visit-dot" data-visited="listas" title="Caderno visitado"></span></a><a href="./cadernos/tuplas-dicionarios-conjuntos.html" class="nav-module "><span class="nav-index">02</span><span class="nav-label">Tuplas, dicionários e conjuntos</span><span class="visit-dot" data-visited="tuplas-dicionarios-conjuntos" title="Caderno visitado"></span></a><a href="./cadernos/estruturas-combinadas-json.html" class="nav-module "><span class="nav-index">03</span><span class="nav-label">Estruturas combinadas e JSON</span><span class="visit-dot" data-visited="estruturas-combinadas-json" title="Caderno visitado"></span></a><a href="./cadernos/buscas-ordenacao.html" class="nav-module "><span class="nav-index">04</span><span class="nav-label">Buscas e ordenação</span><span class="visit-dot" data-visited="buscas-ordenacao" title="Caderno visitado"></span></a><a href="./cadernos/pilhas-filas-encadeamento-hash.html" class="nav-module "><span class="nav-index">05</span><span class="nav-label">Pilhas, filas, encadeamento e hash</span><span class="visit-dot" data-visited="pilhas-filas-encadeamento-hash" title="Caderno visitado"></span></a><a href="./cadernos/complexidade-arvores-grafos.html" class="nav-module "><span class="nav-index">06</span><span class="nav-label">Complexidade, árvores e grafos</span><span class="visit-dot" data-visited="complexidade-arvores-grafos" title="Caderno visitado"></span></a></nav><div class="sidebar-foot"><div class="progress-title">Seu percurso <span id="progress-count">0/6</span></div><div class="progress-bar"><span id="progress-line" style="width:0%"></span></div><p>Seu progresso fica salvo apenas neste navegador.</p></div></aside>
-<div class="main-area"><header class="topbar"><div class="top-left"><button type="button" class="icon-button menu-toggle" id="menu-toggle" aria-label="Abrir menu" aria-controls="sidebar" aria-expanded="false"><svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><a href="./index.html" class="top-home">Volume II <span class="top-sep">/</span> <span class="top-current">Início</span></a></div><div class="top-actions"><a class="icon-button portal-top" href="../../index.html" aria-label="Voltar a todos os materiais" title="Todos os materiais"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg><span>Materiais</span></a><button type="button" class="search-open" id="search-open"><svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span>Buscar no material</span><kbd>Ctrl K</kbd></button><button type="button" class="icon-button theme-toggle" id="theme-toggle" aria-label="Alternar tema claro e escuro"><svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.1A8 8 0 0 1 9.9 3.5 8 8 0 1 0 20.5 14.1Z"/></svg></button></div></header>
-<main id="conteudo"><div class="home-hero"><div class="eyebrow"><span class="eyebrow-dot"></span> TRILHA DE APRENDIZAGEM · VOLUME II</div><h1>Estruturas de dados.<br><span>Entenda antes de programar.</span></h1><p class="hero-intro">Aprenda a organizar, buscar e transformar informações em Python. Cada capítulo parte de uma situação concreta, mostra o que acontece com os dados e só depois chega ao código.</p><div class="hero-actions"><a class="primary-link" href="cadernos/listas.html">Começar por listas <svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><a class="secondary-link" href="arquivos/01_Listas.pdf" download><svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-4-4 4 4 4-4M5 17v4h14v-4"/></svg> Baixar o caderno 01</a></div><div class="hero-stats"><div><strong>06</strong><span>Cadernos</span></div><div><strong>05</strong><span>Algoritmos de ordenação</span></div><div><strong>100%</strong><span>Leitura gratuita</span></div></div></div>
-<section class="home-section"><div class="section-kicker">SEU PERCURSO</div><div class="section-heading"><div><h2>Escolha por onde começar</h2><p>Uma sequência progressiva, das coleções básicas aos algoritmos e estruturas clássicas.</p></div></div><div class="module-grid"><a class="module-card" href="cadernos/listas.html"><div class="module-card-top"><span class="module-number">01 / 06</span><span class="module-category">Coleções</span></div><div class="module-symbol" aria-hidden="true">▤</div><h3>Listas</h3><p>Índices, percursos, operações e organização de dados</p><div class="module-card-bottom"><span>18 seções</span><span class="module-visit" data-visited-label="listas">Explorar caderno <svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></div></a><a class="module-card" href="cadernos/tuplas-dicionarios-conjuntos.html"><div class="module-card-top"><span class="module-number">02 / 06</span><span class="module-category">Coleções</span></div><div class="module-symbol" aria-hidden="true">◈</div><h3>Tuplas, dicionários e conjuntos</h3><p>Três maneiras de representar informações</p><div class="module-card-bottom"><span>14 seções</span><span class="module-visit" data-visited-label="tuplas-dicionarios-conjuntos">Explorar caderno <svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></div></a><a class="module-card" href="cadernos/estruturas-combinadas-json.html"><div class="module-card-top"><span class="module-number">03 / 06</span><span class="module-category">Aplicações</span></div><div class="module-symbol" aria-hidden="true">⌗</div><h3>Estruturas combinadas e JSON</h3><p>Dados reais, relações e armazenamento em arquivo</p><div class="module-card-bottom"><span>13 seções</span><span class="module-visit" data-visited-label="estruturas-combinadas-json">Explorar caderno <svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></div></a><a class="module-card" href="cadernos/buscas-ordenacao.html"><div class="module-card-top"><span class="module-number">04 / 06</span><span class="module-category">Algoritmos</span></div><div class="module-symbol" aria-hidden="true">⇅</div><h3>Buscas e ordenação</h3><p>Busca linear, binária e cinco métodos de ordenação</p><div class="module-card-bottom"><span>16 seções</span><span class="module-visit" data-visited-label="buscas-ordenacao">Explorar caderno <svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></div></a><a class="module-card" href="cadernos/pilhas-filas-encadeamento-hash.html"><div class="module-card-top"><span class="module-number">05 / 06</span><span class="module-category">Estruturas clássicas</span></div><div class="module-symbol" aria-hidden="true">≋</div><h3>Pilhas, filas, encadeamento e hash</h3><p>Operações, referências e acesso por chave</p><div class="module-card-bottom"><span>14 seções</span><span class="module-visit" data-visited-label="pilhas-filas-encadeamento-hash">Explorar caderno <svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></div></a><a class="module-card" href="cadernos/complexidade-arvores-grafos.html"><div class="module-card-top"><span class="module-number">06 / 06</span><span class="module-category">Aprofundamento</span></div><div class="module-symbol" aria-hidden="true">⌁</div><h3>Complexidade, árvores e grafos</h3><p>Big O, recursividade, hierarquias e conexões</p><div class="module-card-bottom"><span>16 seções</span><span class="module-visit" data-visited-label="complexidade-arvores-grafos">Explorar caderno <svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></div></a></div></section>
-<section class="home-section"><div><div class="section-kicker">PRATIQUE EM PYTHON</div><h2>12 assuntos com prática intensiva</h2><p>Baixe 85 exemplos comentados e 182 exercícios com enunciados no próprio arquivo Python. Extraia o ZIP e leia o README para começar. Os seis cadernos também incluem simulações passo a passo junto dos conteúdos.</p><a class="text-link" href="arquivos/PED_Praticas_Python.zip" download>Baixar pacote único completo · 85 exemplos e 182 exercícios</a><p><a href="pratica/index.html">Consultar atividades por assunto</a></p><p><a href="pratica/index.html">Consultar atividades por assunto</a></p></div></section><aside class="callout"><p><strong>Trilha Lojas Blue — 28 tópicos:</strong> <a href="arquivos/PED_Lojas_Blue_28_Topicos.zip" download>Baixar atividades originais e base de dados (.zip)</a>. Inclui os exemplos, exercícios e dados da trilha PED.</p></aside><section class="method-panel"><div class="section-kicker">COMO APRENDER</div><h2>Primeiro a ideia. Depois o código.</h2><div class="method-steps"><div><span>01</span><h3>Observe</h3><p>Veja um problema concreto com produtos, preços, estoques ou atendimentos.</p></div><div><span>02</span><h3>Represente</h3><p>Use tabelas, posições e movimentações para acompanhar o comportamento dos dados.</p></div><div><span>03</span><h3>Programe</h3><p>Leia e execute o código Python, comparando o resultado com a explicação.</p></div></div></section>
-<section class="home-section closing-section"><div><div class="section-kicker">CONTEÚDO COMPLETO</div><h2>Do primeiro índice ao Quick Sort</h2><p>Além de listas, tuplas, dicionários, conjuntos e JSON, você encontrará busca linear e binária, Bubble Sort, Selection Sort, Insertion Sort, Merge Sort, Quick Sort, pilhas, filas, hash, recursividade, Big O, árvores e grafos.</p></div><a class="text-link" href="cadernos/buscas-ordenacao.html">Conhecer os algoritmos <svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></section></main><footer class="site-footer"><span>PED · Estruturas de Dados em Python</span><span>Material didático · Lojas Blue (cenário fictício)</span></footer></div></div><div class="sidebar-scrim" id="sidebar-scrim"></div>
-<div class="search-backdrop" id="search-backdrop" hidden><section class="search-dialog" role="dialog" aria-modal="true" aria-labelledby="search-title"><div class="search-dialog-head"><h2 id="search-title">Encontre um assunto</h2><button type="button" class="search-close" id="search-close" aria-label="Fechar busca">Esc ×</button></div><label class="search-input-wrap"><svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="search-input" type="search" autocomplete="off" placeholder="Ex.: busca binária, dicionário, Merge Sort…" aria-label="Buscar assuntos"></label><div class="search-results" id="search-results" aria-live="polite"></div><p class="search-tip">Pesquise por conceito, método ou palavra do texto. Funciona sem internet.</p></section></div><div id="toast" class="toast" role="status" aria-live="polite"></div><script src="../shared/site.js" defer></script><script src="../shared/navigation.js" defer></script></body></html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><meta name="description" content="Índices, percursos, operações e organização de dados"><title>Programação e Estruturas de Dados · PED</title><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../shared/style.css"><link rel="stylesheet" href="../shared/pygments.css"><script>try{document.documentElement.dataset.theme=localStorage.getItem('pi-theme')||'light'}catch(e){}</script><style>
+.lr-lab{margin:1.75rem 0;padding:clamp(.85rem,3vw,1.45rem);border:1px solid var(--border,currentColor);border-radius:1rem;background:var(--bg,Canvas);color:var(--ink,CanvasText)}
+.lr-lab h3{margin-top:0}.lr-lab [hidden]{display:none!important}
+.lr-lab .lr-cards{display:flex;flex-wrap:wrap;gap:.5rem;margin:.75rem 0}
+.lr-lab .lr-card{display:flex;flex-direction:column;gap:.25rem;align-items:flex-start;min-width:5.4rem;padding:.55rem .7rem;border:1px solid currentColor;border-radius:.55rem;background:Canvas;color:CanvasText;font:inherit}
+.lr-lab .lr-card strong{overflow-wrap:anywhere}.lr-lab .lr-card small{font-size:.8rem}
+.lr-lab .lr-card[data-active]{background:var(--deep,Highlight);color:var(--paper,HighlightText);border-color:var(--deep,Highlight)}
+.lr-lab .lr-actions{display:flex;flex-wrap:wrap;align-items:end;gap:.65rem;margin:.75rem 0}
+.lr-lab label{display:grid;gap:.2rem;max-width:100%}.lr-lab input[type=number]{width:5rem}
+.lr-lab button,.lr-lab select,.lr-lab input[type=number]{font:inherit;max-width:100%;min-height:2.5rem;padding:.3rem .65rem;border:1px solid currentColor;border-radius:.5rem;background:Canvas;color:CanvasText}
+.lr-lab button:enabled{cursor:pointer}.lr-lab button:disabled{opacity:.55}.lr-lab :focus-visible{outline:3px solid Highlight;outline-offset:3px}
+.lr-lab .lr-feedback{min-height:1.5em;margin:.75rem 0 0;font-weight:600}.lr-lab code{overflow-wrap:anywhere}
+.lr-lab [data-log]{list-style:none;padding-left:1rem}.lr-lab pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:1rem;border:1px solid var(--border);border-radius:.5rem}.lr-lab[data-hide-labels] .lr-card small:first-child{visibility:hidden}.lr-lab .lr-visited{border-style:dashed}.lr-lab progress{width:100%;accent-color:var(--deep)}
+</style><link rel="stylesheet" href="assets/pratica.css"><link rel="stylesheet" href="../shared/navigation.css"><link rel="stylesheet" href="assets/demo-display.css"><link rel="stylesheet" href="assets/structures.css"></head>
+<body data-progress-key="ped_v1_progresso" data-root="./" data-page="Programação e Estruturas de Dados" data-course="ped"><a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+<div class="app-frame"><aside class="sidebar" id="sidebar"><a class="portal-return" href="../../index.html" aria-label="Voltar ao portal de materiais"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg><span>Todos os materiais</span></a><a class="brand" href="index.html"><span class="brand-mark"><svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg></span><span><strong>PED</strong><small>Estruturas de Dados</small></span></a><div class="sidebar-section-title">VOLUME II <span>010 CADERNOS</span></div><nav class="site-nav" aria-label="Cadernos de PED"><a class="nav-module " href="cadernos/01-listas.html"><span class="nav-index">01</span><span class="nav-label">Listas e tipos abstratos de dados</span><span class="visit-dot" data-visited="01-listas"></span></a><a class="nav-module " href="cadernos/02-tuplas-dicionarios-conjuntos.html"><span class="nav-index">02</span><span class="nav-label">Tuplas, dicionários e conjuntos</span><span class="visit-dot" data-visited="02-tuplas-dicionarios-conjuntos"></span></a><a class="nav-module " href="cadernos/03-estruturas-combinadas-json.html"><span class="nav-index">03</span><span class="nav-label">Estruturas combinadas e JSON</span><span class="visit-dot" data-visited="03-estruturas-combinadas-json"></span></a><a class="nav-module " href="cadernos/04-buscas-ordenacao.html"><span class="nav-index">04</span><span class="nav-label">Buscas e ordenação</span><span class="visit-dot" data-visited="04-buscas-ordenacao"></span></a><a class="nav-module " href="cadernos/05-tads-pilhas-filas.html"><span class="nav-index">05</span><span class="nav-label">TADs, pilhas e filas</span><span class="visit-dot" data-visited="05-tads-pilhas-filas"></span></a><a class="nav-module " href="cadernos/06-listas-encadeadas.html"><span class="nav-index">06</span><span class="nav-label">Listas encadeadas</span><span class="visit-dot" data-visited="06-listas-encadeadas"></span></a><a class="nav-module " href="cadernos/07-tabelas-dispersao-hash.html"><span class="nav-index">07</span><span class="nav-label">Tabelas de dispersão e hash</span><span class="visit-dot" data-visited="07-tabelas-dispersao-hash"></span></a><a class="nav-module " href="cadernos/08-recursividade-complexidade.html"><span class="nav-index">08</span><span class="nav-label">Recursividade e complexidade</span><span class="visit-dot" data-visited="08-recursividade-complexidade"></span></a><a class="nav-module " href="cadernos/09-arvores-binarias-balanceamento.html"><span class="nav-index">09</span><span class="nav-label">Árvores binárias e balanceamento</span><span class="visit-dot" data-visited="09-arvores-binarias-balanceamento"></span></a><a class="nav-module " href="cadernos/10-grafos.html"><span class="nav-index">10</span><span class="nav-label">Grafos</span><span class="visit-dot" data-visited="10-grafos"></span></a></nav><div class="sidebar-foot"><div class="progress-title">Seu percurso <span id="progress-count">0/10</span></div><div class="progress-bar"><span id="progress-line" style="width:0%"></span></div><p>Seu progresso fica salvo apenas neste navegador.</p></div></aside>
+<div class="main-area"><header class="topbar"><div class="top-left"><button type="button" class="icon-button menu-toggle" id="menu-toggle" aria-label="Abrir menu" aria-controls="sidebar" aria-expanded="false"><svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><a href="index.html" class="top-home">Volume II <span class="top-sep">/</span> <span class="top-current">Programação e Estruturas de Dados</span></a></div><div class="top-actions"><a class="icon-button portal-top" href="../../index.html" aria-label="Voltar a todos os materiais" title="Todos os materiais"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg><span>Materiais</span></a><button type="button" class="search-open" id="search-open"><svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span>Buscar no material</span><kbd>Ctrl K</kbd></button><button type="button" class="icon-button theme-toggle" id="theme-toggle" aria-label="Alternar tema claro e escuro"><svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.1A8 8 0 0 1 9.9 3.5 8 8 0 1 0 20.5 14.1Z"/></svg></button></div></header>
+<main id="conteudo"><div class="reading-layout"><article class="article" id="article"><div class="article-header"><div class="article-path">PED · LOJAS BLUE · PERCURSO</div><h1>Programação e Estruturas de Dados</h1></div><div class="article-content"><p class="article-subtitle">De coleções a árvores e grafos: compreenda representações, contratos e custos usando as Lojas Blue.</p><aside class="callout"><div class="callout-label">PERCURSO COMPLETO</div><p>10 cadernos · 91 exemplos · 188 exercícios. Três simuladores aprofundam referências, colisões e balanceamento.</p></aside><p><a class="download-link" href="arquivos/PED_Lojas_Blue.zip" download>Baixar pacote completo de prática</a> · <a href="pratica/INDICE_OFFLINE.html">Consultar todos os arquivos</a></p><div class="module-grid"><a class="module-card" href="cadernos/01-listas.html"><span class="nav-index">01</span><h3>Listas e tipos abstratos de dados</h3><span class="s-badge">TAD · Sequências</span><p>Relacionar interface e implementação e acompanhar índices e alterações em listas.</p></a><a class="module-card" href="cadernos/02-tuplas-dicionarios-conjuntos.html"><span class="nav-index">02</span><h3>Tuplas, dicionários e conjuntos</h3><span class="s-badge">Coleções · Mapeamentos</span><p>Escolher tuplas, dicionários e conjuntos conforme o contrato dos dados.</p></a><a class="module-card" href="cadernos/03-estruturas-combinadas-json.html"><span class="nav-index">03</span><h3>Estruturas combinadas e JSON</h3><span class="s-badge">Modelagem · Persistência</span><p>Combinar coleções, interpretar registros e persistir JSON com consistência.</p></a><a class="module-card" href="cadernos/04-buscas-ordenacao.html"><span class="nav-index">04</span><h3>Buscas e ordenação</h3><span class="s-badge">Buscas · Cinco ordenações</span><p>Explicar comparações, deslocamentos e trocas de buscas e ordenações.</p></a><a class="module-card" href="cadernos/05-tads-pilhas-filas.html"><span class="nav-index">05</span><h3>TADs, pilhas e filas</h3><span class="s-badge">TAD · LIFO · FIFO</span><p>Implementar pilhas e filas com representações diferentes.</p></a><a class="module-card" href="cadernos/06-listas-encadeadas.html"><span class="nav-index">06</span><h3>Listas encadeadas</h3><span class="s-badge">Nós · Referências</span><p>Preservar cadeias ao inserir, remover e reatribuir referências.</p></a><a class="module-card" href="cadernos/07-tabelas-dispersao-hash.html"><span class="nav-index">07</span><h3>Tabelas de dispersão e hash</h3><span class="s-badge">Hash · Colisões</span><p>Compreender índices hash, colisões, fator de carga e custos esperados.</p></a><a class="module-card" href="cadernos/08-recursividade-complexidade.html"><span class="nav-index">08</span><h3>Recursividade e complexidade</h3><span class="s-badge">Recursão · Big O</span><p>Acompanhar chamadas e retornos e comparar tempo e espaço.</p></a><a class="module-card" href="cadernos/09-arvores-binarias-balanceamento.html"><span class="nav-index">09</span><h3>Árvores binárias e balanceamento</h3><span class="s-badge">ABB · AVL</span><p>Construir ABBs, remover nós, percorrer e restaurar o equilíbrio AVL.</p></a><a class="module-card" href="cadernos/10-grafos.html"><span class="nav-index">10</span><h3>Grafos</h3><span class="s-badge">Redes · BFS · DFS</span><p>Representar conexões e executar buscas em largura e profundidade.</p></a></div><h2 id="como-estudar">Como usar os cadernos</h2><p>Primeiro explique a regra e simule no papel. Depois percorra os estados da atividade, execute um exemplo e resolva um exercício. Compare valores, referências e condições de parada; não avalie apenas a aparência do desenho.</p></div></article><aside class="page-toc" aria-label="Nesta página"><div class="toc-title">NESTE CADERNO</div><a class="toc-link" href="#como-estudar">Como estudar</a></aside></div></main><footer class="site-footer"><span>PED · Estruturas de Dados em Python</span><span>Material didático · Lojas Blue (cenário fictício)</span></footer></div></div><div class="sidebar-scrim" id="sidebar-scrim"></div>
+<div class="search-backdrop" id="search-backdrop" hidden><section class="search-dialog" role="dialog" aria-modal="true" aria-labelledby="search-title"><div class="search-dialog-head"><h2 id="search-title">Encontre um assunto</h2><button type="button" class="search-close" id="search-close" aria-label="Fechar busca">Esc ×</button></div><label class="search-input-wrap"><svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="search-input" type="search" autocomplete="off" placeholder="Ex.: busca binária, dicionário, Merge Sort…" aria-label="Buscar assuntos"></label><div class="search-results" id="search-results" aria-live="polite"></div><p class="search-tip">Pesquise por conceito, método ou palavra do texto. Funciona sem internet.</p></section></div><div id="toast" class="toast" role="status" aria-live="polite"></div><script src="assets/search-index.js" defer></script><script src="../shared/site.js" defer></script><script>
+(() => {
+  "use strict";
+  const initial = ["Shampoo", "Batom", "Protetor", "Sabonete", "Creme"];
+  const format = values => JSON.stringify(values).replaceAll('","', '", "');
+
+  function draw(board, values, selected = [], choose) {
+    board.replaceChildren();
+    if (!values.length) board.textContent = "Lista vazia";
+    values.forEach((value, index) => {
+      const card = document.createElement(choose ? "button" : "div");
+      card.className = "lr-card";
+      if (choose) {
+        card.type = "button";
+        card.onclick = () => choose(index, board);
+      }
+      const label = document.createElement("small");
+      label.textContent = "Índice " + index;
+      const name = document.createElement("strong");
+      name.textContent = value;
+      card.append(label, name);
+      if (selected.includes(index)) {
+        card.dataset.active = "";
+        const mark = document.createElement("small");
+        mark.textContent = "Selecionado";
+        card.append(mark);
+      }
+      board.append(card);
+    });
+  }
+
+  document.querySelectorAll(".lr-lab").forEach(lab => {
+    const get = selector => lab.querySelector(selector);
+    const on = (action, fn) => { get('[data-action="' + action + '"]').onclick = fn; };
+    const say = message => { get("[data-feedback]").textContent = message; };
+    const board = get("[data-board]");
+    let values = [...initial];
+
+    if (lab.dataset.lab === "indices") {
+      let round=0, solved=false;
+      const tasks=[
+        ...[2,0,4,1,3].map(i=>({q:`Clique no produto de índice ${i}.`,i})),
+        ...[1,3,5].map(n=>({q:`Clique no ${n}º produto da lista.`,i:n-1})),
+        {q:'Qual é o tamanho: len(produtos)?',answer:'5',options:['4','5','6'],why:'len conta elementos: são 5. O último índice é 4.'},
+        {q:'Qual é o último índice válido?',answer:'4',options:['4','5','6'],why:'O último índice é len(produtos) - 1 = 4.'},
+        {q:'O que acontece com produtos[5]?',answer:'IndexError',options:['Creme','Lista vazia','IndexError'],why:'Os índices disponíveis vão de 0 a 4. Não existe índice 5.'},
+        {q:'Qual expressão consulta Batom?',answer:'produtos[1]',options:['produtos[0]','produtos[1]','produtos[2]'],why:'Batom é o segundo elemento, no índice 1.'}
+      ];
+      const next=get('[data-action="next"]');
+      const render=()=>{
+        const t=tasks[round], explore=get('[data-mode]').value==='explore';
+        next.disabled=explore||!solved; get('[data-answers]').replaceChildren();
+        get('[data-prompt]').textContent=explore?'Clique em qualquer produto e compare posição e índice.':`Desafio ${round+1}/${tasks.length}: ${t.q}`;
+        draw(board,values,[],i=>{
+          get('[data-code]').textContent=`produtos[${i}] → "${values[i]}" | posição ${i+1} | índice ${i} | len(produtos) = ${values.length}`;
+          [...board.children].forEach((c,j)=>{c.toggleAttribute('data-active',i===j);c.setAttribute('aria-pressed',String(i===j));});
+          if(explore) say(`Você selecionou ${values[i]}. Conte desde zero para obter seu índice.`);
+          else if(t.i!==undefined){solved=i===t.i;next.disabled=!solved;say(solved?`Correto. ${values[i]} ocupa o índice ${i}.`:`Você escolheu o índice ${i}; tente novamente. A primeira posição tem índice 0.`);}
+        });
+        if(!explore&&t.options) t.options.forEach(a=>{const b=document.createElement('button');b.textContent=a;b.onclick=()=>{solved=a===t.answer;next.disabled=!solved;say(solved?'Correto! '+t.why:'Tente novamente. '+t.why);};get('[data-answers]').append(b);});
+      };
+      on('next',()=>{round=(round+1)%tasks.length;solved=false;say('');get('[data-code]').textContent='';render();});
+      on('reset',()=>{round=0;solved=false;say('');get('[data-code]').textContent='';render();});
+      on('hint',()=>say('Conte 0, 1, 2, 3, 4. A posição é o índice + 1; o tamanho é a quantidade de fichas.'));
+      on('labels',()=>{const hidden=lab.toggleAttribute('data-hide-labels');get('[data-action="labels"]').textContent=hidden?'Mostrar índices':'Ocultar índices';});
+      get('[data-mode]').onchange=()=>{say('');render();};render();
+    }
+    if (lab.dataset.lab === "percurso") {
+      let count=0,prediction=null;
+      const render=()=>{
+        const enumerated=get('[data-mode]').value==='enumerate', done=count===values.length;
+        get('[data-code]').textContent=enumerated?'for i, produto in enumerate(produtos):\n    print(i, produto)':'for produto in produtos:\n    print(produto)';
+        get('[data-prompt]').textContent=done?'Concluído: não há outro elemento. O programa sai do laço.':`Previsão ${count+1}/5: clique no produto que será visitado agora.`;
+        draw(board,values,count?[count-1]:[],i=>{if(done)return;prediction=i;say(`Previsão: ${values[i]}. Execute a repetição para conferir.`);get('[data-action="step"]').disabled=false;});
+        [...board.children].forEach((c,i)=>{if(i<count)c.classList.add('lr-visited');});
+        get('[data-state]').textContent=count?`Última repetição: índice = ${count-1}; produto = "${values[count-1]}". Visitados: ${count}/5.`:'Antes do laço: nenhum produto visitado; saída vazia.';
+        get('[data-log]').replaceChildren();
+        values.slice(0,count).forEach((v,i)=>{const li=document.createElement('li');li.textContent=enumerated?`${i} ${v}`:v;get('[data-log]').append(li);});
+        get('[data-action="step"]').disabled=done||prediction===null;
+        get('[data-action="back"]').disabled=count===0;
+      };
+      on('step',()=>{if(count>=values.length||prediction===null)return;const correct=prediction===count;const v=values[count];count++;prediction=null;render();say(`${correct?'Previsão correta!':'Vamos comparar:'} o laço pegou ${v}, executou print e acrescentou uma linha à saída.${count===5?' Todos os elementos foram visitados.':' Agora preveja o próximo.'}`);});
+      on('back',()=>{count=Math.max(0,count-1);prediction=null;render();say('Voltamos ao estado anterior para estudar a execução.');});
+      const reset=()=>{count=0;prediction=null;render();say('Comece clicando no primeiro produto.');};
+      on('reset',reset);get('[data-mode]').onchange=reset;reset();
+    }
+
+    if (lab.dataset.lab === "operacoes") {
+      const op = get("[data-op]");
+      const indexInput = get("[data-index]");
+      const product = get("[data-value]");
+      const code = get("[data-code]");
+      const updateFields = () => {
+        get("[data-value-field]").hidden = op.value === "pop";
+        get("[data-index-field]").hidden = op.value === "append";
+        indexInput.max = Math.max(0, values.length - (op.value === "pop" ? 1 : 0));
+      };
+      op.onchange = updateFields;
+      on("apply", () => {
+        const operation = op.value;
+        const index = operation === "append" ? values.length : indexInput.valueAsNumber;
+        if (operation === "pop" && !values.length) {
+          say("A lista está vazia. Acrescente um produto antes de usar pop().");
+          return;
+        }
+        if (!Number.isInteger(index) || index < 0 || index > values.length - (operation === "pop" ? 1 : 0)) {
+          say("Escolha um índice inteiro de 0 a " + indexInput.max + " para esta operação.");
+          return;
+        }
+        if (operation === "pop") {
+          const [removed] = values.splice(index, 1);
+          code.textContent = "produtos.pop(" + index + ") → " + JSON.stringify(removed);
+          say(removed + " saiu. A lista agora tem " + values.length + " elementos.");
+          draw(board, values);
+        } else {
+          values.splice(index, 0, product.value);
+          code.textContent = "produtos." + operation + "(" + (operation === "insert" ? index + ", " : "") + JSON.stringify(product.value) + ")";
+          say(product.value + " entrou no índice " + index + ". A lista agora tem " + values.length + " elementos.");
+          draw(board, values, [index]);
+        }
+        updateFields();
+      });
+      const reset = () => {
+        values = [...initial]; op.value = "append"; product.selectedIndex = 0; indexInput.value = "0";
+        updateFields(); draw(board, values); code.textContent = "produtos = " + format(values); say("Lista inicial restaurada.");
+      };
+      on("reset", reset);
+      reset();
+    }
+
+    if (lab.dataset.lab === "fatias") {
+      const start = get("[data-start]");
+      const end = get("[data-end]");
+      const show = () => {
+        const from = Number(start.value), to = Number(end.value);
+        get("[data-start-value]").textContent = from;
+        get("[data-end-value]").textContent = to;
+        const result = values.slice(from, to);
+        draw(board, values, values.map((_, i) => i).filter(i => i >= from && i < to));
+        get("[data-code]").textContent = "produtos[" + from + ":" + to + "] → " + format(result);
+        say(result.length ? result.length + " elementos na fatia." : "Fatia vazia.");
+      };
+      start.oninput = end.oninput = show;
+      show();
+    }
+
+    if (lab.dataset.lab === "ordem") {
+      const result = get("[data-result]");
+      const code = get("[data-code]");
+      const reset = () => {
+        values = ["Creme", "Shampoo", "Batom", "Sabonete"];
+        draw(board, values); result.textContent = "Escolha uma operação."; code.textContent = "produtos = " + format(values); say("");
+      };
+      on("reset", reset);
+      for (const operation of ["sorted", "sort", "reverse"]) {
+        on(operation, () => {
+          if (operation === "sorted") {
+            draw(result, [...values].sort());
+            code.textContent = "nova_lista = sorted(produtos)";
+            say("sorted() devolveu uma nova lista. A primeira linha continua igual.");
+          } else {
+            if (operation === "sort") values.sort();
+            else values.reverse();
+            draw(result, []);
+            result.textContent = "Retorno: None";
+            code.textContent = "produtos." + operation + "()";
+            say(operation === "sort" ? "A primeira linha foi ordenada na própria lista." : "A primeira linha foi invertida na própria lista.");
+          }
+          draw(board, values);
+        });
+      }
+      reset();
+    }
+    get(".lr-interactive").hidden = false;
+  });
+})();
+
+</script><script src="assets/listas-extras.js" defer></script><script src="assets/pratica-data.js" defer></script><script src="assets/pratica.js" defer></script><script src="../shared/navigation.js" defer></script><script src="assets/demo-display.js" defer></script><script src="assets/structures-model.js" defer></script><script src="assets/structures-ui.js" defer></script></body></html>

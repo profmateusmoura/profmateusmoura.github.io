@@ -1,0 +1,372 @@
+[
+  {
+    "source": "listas",
+    "section": "1-por-que-precisamos-de-listas",
+    "target": "01-listas"
+  },
+  {
+    "source": "listas",
+    "section": "2-elementos-indices-e-tamanho",
+    "target": "01-listas"
+  },
+  {
+    "source": "listas",
+    "section": "3-criando-listas",
+    "target": "01-listas"
+  },
+  {
+    "source": "listas",
+    "section": "4-consultando-elementos-pelo-indice",
+    "target": "01-listas"
+  },
+  {
+    "source": "listas",
+    "section": "5-alterando-o-valor-de-uma-posicao",
+    "target": "01-listas"
+  },
+  {
+    "source": "listas",
+    "section": "6-percorrendo-todos-os-elementos",
+    "target": "01-listas"
+  },
+  {
+    "source": "listas",
+    "section": "7-adicionando-elementos-append-extend-e-insert",
+    "target": "01-listas"
+  },
+  {
+    "source": "listas",
+    "section": "8-removendo-elementos-remove-pop-del-e-clear",
+    "target": "01-listas"
+  },
+  {
+    "source": "listas",
+    "section": "9-consultas-tamanho-presenca-quantidade-e-posicao",
+    "target": "01-listas"
+  },
+  {
+    "source": "listas",
+    "section": "10-fatiamento-trabalhando-com-partes-da-lista",
+    "target": "01-listas"
+  },
+  {
+    "source": "listas",
+    "section": "11-ordenacao-pronta-sort-sorted-e-reverse",
+    "target": "01-listas"
+  },
+  {
+    "source": "listas",
+    "section": "12-referencias-e-copias-duas-variaveis-podem-apontar-para-a-mesma-lista",
+    "target": "01-listas"
+  },
+  {
+    "source": "listas",
+    "section": "13-listas-aninhadas-linhas-e-colunas",
+    "target": "01-listas"
+  },
+  {
+    "source": "listas",
+    "section": "14-compreensao-de-listas-uma-forma-compacta-de-construir-colecoes",
+    "target": "01-listas"
+  },
+  {
+    "source": "listas",
+    "section": "15-estudo-acompanhado-uma-pequena-vitrine",
+    "target": "01-listas"
+  },
+  {
+    "source": "listas",
+    "section": "16-o-que-consolidamos-e-o-que-vem-depois",
+    "target": "01-listas"
+  },
+  {
+    "source": "tuplas-dicionarios-conjuntos",
+    "section": "1-uma-sequencia-que-nao-deve-mudar-tuplas",
+    "target": "02-tuplas-dicionarios-conjuntos"
+  },
+  {
+    "source": "tuplas-dicionarios-conjuntos",
+    "section": "2-operacoes-com-tuplas-leitura-e-desempacotamento",
+    "target": "02-tuplas-dicionarios-conjuntos"
+  },
+  {
+    "source": "tuplas-dicionarios-conjuntos",
+    "section": "3-quando-escolher-lista-ou-tupla",
+    "target": "02-tuplas-dicionarios-conjuntos"
+  },
+  {
+    "source": "tuplas-dicionarios-conjuntos",
+    "section": "4-um-cadastro-por-nomes-de-campos-dicionarios",
+    "target": "02-tuplas-dicionarios-conjuntos"
+  },
+  {
+    "source": "tuplas-dicionarios-conjuntos",
+    "section": "5-consultar-com-seguranca-colchetes-get-e-pertencimento",
+    "target": "02-tuplas-dicionarios-conjuntos"
+  },
+  {
+    "source": "tuplas-dicionarios-conjuntos",
+    "section": "6-atualizar-acrescentar-e-remover-campos",
+    "target": "02-tuplas-dicionarios-conjuntos"
+  },
+  {
+    "source": "tuplas-dicionarios-conjuntos",
+    "section": "7-percorrer-chaves-valores-e-pares",
+    "target": "02-tuplas-dicionarios-conjuntos"
+  },
+  {
+    "source": "tuplas-dicionarios-conjuntos",
+    "section": "8-dicionarios-com-dados-combinados",
+    "target": "02-tuplas-dicionarios-conjuntos"
+  },
+  {
+    "source": "tuplas-dicionarios-conjuntos",
+    "section": "9-conjuntos-quando-repeticao-nao-deve-existir",
+    "target": "02-tuplas-dicionarios-conjuntos"
+  },
+  {
+    "source": "tuplas-dicionarios-conjuntos",
+    "section": "10-adicionar-remover-e-comparar-conjuntos",
+    "target": "02-tuplas-dicionarios-conjuntos"
+  },
+  {
+    "source": "tuplas-dicionarios-conjuntos",
+    "section": "11-como-escolher-a-estrutura-adequada",
+    "target": "02-tuplas-dicionarios-conjuntos"
+  },
+  {
+    "source": "estruturas-combinadas-json",
+    "section": "1-um-produto-muitos-produtos-e-muitas-informacoes",
+    "target": "03-estruturas-combinadas-json"
+  },
+  {
+    "source": "estruturas-combinadas-json",
+    "section": "2-percorrer-registros-e-selecionar-informacoes",
+    "target": "03-estruturas-combinadas-json"
+  },
+  {
+    "source": "estruturas-combinadas-json",
+    "section": "3-referencias-copias-rasas-e-copias-profundas",
+    "target": "03-estruturas-combinadas-json"
+  },
+  {
+    "source": "estruturas-combinadas-json",
+    "section": "4-listas-aninhadas-e-matrizes-de-estoque",
+    "target": "03-estruturas-combinadas-json"
+  },
+  {
+    "source": "estruturas-combinadas-json",
+    "section": "5-o-que-e-json-e-o-que-ele-nao-e",
+    "target": "03-estruturas-combinadas-json"
+  },
+  {
+    "source": "estruturas-combinadas-json",
+    "section": "6-carregar-um-arquivo-json-com-seguranca",
+    "target": "03-estruturas-combinadas-json"
+  },
+  {
+    "source": "estruturas-combinadas-json",
+    "section": "7-consultar-dados-reais-de-uma-colecao-estruturada",
+    "target": "03-estruturas-combinadas-json"
+  },
+  {
+    "source": "estruturas-combinadas-json",
+    "section": "8-alterar-em-memoria-e-gravar-uma-copia-do-json",
+    "target": "03-estruturas-combinadas-json"
+  },
+  {
+    "source": "estruturas-combinadas-json",
+    "section": "9-um-pequeno-relatorio-organizado-por-funcao",
+    "target": "03-estruturas-combinadas-json"
+  },
+  {
+    "source": "estruturas-combinadas-json",
+    "section": "10-quando-utilizar-json-e-quando-outra-solucao-e-melhor",
+    "target": "03-estruturas-combinadas-json"
+  },
+  {
+    "source": "buscas-ordenacao",
+    "section": "1-o-que-significa-procurar-em-uma-colecao",
+    "target": "04-buscas-ordenacao"
+  },
+  {
+    "source": "buscas-ordenacao",
+    "section": "2-busca-linear-verificar-um-por-um",
+    "target": "04-buscas-ordenacao"
+  },
+  {
+    "source": "buscas-ordenacao",
+    "section": "3-busca-binaria-eliminar-metade-das-possibilidades",
+    "target": "04-buscas-ordenacao"
+  },
+  {
+    "source": "buscas-ordenacao",
+    "section": "4-comparar-buscas-e-compreender-a-preparacao-dos-dados",
+    "target": "04-buscas-ordenacao"
+  },
+  {
+    "source": "buscas-ordenacao",
+    "section": "5-por-que-ordenar-e-o-que-significa-uma-troca",
+    "target": "04-buscas-ordenacao"
+  },
+  {
+    "source": "buscas-ordenacao",
+    "section": "6-bubble-sort-comparar-vizinhos",
+    "target": "04-buscas-ordenacao"
+  },
+  {
+    "source": "buscas-ordenacao",
+    "section": "7-selection-sort-escolher-o-menor-restante",
+    "target": "04-buscas-ordenacao"
+  },
+  {
+    "source": "buscas-ordenacao",
+    "section": "8-insertion-sort-encaixar-cada-elemento-no-lugar-certo",
+    "target": "04-buscas-ordenacao"
+  },
+  {
+    "source": "buscas-ordenacao",
+    "section": "9-recursividade-antes-dos-algoritmos-de-divisao",
+    "target": "04-buscas-ordenacao"
+  },
+  {
+    "source": "buscas-ordenacao",
+    "section": "10-merge-sort-dividir-ordenar-e-intercalar",
+    "target": "04-buscas-ordenacao"
+  },
+  {
+    "source": "buscas-ordenacao",
+    "section": "11-quick-sort-selecionar-um-pivo-e-separar-grupos",
+    "target": "04-buscas-ordenacao"
+  },
+  {
+    "source": "buscas-ordenacao",
+    "section": "12-comparacao-dos-cinco-metodos",
+    "target": "04-buscas-ordenacao"
+  },
+  {
+    "source": "buscas-ordenacao",
+    "section": "13-uma-forma-correta-de-comparar-os-algoritmos",
+    "target": "04-buscas-ordenacao"
+  },
+  {
+    "source": "pilhas-filas-encadeamento-hash",
+    "section": "1-estrutura-de-dados-e-tipo-abstrato-de-dados",
+    "target": "05-tads-pilhas-filas"
+  },
+  {
+    "source": "pilhas-filas-encadeamento-hash",
+    "section": "2-pilhas-o-ultimo-a-entrar-e-o-primeiro-a-sair",
+    "target": "05-tads-pilhas-filas"
+  },
+  {
+    "source": "pilhas-filas-encadeamento-hash",
+    "section": "3-pilhas-em-situacoes-reais-desfazer-operacoes",
+    "target": "05-tads-pilhas-filas"
+  },
+  {
+    "source": "pilhas-filas-encadeamento-hash",
+    "section": "4-filas-o-primeiro-a-entrar-e-o-primeiro-a-sair",
+    "target": "05-tads-pilhas-filas"
+  },
+  {
+    "source": "pilhas-filas-encadeamento-hash",
+    "section": "5-implementacao-eficiente-de-fila-com-deque",
+    "target": "05-tads-pilhas-filas"
+  },
+  {
+    "source": "pilhas-filas-encadeamento-hash",
+    "section": "6-pilha-fila-e-lista-comportamentos-distintos",
+    "target": "05-tads-pilhas-filas"
+  },
+  {
+    "source": "pilhas-filas-encadeamento-hash",
+    "section": "7-por-que-existem-listas-encadeadas",
+    "target": "06-listas-encadeadas"
+  },
+  {
+    "source": "pilhas-filas-encadeamento-hash",
+    "section": "8-construindo-uma-lista-simplesmente-encadeada",
+    "target": "06-listas-encadeadas"
+  },
+  {
+    "source": "pilhas-filas-encadeamento-hash",
+    "section": "9-acesso-sequencial-versus-acesso-por-chave-tabelas-hash",
+    "target": "07-tabelas-dispersao-hash"
+  },
+  {
+    "source": "pilhas-filas-encadeamento-hash",
+    "section": "10-funcao-hash-e-colisoes",
+    "target": "07-tabelas-dispersao-hash"
+  },
+  {
+    "source": "pilhas-filas-encadeamento-hash",
+    "section": "11-o-que-e-hashable-e-por-que-isso-importa",
+    "target": "07-tabelas-dispersao-hash"
+  },
+  {
+    "source": "complexidade-arvores-grafos",
+    "section": "1-o-que-significa-um-algoritmo-ser-eficiente",
+    "target": "08-recursividade-complexidade"
+  },
+  {
+    "source": "complexidade-arvores-grafos",
+    "section": "2-complexidade-constante-o-1",
+    "target": "08-recursividade-complexidade"
+  },
+  {
+    "source": "complexidade-arvores-grafos",
+    "section": "3-complexidade-linear-o-n",
+    "target": "08-recursividade-complexidade"
+  },
+  {
+    "source": "complexidade-arvores-grafos",
+    "section": "4-complexidade-quadratica-o-n2",
+    "target": "08-recursividade-complexidade"
+  },
+  {
+    "source": "complexidade-arvores-grafos",
+    "section": "5-complexidade-logaritmica-o-log-n",
+    "target": "08-recursividade-complexidade"
+  },
+  {
+    "source": "complexidade-arvores-grafos",
+    "section": "6-o-n-log-n-dividir-e-ainda-processar-os-elementos",
+    "target": "08-recursividade-complexidade"
+  },
+  {
+    "source": "complexidade-arvores-grafos",
+    "section": "7-analisar-tempo-e-espaco-separadamente",
+    "target": "08-recursividade-complexidade"
+  },
+  {
+    "source": "complexidade-arvores-grafos",
+    "section": "8-recursao-e-o-uso-da-pilha-de-chamadas",
+    "target": "08-recursividade-complexidade"
+  },
+  {
+    "source": "complexidade-arvores-grafos",
+    "section": "13-sintese-estruturas-e-algoritmos-sao-escolhas-de-projeto",
+    "target": "08-recursividade-complexidade"
+  },
+  {
+    "source": "complexidade-arvores-grafos",
+    "section": "9-arvores-representar-hierarquias",
+    "target": "09-arvores-binarias-balanceamento"
+  },
+  {
+    "source": "complexidade-arvores-grafos",
+    "section": "10-uma-arvore-binaria-de-busca-didatica",
+    "target": "09-arvores-binarias-balanceamento"
+  },
+  {
+    "source": "complexidade-arvores-grafos",
+    "section": "11-grafos-representar-conexoes",
+    "target": "10-grafos"
+  },
+  {
+    "source": "complexidade-arvores-grafos",
+    "section": "12-busca-em-largura-em-grafos-uma-fila-em-acao",
+    "target": "10-grafos"
+  }
+]
