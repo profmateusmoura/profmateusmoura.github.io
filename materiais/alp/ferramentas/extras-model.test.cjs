@@ -1,0 +1,11 @@
+const M=require('./extras-model.js'),assert=require('node:assert/strict');
+const frames=M.memory();assert.deepEqual(frames[5].vars,{TAXA_ENTREGA:15,saldo:5,anterior:8});assert.deepEqual(frames.at(-2).out,['Saldo: 6','Anterior: 8']);assert.deepEqual(frames.at(-1).vars,{});assert.equal(M.memory()[0].vars.saldo,undefined);
+assert.deepEqual(M.simple(0).frames.at(-1).out,['Fim do atendimento']);assert.deepEqual(M.simple(3).frames.at(-1).out,['Conferir estoque','Fim do atendimento']);
+const exact=M.slots.map(s=>({...s}));assert.ok(M.checkSlots(exact).every(x=>x.shape&&x.instruction));exact[4].shape='process';assert.equal(M.checkSlots(exact)[4].shape,false);assert.equal(M.checkSlots([]).filter(x=>x.shape).length,0);
+for(const [v,t,want] of [['10','int',10],[' +0012 ','int',12],['10.50','float',10.5],['.5','float',.5],['-1e2','float',-100],['','str',''],[' 10 ','str',' 10 ']])assert.deepEqual(M.convert(v,t),{ok:true,type:t,value:want});
+for(const [v,t] of [['abc','int'],['10.5','int'],['10,50','float'],['','int'],['3x','float']])assert.equal(M.convert(v,t).error,'ValueError');
+assert.equal(M.format(-0,'float'),'-0.0');assert.equal(M.convert('NaN','float').error,'Limite da simulação');assert.equal(M.convert('1e300','float').error,'Limite da simulação');assert.equal(M.convert('1000000000001','int').error,'Limite da simulação');
+assert.deepEqual(M.addition(M.convert('10','str'),M.convert('5','str')),{ok:true,type:'str',value:'105'});assert.deepEqual(M.addition(M.convert('10','int'),M.convert('5','int')),{ok:true,type:'int',value:15});assert.equal(M.addition(M.convert('10','str'),M.convert('5','int')).error,'TypeError');assert.equal(M.format(15,'float'),'15.0');
+for(const qty of [3,12]){const correct=M.blocks(qty,'correct'),logical=M.blocks(qty,'logical'),syntax=M.blocks(qty,'syntax');assert.equal(correct.frames.at(-1).out.length,2);assert.equal(logical.frames.at(-1).out.length,qty===3?2:1);assert.ok(syntax.frames.every(f=>!Object.keys(f.vars).length));assert.equal(syntax.syntax,true);}
+assert.deepEqual(M.discount(1200,10),{price:1200,rate:10,discount:120,total:1080});assert.equal(M.discount(1200,0).discount,0);assert.equal(M.discount(999,15).discount,149);assert.throws(()=>M.discount(100,-1));
+console.log('OK: memória, dois caminhos de decisão, montagem de sete posições, conversões, bugs de recuo e contratos de desconto.');
