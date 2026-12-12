@@ -60,7 +60,7 @@
     if(mode==='syntax')code[3]={token:'withdraw',text:'saldo = saldo - quantidade'};
     const frames=[],vars={},out=[];const save=(token,message,changed=[])=>frames.push({token,message,vars:copy(vars),out:out.slice(),changed});
     if(mode==='syntax'){save(null,'Antes da execução, Python precisa analisar o arquivo inteiro.');save('withdraw','IndentationError: expected an indented block. A linha após if não tem recuo. Nenhuma atribuição deste arquivo foi executada.');return {code,frames,syntax:true};}
-    save(null,'Antes da execução.');vars.saldo=8;save('saldo','saldo recebe 8.',['saldo']);vars.quantidade=quantity;save('quantity','quantidade recebe '+quantity+'.',['quantidade']);
+    save('start','Antes da execução.');vars.saldo=8;save('saldo','saldo recebe 8.',['saldo']);vars.quantidade=quantity;save('quantity','quantidade recebe '+quantity+'.',['quantidade']);
     const allowed=quantity>0&&quantity<=vars.saldo;save('condition','Condição: '+(allowed?'V. Entrar no bloco if.':'F. Entrar no bloco else.'));
     if(allowed){vars.saldo-=quantity;save('withdraw','A retirada altera o saldo.',['saldo']);out.push('Retirada realizada');save('success','Mensagem do bloco if.');if(mode==='logical'){out.push('Saldo final: '+vars.saldo);save('final','Esta linha está dentro de if; só aparece quando a condição é V.');}}
     else{out.push('Retirada recusada');save('failure','Mensagem do bloco else. O saldo permanece 8.');}
