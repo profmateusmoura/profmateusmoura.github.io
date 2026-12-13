@@ -1,18 +1,29 @@
-const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
-class Element {constructor(){this.children=[];this.style={};this.value='0';this.textContent='';this.classList={toggle(){}};this.attrs={};}set innerHTML(v){this.html=v;this.children=[];}get innerHTML(){return this.html||'';}appendChild(e){this.children.push(e);}setAttribute(k,v){this.attrs[k]=v;}}
-const elements=new Map(),get=id=>{if(!elements.has(id))elements.set(id,new Element());return elements.get(id);};
-const ctx={window:{},document:{getElementById:get,createElement:()=>new Element()},ArrayBuffer,DataView,parseInt,parseFloat,isNaN,Math};
-vm.createContext(ctx);vm.runInContext(fs.readFileSync(__dirname+'/js/sims.js','utf8'),ctx);const w=ctx.window;
-get('m1-float-in').value='-13.625';w.initMod1Sim();
-function bits(operand,n){for(let i=0;i<4;i++){const b=get('m1-bits-'+operand).children[i];if(Number(b.innerHTML[0])!==((n>>(3-i))&1))b.onclick();}}
-for(let a=0;a<16;a++)for(let b=0;b<16;b++){bits('a',a);bits('b',b);const sa=a<8?a:a-16,sb=b<8?b:b-16;assert.equal(get('m1-ovf').textContent,'Carry='+Number(a+b>15)+' · Overflow com sinal='+Number(sa+sb < -8||sa+sb>7));assert.equal(get('m1-ext').textContent.length,32);}
-for(const [v,hex,kind] of [['0','00000000','Zero'],['-0','80000000','Zero'],['1','3F800000','Normal'],['1.401298464324817e-45','00000001','Subnormal'],['Infinity','7F800000','Infinito'],['NaN',null,'NaN']]){get('m1-float-in').value=v;w.updateIEEE();if(hex)assert.equal(get('ieee-hex').textContent,'0x'+hex);assert.ok(get('ieee-exp').textContent.includes(kind));}
-w.initMod2Sim();for(const gate of ['AND','OR','XOR','NAND','NOR','NOT'])w.setM2Gate(gate);assert.equal(get('m2-b').disabled,true);
-w.initMod3Sim();get('m3-vin').value='5';w.updateM3();assert.ok(get('m3-vout').textContent.includes('0.2'));
-w.initMod4Sim();get('m4-sel').value='2';w.updateM4();assert.equal(get('m4-mux-out').textContent,'D2 (1100)');
-get('m5-a').value='2147483647';get('m5-b').value='1';get('m5-op').value='ADD';w.initMod5Sim();assert.ok(get('m5-res').textContent.startsWith('-2147483648'));
-w.initMod6Sim();get('m6-d').value='1';w.pulseM6Clock();assert.equal(get('m6-q').textContent,1);
-w.initMod7Sim();for(let i=0;i<7;i++)w.stepM7();assert.equal(get('m7-pc').textContent,28);assert.equal(get('m7-mem').textContent,'RAM[0] = 12');assert.ok(get('m7-regs').innerHTML.includes('x31'));w.resetM7();assert.equal(get('m7-pc').textContent,0);
-w.initMod8Sim();for(let i=0;i<10;i++)w.stepM8();assert.equal(get('m8-cycle').textContent,8);assert.ok(get('m8-pipe').children.at(-1).innerHTML.includes('sem escrita'));
-console.log('OK: oito inicializações, 256 pares de inteiros, seis classes binary32, ULA, clock, registradores e pipeline.');
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict'),fixtures=require('./fixtures-testes.json');
+let actions=0,initializers=0;
+function setup(n){
+ const map=new Map(),events=[];class Element{constructor(d={}){Object.assign(this,{value:d.value||'0',style:{},textContent:'',children:[],attrs:d,listeners:{},className:'',disabled:false});this.classList={toggle(){},add(){},remove(){}};}set innerHTML(s){this.html=String(s);this.children=[];}get innerHTML(){return this.html||'';}addEventListener(k,fn){this.listeners[k]=fn;}setAttribute(k,v){this.attrs[k]=v;}getAttribute(k){return this.attrs[k]||null;}appendChild(e){this.children.push(e);}append(...e){this.children.push(...e);}querySelectorAll(){return [];}querySelector(){return null;}}
+ for(const [id,d]of Object.entries(fixtures[n-1].ids))map.set(id,new Element(d));
+ const get=id=>map.get(id)||null,ctx={console,ArrayBuffer,DataView,Math,Number,Object,parseInt,parseFloat,isNaN,Map,Set,Infinity,setInterval:()=>1,clearInterval(){},setTimeout:()=>1,clearTimeout(){},document:{hidden:false,getElementById:get,addEventListener:(t,f)=>{if(t==='DOMContentLoaded')events.push(f);},createElement:()=>new Element(),querySelectorAll:()=>[]}};
+ ctx.window=ctx;vm.createContext(ctx);vm.runInContext(fs.readFileSync(__dirname+'/js/cap'+n+'-sims.js','utf8'),ctx);
+ for(const f of events){f();initializers+=6;}
+ return {ctx,get};
+}
+for(let n=1;n<=8;n++){
+ const {ctx,get}=setup(n);
+ for(const action of fixtures[n-1].actions){if(/^\s*(?:window\.)?(?:lab\d|runLab)/.test(action)){vm.runInContext(action,ctx);actions++;}}
+ console.log('Capítulo',n,'inicialização e ações estáticas OK');
+}
+const {ctx:c,get:g}=setup(7);
+assert.equal(c.encodeRV32I('ADD',3,1,2,0),0x002081b3);
+assert.equal(c.encodeRV32I('SW',0,1,2,8),0x0020a423);
+const sign=(v,w)=>(v<<(32-w))>>(32-w);
+function decode(word,op){if(op==='ADDI')return word>>20;if(op==='SW')return sign(((word>>>25)<<5)|((word>>>7)&31),12);if(op==='BEQ')return sign(((word>>>31)<<12)|(((word>>>7)&1)<<11)|(((word>>>25)&63)<<5)|(((word>>>8)&15)<<1),13);return sign(((word>>>31)<<20)|(((word>>>12)&255)<<12)|(((word>>>20)&1)<<11)|(((word>>>21)&1023)<<1),21);}
+let enc=0;
+for(const [op,min,max,step]of [['ADDI',-2048,2047,1],['SW',-2048,2047,1],['BEQ',-4096,4094,2],['JAL',-1048576,1048574,512]]){for(let i=min;i<=max;i+=step){assert.equal(decode(c.encodeRV32I(op,1,2,3,i),op),i);enc++;}for(const v of [min,max])assert.equal(decode(c.encodeRV32I(op,1,2,3,v),op),v);}
+assert.throws(()=>c.encodeRV32I('ADDI',1,0,0,2048));assert.throws(()=>c.encodeRV32I('BEQ',0,1,2,3));assert.throws(()=>c.encodeRV32I('ADD',32,1,2,0));
+for(const [prog,address,result]of [['loop','00',6],['logic','04',6],['jal','08',30]]){c.lab75LoadProg(prog);for(let k=0;k<40;k++)c.lab75Step();assert.ok(g('lab75-ram').innerHTML.includes('RAM[0x'+address+']</div><div class="readout-val">'+result));assert.ok(g('lab75-regs').innerHTML.includes('x31'));}
+const {ctx:f,get:fg}=setup(1);
+for(const [word,kind]of [[0,'Zero Positivo'],[0x80000000,'Zero Negativo'],[1,'Subnormal'],[0x3f800000,'Normalizado'],[0x7f800000,'Infinito'],[0x7fc00000,'NaN']]){f.lab16Preset(word);assert.ok(fg('lab16-class').textContent.includes(kind));}
+const {ctx:p,get:pg}=setup(8);p.lab86ResetBHT();p.lab86RunLoopBHT();assert.ok(pg('bht-stats').innerHTML.includes('(9/12)'));assert.ok(pg('bht-stats').innerHTML.includes('(7/12)'));
+console.log('OK:',initializers,'inicializadores,',actions,'ações,',enc,'codificações/decodificações de imediatos, três programas e binary32/BHT.');
 

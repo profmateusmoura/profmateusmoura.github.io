@@ -1,45 +1,232 @@
 <!doctype html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><meta name="description" content="Operações, referências e acesso por chave"><title>O Processador RISC-V (RV32I) Monociclo · AOC</title><link rel="stylesheet" href="../../shared/style.css"><link rel="stylesheet" href="../../shared/pygments.css"><script>try{document.documentElement.dataset.theme=localStorage.getItem('pi-theme')||'light'}catch(e){}</script><link rel="stylesheet" href="../../shared/navigation.css"><link rel="stylesheet" href="../css/style.css"></head>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><meta name="description" content="Arquitetura e Organização de Computadores: explicações progressivas, exercícios e laboratórios de lógica digital e RISC-V."><title>O Grande Encontro: Arquitetura, Datapath e Controle do Processador RISC-V (RV32I) · AOC</title><link rel="stylesheet" href="../../shared/style.css"><link rel="stylesheet" href="../../shared/pygments.css"><script>try{document.documentElement.dataset.theme=localStorage.getItem('pi-theme')||'light'}catch(e){}</script><link rel="stylesheet" href="../../shared/navigation.css"><link rel="stylesheet" href="../css/style.css"></head>
 <body data-progress-key="aoc_v1_progresso" data-root="../" data-page="O Processador RISC-V (RV32I) Monociclo" data-course="aoc"><a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 <div class="app-frame"><aside class="sidebar" id="sidebar"><a class="portal-return" href="../../../index.html" aria-label="Voltar ao portal de materiais"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg><span>Todos os materiais</span></a><a class="brand" href="../index.html"><span class="brand-mark"><svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg></span><span><strong>AOC</strong><small>Arquitetura de Computadores</small></span></a><div class="sidebar-section-title">HARDWARE <span>8 MÓDULOS</span></div><nav class="site-nav" aria-label="Módulos de AOC"><a class="nav-module" href="modulo-01.html"><span class="nav-index">01</span><span class="nav-label">Sistemas Numéricos, Complemento de 2 e Ponto Flutuante</span><span data-visited="modulo-01" class="visit-dot"></span></a><a class="nav-module" href="modulo-02.html"><span class="nav-index">02</span><span class="nav-label">Álgebra Booleana, Portas Lógicas e Mapas de Karnaugh</span><span data-visited="modulo-02" class="visit-dot"></span></a><a class="nav-module" href="modulo-03.html"><span class="nav-index">03</span><span class="nav-label">A Camada Física: Das Válvulas aos Transistores</span><span data-visited="modulo-03" class="visit-dot"></span></a><a class="nav-module" href="modulo-04.html"><span class="nav-index">04</span><span class="nav-label">Multiplexadores, Demultiplexadores e Decodificadores</span><span data-visited="modulo-04" class="visit-dot"></span></a><a class="nav-module" href="modulo-05.html"><span class="nav-index">05</span><span class="nav-label">Do Somador Completo à ULA de 32 Bits</span><span data-visited="modulo-05" class="visit-dot"></span></a><a class="nav-module" href="modulo-06.html"><span class="nav-index">06</span><span class="nav-label">Tempo, Clock, Flip-Flops e Memórias</span><span data-visited="modulo-06" class="visit-dot"></span></a><a class="nav-module" href="modulo-07.html"><span class="nav-index">07</span><span class="nav-label">O Processador RISC-V (RV32I) Monociclo</span><span data-visited="modulo-07" class="visit-dot"></span></a><a class="nav-module" href="modulo-08.html"><span class="nav-index">08</span><span class="nav-label">Pipeline de 5 Estágios, Hazards e Forwarding</span><span data-visited="modulo-08" class="visit-dot"></span></a></nav><div class="sidebar-foot"><div class="progress-title">Seu percurso <span id="progress-count">0/8</span></div><div class="progress-bar"><span id="progress-line" style="width:0%"></span></div><p>Seu progresso fica salvo apenas neste navegador.</p></div></aside>
 <div class="main-area"><header class="topbar"><div class="top-left"><button type="button" class="icon-button menu-toggle" id="menu-toggle" aria-label="Abrir menu" aria-controls="sidebar" aria-expanded="false"><svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><a href="../index.html" class="top-home">AOC <span class="top-sep">/</span> <span class="top-current">O Processador RISC-V (RV32I) Monociclo</span></a></div><div class="top-actions"><a class="icon-button portal-top" href="../../../index.html" aria-label="Voltar a todos os materiais" title="Todos os materiais"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg><span>Materiais</span></a><button type="button" class="search-open" id="search-open"><svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span>Buscar no material</span><kbd>Ctrl K</kbd></button><button type="button" class="icon-button theme-toggle" id="theme-toggle" aria-label="Alternar tema claro e escuro"><svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.1A8 8 0 0 1 9.9 3.5 8 8 0 1 0 20.5 14.1Z"/></svg></button></div></header>
-<main id="conteudo"><div class="reading-layout"><article class="article" id="article"><div class="article-header"><div class="article-path">AOC · HARDWARE</div><h1>O Processador RISC-V (RV32I) Monociclo</h1></div><div class="article-content aoc-content">
+<main id="conteudo"><div class="reading-layout"><article class="article" id="article"><div class="article-header"><div class="article-path">AOC · CAPÍTULO 07</div><h1>O Grande Encontro: Arquitetura, <em>Datapath</em> e Controle do Processador RISC-V (RV32I)</h1></div><div class="article-content aoc-content"><aside class="callout"><div class="callout-label">HIPÓTESES DO MODELO</div><p>RV32I-Edu é somente um nome didático para a seleção de dez instruções, não uma extensão oficial. O formato U da ISA completa fica fora desta seleção. O simulador de programas interpreta objetos de instrução; não decodifica as palavras exibidas nem modela exceções ou SO. A memória usa palavras alinhadas em endereços de byte. BEQ/JAL codificam deslocamentos pares, mas um alvo tomado em RV32I sem C precisa de alinhamento de quatro bytes.</p></aside>
+    <p class="article-subtitle">Conectando todas as cápsulas dos capítulos anteriores em uma modelo didático de CPU de 32 bits: separação Harvard, anatomia dos 5 formatos binários, engenharia do <code>ImmGen</code>, construção incremental do <em>Datapath</em>, Unidade de Controle em dois níveis e análise de desempenho.</p>
+
     
 
+    <!-- SEÇÃO 7.1 -->
+    <section id="sec-7-1" class="content-block">
+      <h2 id="titulo-sec-7-1">7.1. Arquitetura de Memória (<em>Von Neumann</em> vs. <em>Harvard</em>) e o Princípio Monociclo</h2>
+      <p>Construir um processador RV32I não exige nenhum componente eletrônico novo: apenas ligamos as cápsulas que já construímos (<code>PC</code>, <code>IMem</code>, <code>RegFile</code>, <code>ImmGen</code>, <code>ULA 32-bit</code> e <code>DMem</code>) através de barramentos e MUXes (<strong><em>Datapath</em></strong>), comandados por um maestro combinacional (<strong>Unidade de Controle</strong>).</p>
+      <ul>
+        <li><strong>Arquitetura de Von Neumann:</strong> Instruções e dados dividem a mesma memória física — em 1 único ciclo, uma instrução <code>LW</code> colidiria ao tentar buscar a instrução e ler o dado simultaneamente.</li>
+        <li><strong>Arquitetura de Harvard (e Harvard Modificada):</strong> Separa <code>IMem</code> (instruções) de <code>DMem</code> (dados) — exatamente como as Caches <code>L1-I</code> e <code>L1-D</code> de CPUs modernas — permitindo concluir <strong>1 instrução por ciclo de Clock (CPI = 1)</strong>.</li>
+      </ul>
+      <div class="callout analogy">
+        <strong>O Ritmo do Relógio de Ponto:</strong> Durante o ciclo inteiro, os sinais fluem livremente em onda pela lógica combinacional (<code>IMem → RegFile → ULA → DMem</code>). Na <strong>borda de subida do Clock (<code>↑</code>)</strong>, todos os elementos de estado (<code>PC</code>, <code>RegFile</code> e <code>DMem</code>) atualizam-se em uníssono.
+      </div>
+    </section>
 
-<section class="content-block">
-  <h2 id="secao-1">1. Seleção didática de dez instruções RV32I</h2>
-  <p>Todas as instruções possuem <strong>32 bits</strong>, com opcode fixo e campos de registradores nas mesmas posições quando presentes; nem todo formato contém rd ou rs2 para simplificar a decodificação no hardware:</p>
-  <div class="table-wrap">
-    <table>
-      <thead><tr><th>Instrução</th><th>Formato</th><th>Exemplo</th><th>Ação</th></tr></thead>
-      <tbody>
-        <tr><td><code>ADD / SUB / AND / OR / XOR</code></td><td>R</td><td><code>add x3, x1, x2</code></td><td>Operação na ULA entre registradores</td></tr>
-        <tr><td><code>ADDI</code></td><td>I</td><td><code>addi x1, x0, 5</code></td><td>Soma registrador + imediato com extensão de sinal</td></tr>
-        <tr><td><code>LW / SW</code></td><td>I / S</td><td><code>lw x6, 0(x0)</code></td><td>Lê ou grava palavra de 32 bits na RAM</td></tr>
-        <tr><td><code>BEQ / JAL</code></td><td>B / J</td><td><code>beq x1, x2, 8</code></td><td>Desvio condicional (Flag Zero) e salto</td></tr>
-      </tbody>
-    </table>
-  </div>
-</section>
+    <!-- SEÇÃO 7.2 -->
+    <section id="sec-7-2" class="content-block">
+      <h2 id="titulo-sec-7-2">7.2. O Contrato Binário (ISA RV32I-Edu): Anatomia dos 5 Formatos</h2>
+      <p>O design do RISC-V preserva as posições dos campos existentes de <strong><code>opcode</code> (<code>6..0</code>)</strong>, <strong><code>rd</code> (<code>11..7</code>)</strong>, <strong><code>rs1</code> (<code>19..15</code>)</strong> e <strong><code>rs2</code> (<code>24..20</code>)</strong> quando esses campos existem nos formatos R, I, S, B, J; S e B não têm rd, I não tem rs2 e J não tem rs1/rs2, e mantém o <strong>bit de sinal do imediato sempre em <code>Inst[31]</code></strong>. Isso permite que o <code>RegFile</code> leia <code>rs1</code> e <code>rs2</code> em paralelo com a decodificação do <code>opcode</code>.</p>
 
-<section class="content-block"><h2 id="secao-2">ISA e alcance desta bancada</h2><p>RV32I tem 32 registradores de 32 bits; x0 lê zero e descarta escritas. ADD/SUB guardam os 32 bits inferiores sem exceção aritmética de overflow. Memória é endereçada por byte; LW/SW transferem quatro bytes.</p><p>O programa fixo executa seis tipos: ADDI, ADD, SUB, XOR, SW, LW. AND/OR/BEQ/JAL são conceituais aqui. O modelo interpreta operações descritas, sem decodificar palavras binárias, exceções ou SO. Usa só endereço alinhado 0. Resultado: PC=28, x3=12, x4=7, x5=11, x6=12 e RAM[0]=12. BEQ soma deslocamento ao PC atual; JAL guarda PC+4 e salta.</p></section><div class="sim-box">
-  <div class="sim-header">
-    <span class="sim-title">Rastreio de estado — subconjunto RV32I</span>
-    <div style="display:flex;gap:0.5rem">
-      <button class="btn btn-primary" onclick="stepM7()">Executar 1 Ciclo (Step)</button>
-      <button class="btn" onclick="resetM7()">Reset</button>
+      <div class="sim-box">
+        <div class="sim-header">
+          <span class="sim-title">Laboratório 7.1 — Montador & Dissecador Binário RV32I (Assembly ↔ 32 Bits)</span>
+          <code id="lab71-hex" style="font-size:1.05rem;color:var(--primary)">0x002081B3</code>
+        </div>
+        <div class="sim-controls">
+          <label><strong>Instrução:</strong>
+            <select id="lab71-op" onchange="lab71Update()">
+              <option value="ADD">ADD (Tipo R)</option>
+              <option value="SUB">SUB (Tipo R)</option>
+              <option value="AND">AND (Tipo R)</option>
+              <option value="OR">OR  (Tipo R)</option>
+              <option value="XOR">XOR (Tipo R)</option>
+              <option value="ADDI">ADDI (Tipo I)</option>
+              <option value="LW">LW (Tipo I)</option>
+              <option value="SW">SW (Tipo S)</option>
+              <option value="BEQ">BEQ (Tipo B)</option>
+              <option value="JAL">JAL (Tipo J)</option>
+            </select>
+          </label>
+          <label><strong>rd:</strong> <input id="lab71-rd" type="number" min="0" max="31" value="3" oninput="lab71Update()" style="width:60px"/></label>
+          <label><strong>rs1:</strong> <input id="lab71-rs1" type="number" min="0" max="31" value="1" oninput="lab71Update()" style="width:60px"/></label>
+          <label><strong>rs2:</strong> <input id="lab71-rs2" type="number" min="0" max="31" value="2" oninput="lab71Update()" style="width:60px"/></label>
+          <label><strong>imm:</strong> <input id="lab71-imm" type="number" value="8" oninput="lab71Update()" style="width:80px"/></label>
+        </div>
+        <p style="font-family:var(--font-mono);margin-bottom:0.4rem"><strong>Assembly:</strong> <code id="lab71-asm"></code></p>
+        <div id="lab71-fields" class="inst-fields"></div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 7.3 -->
+    <section id="sec-7-3" class="content-block">
+      <h2 id="titulo-sec-7-3">7.3. O Gerador de Imediatos (<code>ImmGen</code>): Por que <code>B</code> e <code>J</code> São Embaralhados?</h2><p>O gerador seleciona e remonta o imediato conforme o formato. I usa Inst[31:20]; S combina Inst[31:25] e Inst[11:7]. B monta {Inst[31], Inst[7], Inst[30:25], Inst[11:8], 0}. J monta {Inst[31], Inst[19:12], Inst[20], Inst[30:21], 0}. Depois, replica o bit de sinal até 32 bits. Os fios são reaproveitados quando possível, mas o circuito completo precisa selecionar o formato. B/J codificam deslocamentos múltiplos de dois; alvos tomados no RV32I sem extensão C precisam de alinhamento em quatro bytes.</p>
+
+      <div class="sim-box">
+        <div class="sim-header"><span class="sim-title">Laboratório 7.2 — Raio-X do ImmGen (Remontagem de Fios + Extensão de Sinal)</span></div>
+        <div class="sim-controls">
+          <label><strong>Formato:</strong>
+            <select id="lab72-fmt" onchange="lab72Update()">
+              <option value="I">I-Type (ADDI / LW)</option>
+              <option value="S">S-Type (SW)</option>
+              <option value="B" selected>B-Type (BEQ — bit 0 fixo em 0)</option>
+              <option value="J">J-Type (JAL — bit 0 fixo em 0)</option>
+            </select>
+          </label>
+          <label><strong>Imediato Decimal (ajustado à faixa e a múltiplos de dois em B/J):</strong> <input id="lab72-val" type="number" value="-12" oninput="lab72Update()" style="width:100px"/></label>
+        </div>
+        <div class="readout" style="margin-bottom:0.6rem">
+          <div class="readout-label">Mapeamento de Fios Internos do ImmGen</div>
+          <div id="lab72-map" class="readout-val" style="font-size:0.86rem">-</div>
+        </div>
+        <div class="readout">
+          <div class="readout-label">Saída Estendida ImmExt[31:0] (<span id="lab72-out-dec"></span>)</div>
+          <div id="lab72-out-bin" class="bin32-grid" style="margin-top:0.4rem">-</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 7.4 -->
+    <section id="sec-7-4" class="content-block">
+      <h2 id="titulo-sec-7-4">7.4. Construção Incremental do <em>Datapath</em> Monociclo (Em 4 Etapas)</h2>
+      <ol>
+        <li><strong>Etapa 1 (Fetch):</strong> <code>PC</code> → <code>IMem</code> + somador dedicado <code>PC + 4</code>.</li>
+        <li><strong>Etapa 2 (Tipo R):</strong> <code>RegFile</code> lê <code>rs1, rs2</code> → <code>ULA</code> calcula → resultado retorna para <code>rd</code>.</li>
+        <li><strong>Etapa 3 (ADDI, LW, SW):</strong> Adiciona <code>ImmGen</code>, <strong>MUX <code>ALUSrc</code></strong> (<code>M1</code>), <code>DMem</code> (RAM) e <strong>MUX <code>ResultSrc</code></strong> (<code>M2</code>).</li>
+        <li><strong>Etapa 4 (BEQ, JAL):</strong> Adiciona Somador <code>PC + Imm</code>, <strong>MUX <code>PCSrc</code></strong> (<code>M3</code>) e a 3ª entrada (<code>PC + 4</code>) em <code>ResultSrc</code>.</li>
+      </ol>
+
+      <div class="sim-box">
+        <div class="sim-header"><span class="sim-title">Laboratório 7.3 — Construtor Incremental & Mapa Vivo do Datapath RV32I</span></div>
+        <div id="lab73-btns" class="sim-controls">
+          <button class="btn btn-sm" data-m="S1" onclick="lab73Select('S1')">Etapa 1</button>
+          <button class="btn btn-sm" data-m="S2" onclick="lab73Select('S2')">Etapa 2</button>
+          <button class="btn btn-sm" data-m="S3" onclick="lab73Select('S3')">Etapa 3</button>
+          <button class="btn btn-sm" data-m="S4" onclick="lab73Select('S4')">Etapa 4</button>
+          <button class="btn btn-sm btn-primary" data-m="ALL" onclick="lab73Select('ALL')">Completo</button>
+          <span style="opacity:0.4">|</span>
+          <button class="btn btn-sm" data-m="R" onclick="lab73Select('R')">Tipo R</button>
+          <button class="btn btn-sm" data-m="ADDI" onclick="lab73Select('ADDI')">ADDI</button>
+          <button class="btn btn-sm" data-m="LW" onclick="lab73Select('LW')">LW</button>
+          <button class="btn btn-sm" data-m="SW" onclick="lab73Select('SW')">SW</button>
+          <button class="btn btn-sm" data-m="BEQ" onclick="lab73Select('BEQ')">BEQ</button>
+          <button class="btn btn-sm" data-m="JAL" onclick="lab73Select('JAL')">JAL</button>
+        </div>
+        <p id="lab73-desc" style="font-size:0.88rem;font-family:var(--font-mono);color:var(--primary)"></p>
+        <div class="svg-wrap"><svg id="lab73-svg" width="640" height="265" viewBox="0 0 640 265"></svg></div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 7.5 -->
+    <section id="sec-7-5" class="content-block">
+      <h2 id="titulo-sec-7-5">7.5. A Unidade de Controle em Dois Níveis (<code>Main Decoder</code> + <code>ALU Decoder</code>)</h2>
+      <p>O <strong>Main Decoder</strong> lê apenas o <code>opcode</code> (7 bits) e gera os sinais dos MUXes, memórias e um código intermediário <code>ALUOp[1:0]</code> (<code>00=ADD</code>, <code>01=SUB</code>, <code>10=olhar funct3/funct7[5]</code>). O <strong>ALU Decoder</strong> transforma <code>ALUOp + funct3 + funct7[5]</code> no sinal final <code>ALUControl[3:0]</code>. O desvio do <code>PC</code> nasce de apenas duas portas: <code>PCSrc = (Branch · Zero) + Jump</code>.</p>
+
+      <div class="sim-box">
+        <div class="sim-header">
+          <span class="sim-title">Laboratório 7.4 — Painel da Unidade de Controle (Main Decoder + ALU Decoder)</span>
+          <button id="lab74-zero" class="btn btn-sm btn-primary" onclick="lab74ToggleZero()">Flag Zero = 1</button>
+        </div>
+        <div class="sim-controls">
+          <label><strong>Instrução em Execução:</strong>
+            <select id="lab74-inst" onchange="lab74Update()">
+              <option value="ADD">ADD (Tipo R)</option>
+              <option value="SUB">SUB (Tipo R)</option>
+              <option value="AND">AND (Tipo R)</option>
+              <option value="OR">OR  (Tipo R)</option>
+              <option value="XOR">XOR (Tipo R)</option>
+              <option value="ADDI">ADDI (Tipo I)</option>
+              <option value="LW">LW (Tipo I)</option>
+              <option value="SW">SW (Tipo S)</option>
+              <option value="BEQ" selected>BEQ (Tipo B)</option>
+              <option value="JAL">JAL (Tipo J)</option>
+            </select>
+          </label>
+        </div>
+        <div id="lab74-grid" class="ctrl-grid"></div>
+        <p id="lab74-why" style="font-size:0.88rem;margin-bottom:0;color:var(--text-muted)"></p>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 7.6 -->
+    <section id="sec-7-6" class="content-block">
+      <h2 id="titulo-sec-7-6">7.6. Executando Programas Reais & O Gargalo do Monociclo</h2>
+      <p>Pela <strong>Equação Fundamental de Desempenho</strong> (<code>Tempo = IC × CPI × T<sub>clk</sub></code>), o Monociclo tem <code>CPI = 1</code>, mas seu período de Clock <code>T<sub>clk</sub></code> fica preso ao caminho crítico da instrução mais lenta (<strong><code>LW</code></strong>, que atravessa <code>IMem + RegFile + ULA + DMem + WriteBack</code>). Toda instrução rápida desperdiça centenas de picossegundos ociosa — problema que resolveremos no <strong>Capítulo 8 (Pipeline)</strong>.</p>
+
+      <div class="sim-box">
+        <div class="sim-header">
+          <span class="sim-title">Laboratório 7.5 — Simulador Completo da CPU didática do subconjunto RV32I</span>
+          <div style="display:flex;gap:0.4rem;flex-wrap:wrap">
+            <select onchange="lab75LoadProg(this.value)">
+              <option value="loop">Prog 1: Laço Soma (3+2+1=6 → RAM)</option>
+              <option value="logic">Prog 2: Lógicas (AND/OR/XOR) + LW/SW</option>
+              <option value="jal">Prog 3: Salto com Retorno (JAL)</option>
+            </select>
+            <button class="btn btn-sm btn-primary" onclick="lab75Step()">Step (+1 Ciclo)</button>
+            <button id="lab75-run" class="btn btn-sm" onclick="lab75ToggleRun()">Run ▶</button>
+            <button class="btn btn-sm" onclick="lab75Reset()">Reset</button>
+          </div>
+        </div>
+        <p style="font-family:var(--font-mono);font-size:0.88rem"><strong>PC:</strong> <code id="lab75-pc">0x00</code> · <strong>Ciclos:</strong> <code id="lab75-cyc">0</code></p>
+        <div id="lab75-prog" class="cpu-prog-list"></div>
+        <div class="readout" style="margin:0.75rem 0">
+          <div class="readout-label">Barramentos do Último Ciclo</div>
+          <div id="lab75-bus" class="readout-val" style="font-size:0.84rem;color:var(--primary)">-</div>
+        </div>
+        <div style="font-weight:700;font-size:0.85rem">Banco de Registradores (x0..x31):</div>
+        <div id="lab75-regs" class="readout-grid" style="margin-top:0.35rem;margin-bottom:0.75rem"></div>
+        <div style="font-weight:700;font-size:0.85rem">Memória de Dados (DMem / RAM):</div>
+        <div id="lab75-ram" class="readout-grid" style="margin-top:0.35rem"></div>
+      </div>
+
+      <div class="sim-box" style="margin-top:1.5rem">
+        <div class="sim-header"><span class="sim-title">Laboratório 7.6 — Analisador de Caminho Crítico Monociclo (ps → MHz)</span></div>
+        <div class="sim-controls">
+          <label><strong>Atraso ULA:</strong> <input id="lab76-alu" type="range" min="80" max="350" step="10" value="200" style="width:140px"/> <code id="lab76-alu-v">200 ps</code></label>
+          <label><strong>Atraso Memória (IMem/DMem):</strong> <input id="lab76-mem" type="range" min="100" max="400" step="10" value="250" style="width:140px"/> <code id="lab76-mem-v">250 ps</code></label>
+        </div>
+        <div class="readout-grid" style="margin-top:0;margin-bottom:0.9rem">
+          <div class="readout"><div class="readout-label">T<sub>clk</sub> (Preso por LW)</div><div id="lab76-tclk" class="readout-val" style="color:var(--danger)">-</div></div>
+          <div class="readout"><div class="readout-label">Frequência Máxima</div><div id="lab76-fmax" class="readout-val" style="color:var(--primary)">-</div></div>
+          <div class="readout"><div class="readout-label">Desperdício em ADD</div><div id="lab76-waste" class="readout-val" style="font-size:0.88rem">-</div></div>
+        </div>
+        <div id="lab76-bars"></div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 7.7 -->
+    <section id="sec-7-7" class="content-block">
+      <h2 id="titulo-sec-7-7">7.7. Bateria Progressiva de Exercícios</h2>
+      <h3>Nível 1 — Fundamentos</h3>
+      <ol>
+        <li>Por que o RV32I Monociclo não consegue executar <code>LW</code> em 1 ciclo usando uma memória unificada de <em>Von Neumann</em> com 1 porta?</li>
+        <li>Indique <code>RegWrite</code>, <code>ALUSrc</code>, <code>MemWrite</code> e <code>ResultSrc</code> para <code>addi x2, x1, 10</code> e <code>sw x3, 4(x1)</code>.</li>
+      </ol>
+      <h3>Nível 2 — Aplicação</h3>
+      <ol start="3">
+        <li>Converta <code>add x3, x1, x2</code> e <code>sw x2, 8(x1)</code> para suas palavras binárias de 32 bits e hexadecimais oficiais.</li>
+        <li>Em <code>PC = 0x14</code>, executa-se <code>beq x1, x2, 8</code>. Indique <code>ALUControl</code>, <code>Zero</code>, <code>PCSrc</code> e <code>PCNext</code> para: a) <code>x1=5, x2=5</code>; b) <code>x1=5, x2=9</code>.</li>
+      </ol>
+      <h3>Nível 3 — Desafios de Engenharia</h3>
+      <ol start="5">
+        <li>Explique por que <code>ResultSrc</code> virou um MUX 3:1 (<code>PC + 4</code>) para suportar <code>JAL</code>, e como <code>jal x0, -12</code> implementa um salto incondicional puro.</li>
+        <li>Usando os atrasos padrão (<code>LW = 950 ps</code>), se um somador CLA reduzir o atraso da ULA de <code>200 ps</code> para <code>100 ps</code>, qual o novo <code>T<sub>clk</sub></code> e o ganho percentual na frequência máxima?</li>
+      </ol>
+
+      <details class="gabarito">
+        <summary>Abrir Gabarito Comentado</summary>
+        <ol style="margin-top:0.75rem">
+          <li>Haveria colisão estrutural ao tentar buscar a instrução <code>LW</code> e ler o dado da RAM na mesma porta de memória no mesmo ciclo.</li>
+          <li><code>ADDI</code>: <code>RegWrite=1, ALUSrc=1, MemWrite=0, ResultSrc=00</code> · <code>SW</code>: <code>RegWrite=0, ALUSrc=1, MemWrite=1, ResultSrc=XX</code>.</li>
+          <li><code>add x3, x1, x2</code> = <strong><code>0x002081B3</code></strong> · <code>sw x2, 8(x1)</code> = <strong><code>0x0020A423</code></strong>.</li>
+          <li><code>ALUControl = SUB</code>. a) <code>Zero=1, PCSrc=1, PCNext = 0x1C</code> · b) <code>Zero=0, PCSrc=0, PCNext = 0x18</code>.</li>
+          <li><code>JAL</code> salva o endereço de retorno <code>PC+4</code> em <code>rd</code> (chamadas de função); usando <code>rd = x0</code> (aterrado em GND), o retorno é descartado e resta apenas o salto.</li>
+          <li>Novo <code>T<sub>clk</sub> = 850 ps</code> (<code>1,176 GHz</code> vs. <code>1,053 GHz</code>) → ganho de <strong>+11,8%</strong>.</li>
+        </ol>
+      </details>
+    </section>
+
+    <div class="module-nav">
+      <a class="btn" href="modulo-06.html">← Capítulo 06: Tempo e Memórias</a>
+      <a class="btn btn-primary" href="modulo-08.html">Capítulo 08: Pipeline de 5 Estágios →</a>
     </div>
-  </div>
-  <p><strong>PC atual:</strong> <code id="m7-pc">0</code> · <strong>Memória de Dados:</strong> <code id="m7-mem">RAM[0] = 0</code></p>
-  <div id="m7-prog" style="margin:0.75rem 0;border:1px solid var(--border);border-radius:8px;padding:0.5rem;background:var(--surface)"></div>
-  <div id="m7-regs" class="readout-grid"></div>
-</div>
-
-<section><h2 id="secao-3">Investigue e confira</h2><p>Preveja uma saída, altere a entrada e registre o resultado. Desenhe o bloco e identifique um fenômeno real não representado.</p><details><summary>Critérios de conferência</summary><p>O programa fixo executa seis tipos: ADDI, ADD, SUB, XOR, SW, LW. AND/OR/BEQ/JAL são conceituais aqui. O modelo interpreta operações descritas, sem decodificar palavras binárias, exceções ou SO. Usa só endereço alinhado 0. Resultado: PC=28, x3=12, x4=7, x5=11, x6=12 e RAM[0]=12. BEQ soma deslocamento ao PC atual; JAL guarda PC+4 e salta.</p></details></section><div class="module-nav">
-  <a class="btn" href="modulo-06.html">← Módulo 06</a>
-  <a class="btn btn-primary" href="modulo-08.html">Módulo 08: Pipeline de 5 Estágios →</a>
-</div>
-
-  <div class="article-finish"><h2>Concluiu?</h2><button class="complete-btn" data-complete="modulo-07"><span>Marcar como lido</span></button></div></div><section class="aoc-content"><h2>Fontes e limites dos modelos</h2><p><a href="https://docs.riscv.org/reference/isa/unpriv/rv32.html">Especificação RV32I</a> · <a href="https://www.computerhistory.org/siliconengine/invention-of-the-point-contact-transistor/">Transistor de 1947 — Computer History Museum</a> · <a href="https://www.ti.com/lit/ug/slau511/slau511.pdf">Latch SR com NAND — Texas Instruments</a></p><p>As bancadas são modelos didáticos; consulte a hipótese de cada módulo antes de interpretar seus resultados como comportamento físico.</p></section></article><aside class="page-toc"><div class="toc-title">NESTA PÁGINA</div><a class="toc-link" href="#secao-1">1. Seleção didática de dez instruções RV32I</a><a class="toc-link" href="#secao-2">ISA e alcance desta bancada</a><a class="toc-link" href="#secao-3">Investigue e confira</a></aside></div></main><footer class="site-footer"><span>AOC · Arquitetura de Computadores</span><span>Material didático · Modelos digitais</span></footer></div></div><div class="sidebar-scrim" id="sidebar-scrim"></div>
-<div class="search-backdrop" id="search-backdrop" hidden><section class="search-dialog" role="dialog" aria-modal="true" aria-labelledby="search-title"><div class="search-dialog-head"><h2 id="search-title">Encontre um assunto</h2><button type="button" class="search-close" id="search-close" aria-label="Fechar busca">Esc ×</button></div><label class="search-input-wrap"><svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="search-input" type="search" autocomplete="off" placeholder="Ex.: carry, latch, pipeline…" aria-label="Buscar assuntos"></label><div class="search-results" id="search-results" aria-live="polite"></div><p class="search-tip">Pesquise por conceito, método ou palavra do texto. Funciona sem internet.</p></section></div><div id="toast" class="toast" role="status" aria-live="polite"></div><script src="../js/search-index.js" defer></script><script src="../../shared/site.js" defer></script><script src="../../shared/navigation.js" defer></script><script src="../js/sims.js" defer></script><script>document.addEventListener("DOMContentLoaded",()=>window.initMod7Sim());</script></body></html>
+  <div class="article-finish"><h2>Concluiu esta etapa?</h2><button class="complete-btn" data-complete="modulo-07"><span>Marcar como lido</span></button></div></div></article><aside class="page-toc"><div class="toc-title">NESTE CAPÍTULO</div><a class="toc-link" href="#titulo-sec-7-1">7.1. Arquitetura de Memória (<em>Von Neumann</em> vs. <em>Harvard</em>) e o Princípio Monociclo</a><a class="toc-link" href="#titulo-sec-7-2">7.2. O Contrato Binário (ISA RV32I-Edu): Anatomia dos 5 Formatos</a><a class="toc-link" href="#titulo-sec-7-3">7.3. O Gerador de Imediatos (<code>ImmGen</code>): Por que <code>B</code> e <code>J</code> São Embaralhados?</a><a class="toc-link" href="#titulo-sec-7-4">7.4. Construção Incremental do <em>Datapath</em> Monociclo (Em 4 Etapas)</a><a class="toc-link" href="#titulo-sec-7-5">7.5. A Unidade de Controle em Dois Níveis (<code>Main Decoder</code> + <code>ALU Decoder</code>)</a><a class="toc-link" href="#titulo-sec-7-6">7.6. Executando Programas Reais & O Gargalo do Monociclo</a><a class="toc-link" href="#titulo-sec-7-7">7.7. Bateria Progressiva de Exercícios</a></aside></div></main><footer class="site-footer"><span>AOC · Arquitetura de Computadores</span><span>Material didático · Modelos digitais</span></footer></div></div><div class="sidebar-scrim" id="sidebar-scrim"></div>
+<div class="search-backdrop" id="search-backdrop" hidden><section class="search-dialog" role="dialog" aria-modal="true" aria-labelledby="search-title"><div class="search-dialog-head"><h2 id="search-title">Encontre um assunto</h2><button type="button" class="search-close" id="search-close" aria-label="Fechar busca">Esc ×</button></div><label class="search-input-wrap"><svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="search-input" type="search" autocomplete="off" placeholder="Ex.: carry, latch, pipeline…" aria-label="Buscar assuntos"></label><div class="search-results" id="search-results" aria-live="polite"></div><p class="search-tip">Pesquise por conceito, método ou palavra do texto. Funciona sem internet.</p></section></div><div id="toast" class="toast" role="status" aria-live="polite"></div><script src="../js/search-index.js" defer></script><script src="../../shared/site.js" defer></script><script src="../../shared/navigation.js" defer></script><script src="../js/cap7-sims.js" defer></script><script src="../js/labs-accessibility.js" defer></script></body></html>

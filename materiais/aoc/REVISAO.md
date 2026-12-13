@@ -11,3 +11,15 @@ python -X utf8 materiais/aoc/validar.py
 Conferência visual da prévia remota documentada no PR. Não se trata de simulador elétrico ou implementação completa da ISA.
 
 Conferência em navegador: índice com oito cards; conversão de zero binary32; busca por forwarding; progresso após recarga; programa RV32I até RAM[0]=12; cronograma até C8; tema compartilhado e ausência de erros JS observados. Em 390 px não houve alargamento horizontal da página. Tabela do pipeline recebeu largura mínima e rolagem local após a inspeção. Testes elétricos físicos e acesso file:// não foram realizados.
+
+## Ampliação pelos detalhamentos fornecidos
+A pasta 8 é cumulativa. Cada capítulo ampliado foi comparado em bytes com sua versão na pasta de mesmo número (1 a 8).
+Foram integradas todas as seções, os enunciados/gabaritos e 48 laboratórios. Os IDs dos controles da origem constam no manifesto e são verificados.
+A busca contém 57 seções. O shell compartilhado não foi alterado.
+Correções adicionais: intervalos de imediatos sem truncamento silencioso, x0..x31 no simulador CPU, entrada não finita no conversor, natureza heurística da cobertura de Karnaugh, clock gating, flags internas versus ISA, endianness, load-use e limites do preditor.
+Os cronogramas são predefinidos; não constituem execução dinâmica de programas arbitrários. Tempos elétricos são didáticos.
+Os scripts antigos de oito bancadas foram substituídos pelos oito scripts de capítulo.
+Testes automatizados: inicialização das 48 bancadas e 127 ações estáticas, 16.384 codificações/decodificações de imediatos, três programas com laço/salto/memória, seis categorias binary32 e preditor TTTN.
+
+### Conferência da ampliação no navegador
+Os oito capítulos foram abertos na prévia em 390 px. Conferidos zero negativo, Karnaugh, BJT, roteamento, ULA com overflow, memória, recusa de imediato 2048 e aceitação de -2048, preditores (9/12 e 7/12), busca e tema escuro. Diagramas de gerações e componentes do pipeline receberam contenção adicional após identificar transbordamentos. Os links/IDs, 48 bancadas e 57 seções da busca passaram pelo validador. Scripts de temporização suspendem atualizações em aba oculta. Prévia remota: sem ensaio elétrico ou validação física.
