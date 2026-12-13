@@ -20,3 +20,6 @@ Correções adicionais: intervalos de imediatos sem truncamento silencioso, x0..
 Os cronogramas são predefinidos; não constituem execução dinâmica de programas arbitrários. Tempos elétricos são didáticos.
 Os scripts antigos de oito bancadas foram substituídos pelos oito scripts de capítulo.
 Testes automatizados: inicialização das 48 bancadas e 127 ações estáticas, 16.384 codificações/decodificações de imediatos, três programas com laço/salto/memória, seis categorias binary32 e preditor TTTN.
+
+### Conferência da ampliação no navegador
+Os oito capítulos foram abertos na prévia em 390 px. Conferidos zero negativo, Karnaugh, BJT, roteamento, ULA com overflow, memória, recusa de imediato 2048 e aceitação de -2048, preditores (9/12 e 7/12), busca e tema escuro. Diagramas de gerações e componentes do pipeline receberam contenção adicional após identificar transbordamentos. Os links/IDs, 48 bancadas e 57 seções da busca passaram pelo validador. Scripts de temporização suspendem atualizações em aba oculta. Prévia remota: sem ensaio elétrico ou validação física.

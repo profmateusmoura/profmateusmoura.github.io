@@ -412,7 +412,7 @@
 .aoc-content .readout,.aoc-content .lab-grid>*,.aoc-content .sim-box{min-width:0}
 .aoc-content input,.aoc-content select{max-width:100%;min-height:44px}
 .aoc-content .readout-val,.aoc-content .formula,.aoc-content .equation{overflow-wrap:anywhere}
-.aoc-content .sim-box svg{min-width:500px;max-width:none;width:100%}
+.aoc-content .sim-box svg{min-width:0;max-width:100%;width:100%}.aoc-content .svg-wrap svg{min-width:500px;max-width:none}
 .aoc-content .svg-wrap{overflow:auto;max-width:100%}
 .aoc-content .pipe-table{min-width:800px}.aoc-content .pipe-table td{white-space:nowrap}
 .aoc-content .table-wrap{overflow:auto;max-width:100%}
@@ -420,3 +420,5 @@
 .aoc-content .sim-header>div{flex-wrap:wrap}.aoc-content .ibit.on,.aoc-content .bit-btn.on,.aoc-content .barrier-btn.active,.aoc-content .cpu-prog-line.pc-cur{background:var(--deep);color:var(--paper)}
 @media(max-width:650px){.aoc-content .lab-grid,.aoc-content .readout-grid{grid-template-columns:minmax(0,1fr)}.aoc-content .sim-box{padding:.8rem}.aoc-content .fsm-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.aoc-content .sim-header{align-items:stretch}.aoc-content .formula{font-size:.85rem}}
 @media(prefers-reduced-motion:reduce){.aoc-content *{animation:none!important;transition:none!important}}
+
+.aoc-content .sim-box{overflow:auto}.aoc-content .gen-card{min-width:0;overflow:auto}
