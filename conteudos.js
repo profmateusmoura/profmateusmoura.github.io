@@ -83,5 +83,6 @@ window.CATALOGO_MATERIAIS = [
     detalhes: 'Gerador de prompt PNBOX · Individual ou em equipe', destaque: 'EMI',
     caminho: 'materiais/emi/index.html', cor: 'verde', disponivel: true,
     temas: ['Plano de Negócios', 'Padrão PNBOX', 'Marketing 4Ps', 'Plano Financeiro e DRE', 'Matriz SWOT']
-  }
+  },
+  {titulo:'AOC',subtitulo:'Arquitetura e Organização de Computadores',descricao:'Representação de dados, lógica digital, memória e modelos didáticos de processamento RISC-V.',categoria:'Hardware',nivel:'Básico a intermediário',detalhes:'8 módulos · 8 bancadas interativas',destaque:'AOC',caminho:'materiais/aoc/index.html',cor:'verde',disponivel:true,temas:['Binário','Lógica digital','ULA','Memórias','RISC-V','Pipeline']}
 ];
