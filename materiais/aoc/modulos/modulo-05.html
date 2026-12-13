@@ -39,11 +39,13 @@
   </div>
   <div id="m5-view-1" style="display:none">
     <p><strong>Interior da Cápsula — Fatia de 1 Bit (Bit-Slice <em>i</em>):</strong></p>
-    <div class="code-shell"><div class="code-head"><span>Diagrama</span><button class="copy-code">Copiar</button></div><pre class="highlight"><code><code>Ai ──┬──► [ Full Adder (Cin_i → Cout_i) ] ──► D0/D1 (ADD/SUB) ──┐
-Bi ──┼──► [ XOR com sinal SUB ] ────────────►                    │
-     ├──► [ Porta AND ] ────────────────────► D2 (AND) ──────────┼──► [ MUX ] ──► Resultado_i
-     ├──► [ Porta OR  ] ────────────────────► D3 (OR)  ──────────┤
-     └──► [ Porta XOR ] ────────────────────► D4 (XOR) ──────────┘</code></code></pre></div>
+    <div class="code-shell"><div class="code-head"><span>Diagrama</span><button class="copy-code">Copiar</button></div><pre class="highlight"><code>Ai ────────────────────────► A do somador completo
+Bi ──► XOR SUB ────────────► B do somador completo
+Cin_i ────────────────────► Cin do somador completo
+Somador ──► Soma_i e Cout_i (para a fatia seguinte)
+Ai, Bi ──► AND / OR / XOR ──► entradas lógicas do MUX
+Soma_i ───────────────────► entrada aritmética do MUX
+Controle ──► seleção do MUX ──► Resultado_i</code></pre></div>
     <p>Na versão de 32 bits, 32 fatias idênticas operam em paralelo conectadas pelo fio <code>Cout_i → Cin_{i+1}</code>.</p>
   </div>
 </div>

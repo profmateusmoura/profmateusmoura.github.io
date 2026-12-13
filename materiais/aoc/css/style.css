@@ -168,3 +168,5 @@ select, input[type="number"], input[type="text"], textarea {
 .pipe-table td.stage-MEM { background: #f3e8ff; color: #6b21a8; font-weight: 700; text-align: center; }
 .pipe-table td.stage-WB { background: #fee2e2; color: #991b1b; font-weight: 700; text-align: center; }
 .pipe-table td.stage-STALL { background: #e2e8f0; color: #475569; font-weight: 700; text-align: center; }
+
+.aoc-content .pipe-table{min-width:760px}.aoc-content .pipe-table th,.aoc-content .pipe-table td{padding:.65rem;white-space:nowrap}.aoc-content .pipe-table td:first-child{min-width:180px}

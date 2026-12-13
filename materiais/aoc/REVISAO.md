@@ -9,3 +9,5 @@ Shell e componentes compartilhados do portal: navegação, tema pi-theme, retorn
 node materiais/aoc/testes.cjs
 python -X utf8 materiais/aoc/validar.py
 Conferência visual da prévia remota documentada no PR. Não se trata de simulador elétrico ou implementação completa da ISA.
+
+Conferência em navegador: índice com oito cards; conversão de zero binary32; busca por forwarding; progresso após recarga; programa RV32I até RAM[0]=12; cronograma até C8; tema compartilhado e ausência de erros JS observados. Em 390 px não houve alargamento horizontal da página. Tabela do pipeline recebeu largura mínima e rolagem local após a inspeção. Testes elétricos físicos e acesso file:// não foram realizados.
