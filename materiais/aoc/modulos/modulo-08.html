@@ -1,48 +1,220 @@
 <!doctype html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><meta name="description" content="Operações, referências e acesso por chave"><title>Pipeline de 5 Estágios, Hazards e Forwarding · AOC</title><link rel="stylesheet" href="../../shared/style.css"><link rel="stylesheet" href="../../shared/pygments.css"><script>try{document.documentElement.dataset.theme=localStorage.getItem('pi-theme')||'light'}catch(e){}</script><link rel="stylesheet" href="../../shared/navigation.css"><link rel="stylesheet" href="../css/style.css"></head>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><meta name="description" content="Arquitetura e Organização de Computadores: explicações progressivas, exercícios e laboratórios de lógica digital e RISC-V."><title>Paralelismo em Hardware: O Pipeline de 5 Estágios do RV32I, Hazards, Forwarding e Previsão de Desvios · AOC</title><link rel="stylesheet" href="../../shared/style.css"><link rel="stylesheet" href="../../shared/pygments.css"><script>try{document.documentElement.dataset.theme=localStorage.getItem('pi-theme')||'light'}catch(e){}</script><link rel="stylesheet" href="../../shared/navigation.css"><link rel="stylesheet" href="../css/style.css"></head>
 <body data-progress-key="aoc_v1_progresso" data-root="../" data-page="Pipeline de 5 Estágios, Hazards e Forwarding" data-course="aoc"><a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 <div class="app-frame"><aside class="sidebar" id="sidebar"><a class="portal-return" href="../../../index.html" aria-label="Voltar ao portal de materiais"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg><span>Todos os materiais</span></a><a class="brand" href="../index.html"><span class="brand-mark"><svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg></span><span><strong>AOC</strong><small>Arquitetura de Computadores</small></span></a><div class="sidebar-section-title">HARDWARE <span>8 MÓDULOS</span></div><nav class="site-nav" aria-label="Módulos de AOC"><a class="nav-module" href="modulo-01.html"><span class="nav-index">01</span><span class="nav-label">Sistemas Numéricos, Complemento de 2 e Ponto Flutuante</span><span data-visited="modulo-01" class="visit-dot"></span></a><a class="nav-module" href="modulo-02.html"><span class="nav-index">02</span><span class="nav-label">Álgebra Booleana, Portas Lógicas e Mapas de Karnaugh</span><span data-visited="modulo-02" class="visit-dot"></span></a><a class="nav-module" href="modulo-03.html"><span class="nav-index">03</span><span class="nav-label">A Camada Física: Das Válvulas aos Transistores</span><span data-visited="modulo-03" class="visit-dot"></span></a><a class="nav-module" href="modulo-04.html"><span class="nav-index">04</span><span class="nav-label">Multiplexadores, Demultiplexadores e Decodificadores</span><span data-visited="modulo-04" class="visit-dot"></span></a><a class="nav-module" href="modulo-05.html"><span class="nav-index">05</span><span class="nav-label">Do Somador Completo à ULA de 32 Bits</span><span data-visited="modulo-05" class="visit-dot"></span></a><a class="nav-module" href="modulo-06.html"><span class="nav-index">06</span><span class="nav-label">Tempo, Clock, Flip-Flops e Memórias</span><span data-visited="modulo-06" class="visit-dot"></span></a><a class="nav-module" href="modulo-07.html"><span class="nav-index">07</span><span class="nav-label">O Processador RISC-V (RV32I) Monociclo</span><span data-visited="modulo-07" class="visit-dot"></span></a><a class="nav-module" href="modulo-08.html"><span class="nav-index">08</span><span class="nav-label">Pipeline de 5 Estágios, Hazards e Forwarding</span><span data-visited="modulo-08" class="visit-dot"></span></a></nav><div class="sidebar-foot"><div class="progress-title">Seu percurso <span id="progress-count">0/8</span></div><div class="progress-bar"><span id="progress-line" style="width:0%"></span></div><p>Seu progresso fica salvo apenas neste navegador.</p></div></aside>
 <div class="main-area"><header class="topbar"><div class="top-left"><button type="button" class="icon-button menu-toggle" id="menu-toggle" aria-label="Abrir menu" aria-controls="sidebar" aria-expanded="false"><svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><a href="../index.html" class="top-home">AOC <span class="top-sep">/</span> <span class="top-current">Pipeline de 5 Estágios, Hazards e Forwarding</span></a></div><div class="top-actions"><a class="icon-button portal-top" href="../../../index.html" aria-label="Voltar a todos os materiais" title="Todos os materiais"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg><span>Materiais</span></a><button type="button" class="search-open" id="search-open"><svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span>Buscar no material</span><kbd>Ctrl K</kbd></button><button type="button" class="icon-button theme-toggle" id="theme-toggle" aria-label="Alternar tema claro e escuro"><svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.1A8 8 0 0 1 9.9 3.5 8 8 0 1 0 20.5 14.1Z"/></svg></button></div></header>
-<main id="conteudo"><div class="reading-layout"><article class="article" id="article"><div class="article-header"><div class="article-path">AOC · HARDWARE</div><h1>Pipeline de 5 Estágios, Hazards e Forwarding</h1></div><div class="article-content aoc-content">
+<main id="conteudo"><div class="reading-layout"><article class="article" id="article"><div class="article-header"><div class="article-path">AOC · CAPÍTULO 08</div><h1>Paralelismo em Hardware: O Pipeline de 5 Estágios do RV32I, <em>Hazards</em>, <em>Forwarding</em> e Previsão de Desvios</h1></div><div class="article-content aoc-content"><aside class="callout"><div class="callout-label">HIPÓTESES DO MODELO</div><p>Os diagramas são cronogramas predefinidos, não execução dinâmica de programas arbitrários. Supõem memórias separadas, resultados encaminhados à ULA e ao dado de SW e desvio resolvido em EX. Um estágio ocupado por SW/BEQ não implica escrita em registrador. CPI do programa curto inclui enchimento/esvaziamento; o exercício CPI≈1,10 despreza esses quatro ciclos. Os preditores exibem uma única entrada isolada, sem BTB, aliases ou previsão integrada à tabela.</p></aside>
+    <p class="article-subtitle">Como fatiar o <em>Datapath</em> do Capítulo 7 em uma linha de montagem multiplicando a frequência em mais de 3×, e a engenharia real para domar conflitos estruturais, de dados (<em>Forwarding</em> / <em>Load-Use Stall</em>) e de controle (<em>Flush</em> / Preditor de 2 Bits).</p>
+
     
 
+    <!-- SEÇÃO 8.1 -->
+    <section id="sec-8-1" class="content-block">
+      <h2 id="titulo-sec-8-1">8.1. Do Monociclo à Linha de Montagem: Latência vs. Vazão (<em>Throughput</em>)</h2>
+      <div class="callout analogy">
+        <strong>Analogia da Lavanderia:</strong> Lavar, secar, dobrar e guardar 1 cesto leva 2 horas (<strong>Latência</strong>). Em modo <strong>Pipeline</strong>, assim que o Cesto 1 vai para a secadora, o Cesto 2 já entra na lavadora. A latência de 1 cesto não diminui, mas a <strong>Vazão</strong> salta para 1 cesto pronto a cada 30 minutos!
+      </div>
+      <p>No modelo síncrono simplificado, o período de Clock do Pipeline é ditado pelo <strong>estágio mais lento</strong> somado ao atraso dos registradores de barreira (<code>t<sub>reg</sub> = t<sub>cq</sub> + t<sub>setup</sub></code>):</p>
+      <div class="formula-box">T<sub>pipe</sub> = max(t<sub>IF</sub>, t<sub>ID</sub>, t<sub>EX</sub>, t<sub>MEM</sub>, t<sub>WB</sub>) + t<sub>reg</sub></div>
 
-<section class="content-block">
-  <h2 id="secao-1">1. Uma implementação clássica de cinco estágios</h2>
-  <p>Em vez de esperar uma instrução terminar completamente para iniciar a próxima, inserimos 4 registradores de barreira (<code>IF/ID</code>, <code>ID/EX</code>, <code>EX/MEM</code>, <code>MEM/WB</code>) dividindo o processador em 5 estágios:</p>
-  <ol>
-    <li><strong>IF (Instruction Fetch):</strong> Busca a instrução na memória apontada pelo PC.</li>
-    <li><strong>ID (Instruction Decode):</strong> Decodifica o opcode e lê <code>rs1</code> e <code>rs2</code> no Banco de Registradores.</li>
-    <li><strong>EX (Execute):</strong> A ULA executa a operação ou calcula o endereço de memória.</li>
-    <li><strong>MEM (Memory Access):</strong> Lê (<code>LW</code>) ou grava (<code>SW</code>) na RAM de dados.</li>
-    <li><strong>WB (Write Back):</strong> Grava o resultado final de volta no registrador destino <code>rd</code>.</li>
-  </ol>
-  <p>Quando uma instrução precisa de um resultado que a anterior ainda está calculando (<strong>Data Hazard</strong>), o hardware usa <strong>Forwarding</strong> (atalho direto da saída da ULA para a entrada da próxima instrução) ou insere uma bolha (<em>Stall</em>).</p>
-</section>
+      <div class="sim-box">
+        <div class="sim-header"><span class="sim-title">Laboratório 8.1 — Comparador Monociclo vs. Pipeline (Latência, Vazão e Speedup)</span></div>
+        <div class="sim-controls">
+          <label>IF: <input id="lab81-if" type="range" min="100" max="400" step="10" value="250" style="width:95px"/> <code id="lab81-if-v">250 ps</code></label>
+          <label>ID: <input id="lab81-id" type="range" min="80" max="350" step="10" value="150" style="width:95px"/> <code id="lab81-id-v">150 ps</code></label>
+          <label>EX: <input id="lab81-ex" type="range" min="80" max="350" step="10" value="200" style="width:95px"/> <code id="lab81-ex-v">200 ps</code></label>
+          <label>MEM: <input id="lab81-mem" type="range" min="100" max="400" step="10" value="250" style="width:95px"/> <code id="lab81-mem-v">250 ps</code></label>
+          <label>WB: <input id="lab81-wb" type="range" min="60" max="250" step="10" value="100" style="width:95px"/> <code id="lab81-wb-v">100 ps</code></label>
+          <label>t<sub>reg</sub>: <input id="lab81-reg" type="range" min="0" max="80" step="5" value="30" style="width:85px"/> <code id="lab81-reg-v">30 ps</code></label>
+        </div>
+        <div class="readout-grid" style="margin-top:0;margin-bottom:0.85rem">
+          <div class="readout"><div class="readout-label">T<sub>clk</sub> Monociclo</div><div id="lab81-tmono" class="readout-val" style="font-size:0.95rem">-</div></div>
+          <div class="readout"><div class="readout-label">T<sub>clk</sub> Pipeline</div><div id="lab81-tpipe" class="readout-val" style="font-size:0.95rem;color:var(--primary)">-</div></div>
+          <div class="readout"><div class="readout-label">Latência (1 inst.)</div><div id="lab81-lat" class="readout-val" style="font-size:0.88rem">-</div></div>
+          <div class="readout"><div class="readout-label">Speedup Assintótico</div><div id="lab81-speedup" class="readout-val" style="font-size:0.88rem;color:var(--success)">-</div></div>
+        </div>
+        <div id="lab81-bars"></div>
+      </div>
+    </section>
 
-<section class="content-block"><h2 id="secao-2">Hipóteses do cronograma</h2><p>Cinco estágios são uma organização didática, não exigência RISC-V. A tabela supõe memórias separadas e forwarding EX/MEM e MEM/WB para operandos da ULA e dados de SW: essas dependências não exigem bolhas. SW não escreve registrador em WB.</p><p>LW seguido de ADD dependente tipicamente exige uma bolha nessa organização: o dado chega ao fim de MEM. Forwarding não antecipa resultado inexistente. Desvios podem exigir descarte de instruções. A tabela é cronograma ideal fixo, sem detecção dinâmica de hazards. Pipeline melhora vazão, não reduz automaticamente latência individual.</p></section><div class="sim-box">
-  <div class="sim-header">
-    <span class="sim-title">Cronograma ideal de Linha do Tempo — Pipeline 5 Estágios</span>
-    <div style="display:flex;gap:0.5rem">
-      <button class="btn btn-primary" onclick="stepM8()">Avançar Clock (+1 Ciclo)</button>
-      <button class="btn" onclick="resetM8()">Reset</button>
+    <!-- SEÇÃO 8.2 -->
+    <section id="sec-8-2" class="content-block">
+      <h2 id="titulo-sec-8-2">8.2. Fatiando o <em>Datapath</em> RV32I: Os 5 Estágios e os 4 Registradores de Barreira</h2>
+      <p>Inserimos 4 bancos de <em>Flip-Flops D</em> (<strong><code>IF/ID</code>, <code>ID/EX</code>, <code>EX/MEM</code>, <code>MEM/WB</code></strong>) fatiando o processador em <strong><code>IF</code>, <code>ID</code>, <code>EX</code>, <code>MEM</code> e <code>WB</code></strong>.</p>
+      <div class="callout warn">
+        <strong>O Bug Clássico do Pipeline:</strong> Os 5 bits do registrador destino <strong><code>rd</code></strong> e os pacotes de controle (<code>EX</code>, <code>MEM</code>, <code>WB</code>) precisam <strong>viajar junto com a instrução</strong> através dos registradores de barreira! Se <code>A3</code> ficasse ligado a <code>IF/ID</code>, a instrução em <code>WB</code> gravaria no registrador errado de uma instrução mais nova!
+      </div>
+
+      <div class="sim-box">
+        <div class="sim-header">
+          <span class="sim-title">Laboratório 8.2 — Raio-X dos Registradores de Barreira</span>
+          <div id="lab82-btns" style="display:flex;gap:0.4rem;flex-wrap:wrap">
+            <button class="barrier-btn" data-b="IF/ID" onclick="lab82Select('IF/ID')">IF/ID</button>
+            <button class="barrier-btn active" data-b="ID/EX" onclick="lab82Select('ID/EX')">ID/EX</button>
+            <button class="barrier-btn" data-b="EX/MEM" onclick="lab82Select('EX/MEM')">EX/MEM</button>
+            <button class="barrier-btn" data-b="MEM/WB" onclick="lab82Select('MEM/WB')">MEM/WB</button>
+          </div>
+        </div>
+        <div class="svg-wrap"><svg id="lab82-svg" width="600" height="178" viewBox="0 0 600 178"></svg></div>
+        <div class="readout">
+          <div id="lab82-title" class="readout-label" style="color:var(--primary);margin-bottom:0.4rem">-</div>
+          <div class="two-col">
+            <div><strong style="font-size:0.86rem">Barramentos de Dados:</strong><ul id="lab82-data" style="font-size:0.84rem;margin-top:0.25rem"></ul></div>
+            <div><strong style="font-size:0.86rem">Pacotes de Controle:</strong><ul id="lab82-ctrl" style="font-size:0.84rem;margin-top:0.25rem"></ul></div>
+          </div>
+          <p id="lab82-rd" style="font-size:0.84rem;font-family:var(--font-mono);color:var(--success);margin-bottom:0;margin-top:0.35rem"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 8.3 -->
+    <section id="sec-8-3" class="content-block">
+      <h2 id="titulo-sec-8-3">8.3. Conflitos Estruturais e o Truque do <code>RegFile</code> em Meio-Ciclo</h2>
+      <p>Conflitos estruturais ocorrem quando duas instruções disputam o mesmo hardware no mesmo ciclo. A disputa de memória (<code>IF</code> vs. <code>MEM</code>) já foi resolvida pelas caches separadas (<code>IMem</code>/<code>DMem</code>). Já a disputa no <strong>Banco de Registradores</strong> (<code>WB</code> escrevendo enquanto <code>ID</code> lê o mesmo registrador no Ciclo 5) é resolvida pelo truque <strong><em>Write-Before-Read</em></strong>: o <code>RegFile</code> escreve na <strong>1ª metade do ciclo</strong> e lê na <strong>2ª metade</strong>.</p>
+
+      <div class="sim-box">
+        <div class="sim-header">
+          <span class="sim-title">Laboratório 8.3 — Conflito Estrutural no RegFile (Ciclo 5: WB escreve x1=42 vs. ID lê x1)</span>
+          <button id="lab83-btn" class="btn btn-sm btn-primary" onclick="lab83Toggle()">Alternar Modo</button>
+        </div>
+        <div id="lab83-status" style="margin-bottom:0.6rem"></div>
+        <div class="svg-wrap"><svg id="lab83-svg" width="500" height="112" viewBox="0 0 500 112"></svg></div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 8.4 -->
+    <section id="sec-8-4" class="content-block">
+      <h2 id="titulo-sec-8-4">8.4. Conflitos de Dados (<em>Data Hazards</em>) e a Unidade de <em>Forwarding</em></h2>
+      <p>Quando uma instrução precisa de um registrador que a instrução anterior acabou de calcular em <code>EX</code> (mas ainda não gravou em <code>WB</code>), temos um conflito <strong>RAW (<em>Read After Write</em>)</strong>. A <strong>Unidade de Forwarding</strong> usa dois <strong>MUXes 3:1</strong> antes da ULA (<code>00 = RegFile</code>, <code>10 = EX/MEM</code>, <code>01 = MEM/WB</code>) avaliando duas condições rigorosas:</p>
+      <div class="formula-box" style="text-align:left;font-size:0.84rem">
+        <strong>EX Hazard (10):</strong> EX/MEM.RegWrite · (EX/MEM.rd ≠ 0) · (EX/MEM.rd == ID/EX.rs1)<br>
+        <strong>MEM Hazard (01):</strong> MEM/WB.RegWrite · (MEM/WB.rd ≠ 0) · ¬(EX Hazard) · (MEM/WB.rd == ID/EX.rs1)
+      </div>
+      <p>Note os dois guardiões vitais: <strong><code>rd ≠ 0</code></strong> (impede corromper <code>x0</code>) e <strong><code>¬(EX Hazard)</code></strong> (garante prioridade ao dado mais recente em um Duplo Hazard).</p>
+
+      <div class="sim-box">
+        <div class="sim-header">
+          <span class="sim-title">Laboratório 8.4 — Unidade de Forwarding ao Vivo (MUXes 3:1 + Prioridade + x0)</span>
+          <select onchange="lab84Select(this.value)">
+            <option value="ex">Cenário 1: EX Hazard (EX/MEM → EX)</option>
+            <option value="mem">Cenário 2: MEM Hazard (MEM/WB → EX)</option>
+            <option value="double">Cenário 3: Duplo Hazard (Prioridade EX)</option>
+            <option value="x0trap">Cenário 4: Armadilha do x0 (rd ≠ 0)</option>
+          </select>
+        </div>
+        <div id="lab84-stages" class="readout-grid" style="margin-top:0;margin-bottom:0.75rem"></div>
+        <div class="flags-row">
+          <div id="lab84-fwda"></div>
+          <div id="lab84-fwdb"></div>
+        </div>
+        <p id="lab84-note" style="font-size:0.86rem;margin-top:0.65rem;margin-bottom:0;color:var(--text-muted)"></p>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 8.5 -->
+    <section id="sec-8-5" class="content-block">
+      <h2 id="titulo-sec-8-5">8.5. O Limite do <em>Forwarding</em>: <em>Load-Use Hazard</em>, <em>Stall</em> e Bolha (<code>NOP</code>)</h2>
+      <p>Em um <strong><em>Load-Use Hazard</em></strong> (<code>lw x1</code> seguido imediatamente por <code>add x2, x1, x3</code>), o dado da RAM só fica pronto no final de <code>MEM</code> — tarde demais para o início de <code>EX</code>. A <strong>Unidade de Detecção de Hazards</strong> congela o <code>PC</code> (<code>PCWrite = 0</code>), congela <code>IF/ID</code> (<code>IF/ID.Write = 0</code>) e injeta uma <strong>Bolha (<code>NOP</code>)</strong> em <code>ID/EX</code> por 1 ciclo. Quando existem instruções independentes e é seguro reordená-las, compiladores podem eliminar essa bolha via <strong>Reordenamento de Instruções (<em>Instruction Scheduling</em>)</strong>.</p>
+
+      <div class="sim-box">
+        <div class="sim-header">
+          <span class="sim-title">Laboratório 8.5 — Detector de Load-Use Hazard (Stall vs. Reordenamento)</span>
+          <button id="lab85-btn" class="btn btn-sm btn-primary" onclick="lab85Toggle()">Aplicar Reordenamento do Compilador</button>
+        </div>
+        <div class="table-wrap">
+          <table class="pipe-table">
+            <thead><tr><th>Instrução</th><th>C1</th><th>C2</th><th>C3</th><th>C4</th><th>C5</th><th>C6</th><th>C7</th><th>C8</th><th>C9</th><th>C10</th></tr></thead>
+            <tbody id="lab85-tbody"></tbody>
+          </table>
+        </div>
+        <p id="lab85-summary" style="font-size:0.88rem;margin-bottom:0"></p>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 8.6 -->
+    <section id="sec-8-6" class="content-block">
+      <h2 id="titulo-sec-8-6">8.6. Conflitos de Controle (<em>Control Hazards</em>): <em>Flush</em> e Previsão de Desvios</h2>
+      <p>Em um <code>BEQ</code> tomado (resolvido em <code>EX</code>), as 2 instruções já buscadas em <code>IF</code> e <code>ID</code> são descartadas (<strong><em>Flush</em></strong>). Para evitar essa penalidade em laços, CPUs modernas usam <strong>Previsão Dinâmica com Preditor Saturado de 2 Bits</strong> — cuja previsão depende do estado: a partir de um estado forte, dois resultados contrários mudam a direção prevista. A acurácia depende do programa, não há garantia de 90%.</p>
+
+      <div class="sim-box">
+        <div class="sim-header">
+          <span class="sim-title">Laboratório 8.6 — Cronogramas de Pipeline RV32I + Preditor de 2 Bits</span>
+          <div style="display:flex;gap:0.4rem;flex-wrap:wrap">
+            <select onchange="lab86Load(this.value)">
+              <option value="ideal">Prog 1: Ideal (Sem Hazards)</option>
+              <option value="fwd">Prog 2: Data Hazard (Forwarding 0 Stall)</option>
+              <option value="loaduse" selected>Prog 3: Load-Use Hazard (1 Stall)</option>
+              <option value="branch">Prog 4: Control Hazard (BEQ + 2 Flushes)</option>
+            </select>
+            <button class="btn btn-sm btn-primary" onclick="lab86Step()">+1 Ciclo</button>
+            <button id="lab86-run" class="btn btn-sm" onclick="lab86ToggleRun()">Auto ▶</button>
+            <button class="btn btn-sm" onclick="lab86Reset()">Reset</button>
+          </div>
+        </div>
+        <p style="font-family:var(--font-mono);font-size:0.86rem"><strong>Ciclo:</strong> <code id="lab86-cyc">1</code> · <strong>CPI observado neste cronograma:</strong> <code id="lab86-cpi">-</code></p>
+        <p id="lab86-desc" style="font-size:0.85rem;color:var(--text-muted)"></p>
+        <div class="table-wrap">
+          <table class="pipe-table">
+            <thead><tr><th>Instrução</th><th>C1</th><th>C2</th><th>C3</th><th>C4</th><th>C5</th><th>C6</th><th>C7</th><th>C8</th><th>C9</th><th>C10</th></tr></thead>
+            <tbody id="lab86-tbody"></tbody>
+          </table>
+        </div>
+
+        <hr style="border:none;border-top:1px solid var(--border);margin:1.1rem 0"/>
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem">
+          <strong style="font-size:0.94rem;color:var(--primary)">Bônus Interativo: Máquina de Estados do Preditor Saturado de 2 Bits vs. 1 Bit</strong>
+          <div style="display:flex;gap:0.35rem;flex-wrap:wrap">
+            <button class="btn btn-sm btn-primary" onclick="lab86BranchEvent(1)">Desvio Tomado (T)</button>
+            <button class="btn btn-sm" onclick="lab86BranchEvent(0)">Não Tomado (NT)</button>
+            <button class="btn btn-sm" onclick="lab86RunLoopBHT()">Simular Laço 3× (TTTN)</button>
+            <button class="btn btn-sm" onclick="lab86ResetBHT()">Zerar</button>
+          </div>
+        </div>
+        <div class="fsm-grid">
+          <div id="bht-s0" class="fsm-state">00<br>Forte Não<br><small>Prevê: NT</small></div>
+          <div id="bht-s1" class="fsm-state">01<br>Fraco Não<br><small>Prevê: NT</small></div>
+          <div id="bht-s2" class="fsm-state">10<br>Fraco Sim<br><small>Prevê: T</small></div>
+          <div id="bht-s3" class="fsm-state cur">11<br>Forte Sim<br><small>Prevê: T</small></div>
+        </div>
+        <p id="bht-stats" style="font-family:var(--font-mono);font-size:0.84rem;margin-bottom:0"></p>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 8.7 -->
+    <section id="sec-8-7" class="content-block">
+      <h2 id="titulo-sec-8-7">8.7. Bateria Progressiva de Exercícios</h2>
+      <h3>Nível 1 — Fundamentos</h3>
+      <ol>
+        <li>Um Monociclo tem <code>T<sub>clk</sub> = 1000 ps</code>. Em um Pipeline ideal de 5 estágios (<code>200 ps</code> cada, <code>t<sub>reg</sub>=0</code>), calcule a latência de 1 instrução e o tempo total (e Speedup) para 1.000 instruções.</li>
+        <li>Classifique como <strong>Estrutural</strong>, <strong>Dados</strong> ou <strong>Controle</strong>: a) <code>lw x1</code> seguido de <code>sub x2, x1, x3</code>; b) duas instruções na mesma memória de 1 porta; c) <code>beq</code> tomado descartando 2 instruções.</li>
+      </ol>
+      <h3>Nível 2 — Aplicação</h3>
+      <ol start="3">
+        <li>Na sequência <code>I1: add x1, x2, x3</code> → <code>I2: sub x4, x1, x5</code> → <code>I3: xor x6, x1, x4</code>, indique <code>ForwardA</code> e <code>ForwardB</code> quando <code>I3</code> estiver em <code>EX</code>.</li>
+        <li>Em um programa de 100 instruções, 20% são <code>LW</code> e metade deles sofre 1 ciclo de <em>Load-Use Stall</em>. Qual o CPI médio?</li>
+      </ol>
+      <h3>Nível 3 — Desafios de Engenharia</h3>
+      <ol start="5">
+        <li>Reordene <code>lw x1,0(x10)</code>, <code>add x2,x1,x11</code>, <code>lw x3,4(x10)</code>, <code>add x4,x3,x12</code> para eliminar todos os <em>Stalls</em>.</li>
+        <li>Em um laço de 4 iterações (<code>T, T, T, NT</code>) repetido várias vezes, quantos erros por laço ocorrem no preditor de 1 bit vs. 2 bits?</li>
+      </ol>
+
+      <details class="gabarito">
+        <summary>Abrir Gabarito Comentado</summary>
+        <ol style="margin-top:0.75rem">
+          <li>a) Latência: <strong>1.000 ps</strong> em ambos · b) 1.000 inst: Mono = 1.000.000 ps; Pipe = 1004 × 200 = 200.800 ps → Speedup ≈ <strong>4,98×</strong>.</li>
+          <li>a) <strong>Dados</strong> · b) <strong>Estrutural</strong> · c) <strong>Controle</strong>.</li>
+          <li>Em <code>I3 (EX)</code>: <code>I2 (x4)</code> está em <code>EX/MEM</code> e <code>I1 (x1)</code> está em <code>MEM/WB</code> → <strong><code>ForwardA = 01</code></strong> e <strong><code>ForwardB = 10</code></strong>.</li>
+          <li>10 bolhas extras → <code>CPI = (100 + 10) / 100 = 1,10</code>.</li>
+          <li><code>lw x1,0(x10)</code> → <code>lw x3,4(x10)</code> → <code>add x2,x1,x11</code> → <code>add x4,x3,x12</code> (0 bolhas!).</li>
+          <li><strong>1 Bit: 2 erros por laço</strong> (erra na saída e na reentrada) · <strong>2 Bits: 1 erro por laço</strong> (cai de <code>11</code> para <code>10</code> na saída e acerta na reentrada).</li>
+        </ol>
+      </details>
+    </section>
+
+    <div class="module-nav">
+      <a class="btn" href="modulo-07.html">← Capítulo 07: RV32I Monociclo</a>
+      <a class="btn btn-primary" href="../index.html">Voltar ao Índice do Curso (fim da trilha)</a>
     </div>
-  </div>
-  <p><strong>Ciclo de Clock Atual:</strong> <code id="m8-cycle">1</code></p>
-  <div class="table-wrap">
-    <table class="pipe-table">
-      <thead>
-        <tr><th>Instrução</th><th>C1</th><th>C2</th><th>C3</th><th>C4</th><th>C5</th><th>C6</th><th>C7</th><th>C8</th></tr>
-      </thead>
-      <tbody id="m8-pipe"></tbody>
-    </table>
-  </div>
-</div>
-
-<section><h2 id="secao-3">Investigue e confira</h2><p>Preveja uma saída, altere a entrada e registre o resultado. Desenhe o bloco e identifique um fenômeno real não representado.</p><details><summary>Critérios de conferência</summary><p>LW seguido de ADD dependente tipicamente exige uma bolha nessa organização: o dado chega ao fim de MEM. Forwarding não antecipa resultado inexistente. Desvios podem exigir descarte de instruções. A tabela é cronograma ideal fixo, sem detecção dinâmica de hazards. Pipeline melhora vazão, não reduz automaticamente latência individual.</p></details></section><div class="module-nav">
-  <a class="btn" href="modulo-07.html">← Módulo 07</a>
-  <a class="btn btn-primary" href="../index.html">Voltar ao Início do Curso</a>
-</div>
-
-  <div class="article-finish"><h2>Concluiu?</h2><button class="complete-btn" data-complete="modulo-08"><span>Marcar como lido</span></button></div></div><section class="aoc-content"><h2>Fontes e limites dos modelos</h2><p><a href="https://docs.riscv.org/reference/isa/unpriv/rv32.html">Especificação RV32I</a> · <a href="https://www.computerhistory.org/siliconengine/invention-of-the-point-contact-transistor/">Transistor de 1947 — Computer History Museum</a> · <a href="https://www.ti.com/lit/ug/slau511/slau511.pdf">Latch SR com NAND — Texas Instruments</a></p><p>As bancadas são modelos didáticos; consulte a hipótese de cada módulo antes de interpretar seus resultados como comportamento físico.</p></section></article><aside class="page-toc"><div class="toc-title">NESTA PÁGINA</div><a class="toc-link" href="#secao-1">1. Uma implementação clássica de cinco estágios</a><a class="toc-link" href="#secao-2">Hipóteses do cronograma</a><a class="toc-link" href="#secao-3">Investigue e confira</a></aside></div></main><footer class="site-footer"><span>AOC · Arquitetura de Computadores</span><span>Material didático · Modelos digitais</span></footer></div></div><div class="sidebar-scrim" id="sidebar-scrim"></div>
-<div class="search-backdrop" id="search-backdrop" hidden><section class="search-dialog" role="dialog" aria-modal="true" aria-labelledby="search-title"><div class="search-dialog-head"><h2 id="search-title">Encontre um assunto</h2><button type="button" class="search-close" id="search-close" aria-label="Fechar busca">Esc ×</button></div><label class="search-input-wrap"><svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="search-input" type="search" autocomplete="off" placeholder="Ex.: carry, latch, pipeline…" aria-label="Buscar assuntos"></label><div class="search-results" id="search-results" aria-live="polite"></div><p class="search-tip">Pesquise por conceito, método ou palavra do texto. Funciona sem internet.</p></section></div><div id="toast" class="toast" role="status" aria-live="polite"></div><script src="../js/search-index.js" defer></script><script src="../../shared/site.js" defer></script><script src="../../shared/navigation.js" defer></script><script src="../js/sims.js" defer></script><script>document.addEventListener("DOMContentLoaded",()=>window.initMod8Sim());</script></body></html>
+  <div class="article-finish"><h2>Concluiu esta etapa?</h2><button class="complete-btn" data-complete="modulo-08"><span>Marcar como lido</span></button></div></div></article><aside class="page-toc"><div class="toc-title">NESTE CAPÍTULO</div><a class="toc-link" href="#titulo-sec-8-1">8.1. Do Monociclo à Linha de Montagem: Latência vs. Vazão (<em>Throughput</em>)</a><a class="toc-link" href="#titulo-sec-8-2">8.2. Fatiando o <em>Datapath</em> RV32I: Os 5 Estágios e os 4 Registradores de Barreira</a><a class="toc-link" href="#titulo-sec-8-3">8.3. Conflitos Estruturais e o Truque do <code>RegFile</code> em Meio-Ciclo</a><a class="toc-link" href="#titulo-sec-8-4">8.4. Conflitos de Dados (<em>Data Hazards</em>) e a Unidade de <em>Forwarding</em></a><a class="toc-link" href="#titulo-sec-8-5">8.5. O Limite do <em>Forwarding</em>: <em>Load-Use Hazard</em>, <em>Stall</em> e Bolha (<code>NOP</code>)</a><a class="toc-link" href="#titulo-sec-8-6">8.6. Conflitos de Controle (<em>Control Hazards</em>): <em>Flush</em> e Previsão de Desvios</a><a class="toc-link" href="#titulo-sec-8-7">8.7. Bateria Progressiva de Exercícios</a><a class="toc-link" href="#search-title">Encontre um assunto</a></aside></div></main><footer class="site-footer"><span>AOC · Arquitetura de Computadores</span><span>Material didático · Modelos digitais</span></footer></div></div><div class="sidebar-scrim" id="sidebar-scrim"></div>
+<div class="search-backdrop" id="search-backdrop" hidden><section class="search-dialog" role="dialog" aria-modal="true" aria-labelledby="search-title"><div class="search-dialog-head"><h2 id="search-title">Encontre um assunto</h2><button type="button" class="search-close" id="search-close" aria-label="Fechar busca">Esc ×</button></div><label class="search-input-wrap"><svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="search-input" type="search" autocomplete="off" placeholder="Ex.: carry, latch, pipeline…" aria-label="Buscar assuntos"></label><div class="search-results" id="search-results" aria-live="polite"></div><p class="search-tip">Pesquise por conceito, método ou palavra do texto. Funciona sem internet.</p></section></div><div id="toast" class="toast" role="status" aria-live="polite"></div><script src="../js/search-index.js" defer></script><script src="../../shared/site.js" defer></script><script src="../../shared/navigation.js" defer></script><script src="../js/cap8-sims.js" defer></script><script src="../js/labs-accessibility.js" defer></script></body></html>

@@ -1,59 +1,278 @@
 <!doctype html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><meta name="description" content="Operações, referências e acesso por chave"><title>Do Somador Completo à ULA de 32 Bits · AOC</title><link rel="stylesheet" href="../../shared/style.css"><link rel="stylesheet" href="../../shared/pygments.css"><script>try{document.documentElement.dataset.theme=localStorage.getItem('pi-theme')||'light'}catch(e){}</script><link rel="stylesheet" href="../../shared/navigation.css"><link rel="stylesheet" href="../css/style.css"></head>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><meta name="description" content="Arquitetura e Organização de Computadores: explicações progressivas, exercícios e laboratórios de lógica digital e RISC-V."><title>O Coração Matemático: Aritmética Digital, Somadores Rápidos e a ULA de 32 Bits · AOC</title><link rel="stylesheet" href="../../shared/style.css"><link rel="stylesheet" href="../../shared/pygments.css"><script>try{document.documentElement.dataset.theme=localStorage.getItem('pi-theme')||'light'}catch(e){}</script><link rel="stylesheet" href="../../shared/navigation.css"><link rel="stylesheet" href="../css/style.css"></head>
 <body data-progress-key="aoc_v1_progresso" data-root="../" data-page="Do Somador Completo à ULA de 32 Bits" data-course="aoc"><a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 <div class="app-frame"><aside class="sidebar" id="sidebar"><a class="portal-return" href="../../../index.html" aria-label="Voltar ao portal de materiais"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg><span>Todos os materiais</span></a><a class="brand" href="../index.html"><span class="brand-mark"><svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg></span><span><strong>AOC</strong><small>Arquitetura de Computadores</small></span></a><div class="sidebar-section-title">HARDWARE <span>8 MÓDULOS</span></div><nav class="site-nav" aria-label="Módulos de AOC"><a class="nav-module" href="modulo-01.html"><span class="nav-index">01</span><span class="nav-label">Sistemas Numéricos, Complemento de 2 e Ponto Flutuante</span><span data-visited="modulo-01" class="visit-dot"></span></a><a class="nav-module" href="modulo-02.html"><span class="nav-index">02</span><span class="nav-label">Álgebra Booleana, Portas Lógicas e Mapas de Karnaugh</span><span data-visited="modulo-02" class="visit-dot"></span></a><a class="nav-module" href="modulo-03.html"><span class="nav-index">03</span><span class="nav-label">A Camada Física: Das Válvulas aos Transistores</span><span data-visited="modulo-03" class="visit-dot"></span></a><a class="nav-module" href="modulo-04.html"><span class="nav-index">04</span><span class="nav-label">Multiplexadores, Demultiplexadores e Decodificadores</span><span data-visited="modulo-04" class="visit-dot"></span></a><a class="nav-module" href="modulo-05.html"><span class="nav-index">05</span><span class="nav-label">Do Somador Completo à ULA de 32 Bits</span><span data-visited="modulo-05" class="visit-dot"></span></a><a class="nav-module" href="modulo-06.html"><span class="nav-index">06</span><span class="nav-label">Tempo, Clock, Flip-Flops e Memórias</span><span data-visited="modulo-06" class="visit-dot"></span></a><a class="nav-module" href="modulo-07.html"><span class="nav-index">07</span><span class="nav-label">O Processador RISC-V (RV32I) Monociclo</span><span data-visited="modulo-07" class="visit-dot"></span></a><a class="nav-module" href="modulo-08.html"><span class="nav-index">08</span><span class="nav-label">Pipeline de 5 Estágios, Hazards e Forwarding</span><span data-visited="modulo-08" class="visit-dot"></span></a></nav><div class="sidebar-foot"><div class="progress-title">Seu percurso <span id="progress-count">0/8</span></div><div class="progress-bar"><span id="progress-line" style="width:0%"></span></div><p>Seu progresso fica salvo apenas neste navegador.</p></div></aside>
 <div class="main-area"><header class="topbar"><div class="top-left"><button type="button" class="icon-button menu-toggle" id="menu-toggle" aria-label="Abrir menu" aria-controls="sidebar" aria-expanded="false"><svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><a href="../index.html" class="top-home">AOC <span class="top-sep">/</span> <span class="top-current">Do Somador Completo à ULA de 32 Bits</span></a></div><div class="top-actions"><a class="icon-button portal-top" href="../../../index.html" aria-label="Voltar a todos os materiais" title="Todos os materiais"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg><span>Materiais</span></a><button type="button" class="search-open" id="search-open"><svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span>Buscar no material</span><kbd>Ctrl K</kbd></button><button type="button" class="icon-button theme-toggle" id="theme-toggle" aria-label="Alternar tema claro e escuro"><svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.1A8 8 0 0 1 9.9 3.5 8 8 0 1 0 20.5 14.1Z"/></svg></button></div></header>
-<main id="conteudo"><div class="reading-layout"><article class="article" id="article"><div class="article-header"><div class="article-path">AOC · HARDWARE</div><h1>Do Somador Completo à ULA de 32 Bits</h1></div><div class="article-content aoc-content">
+<main id="conteudo"><div class="reading-layout"><article class="article" id="article"><div class="article-header"><div class="article-path">AOC · CAPÍTULO 05</div><h1>O Coração Matemático: Aritmética Digital, Somadores Rápidos e a ULA de 32 Bits</h1></div><div class="article-content aoc-content"><aside class="callout"><div class="callout-label">HIPÓTESES DO MODELO</div><p>ALUControl e flags são escolhas internas deste projeto, não campos oficiais da ISA. Na subtração, C=1 significa sem empréstimo; BLTU usa ¬C. SRA arredonda negativos para menos infinito. Tempos RCA/CLA e árvore Zero são modelos de portas; não estimativas de um chip real. Multiplicação/divisão podem usar arquiteturas iterativas ou paralelas, com latências diferentes.</p></aside>
+    <p class="article-subtitle">Da derivação algébrica do Somador Completo à quebra do efeito dominó com <em>Carry Lookahead</em>, prova exaustiva do <em>Overflow</em>, arquitetura de fatias de 1 bit com <code>SLT</code>, árvore balanceada da Flag <code>Zero</code> e <em>Barrel Shifter</em> em 1 ciclo.</p>
+
     
 
+    <!-- SEÇÃO 5.1 -->
+    <section id="sec-5-1" class="content-block">
+      <h2 id="titulo-sec-5-1">5.1. Do Meio-Somador ao Somador Completo: Derivação Passo a Passo</h2>
+      <div class="callout analogy">
+        <strong>Analogia da Soma no Caderno:</strong> Na coluna mais à direita (unidades), você soma apenas <strong>dois</strong> dígitos (<code>A</code> e <code>B</code>) — é o <strong>Meio-Somador</strong>. Em todas as colunas seguintes, você precisa somar <strong>três</strong> dígitos: <code>A</code>, <code>B</code> e o "vai-um" que chegou da coluna vizinha (<code>Cin</code>) — é o <strong>Somador Completo</strong>.
+      </div>
 
-<section class="content-block">
-  <h2 id="secao-1">1. Meio-Somador, Somador Completo e ULA de 1 Bit</h2>
-  <p>O <strong>Meio-Somador</strong> usa uma porta <code>XOR</code> (Soma) e uma <code>AND</code> (Carry). O <strong>Somador Completo (Full Adder)</strong> soma três bits (<code>A, B, Cin</code>) e entrega <code>Soma</code> e <code>Cout</code>.</p>
-  <p>Ao juntar o Somador Completo com um inversor condicional em <code>B</code> (para fazer <code>SUB</code> via Complemento de 2), portas <code>AND</code>, <code>OR</code>, <code>XOR</code> e um <strong>MUX</strong> na saída, temos uma <strong>ULA de 1 bit</strong>. Empilhando 32 cápsulas idênticas ligadas pelo <em>Carry</em> e colocando uma porta <code>NOR</code> de 32 entradas na saída (<strong>Flag Zero</strong>), obtemos a ULA didática para este subconjunto.</p>
-</section>
+      <h3>5.1.1. Meio-Somador (<em>Half Adder</em>)</h3>
+      <p>Soma 2 bits (<code>A, B</code>) usando apenas <strong>2 portas lógicas</strong>:</p>
+      <div class="formula-box">S = A ⊕ B &nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;&nbsp; C<sub>out</sub> = A · B</div>
 
-<section class="content-block"><h2 id="secao-2">Carry entre fatias</h2><p>Meio-somador: S=A XOR B; C=A AND B. Somador completo: S=A XOR B XOR Cin; Cout=(A AND B) OR (Cin AND (A XOR B)). Em SUB use B′=B XOR SUB e Cin inicial=SUB.</p><p>No ripple-carry há atraso acumulado. Zero é a negação do OR de todos os bits, realizável por uma árvore de portas. RV32I não prescreve ULA física nem flags arquiteturais Zero/Carry. O diagrama da fatia é estático; não simula portas individuais.</p></section><div class="sim-box">
-  <div class="sim-header">
-    <span class="sim-title">Simulador da ULA com Encapsulamento (Zoom In / Zoom Out)</span>
-    <button id="m5-zoom-btn" class="btn btn-primary" onclick="toggleM5Zoom()">Abrir Cápsula (Ver Fatia 1-bit)</button>
-  </div>
-  <div id="m5-view-32">
-    <div style="display:flex;gap:0.75rem;flex-wrap:wrap;align-items:center">
-      <label>A: <input id="m5-a" aria-label="Operando A da ULA" type="number" value="15" oninput="updateM5()" style="width:90px"/></label>
-      <label>Operação:
-        <select id="m5-op" onchange="updateM5()">
-          <option value="ADD">ADD (A + B)</option>
-          <option value="SUB">SUB (A - B)</option>
-          <option value="AND">AND (A & B)</option>
-          <option value="OR">OR (A | B)</option>
-          <option value="XOR">XOR (A ^ B)</option>
-        </select>
-      </label>
-      <label>B: <input id="m5-b" aria-label="Operando B da ULA" type="number" value="15" oninput="updateM5()" style="width:90px"/></label>
+      <h3>5.1.2. Somador Completo (<em>Full Adder</em>) — Derivação</h3>
+      <p>Agrupando os mintermos onde <code>S = 1</code> (<code>m1, m2, m4, m7</code>), obtemos <code>S = (A ⊕ B) ⊕ C<sub>in</sub></code>. Para o transporte <code>C<sub>out</sub></code> (<code>m3, m5, m6, m7</code>), existem duas formas equivalentes:</p>
+      <ul>
+        <li><strong>Forma 1 (Karnaugh / Maioria em 2 níveis):</strong> <code>C<sub>out</sub> = (A·B) + (A·C<sub>in</sub>) + (B·C<sub>in</sub>)</code> — compara duas formas lógicas; o atraso depende da tecnologia.</li>
+        <li><strong>Forma 2 (Reutilização de Hardware):</strong> <code>C<sub>out</sub> = (A·B) + C<sub>in</sub>·(A ⊕ B)</code> — reaproveita o fio <code>A ⊕ B</code> já calculado, montando o Somador Completo com <strong>2 Meio-Somadores + 1 porta <code>OR</code></strong> (apenas 5 portas!).</li>
+      </ul>
+
+      <div class="sim-box">
+        <div class="sim-header">
+          <span class="sim-title">Laboratório 5.1 — Bancada Meio-Somador & Somador Completo (Derivação Viva)</span>
+          <div class="tabs">
+            <button id="lab51-m-HA" class="tab-btn" onclick="lab51SetMode('HA')">Meio-Somador (2 portas)</button>
+            <button id="lab51-m-FA" class="tab-btn active" onclick="lab51SetMode('FA')">Somador Completo (2 HA + OR)</button>
+          </div>
+        </div>
+        <div class="sim-controls">
+          <span><strong>A:</strong></span> <button id="lab51-a" class="bit-btn on" onclick="lab51Toggle('A')">1</button>
+          <span style="margin-left:0.4rem"><strong>B:</strong></span> <button id="lab51-b" class="bit-btn on" onclick="lab51Toggle('B')">1</button>
+          <span style="margin-left:0.4rem"><strong>Cin:</strong></span> <button id="lab51-cin" class="bit-btn on" onclick="lab51Toggle('C')">1</button>
+        </div>
+        <p id="lab51-summary" style="font-family:var(--font-mono);font-size:0.9rem"></p>
+        <div class="svg-wrap"><svg id="lab51-svg" width="560" height="190" viewBox="0 0 560 190"></svg></div>
+        <div class="table-wrap">
+          <table><thead><tr><th>A</th><th>B</th><th>Cin</th><th>Soma (S)</th><th>Cout</th></tr></thead><tbody id="lab51-tt"></tbody></table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 5.2 -->
+    <section id="sec-5-2" class="content-block">
+      <h2 id="titulo-sec-5-2">5.2. Somadores de <em>N</em> Bits: <em>Ripple-Carry</em> vs. <em>Carry Lookahead</em> (CLA)</h2>
+      <p>Enfileirando <em>N</em> cápsulas <code>FA</code> ligadas por <code>C<sub>out,i</sub> → C<sub>in,i+1</sub></code> temos o <strong>Somador Ripple-Carry (RCA)</strong>. Ele é barato, mas sofre do <strong>Efeito Dominó</strong>: no pior caso (<code>1111 + 0001</code>), o sinal de transporte precisa derrubar cada bit sequencialmente, gerando atraso linear <code>T<sub>RCA</sub>(32b) = 64 · t<sub>pd</sub></code>.</p>
+
+      <h3>Quebrando o Dominó com <em>Carry Lookahead</em> (CLA)</h3>
+      <p>Calculando em paralelo <strong>Generate</strong> (<code>G<sub>i</sub> = A<sub>i</sub> · B<sub>i</sub></code>) e <strong>Propagate</strong> (<code>P<sub>i</sub> = A<sub>i</sub> ⊕ B<sub>i</sub></code>), expandimos todos os transportes diretamente a partir de <code>C<sub>0</sub></code>:</p>
+      <div class="formula-box" style="text-align:left;font-size:0.86rem">
+        C<sub>1</sub> = G<sub>0</sub> + P<sub>0</sub>C<sub>0</sub><br>
+        C<sub>2</sub> = G<sub>1</sub> + P<sub>1</sub>G<sub>0</sub> + P<sub>1</sub>P<sub>0</sub>C<sub>0</sub><br>
+        C<sub>3</sub> = G<sub>2</sub> + P<sub>2</sub>G<sub>1</sub> + P<sub>2</sub>P<sub>1</sub>G<sub>0</sub> + P<sub>2</sub>P<sub>1</sub>P<sub>0</sub>C<sub>0</sub><br>
+        C<sub>4</sub> = G<sub>3</sub> + P<sub>3</sub>G<sub>2</sub> + P<sub>3</sub>P<sub>2</sub>G<sub>1</sub> + P<sub>3</sub>P<sub>2</sub>P<sub>1</sub>G<sub>0</sub> + P<sub>3</sub>P<sub>2</sub>P<sub>1</sub>P<sub>0</sub>C<sub>0</sub>
+      </div>
+      <p>Por causa do limite físico de <em>Fan-In</em> em CMOS (não podemos empilhar 33 transistores em série), CPUs de 32/64 bits usam <strong>CLA Hierárquico</strong> (blocos de 4 bits agrupados em árvore), derrubando o atraso de <code>O(N)</code> para <strong><code>O(log N)</code></strong>.</p>
+
+      <div class="sim-box">
+        <div class="sim-header">
+          <span class="sim-title">Laboratório 5.2 — Corrida de Hardware: Ripple-Carry vs. Carry Lookahead</span>
+          <div style="display:flex;gap:0.4rem;flex-wrap:wrap">
+            <button class="btn btn-sm btn-primary" onclick="lab52RunRace()">Disparar Pulso (ns) ▶</button>
+            <button class="btn btn-sm" onclick="lab52PresetWorst()">Pior Caso (1111 + 0001)</button>
+          </div>
+        </div>
+        <div class="sim-controls">
+          <label><strong>A:</strong> <input id="lab52-a" type="range" min="0" max="15" value="15" style="width:130px"/> <code id="lab52-a-lbl">1111 (15)</code></label>
+          <label><strong>B:</strong> <input id="lab52-b" type="range" min="0" max="15" value="1" style="width:130px"/> <code id="lab52-b-lbl">0001 (1)</code></label>
+          <span><strong>Relógio:</strong> <code id="lab52-ns" style="color:var(--primary)">8 ns</code></span>
+        </div>
+        <div style="font-weight:700;font-size:0.86rem">1. Ripple-Carry Adder (Onda sequencial: 2 → 4 → 6 → 8 ns)</div>
+        <div id="lab52-rca" class="race-track"></div>
+        <div style="font-weight:700;font-size:0.86rem;margin-top:0.75rem">2. Carry Lookahead Adder (Paralelo: G/P em 1 ns → Carries em 3 ns → Soma em 4 ns)</div>
+        <div id="lab52-cla" class="race-track"></div>
+        <p id="lab52-status" style="font-size:0.86rem;margin-top:0.5rem;margin-bottom:0"></p>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 5.3 -->
+    <section id="sec-5-3" class="content-block">
+      <h2 id="titulo-sec-5-3">5.3. Subtração Sem Subtrator e a Prova Rigorosa do <em>Overflow</em></h2>
+      <p>Ligando um fio de controle <strong><code>SUB</code></strong> a 4 portas <code>XOR</code> na entrada <code>B</code> e ao pino <code>C<sub>in,0</sub></code> do primeiro somador, unificamos soma e subtração: quando <code>SUB = 1</code>, o circuito calcula <code>A + ~B + 1 = A - B</code>.</p>
+      <p><strong>Prova do Detector de Overflow Com Sinal:</strong> Analisando todos os 4 pares de sinais no bit MSB (Pos+Pos, Neg+Neg, Pos+Neg, Neg+Pos), o resultado estoura a faixa de Complemento de 2 <strong>se, e somente se</strong>, o transporte que entra no MSB for diferente do transporte que sai do MSB:</p>
+      <div class="formula-box">V (Signed Overflow) = C<sub>in,MSB</sub> ⊕ C<sub>out,MSB</sub></div>
+
+      <div class="sim-box">
+        <div class="sim-header">
+          <span class="sim-title">Laboratório 5.3 — Somador/Subtrator Unificado de 4 Bits (Raio-X Fio a Fio)</span>
+          <button id="lab53-sub" class="btn btn-sm btn-primary" onclick="lab53ToggleSub()">SUB = 1</button>
+        </div>
+        <div class="sim-controls" style="justify-content:space-between">
+          <div><strong>A (Compl. 2):</strong><div id="lab53-a" class="bit-row"></div></div>
+          <div><strong>B (Compl. 2):</strong><div id="lab53-b" class="bit-row"></div></div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Fatia</th><th>Ai</th><th>Bi</th><th>Bi ⊕ SUB</th><th>Cin</th><th>Saída Si</th><th>Cout</th></tr></thead>
+            <tbody id="lab53-table"></tbody>
+          </table>
+        </div>
+        <div class="readout" style="margin-bottom:0.65rem">
+          <div class="readout-label">Resultado Final (4 Bits)</div>
+          <div id="lab53-res" class="readout-val" style="color:var(--primary)">-</div>
+        </div>
+        <div class="flags-row">
+          <div id="lab53-cout"></div>
+          <div id="lab53-ovf"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 5.4 -->
+    <section id="sec-5-4" class="content-block">
+      <h2 id="titulo-sec-5-4">5.4. Anatomia da ULA de 1 Bit (<em>Bit-Slice</em>): Aritmética, Lógica e <code>SLT</code></h2>
+      <div class="callout analogy">
+        <strong>Analogia da Bancada de Especialistas:</strong> As portas <code>AND</code>, <code>OR</code>, <code>XOR</code> e o <code>Full Adder</code> recebem os mesmos bits e trabalham <strong>em paralelo o tempo todo</strong>. Na saída, um <strong>MUX</strong> escolhe qual especialista entrega o resultado final <code>R<sub>i</sub></code>.
+      </div>
+      <p><strong>O truque da instrução <code>SLT</code> (<em>Set Less Than</em>):</strong> Mandamos o somador calcular <code>A - B</code>. Na <strong>fatia 31 (MSB)</strong>, extraímos o fio <code>Set = S<sub>31</sub> ⊕ V</code> (que vale <code>1</code> exatamente quando <code>A &lt; B</code> com sinal) e o ligamos de volta à entrada <code>Less<sub>0</sub></code> da <strong>fatia 0 (LSB)</strong>, enquanto <code>Less<sub>1..31</sub></code> ficam aterrados em <code>0</code>.</p>
+
+      <div class="sim-box">
+        <div class="sim-header">
+          <span class="sim-title">Laboratório 5.4 — Interior da Cápsula: Fatia ULA de 1 Bit (Bit-Slice)</span>
+          <label><strong>Operação (MUX):</strong>
+            <select onchange="lab54SetOp(this.value)">
+              <option value="ADD">ADD (0010)</option>
+              <option value="SUB">SUB (0110)</option>
+              <option value="AND">AND (0000)</option>
+              <option value="OR">OR  (0001)</option>
+              <option value="XOR">XOR (0100)</option>
+              <option value="SLT">SLT (0111)</option>
+            </select>
+          </label>
+        </div>
+        <div class="sim-controls">
+          <button id="lab54-a" class="bit-btn on" onclick="lab54Toggle('A')">1</button>
+          <button id="lab54-b" class="bit-btn" onclick="lab54Toggle('B')">0</button>
+          <button id="lab54-c" class="bit-btn" onclick="lab54Toggle('C')">0</button>
+          <button id="lab54-l" class="bit-btn" onclick="lab54Toggle('L')">0</button>
+        </div>
+        <div class="svg-wrap"><svg id="lab54-svg" width="540" height="225" viewBox="0 0 540 225"></svg></div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 5.5 -->
+    <section id="sec-5-5" class="content-block">
+      <h2 id="titulo-sec-5-5">5.5. Fechando a Cápsula: A ULA de 32 Bits do RV32I, Árvore <code>Zero</code> e <em>Flags</em></h2>
+      <p>Empilhando 32 fatias de 1 bit em paralelo, obtemos a cápsula didática da <strong>ULA didática de 32 bits para RV32I</strong> (<code>ALUControl</code>: <code>0000=AND</code>, <code>0001=OR</code>, <code>0010=ADD</code>, <code>0100=XOR</code>, <code>0110=SUB</code>, <code>0111=SLT</code>).</p>
+      <p><strong>Por que evitar uma porta <code>NOR</code> de 32 entradas no silício?</strong> Porque 32 transistores PMOS em série seriam lentíssimos. Em hardware real, construímos a <strong>Flag <code>Zero</code></strong> com uma <strong>Árvore Balanceada de Portas <code>OR</code> de 2 entradas</strong> (profundidade <code>log₂(32) = 5</code> níveis) terminando em um único inversor.</p>
+      <div class="callout capsule">
+        <strong>Cápsula Gerada:</strong> Símbolo em "V" da <strong>ULA 32-bit</strong> com 4 flags de estado (<code>Z</code> para <code>BEQ/BNE</code>, <code>N ⊕ V</code> para <code>BLT</code>, ¬C para BLTU na subtração (C=1 significa ausência de empréstimo)). Na bancada de 4 bits: CIs <code>74HC283</code> e <code>74HC181</code>.
+      </div>
+
+      <div class="sim-box">
+        <div class="sim-header">
+          <span class="sim-title">Laboratório 5.5 — ULA de 32 Bits do RV32I (Zoom In / Zoom Out na Cápsula)</span>
+          <button id="lab55-zoom-btn" class="btn btn-sm btn-primary" onclick="lab55ToggleZoom()">Abrir Cápsula (Zoom In: Fatias + Árvore Zero)</button>
+        </div>
+        <div class="sim-controls">
+          <label><strong>A (int32):</strong> <input id="lab55-a" type="number" value="42" oninput="lab55Update()" style="width:120px"/></label>
+          <label><strong>ALUControl:</strong>
+            <select id="lab55-op" onchange="lab55Update()">
+              <option value="ADD">0010 · ADD</option>
+              <option value="SUB" selected>0110 · SUB</option>
+              <option value="AND">0000 · AND</option>
+              <option value="OR">0001 · OR</option>
+              <option value="XOR">0100 · XOR</option>
+              <option value="SLT">0111 · SLT (A &lt; B)</option>
+            </select>
+          </label>
+          <label><strong>B (int32):</strong> <input id="lab55-b" type="number" value="42" oninput="lab55Update()" style="width:120px"/></label>
+        </div>
+
+        <div id="lab55-closed">
+          <div class="readout-grid">
+            <div class="readout"><div class="readout-label">Resultado Decimal</div><div id="lab55-dec" class="readout-val" style="color:var(--primary)">-</div></div>
+            <div class="readout"><div class="readout-label">Resultado Hexadecimal</div><div id="lab55-hex" class="readout-val">-</div></div>
+          </div>
+          <div id="lab55-bin" class="bin32-grid"></div>
+          <div id="lab55-flags" class="flags-row"></div>
+          <p id="lab55-branch" style="font-family:var(--font-mono);font-size:0.86rem;margin-top:0.65rem;margin-bottom:0;color:var(--primary)"></p>
+        </div>
+
+        <div id="lab55-open" style="display:none">
+          <p style="font-size:0.9rem"><strong>Visão Interna da Cápsula (32 Fatias em Paralelo + Árvore Balanceada <code>Zero</code>):</strong></p>
+          <div class="code-shell"><div class="code-head"><span>Representação</span><button class="copy-code" type="button">Copiar</button></div><pre class="highlight"><code><code id="lab55-zoom-info"></code></code></pre></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 5.6 -->
+    <section id="sec-5-6" class="content-block">
+      <h2 id="titulo-sec-5-6">5.6. Deslocadores (<em>Barrel Shifter</em>) e Panorama da Extensão <code>RV32M</code></h2>
+      <ul>
+        <li><strong><code>SLL</code> (Logical Left):</strong> Desloca à esquerda preenchendo com <code>0</code> (multiplica por <code>2ᵏ</code>).</li>
+        <li><strong><code>SRL</code> (Logical Right):</strong> Desloca à direita preenchendo com <code>0</code> (divide sem sinal por <code>2ᵏ</code>).</li>
+        <li><strong><code>SRA</code> (Arithmetic Right):</strong> Desloca à direita <strong>replicando o bit de sinal (<code>A<sub>31</sub></code>)</strong>, preservando a divisão por <code>2ᵏ</code> em números negativos!</li>
+      </ul>
+      <p>O <strong><em>Barrel Shifter</em></strong> desloca qualquer quantidade de <code>0</code> a <code>31</code> bits em <strong>1 único ciclo</strong> usando 5 estágios em cascata de MUX 2:1 (desloca 1, 2, 4, 8 e 16 bits). Já multiplicação (<code>MUL</code>) e divisão (<code>DIV</code>) podem usar circuitos iterativos ou paralelos — por isso ficam fora da base <code>RV32I</code>, na extensão modular <strong><code>RV32M</code></strong>.</p>
+
+      <div class="sim-box">
+        <div class="sim-header">
+          <span class="sim-title">Laboratório 5.6 — Barrel Shifter de 4 Bits (2 Estágios de MUX: SLL / SRL / SRA)</span>
+          <div class="tabs">
+            <button id="lab56-m-SLL" class="tab-btn" onclick="lab56SetMode('SLL')">SLL (&lt;&lt;)</button>
+            <button id="lab56-m-SRL" class="tab-btn" onclick="lab56SetMode('SRL')">SRL (&gt;&gt; lógico)</button>
+            <button id="lab56-m-SRA" class="tab-btn active" onclick="lab56SetMode('SRA')">SRA (&gt;&gt; aritmético)</button>
+          </div>
+        </div>
+        <div class="sim-controls" style="justify-content:space-between">
+          <div style="display:flex;align-items:center;gap:0.6rem;flex-wrap:wrap">
+            <strong>Entrada A:</strong> <div id="lab56-in" class="bit-row" style="margin:0"></div>
+          </div>
+          <label><strong>Deslocamento (shamt):</strong>
+            <select onchange="lab56SetShamt(this.value)">
+              <option value="0">00 (0 bits)</option>
+              <option value="1" selected>01 (1 bit)</option>
+              <option value="2">10 (2 bits)</option>
+              <option value="3">11 (3 bits = 1 + 2)</option>
+            </select>
+          </label>
+        </div>
+        <div id="lab56-st0" class="shifter-stage">
+          <div id="lab56-st0-lbl" style="font-size:0.82rem;font-weight:700;margin-bottom:0.35rem"></div>
+          <div id="lab56-st0-out" class="onehot-grid" style="margin:0"></div>
+        </div>
+        <div id="lab56-st1" class="shifter-stage">
+          <div id="lab56-st1-lbl" style="font-size:0.82rem;font-weight:700;margin-bottom:0.35rem"></div>
+          <div id="lab56-st1-out" class="onehot-grid" style="margin:0"></div>
+        </div>
+        <p id="lab56-interp" style="font-family:var(--font-mono);font-size:0.86rem;margin-top:0.5rem;margin-bottom:0"></p>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 5.7 -->
+    <section id="sec-5-7" class="content-block">
+      <h2 id="titulo-sec-5-7">5.7. Bateria Progressiva de Exercícios</h2>
+      <h3>Nível 1 — Fundamentos</h3>
+      <ol>
+        <li>Para um Somador Completo com <code>A=1, B=0, Cin=1</code>, calcule <code>P=A⊕B</code>, <code>G=A·B</code>, <code>P·Cin</code>, <code>S</code> e <code>Cout</code>.</li>
+        <li>Sobre a palavra de 4 bits <code>1010</code> (<code>-6</code> em Compl. 2), calcule <code>SRL 1</code> e <code>SRA 1</code>. Qual preserva a divisão por 2 com sinal?</li>
+      </ol>
+      <h3>Nível 2 — Aplicação</h3>
+      <ol start="3">
+        <li>Em um somador/subtrator de 4 bits executando <code>3 - 5</code> (<code>A=0011, B=0101, SUB=1</code>), encontre <code>B'</code>, <code>Cin0</code>, <code>S</code>, <code>C3</code>, <code>C4</code> e <code>V = C3 ⊕ C4</code>.</li>
+        <li>No CLA com <code>A=1011, B=0110, C0=0</code>: calcule <code>G</code> e <code>P</code> de 4 bits e encontre <code>C2 = G1 + P1·G0 + P1·P0·C0</code> diretamente.</li>
+      </ol>
+      <h3>Nível 3 — Desafios de Engenharia</h3>
+      <ol start="5">
+        <li>Em 4 bits (Compl. 2), teste <code>-6 &lt; +5</code> (<code>1010 - 0101</code>) e demonstre por que olhar apenas para <code>N</code> erra, enquanto <code>Set = N ⊕ V</code> devolve o valor exato (<code>1</code>).</li>
+        <li>Em uma ULA de 32 bits (<code>t<sub>pd</sub> = 2 ns</code>/porta), calcule o atraso do Ripple-Carry (<code>2·t<sub>pd</sub></code> por bit) + Árvore OR de 2 entradas (<code>log₂32</code> níveis) e a frequência máxima (em MHz) para um <code>BEQ</code>.</li>
+      </ol>
+
+      <details class="gabarito">
+        <summary>Abrir Gabarito Comentado</summary>
+        <ol style="margin-top:0.75rem">
+          <li><code>P=1, G=0, P·Cin=1 → S=0, Cout=1</code>.</li>
+          <li><code>SRL 1 = 0101</code> (+5); <code>SRA 1 = 1101</code> (-3 = -6 ÷ 2). O <strong><code>SRA</code></strong> preserva o sinal.</li>
+          <li><code>B'=1010, Cin0=1 → S=1110 (-2), C3=0, C4=0 → V=0</code>.</li>
+          <li><code>G=0010, P=1101 → C2 = 1 + 0 + 0 = 1</code>.</li>
+          <li><code>1010 + 1011 = [1]0101</code>: <code>N=0</code> (errado isoladamente), <code>C3=0, C4=1 → V=1</code>. Logo <code>Set = 0 ⊕ 1 = 1</code> (correto!).</li>
+          <li>RCA: <code>32×4ns = 128 ns</code>; Árvore Zero: <code>(5+1)×2ns = 12 ns</code>; Total = <code>140 ns</code> → <code>f<sub>max</sub> ≈ 7,14 MHz</code>.</li>
+        </ol>
+      </details>
+    </section>
+
+    <div class="module-nav">
+      <a class="btn" href="modulo-04.html">← Capítulo 04: Lógica Combinacional</a>
+      <a class="btn btn-primary" href="modulo-06.html">Capítulo 06: Tempo e Memórias →</a>
     </div>
-    <div class="readout-grid">
-      <div class="readout"><div class="readout-label">Resultado (32 bits)</div><div id="m5-res" class="readout-val">-</div></div>
-      <div class="readout"><div class="readout-label">Flag Zero (Z)</div><div id="m5-zero" class="readout-val">-</div></div>
-    </div>
-  </div>
-  <div id="m5-view-1" style="display:none">
-    <p><strong>Interior da Cápsula — Fatia de 1 Bit (Bit-Slice <em>i</em>):</strong></p>
-    <div class="code-shell"><div class="code-head"><span>Diagrama</span><button class="copy-code">Copiar</button></div><pre class="highlight"><code>Ai ────────────────────────► A do somador completo
-Bi ──► XOR SUB ────────────► B do somador completo
-Cin_i ────────────────────► Cin do somador completo
-Somador ──► Soma_i e Cout_i (para a fatia seguinte)
-Ai, Bi ──► AND / OR / XOR ──► entradas lógicas do MUX
-Soma_i ───────────────────► entrada aritmética do MUX
-Controle ──► seleção do MUX ──► Resultado_i</code></pre></div>
-    <p>Na versão de 32 bits, 32 fatias idênticas operam em paralelo conectadas pelo fio <code>Cout_i → Cin_{i+1}</code>.</p>
-  </div>
-</div>
-
-<section><h2 id="secao-3">Investigue e confira</h2><p>Preveja uma saída, altere a entrada e registre o resultado. Desenhe o bloco e identifique um fenômeno real não representado.</p><details><summary>Critérios de conferência</summary><p>No ripple-carry há atraso acumulado. Zero é a negação do OR de todos os bits, realizável por uma árvore de portas. RV32I não prescreve ULA física nem flags arquiteturais Zero/Carry. O diagrama da fatia é estático; não simula portas individuais.</p></details></section><div class="module-nav">
-  <a class="btn" href="modulo-04.html">← Módulo 04</a>
-  <a class="btn btn-primary" href="modulo-06.html">Módulo 06: Tempo e Memórias →</a>
-</div>
-
-  <div class="article-finish"><h2>Concluiu?</h2><button class="complete-btn" data-complete="modulo-05"><span>Marcar como lido</span></button></div></div><section class="aoc-content"><h2>Fontes e limites dos modelos</h2><p><a href="https://docs.riscv.org/reference/isa/unpriv/rv32.html">Especificação RV32I</a> · <a href="https://www.computerhistory.org/siliconengine/invention-of-the-point-contact-transistor/">Transistor de 1947 — Computer History Museum</a> · <a href="https://www.ti.com/lit/ug/slau511/slau511.pdf">Latch SR com NAND — Texas Instruments</a></p><p>As bancadas são modelos didáticos; consulte a hipótese de cada módulo antes de interpretar seus resultados como comportamento físico.</p></section></article><aside class="page-toc"><div class="toc-title">NESTA PÁGINA</div><a class="toc-link" href="#secao-1">1. Meio-Somador, Somador Completo e ULA de 1 Bit</a><a class="toc-link" href="#secao-2">Carry entre fatias</a><a class="toc-link" href="#secao-3">Investigue e confira</a></aside></div></main><footer class="site-footer"><span>AOC · Arquitetura de Computadores</span><span>Material didático · Modelos digitais</span></footer></div></div><div class="sidebar-scrim" id="sidebar-scrim"></div>
-<div class="search-backdrop" id="search-backdrop" hidden><section class="search-dialog" role="dialog" aria-modal="true" aria-labelledby="search-title"><div class="search-dialog-head"><h2 id="search-title">Encontre um assunto</h2><button type="button" class="search-close" id="search-close" aria-label="Fechar busca">Esc ×</button></div><label class="search-input-wrap"><svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="search-input" type="search" autocomplete="off" placeholder="Ex.: carry, latch, pipeline…" aria-label="Buscar assuntos"></label><div class="search-results" id="search-results" aria-live="polite"></div><p class="search-tip">Pesquise por conceito, método ou palavra do texto. Funciona sem internet.</p></section></div><div id="toast" class="toast" role="status" aria-live="polite"></div><script src="../js/search-index.js" defer></script><script src="../../shared/site.js" defer></script><script src="../../shared/navigation.js" defer></script><script src="../js/sims.js" defer></script><script>document.addEventListener("DOMContentLoaded",()=>window.initMod5Sim());</script></body></html>
+  <div class="article-finish"><h2>Concluiu esta etapa?</h2><button class="complete-btn" data-complete="modulo-05"><span>Marcar como lido</span></button></div></div></article><aside class="page-toc"><div class="toc-title">NESTE CAPÍTULO</div><a class="toc-link" href="#titulo-sec-5-1">5.1. Do Meio-Somador ao Somador Completo: Derivação Passo a Passo</a><a class="toc-link" href="#titulo-sec-5-2">5.2. Somadores de <em>N</em> Bits: <em>Ripple-Carry</em> vs. <em>Carry Lookahead</em> (CLA)</a><a class="toc-link" href="#titulo-sec-5-3">5.3. Subtração Sem Subtrator e a Prova Rigorosa do <em>Overflow</em></a><a class="toc-link" href="#titulo-sec-5-4">5.4. Anatomia da ULA de 1 Bit (<em>Bit-Slice</em>): Aritmética, Lógica e <code>SLT</code></a><a class="toc-link" href="#titulo-sec-5-5">5.5. Fechando a Cápsula: A ULA de 32 Bits do RV32I, Árvore <code>Zero</code> e <em>Flags</em></a><a class="toc-link" href="#titulo-sec-5-6">5.6. Deslocadores (<em>Barrel Shifter</em>) e Panorama da Extensão <code>RV32M</code></a><a class="toc-link" href="#titulo-sec-5-7">5.7. Bateria Progressiva de Exercícios</a><a class="toc-link" href="#search-title">Encontre um assunto</a></aside></div></main><footer class="site-footer"><span>AOC · Arquitetura de Computadores</span><span>Material didático · Modelos digitais</span></footer></div></div><div class="sidebar-scrim" id="sidebar-scrim"></div>
+<div class="search-backdrop" id="search-backdrop" hidden><section class="search-dialog" role="dialog" aria-modal="true" aria-labelledby="search-title"><div class="search-dialog-head"><h2 id="search-title">Encontre um assunto</h2><button type="button" class="search-close" id="search-close" aria-label="Fechar busca">Esc ×</button></div><label class="search-input-wrap"><svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="search-input" type="search" autocomplete="off" placeholder="Ex.: carry, latch, pipeline…" aria-label="Buscar assuntos"></label><div class="search-results" id="search-results" aria-live="polite"></div><p class="search-tip">Pesquise por conceito, método ou palavra do texto. Funciona sem internet.</p></section></div><div id="toast" class="toast" role="status" aria-live="polite"></div><script src="../js/search-index.js" defer></script><script src="../../shared/site.js" defer></script><script src="../../shared/navigation.js" defer></script><script src="../js/cap5-sims.js" defer></script><script src="../js/labs-accessibility.js" defer></script></body></html>

@@ -1,62 +1,214 @@
 <!doctype html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><meta name="description" content="Operações, referências e acesso por chave"><title>A Camada Física: Das Válvulas aos Transistores · AOC</title><link rel="stylesheet" href="../../shared/style.css"><link rel="stylesheet" href="../../shared/pygments.css"><script>try{document.documentElement.dataset.theme=localStorage.getItem('pi-theme')||'light'}catch(e){}</script><link rel="stylesheet" href="../../shared/navigation.css"><link rel="stylesheet" href="../css/style.css"></head>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><meta name="description" content="Arquitetura e Organização de Computadores: explicações progressivas, exercícios e laboratórios de lógica digital e RISC-V."><title>A Camada Física: Dos Relés e Válvulas aos Transistores e Portas Discretas · AOC</title><link rel="stylesheet" href="../../shared/style.css"><link rel="stylesheet" href="../../shared/pygments.css"><script>try{document.documentElement.dataset.theme=localStorage.getItem('pi-theme')||'light'}catch(e){}</script><link rel="stylesheet" href="../../shared/navigation.css"><link rel="stylesheet" href="../css/style.css"></head>
 <body data-progress-key="aoc_v1_progresso" data-root="../" data-page="A Camada Física: Das Válvulas aos Transistores" data-course="aoc"><a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 <div class="app-frame"><aside class="sidebar" id="sidebar"><a class="portal-return" href="../../../index.html" aria-label="Voltar ao portal de materiais"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg><span>Todos os materiais</span></a><a class="brand" href="../index.html"><span class="brand-mark"><svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg></span><span><strong>AOC</strong><small>Arquitetura de Computadores</small></span></a><div class="sidebar-section-title">HARDWARE <span>8 MÓDULOS</span></div><nav class="site-nav" aria-label="Módulos de AOC"><a class="nav-module" href="modulo-01.html"><span class="nav-index">01</span><span class="nav-label">Sistemas Numéricos, Complemento de 2 e Ponto Flutuante</span><span data-visited="modulo-01" class="visit-dot"></span></a><a class="nav-module" href="modulo-02.html"><span class="nav-index">02</span><span class="nav-label">Álgebra Booleana, Portas Lógicas e Mapas de Karnaugh</span><span data-visited="modulo-02" class="visit-dot"></span></a><a class="nav-module" href="modulo-03.html"><span class="nav-index">03</span><span class="nav-label">A Camada Física: Das Válvulas aos Transistores</span><span data-visited="modulo-03" class="visit-dot"></span></a><a class="nav-module" href="modulo-04.html"><span class="nav-index">04</span><span class="nav-label">Multiplexadores, Demultiplexadores e Decodificadores</span><span data-visited="modulo-04" class="visit-dot"></span></a><a class="nav-module" href="modulo-05.html"><span class="nav-index">05</span><span class="nav-label">Do Somador Completo à ULA de 32 Bits</span><span data-visited="modulo-05" class="visit-dot"></span></a><a class="nav-module" href="modulo-06.html"><span class="nav-index">06</span><span class="nav-label">Tempo, Clock, Flip-Flops e Memórias</span><span data-visited="modulo-06" class="visit-dot"></span></a><a class="nav-module" href="modulo-07.html"><span class="nav-index">07</span><span class="nav-label">O Processador RISC-V (RV32I) Monociclo</span><span data-visited="modulo-07" class="visit-dot"></span></a><a class="nav-module" href="modulo-08.html"><span class="nav-index">08</span><span class="nav-label">Pipeline de 5 Estágios, Hazards e Forwarding</span><span data-visited="modulo-08" class="visit-dot"></span></a></nav><div class="sidebar-foot"><div class="progress-title">Seu percurso <span id="progress-count">0/8</span></div><div class="progress-bar"><span id="progress-line" style="width:0%"></span></div><p>Seu progresso fica salvo apenas neste navegador.</p></div></aside>
 <div class="main-area"><header class="topbar"><div class="top-left"><button type="button" class="icon-button menu-toggle" id="menu-toggle" aria-label="Abrir menu" aria-controls="sidebar" aria-expanded="false"><svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><a href="../index.html" class="top-home">AOC <span class="top-sep">/</span> <span class="top-current">A Camada Física: Das Válvulas aos Transistores</span></a></div><div class="top-actions"><a class="icon-button portal-top" href="../../../index.html" aria-label="Voltar a todos os materiais" title="Todos os materiais"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg><span>Materiais</span></a><button type="button" class="search-open" id="search-open"><svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span>Buscar no material</span><kbd>Ctrl K</kbd></button><button type="button" class="icon-button theme-toggle" id="theme-toggle" aria-label="Alternar tema claro e escuro"><svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.1A8 8 0 0 1 9.9 3.5 8 8 0 1 0 20.5 14.1Z"/></svg></button></div></header>
-<main id="conteudo"><div class="reading-layout"><article class="article" id="article"><div class="article-header"><div class="article-path">AOC · HARDWARE</div><h1>A Camada Física: Das Válvulas aos Transistores</h1></div><div class="article-content aoc-content">
+<main id="conteudo"><div class="reading-layout"><article class="article" id="article"><div class="article-header"><div class="article-path">AOC · CAPÍTULO 03</div><h1>A Camada Física: Dos Relés e Válvulas aos Transistores e Portas Discretas</h1></div><div class="article-content aoc-content"><aside class="callout"><div class="callout-label">HIPÓTESES DO MODELO</div><p>VBE=0,7 V, VCE(sat)=0,2 V e β=100 são aproximações didáticas; confirme o componente e o β forçado no dimensionamento de saturação. CMOS real tem fugas e corrente durante transições: potência dinâmica depende de atividade, capacitância, tensão ao quadrado e frequência. O caminho crítico simplificado não inclui tCQ, setup, skew ou jitter.</p></aside>
+    <p class="article-subtitle">Como a matemática ganha corpo físico: a evolução da chave controlada por eletricidade, o perigo do fio flutuante, o dimensionamento do BJT, a revolução energética do CMOS e o fechamento da cápsula nos CIs 74HC.</p>
+
     
 
+    <!-- SEÇÃO 3.1 -->
+    <section id="sec-3-1" class="content-block">
+      <h2 id="titulo-sec-3-1">3.1. A Corrida pela Chave Perfeita: Do Mecânico ao Estado Sólido</h2>
+      <p>Para transformar equações booleanas em máquinas reais, a engenharia precisou criar uma <strong>chave que liga e desliga sozinha, comandada por outro sinal elétrico</strong>:</p>
+      <ol>
+        <li><strong>Relés Eletromecânicos (anos 1930–40):</strong> Uma bobina cria campo magnético e puxa uma alavanca metálica. Sofriam com inércia mecânica (milissegundos) e desgaste físico.</li>
+        <li><strong>Válvulas Termiônicas / Triodos (anos 1940–50):</strong> Sem peças móveis! Um cátodo aquecido emite elétrons no vácuo rumo à Placa (+250V), bloqueados ou liberados pela <em>Grade de Controle</em>. Mil vezes mais rápidas (µs), mas enormes, quentes e frágeis.</li>
+        <li><strong>Transistor de Estado Sólido (1947–hoje):</strong> Um cristal semicondutor (germânio no primeiro transistor de 1947; silício difundido depois) substituiu o vácuo e o calor, com tensões e atrasos que dependem da tecnologia e da época.</li>
+      </ol>
 
-<section class="content-block">
-  <h2 id="secao-1">1. A Corrida pela Chave Perfeita</h2>
-  <p>Os primeiros computadores eletromecânicos usavam <strong>relés</strong> (lentos e com partes móveis). Na década de 1940, máquinas como o ENIAC adotaram <strong>válvulas termiônicas (triodos)</strong>: sem peças móveis, controlando elétrons no vácuo por meio de uma Grade de Controle, mas consumindo muita energia e queimando com frequência. Em 1947, o transistor de contato pontual foi demonstrado em germânio; o silício se difundiu posteriormente.</p>
-  <div class="table-wrap">
-    <table>
-      <thead><tr><th>Papel</th><th>Válvula Triodo</th><th>Transistor BJT (NPN)</th><th>MOSFET (Canal N)</th></tr></thead>
-      <tbody>
-        <tr><td>Origem das cargas</td><td>Cátodo</td><td>Emissor</td><td>Source (Fonte)</td></tr>
-        <tr><td>Controle (torneira)</td><td>Grade</td><td>Base (corrente)</td><td>Gate (campo elétrico)</td></tr>
-        <tr><td>Destino das cargas</td><td>Placa / Ânodo</td><td>Coletor</td><td>Drain (Dreno)</td></tr>
-      </tbody>
-    </table>
-  </div>
-  <div class="callout capsule">
-    <strong>Regra de Encapsulamento:</strong> Montamos uma porta <code>NOT</code> e uma <code>NAND</code> com transistores e resistores de <em>pull-up</em> uma única vez como prova de conceito. A partir daqui, fechamos a cápsula e usamos CIs (<code>74HCxx</code>) ou símbolos lógicos.
-  </div>
-</section>
+      <div class="sim-box">
+        <div class="sim-header">
+          <span class="sim-title">Laboratório 3.1 — Museu Vivo das 3 Gerações (Relé vs. Válvula vs. Transistor)</span>
+          <button id="lab31-btn" class="btn btn-sm" onclick="lab31Toggle()">Sinal de Controle: 0</button>
+        </div>
+        <div class="gen-grid">
+          <div class="gen-card">
+            <h4>1ª Era: Relé Mecânico</h4>
+            <svg id="lab31-relay" width="210" height="122" viewBox="0 0 210 122"></svg>
+          </div>
+          <div class="gen-card">
+            <h4>2ª Era: Válvula Triodo</h4>
+            <svg id="lab31-tube" width="210" height="122" viewBox="0 0 210 122"></svg>
+          </div>
+          <div class="gen-card">
+            <h4>3ª Era: Transistor (Silício)</h4>
+            <svg id="lab31-trans" width="210" height="122" viewBox="0 0 210 122"></svg>
+          </div>
+        </div>
+      </div>
+    </section>
 
-<section class="content-block"><h2 id="secao-2">Modelo de chave ideal</h2><p>O limiar 2,5 V e Vout=0,2 V são escolhas de uma chave idealizada com pull-up, não uma caracterização de BJT ou MOSFET. BJT exige corrente de base limitada; MOSFET depende de VGS e da carga do gate. VGS(th) não garante baixa resistência.</p><p>CMOS usa redes complementares PMOS/NMOS. Níveis lógicos são faixas dependentes da alimentação e família. A bancada não simula corrente, atraso, dissipação ou região analógica.</p></section><div class="sim-box">
-  <div class="sim-header">
-    <span class="sim-title">Simulador de Chaveamento: Porta NOT a Transistor</span>
-  </div>
-  <p>Arraste a tensão de entrada na Base/Gate (<code>Vin</code>) de 0 V a 5 V e observe o chaveamento do transistor invertendo a saída (<code>Vout</code>):</p>
-  <div style="display:flex;align-items:center;gap:1rem;flex-wrap:wrap;margin:1rem 0">
-    <label><strong>Vin:</strong> <input id="m3-vin" aria-label="Tensão de entrada do modelo ideal" type="range" min="0" max="5" step="0.5" value="0" oninput="updateM3()" /> <span id="m3-vin-lbl">0.0 V</span></label>
-  </div>
-  <div class="readout-grid">
-    <div class="readout"><div class="readout-label">Estado do Transistor</div><div id="m3-state" class="readout-val">-</div></div>
-    <div class="readout"><div class="readout-label">Saída Vout</div><div id="m3-vout" class="readout-val">-</div></div>
-  </div>
-  <div class="svg-wrap">
-    <svg width="260" height="140" viewBox="0 0 260 140">
-      <line x1="130" y1="10" x2="130" y2="45" stroke="#ef4444" stroke-width="3"/>
-      <text x="142" y="22" font-size="12" fill="currentColor">+5V (Pull-up)</text>
-      <rect x="120" y="45" width="20" height="28" fill="none" stroke="currentColor" stroke-width="2"/>
-      <line id="m3-svg-out" x1="130" y1="73" x2="220" y2="73" stroke="#2563eb" stroke-width="4"/>
-      <text x="180" y="65" font-size="12" fill="currentColor">Vout</text>
-      <circle cx="130" cy="100" r="16" fill="none" stroke="currentColor" stroke-width="2"/>
-      <line x1="60" y1="100" x2="114" y2="100" stroke="currentColor" stroke-width="2"/>
-      <text x="20" y="104" font-size="12" fill="currentColor">Vin</text>
-      <line x1="130" y1="116" x2="130" y2="135" stroke="#64748b" stroke-width="3"/>
-      <text x="140" y="134" font-size="11" fill="currentColor">GND (0V)</text>
-    </svg>
-  </div>
-</div>
+    <!-- SEÇÃO 3.2 -->
+    <section id="sec-3-2" class="content-block">
+      <h2 id="titulo-sec-3-2">3.2. O Perigo do "Fio Solto": Resistores de <em>Pull-Up</em> e <em>Pull-Down</em></h2>
+      <div class="callout analogy">
+        <strong>Analogia da Porta Sem Mola em Dia de Vento:</strong> Um fio desconectado na entrada de uma porta lógica comporta-se como uma antena, captando ruído do ambiente e oscilando aleatoriamente entre <code>0</code> e <code>1</code> (estado flutuante).
+      </div>
+      <ul>
+        <li><strong>Pull-Up (10 kΩ ao +5V):</strong> Garante nível <code>1</code> estável quando o botão está solto; ao fechar para o <code>GND</code>, a saída cai para <code>0</code>.</li>
+        <li><strong>Pull-Down (10 kΩ ao GND):</strong> Garante nível <code>0</code> estável quando o botão está solto; ao fechar para o <code>+5V</code>, a saída sobe para <code>1</code>.</li>
+      </ul>
 
-<section><h2 id="secao-3">Investigue e confira</h2><p>Preveja uma saída, altere a entrada e registre o resultado. Desenhe o bloco e identifique um fenômeno real não representado.</p><details><summary>Critérios de conferência</summary><p>CMOS usa redes complementares PMOS/NMOS. Níveis lógicos são faixas dependentes da alimentação e família. A bancada não simula corrente, atraso, dissipação ou região analógica.</p></details></section><div class="module-nav">
-  <a class="btn" href="modulo-02.html">← Módulo 02</a>
-  <a class="btn btn-primary" href="modulo-04.html">Módulo 04: Lógica Combinacional →</a>
-</div>
+      <div class="sim-box">
+        <div class="sim-header">
+          <span class="sim-title">Laboratório 3.2 — Simulador do Fio Flutuante (Pull-Up / Pull-Down)</span>
+          <div class="tabs">
+            <button id="lab32-m-FLOAT" class="tab-btn active" onclick="lab32SetMode('FLOAT')">Sem Resistor (Flutuante)</button>
+            <button id="lab32-m-PULLUP" class="tab-btn" onclick="lab32SetMode('PULLUP')">Com Pull-Up (10kΩ)</button>
+            <button id="lab32-m-PULLDOWN" class="tab-btn" onclick="lab32SetMode('PULLDOWN')">Com Pull-Down (10kΩ)</button>
+          </div>
+        </div>
+        <div class="sim-controls">
+          <button id="lab32-btn" class="btn btn-sm" onclick="lab32TogglePress()">Botão: SOLTO</button>
+        </div>
+        <div class="readout-grid">
+          <div class="readout"><div class="readout-label">Leitura no Voltímetro</div><div id="lab32-volt" class="readout-val">-</div></div>
+          <div class="readout"><div class="readout-label">Estado Lógico</div><div id="lab32-state" class="readout-val" style="font-size:0.88rem">-</div></div>
+          <div class="readout"><div class="readout-label">Corrente no Resistor</div><div id="lab32-curr" class="readout-val" style="font-size:0.9rem">-</div></div>
+        </div>
+      </div>
+    </section>
 
-  <div class="article-finish"><h2>Concluiu?</h2><button class="complete-btn" data-complete="modulo-03"><span>Marcar como lido</span></button></div></div><section class="aoc-content"><h2>Fontes e limites dos modelos</h2><p><a href="https://docs.riscv.org/reference/isa/unpriv/rv32.html">Especificação RV32I</a> · <a href="https://www.computerhistory.org/siliconengine/invention-of-the-point-contact-transistor/">Transistor de 1947 — Computer History Museum</a> · <a href="https://www.ti.com/lit/ug/slau511/slau511.pdf">Latch SR com NAND — Texas Instruments</a></p><p>As bancadas são modelos didáticos; consulte a hipótese de cada módulo antes de interpretar seus resultados como comportamento físico.</p></section></article><aside class="page-toc"><div class="toc-title">NESTA PÁGINA</div><a class="toc-link" href="#secao-1">1. A Corrida pela Chave Perfeita</a><a class="toc-link" href="#secao-2">Modelo de chave ideal</a><a class="toc-link" href="#secao-3">Investigue e confira</a></aside></div></main><footer class="site-footer"><span>AOC · Arquitetura de Computadores</span><span>Material didático · Modelos digitais</span></footer></div></div><div class="sidebar-scrim" id="sidebar-scrim"></div>
-<div class="search-backdrop" id="search-backdrop" hidden><section class="search-dialog" role="dialog" aria-modal="true" aria-labelledby="search-title"><div class="search-dialog-head"><h2 id="search-title">Encontre um assunto</h2><button type="button" class="search-close" id="search-close" aria-label="Fechar busca">Esc ×</button></div><label class="search-input-wrap"><svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="search-input" type="search" autocomplete="off" placeholder="Ex.: carry, latch, pipeline…" aria-label="Buscar assuntos"></label><div class="search-results" id="search-results" aria-live="polite"></div><p class="search-tip">Pesquise por conceito, método ou palavra do texto. Funciona sem internet.</p></section></div><div id="toast" class="toast" role="status" aria-live="polite"></div><script src="../js/search-index.js" defer></script><script src="../../shared/site.js" defer></script><script src="../../shared/navigation.js" defer></script><script src="../js/sims.js" defer></script><script>document.addEventListener("DOMContentLoaded",()=>window.initMod3Sim());</script></body></html>
+    <!-- SEÇÃO 3.3 -->
+    <section id="sec-3-3" class="content-block">
+      <h2 id="titulo-sec-3-3">3.3. Transistor Bipolar (BJT) como Chave Digital</h2>
+      <p>Na protoboard, usamos o transistor <strong>BJT NPN</strong> (<code>BC547</code> / <code>2N2222</code>) apenas nos dois extremos: <strong>Corte</strong> (<code>Vbe &lt; 0,7V</code>, chave aberta) e <strong>Saturação Plena</strong> (corrente de base suficiente para derrubar <code>Vce ≈ 0,2V</code>, chave fechada). A <strong>Região Ativa</strong> intermediária é evitada em circuitos digitais.</p>
+
+      <div class="sim-box">
+        <div class="sim-header"><span class="sim-title">Laboratório 3.3 — Bancada BJT: Corte, Saturação e Lei de Ohm</span></div>
+        <div class="sim-controls">
+          <label><strong>Vin:</strong> <input id="lab33-vin" type="range" min="0" max="5" step="0.1" value="5.0" style="width:140px"/> <code id="lab33-vin-v">5.0 V</code></label>
+          <label><strong>R<sub>B</sub>:</strong> <input id="lab33-rb" type="range" min="1" max="100" step="1" value="10" style="width:120px"/> <code id="lab33-rb-v">10 kΩ</code></label>
+          <label><strong>R<sub>C</sub>:</strong> <input id="lab33-rc" type="range" min="0.5" max="10" step="0.5" value="1" style="width:120px"/> <code id="lab33-rc-v">1.0 kΩ</code></label>
+        </div>
+        <div class="readout-grid">
+          <div class="readout"><div class="readout-label">Corrente Base (I<sub>B</sub>)</div><div id="lab33-ib" class="readout-val">-</div></div>
+          <div class="readout"><div class="readout-label">Corrente Coletor (I<sub>C</sub>)</div><div id="lab33-ic" class="readout-val">-</div></div>
+          <div class="readout"><div class="readout-label">Saída V<sub>out</sub></div><div id="lab33-vout" class="readout-val">-</div></div>
+          <div class="readout"><div class="readout-label">Calor em R<sub>C</sub></div><div id="lab33-pwr" class="readout-val">-</div></div>
+        </div>
+        <div class="readout" style="margin-top:0.65rem">
+          <div class="readout-label">Regime de Operação do Transistor</div>
+          <div id="lab33-state" class="readout-val" style="font-size:0.95rem">-</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 3.4 -->
+    <section id="sec-3-4" class="content-block">
+      <h2 id="titulo-sec-3-4">3.4. MOSFET e Lógica CMOS: O Segredo dos Processadores Modernos</h2>
+      <p>O <strong>Inversor CMOS</strong> elimina o resistor de <em>pull-up</em> usando um par complementar: um <strong>PMOS em cima</strong> (fecha com <code>0</code>) e um <strong>NMOS embaixo</strong> (fecha com <code>1</code>). Em estado estável, sempre há uma chave aberta entre <code>+5V</code> e <code>GND</code> — reduzindo o consumo estático a praticamente <strong>zero</strong>.</p>
+
+      <div class="sim-box">
+        <div class="sim-header">
+          <span class="sim-title">Laboratório 3.4 — Comparador de Consumo: BJT+Resistor vs. Inversor CMOS</span>
+          <button id="lab34-btn" class="btn btn-sm" onclick="lab34Toggle()">Entrada A = 0 (0V)</button>
+        </div>
+        <div class="two-col">
+          <div class="readout">
+            <div class="readout-label">Inversor BJT + Pull-Up (1kΩ)</div>
+            <div id="lab34-bjt-out" class="readout-val" style="font-size:0.95rem">-</div>
+            <div id="lab34-bjt-pwr" style="font-size:0.84rem;margin-top:0.3rem;font-family:var(--font-mono)">-</div>
+            <div class="meter-bar-wrap"><div id="lab34-bjt-bar" class="meter-bar"></div></div>
+          </div>
+          <div class="readout">
+            <div class="readout-label">Inversor CMOS (PMOS + NMOS)</div>
+            <div id="lab34-cmos-out" class="readout-val" style="font-size:0.95rem">-</div>
+            <div id="lab34-cmos-pwr" style="font-size:0.84rem;margin-top:0.3rem;font-family:var(--font-mono)">-</div>
+            <div class="meter-bar-wrap"><div id="lab34-cmos-bar" class="meter-bar"></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 3.5 -->
+    <section id="sec-3-5" class="content-block">
+      <h2 id="titulo-sec-3-5">3.5. Construindo Portas Lógicas Discretas: <code>NOT</code>, <code>NAND</code> e <code>NOR</code></h2>
+      <ul>
+        <li><strong><code>NAND</code> CMOS (4 transistores):</strong> Dois PMOS em <strong>paralelo</strong> em cima + dois NMOS em <strong>série</strong> embaixo.</li>
+        <li><strong><code>NOR</code> CMOS (4 transistores):</strong> Dois PMOS em <strong>série</strong> em cima + dois NMOS em <strong>paralelo</strong> embaixo.</li>
+      </ul>
+
+      <div class="sim-box">
+        <div class="sim-header">
+          <span class="sim-title">Laboratório 3.5 — Construtor de Portas CMOS (NOT, NAND, NOR)</span>
+          <div class="tabs">
+            <button id="lab35-g-NOT" class="tab-btn" onclick="lab35SetGate('NOT')">NOT (2T)</button>
+            <button id="lab35-g-NAND" class="tab-btn active" onclick="lab35SetGate('NAND')">NAND (4T)</button>
+            <button id="lab35-g-NOR" class="tab-btn" onclick="lab35SetGate('NOR')">NOR (4T)</button>
+          </div>
+        </div>
+        <div class="sim-controls">
+          <span><strong>A:</strong></span> <button id="lab35-a" class="bit-btn" onclick="lab35ToggleA()">1</button>
+          <span style="margin-left:0.5rem"><strong>B:</strong></span> <button id="lab35-b" class="bit-btn" onclick="lab35ToggleB()">1</button>
+          <span id="lab35-out" style="margin-left:0.75rem;font-family:var(--font-mono)"></span>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:0.5rem">
+          <div id="lab35-pu"></div>
+          <div id="lab35-pd"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 3.6 -->
+    <section id="sec-3-6" class="content-block">
+      <h2 id="titulo-sec-3-6">3.6. Fechando a Cápsula: CIs <code>74HC</code>, Atraso de Propagação e <em>Fan-Out</em></h2>
+      <div class="callout capsule">
+        <strong>Encapsulamento Concluído:</strong> Provamos fisicamente que transistores implementam portas lógicas. A partir do Capítulo 4, fechamos a cápsula e trabalhamos com símbolos lógicos e CIs integrados (<code>74HC00</code>, <code>74HC02</code>, <code>74HC04</code>, <code>74HC08</code>, <code>74HC32</code>, <code>74HC86</code>).
+      </div>
+      <p>Mesmo encapsuladas, as portas possuem <strong>Atraso de Propagação (<code>t<sub>pd</sub></code>)</strong> em nanossegundos. A soma dos atrasos no caminho mais longo (<em>caminho crítico</em>) define o limite físico da frequência de Clock (<code>f<sub>max</sub> = 1 / T<sub>min</sub></code>).</p>
+
+      <div class="sim-box">
+        <div class="sim-header"><span class="sim-title">Laboratório 3.6 — Caminho Crítico e Atraso de Propagação (ns → MHz)</span></div>
+        <div class="sim-controls">
+          <label><strong>Portas em Série:</strong> <input id="lab36-gates" type="range" min="1" max="8" value="5" style="width:140px"/> <code id="lab36-gates-v">5 porta(s)</code></label>
+          <label><strong>t<sub>pd</sub> por porta:</strong> <input id="lab36-tpd" type="range" min="2" max="15" value="8" style="width:140px"/> <code id="lab36-tpd-v">8 ns</code></label>
+        </div>
+        <div class="readout-grid">
+          <div class="readout"><div class="readout-label">Atraso Total (T<sub>min</sub>)</div><div id="lab36-total" class="readout-val">-</div></div>
+          <div class="readout"><div class="readout-label">Limite simplificado de frequência (f<sub>max</sub>)</div><div id="lab36-fmax" class="readout-val" style="color:var(--primary)">-</div></div>
+        </div>
+        <div class="svg-wrap"><svg id="lab36-svg" width="540" height="115" viewBox="0 0 540 115"></svg></div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 3.7 -->
+    <section id="sec-3-7" class="content-block">
+      <h2 id="titulo-sec-3-7">3.7. Bateria Progressiva de Exercícios</h2>
+      <h3>Nível 1 — Fundamentos</h3>
+      <ol>
+        <li>Indique a correspondência funcional entre os três terminais de uma <strong>Válvula Triodo</strong>, um <strong>BJT NPN</strong> e um <strong>MOSFET Canal N</strong>.</li>
+        <li>Por que um botão ligado direto entre <code>+5V</code> e a entrada de uma porta lógica (sem resistor) falha quando solto? Qual resistor resolve isso?</li>
+      </ol>
+      <h3>Nível 2 — Aplicação</h3>
+      <ol start="3">
+        <li>Em uma porta <code>NOT</code> com BJT NPN em 5V, <code>R<sub>C</sub> = 2 kΩ</code> e <code>R<sub>B</sub> = 10 kΩ</code>, calcule <code>I<sub>B</sub></code> (<code>V<sub>BE</sub>=0,7V</code>) e <code>I<sub>C</sub></code> (<code>V<sub>CE(sat)</sub>=0,2V</code>) com entrada em 5V.</li>
+        <li>Em uma porta <code>NOR</code> CMOS de 2 entradas, como ficam ligados os dois PMOS e os dois NMOS? Justifique para <code>A=0, B=0</code>.</li>
+      </ol>
+      <h3>Nível 3 — Desafios de Engenharia</h3>
+      <ol start="5">
+        <li>Por que um processador moderno consome muito menos energia parado do que rodando a 4 GHz, mesmo com bilhões de transistores energizados?</li>
+        <li>Um caminho crítico atravessa <strong>5 portas</strong> em série com <code>t<sub>pd</sub> = 8 ns</code> cada. Qual o período mínimo <code>T</code> e a frequência máxima <code>f<sub>max</sub></code> em MHz?</li>
+      </ol>
+
+      <details class="gabarito">
+        <summary>Abrir Gabarito Comentado</summary>
+        <ol style="margin-top:0.75rem">
+          <li>Origem: Cátodo / Emissor / Source · Controle: Grade / Base / Gate · Destino: Placa / Coletor / Drain.</li>
+          <li>Fica flutuante (antena de ruído). Resolve-se com um <strong>resistor de Pull-Down</strong> (10 kΩ) ligado ao GND.</li>
+          <li><code>I<sub>B</sub> = (5 - 0,7)/10k = 0,43 mA</code> · <code>I<sub>C</sub> = (5 - 0,2)/2k = 2,4 mA</code>.</li>
+          <li>PMOS em <strong>série</strong> (ambos fecham em <code>0,0</code> levando saída a +5V); NMOS em <strong>paralelo</strong> (qualquer <code>1</code> derruba a saída para GND).</li>
+          <li>Em CMOS, o consumo estático ideal é nulo, mas CMOS real tem fugas (no modelo ideal estacionário, há uma rede sem condução entre VCC e GND; circuitos reais também têm correntes de fuga); a energia é gasta nas transições de chaveamento, proporcionais ao Clock.</li>
+          <li><code>T<sub>min</sub> = 5 × 8 ns = 40 ns</code> → <code>f<sub>max</sub> = 1 / 40 ns = 25 MHz</code>.</li>
+        </ol>
+      </details>
+    </section>
+
+    <div class="module-nav">
+      <a class="btn" href="modulo-02.html">← Capítulo 02: Álgebra Booleana</a>
+      <a class="btn btn-primary" href="modulo-04.html">Capítulo 04: Lógica Combinacional →</a>
+    </div>
+  <div class="article-finish"><h2>Concluiu esta etapa?</h2><button class="complete-btn" data-complete="modulo-03"><span>Marcar como lido</span></button></div></div></article><aside class="page-toc"><div class="toc-title">NESTE CAPÍTULO</div><a class="toc-link" href="#titulo-sec-3-1">3.1. A Corrida pela Chave Perfeita: Do Mecânico ao Estado Sólido</a><a class="toc-link" href="#titulo-sec-3-2">3.2. O Perigo do "Fio Solto": Resistores de <em>Pull-Up</em> e <em>Pull-Down</em></a><a class="toc-link" href="#titulo-sec-3-3">3.3. Transistor Bipolar (BJT) como Chave Digital</a><a class="toc-link" href="#titulo-sec-3-4">3.4. MOSFET e Lógica CMOS: O Segredo dos Processadores Modernos</a><a class="toc-link" href="#titulo-sec-3-5">3.5. Construindo Portas Lógicas Discretas: <code>NOT</code>, <code>NAND</code> e <code>NOR</code></a><a class="toc-link" href="#titulo-sec-3-6">3.6. Fechando a Cápsula: CIs <code>74HC</code>, Atraso de Propagação e <em>Fan-Out</em></a><a class="toc-link" href="#titulo-sec-3-7">3.7. Bateria Progressiva de Exercícios</a><a class="toc-link" href="#search-title">Encontre um assunto</a></aside></div></main><footer class="site-footer"><span>AOC · Arquitetura de Computadores</span><span>Material didático · Modelos digitais</span></footer></div></div><div class="sidebar-scrim" id="sidebar-scrim"></div>
+<div class="search-backdrop" id="search-backdrop" hidden><section class="search-dialog" role="dialog" aria-modal="true" aria-labelledby="search-title"><div class="search-dialog-head"><h2 id="search-title">Encontre um assunto</h2><button type="button" class="search-close" id="search-close" aria-label="Fechar busca">Esc ×</button></div><label class="search-input-wrap"><svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="search-input" type="search" autocomplete="off" placeholder="Ex.: carry, latch, pipeline…" aria-label="Buscar assuntos"></label><div class="search-results" id="search-results" aria-live="polite"></div><p class="search-tip">Pesquise por conceito, método ou palavra do texto. Funciona sem internet.</p></section></div><div id="toast" class="toast" role="status" aria-live="polite"></div><script src="../js/search-index.js" defer></script><script src="../../shared/site.js" defer></script><script src="../../shared/navigation.js" defer></script><script src="../js/cap3-sims.js" defer></script><script src="../js/labs-accessibility.js" defer></script></body></html>
