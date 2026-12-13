@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><meta name="description" content="Operações, referências e acesso por chave"><title>Sistemas Numéricos, Complemento de 2 e Ponto Flutuante · AOC</title><link rel="stylesheet" href="../../shared/style.css"><link rel="stylesheet" href="../../shared/pygments.css"><script>try{document.documentElement.dataset.theme=localStorage.getItem('pi-theme')||'light'}catch(e){}</script><link rel="stylesheet" href="../../shared/navigation.css"><link rel="stylesheet" href="../css/style.css"></head>
+<body data-progress-key="aoc_v1_progresso" data-root="../" data-page="Sistemas Numéricos, Complemento de 2 e Ponto Flutuante" data-course="aoc"><a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+<div class="app-frame"><aside class="sidebar" id="sidebar"><a class="portal-return" href="../../../index.html" aria-label="Voltar ao portal de materiais"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg><span>Todos os materiais</span></a><a class="brand" href="../index.html"><span class="brand-mark"><svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg></span><span><strong>AOC</strong><small>Arquitetura de Computadores</small></span></a><div class="sidebar-section-title">HARDWARE <span>8 MÓDULOS</span></div><nav class="site-nav" aria-label="Módulos de AOC"><a class="nav-module" href="modulo-01.html"><span class="nav-index">01</span><span class="nav-label">Sistemas Numéricos, Complemento de 2 e Ponto Flutuante</span><span data-visited="modulo-01" class="visit-dot"></span></a><a class="nav-module" href="modulo-02.html"><span class="nav-index">02</span><span class="nav-label">Álgebra Booleana, Portas Lógicas e Mapas de Karnaugh</span><span data-visited="modulo-02" class="visit-dot"></span></a><a class="nav-module" href="modulo-03.html"><span class="nav-index">03</span><span class="nav-label">A Camada Física: Das Válvulas aos Transistores</span><span data-visited="modulo-03" class="visit-dot"></span></a><a class="nav-module" href="modulo-04.html"><span class="nav-index">04</span><span class="nav-label">Multiplexadores, Demultiplexadores e Decodificadores</span><span data-visited="modulo-04" class="visit-dot"></span></a><a class="nav-module" href="modulo-05.html"><span class="nav-index">05</span><span class="nav-label">Do Somador Completo à ULA de 32 Bits</span><span data-visited="modulo-05" class="visit-dot"></span></a><a class="nav-module" href="modulo-06.html"><span class="nav-index">06</span><span class="nav-label">Tempo, Clock, Flip-Flops e Memórias</span><span data-visited="modulo-06" class="visit-dot"></span></a><a class="nav-module" href="modulo-07.html"><span class="nav-index">07</span><span class="nav-label">O Processador RISC-V (RV32I) Monociclo</span><span data-visited="modulo-07" class="visit-dot"></span></a><a class="nav-module" href="modulo-08.html"><span class="nav-index">08</span><span class="nav-label">Pipeline de 5 Estágios, Hazards e Forwarding</span><span data-visited="modulo-08" class="visit-dot"></span></a></nav><div class="sidebar-foot"><div class="progress-title">Seu percurso <span id="progress-count">0/8</span></div><div class="progress-bar"><span id="progress-line" style="width:0%"></span></div><p>Seu progresso fica salvo apenas neste navegador.</p></div></aside>
+<div class="main-area"><header class="topbar"><div class="top-left"><button type="button" class="icon-button menu-toggle" id="menu-toggle" aria-label="Abrir menu" aria-controls="sidebar" aria-expanded="false"><svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><a href="../index.html" class="top-home">AOC <span class="top-sep">/</span> <span class="top-current">Sistemas Numéricos, Complemento de 2 e Ponto Flutuante</span></a></div><div class="top-actions"><a class="icon-button portal-top" href="../../../index.html" aria-label="Voltar a todos os materiais" title="Todos os materiais"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg><span>Materiais</span></a><button type="button" class="search-open" id="search-open"><svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span>Buscar no material</span><kbd>Ctrl K</kbd></button><button type="button" class="icon-button theme-toggle" id="theme-toggle" aria-label="Alternar tema claro e escuro"><svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.1A8 8 0 0 1 9.9 3.5 8 8 0 1 0 20.5 14.1Z"/></svg></button></div></header>
+<main id="conteudo"><div class="reading-layout"><article class="article" id="article"><div class="article-header"><div class="article-path">AOC · HARDWARE</div><h1>Sistemas Numéricos, Complemento de 2 e Ponto Flutuante</h1></div><div class="article-content aoc-content">
+    
+
+
+<section class="content-block">
+  <h2 id="secao-1">1. Bits, Nibbles, Bytes e Palavra (Word)</h2>
+  <p>Circuitos digitais distinguem apenas dois níveis de tensão: <code>0</code> (nível baixo, faixa próxima de 0 V) e <code>1</code> (nível alto, faixa dependente da família lógica). Cada dígito binário chama-se <strong>bit</strong>. Agrupando bits temos o <strong>nibble</strong> (4 bits), o <strong>byte</strong> (8 bits) e a <strong>palavra (Word)</strong> — que nos processadores RV32I modernos possui 32 bits.</p>
+  <p>Em 4 bits, os pesos posicionais da esquerda para a direita são <code>8, 4, 2, 1</code> (potências de 2: 2³, 2², 2¹, 2⁰), permitindo contar de 0 (<code>0000</code>) até 15 (<code>1111</code>). Já a base <strong>Hexadecimal (base 16)</strong> usa os símbolos <code>0–9</code> e <code>A–F</code> para compactar exatamente 4 bits em um único dígito.</p>
+</section>
+
+<section class="content-block">
+  <h2 id="secao-2">2. Aritmética Binária, Overflow e Complemento de 2</h2>
+  <p>Na soma binária, <code>1 + 1 = 0</code> e <strong>vai 1 (Carry)</strong> para a coluna à esquerda. Quando o resultado ultrapassa a quantidade de fios disponíveis, há carry de saída para a interpretação sem sinal; overflow com sinal é outro teste.</p>
+  <p>Para representar números negativos sem precisar de um circuito subtrator separado, usamos o <strong>Complemento de 2</strong>: o bit mais à esquerda (MSB) assume peso negativo (em 4 bits: <code>-8, +4, +2, +1</code>). Para inverter o sinal de um número: <strong>inverta todos os bits e some 1</strong>. Assim, <code>A - B</code> vira <code>A + (-B)</code>.</p>
+  <p>Quando levamos um número de 4 ou 12 bits para um registrador de 32 bits, aplicamos a <strong>Extensão de Sinal</strong>: repetimos o bit mais à esquerda (o bit de sinal) em todas as casas novas para preservar o valor negativo ou positivo.</p>
+</section>
+
+<section class="content-block">
+  <h2 id="secao-3">3. Números Reais: Mini-Float (8 bits) e IEEE 754 (32 bits)</h2>
+  <p>Para guardar números com vírgula (como <code>3,14</code> ou <code>-0,25</code>), usamos notação científica em base 2 dividida em três campos: <strong>Sinal (S)</strong>, <strong>Expoente (E)</strong> com viés (<em>bias</em>) e <strong>Mantissa (M)</strong>.</p>
+  <ul>
+    <li><strong>Mini-Float Didático (8 bits, para contas no papel):</strong> 1 bit de Sinal + 3 bits de Expoente (bias = 3) + 4 bits de Mantissa.</li>
+    <li><strong>Padrão IEEE 754 Precisão Simples (32 bits / <code>float</code>):</strong> 1 bit de Sinal + 8 bits de Expoente (bias = 127) + 23 bits de Mantissa.</li>
+  </ul>
+</section>
+
+<section class="content-block"><h2 id="secao-4">Carry e overflow não são iguais</h2><p>Em 4 bits, 7+1=1000 tem carry 0 e overflow com sinal 1. Já 15+1=0000 tem carry 1, mas a interpretação −1+1 não transborda. A faixa sem sinal é 0..15; com sinal, −8..7. Extensão de sinal repete o MSB.</p><p>Binary32 normal: (−1)^S × (1+F/2²³) × 2^(E−127). E=0 reserva zeros/subnormais, sem o 1 implícito; E=255 reserva infinitos/NaNs. O mini-float desta aula reserva E=0/7 de forma análoga, viés 3: 0 100 1000 vale 3. É uma convenção didática. RV32I sozinho é inteiro; a extensão F acrescenta ponto flutuante.</p></section><div class="sim-box">
+  <div class="sim-header">
+    <span class="sim-title">Simulador Interativo — Módulo 01</span>
+    <div class="tabs" style="margin:0">
+      <button id="btn-tab-int" class="tab-btn active" onclick="switchM1Tab('int')">Inteiros (4 bits + Extensão)</button>
+      <button id="btn-tab-flt" class="tab-btn" onclick="switchM1Tab('flt')">Ponto Flutuante (IEEE 754)</button>
+    </div>
+  </div>
+
+  <div id="m1-tab-int">
+    <p>Clique nos bits de <strong>A</strong> e <strong>B</strong> para testar conversões, Complemento de 2 e soma com detecção de overflow:</p>
+    <div><strong>Operando A:</strong><div id="m1-bits-a" class="bit-row"></div></div>
+    <div><strong>Operando B:</strong><div id="m1-bits-b" class="bit-row"></div></div>
+    <div class="readout-grid">
+      <div class="readout"><div class="readout-label">A Sem Sinal / Hex</div><div id="m1-uval" class="readout-val">-</div></div>
+      <div class="readout"><div class="readout-label">A Compl. de 2</div><div id="m1-sval" class="readout-val">-</div></div>
+      <div class="readout"><div class="readout-label">Soma (A + B) em 4b</div><div id="m1-sum" class="readout-val">-</div></div>
+      <div class="readout"><div class="readout-label">Carry e overflow com sinal</div><div id="m1-ovf" class="readout-val">-</div></div>
+    </div>
+    <div class="readout" style="margin-top:0.75rem">
+      <div class="readout-label">Extensão de Sinal de A para 32 bits</div>
+      <div id="m1-ext" class="readout-val" style="font-size:0.95rem">-</div>
+    </div>
+  </div>
+
+  <div id="m1-tab-flt" style="display:none">
+    <p>Digite um número decimal real (ex.: <code>-13.625</code> ou <code>3.14</code>) para inspecionar sua arredondamento e codificação em <strong>IEEE 754 (32 bits)</strong>:</p>
+    <input id="m1-float-in" aria-label="Valor decimal para converter em binary32" type="number" step="any" value="-13.625" oninput="updateIEEE()" />
+    <div class="readout-grid">
+      <div class="readout"><div class="readout-label">Sinal (1 bit)</div><div id="ieee-sign" class="readout-val">-</div></div>
+      <div class="readout"><div class="readout-label">Expoente (8 bits)</div><div id="ieee-exp" class="readout-val" style="font-size:0.95rem">-</div></div>
+      <div class="readout"><div class="readout-label">Hexadecimal</div><div id="ieee-hex" class="readout-val">-</div></div>
+    </div>
+    <div class="readout" style="margin-top:0.75rem">
+      <div class="readout-label">Mantissa (23 bits)</div>
+      <div id="ieee-mant" class="readout-val" style="font-size:0.95rem;word-break:break-all">-</div>
+    </div>
+  </div>
+</div>
+
+<section class="content-block">
+  <h2 id="secao-5">4. Exercícios de Fixação</h2>
+  <ol>
+    <li>Converta <code>1101</code> (4 bits sem sinal) para decimal e hexadecimal.</li>
+    <li>Represente <code>-5</code> em 4 bits usando Complemento de 2 e faça sua extensão de sinal para 8 bits.</li>
+    <li>Calcule <code>6 - 4</code> em 4 bits usando apenas soma com Complemento de 2.</li>
+    <li>No simulador IEEE 754 acima, observe o que muda nos 32 bits ao trocar <code>+5.5</code> por <code>-5.5</code>.</li>
+  </ol>
+  <details class="gabarito">
+    <summary>Ver Gabarito Comentado</summary>
+    <ol style="margin-top:0.6rem">
+      <li><code>1101</code> = 8 + 4 + 1 = <strong>13</strong> (<code>0xD</code>).</li>
+      <li>+5 = <code>0101</code> → inverte <code>1010</code> + 1 = <strong><code>1011</code></strong>. Extensão para 8 bits: <strong><code>11111011</code></strong>.</li>
+      <li>-4 = <code>1100</code>. Somando <code>0110 + 1100 = [1]0010</code> → <strong>+2</strong>.</li>
+      <li>Apenas o bit mais à esquerda (bit de Sinal) muda de <code>0</code> para <code>1</code>; expoente e mantissa ficam idênticos.</li>
+    </ol>
+  </details>
+</section>
+
+<section><h2 id="secao-6">Investigue e confira</h2><p>Preveja uma saída, altere a entrada e registre o resultado. Desenhe o bloco e identifique um fenômeno real não representado.</p><details><summary>Critérios de conferência</summary><p>Binary32 normal: (−1)^S × (1+F/2²³) × 2^(E−127). E=0 reserva zeros/subnormais, sem o 1 implícito; E=255 reserva infinitos/NaNs. O mini-float desta aula reserva E=0/7 de forma análoga, viés 3: 0 100 1000 vale 3. É uma convenção didática. RV32I sozinho é inteiro; a extensão F acrescenta ponto flutuante.</p></details></section><div class="module-nav">
+  <a class="btn" href="../index.html">← Índice</a>
+  <a class="btn btn-primary" href="modulo-02.html">Módulo 02: Álgebra Booleana →</a>
+</div>
+
+  <div class="article-finish"><h2>Concluiu?</h2><button class="complete-btn" data-complete="modulo-01"><span>Marcar como lido</span></button></div></div><section class="aoc-content"><h2>Fontes e limites dos modelos</h2><p><a href="https://docs.riscv.org/reference/isa/unpriv/rv32.html">Especificação RV32I</a> · <a href="https://www.computerhistory.org/siliconengine/invention-of-the-point-contact-transistor/">Transistor de 1947 — Computer History Museum</a> · <a href="https://www.ti.com/lit/ug/slau511/slau511.pdf">Latch SR com NAND — Texas Instruments</a></p><p>As bancadas são modelos didáticos; consulte a hipótese de cada módulo antes de interpretar seus resultados como comportamento físico.</p></section></article><aside class="page-toc"><div class="toc-title">NESTA PÁGINA</div><a class="toc-link" href="#secao-1">1. Bits, Nibbles, Bytes e Palavra (Word)</a><a class="toc-link" href="#secao-2">2. Aritmética Binária, Overflow e Complemento de 2</a><a class="toc-link" href="#secao-3">3. Números Reais: Mini-Float (8 bits) e IEEE 754 (32 bits)</a><a class="toc-link" href="#secao-4">Carry e overflow não são iguais</a><a class="toc-link" href="#secao-5">4. Exercícios de Fixação</a><a class="toc-link" href="#secao-6">Investigue e confira</a></aside></div></main><footer class="site-footer"><span>AOC · Arquitetura de Computadores</span><span>Material didático · Modelos digitais</span></footer></div></div><div class="sidebar-scrim" id="sidebar-scrim"></div>
+<div class="search-backdrop" id="search-backdrop" hidden><section class="search-dialog" role="dialog" aria-modal="true" aria-labelledby="search-title"><div class="search-dialog-head"><h2 id="search-title">Encontre um assunto</h2><button type="button" class="search-close" id="search-close" aria-label="Fechar busca">Esc ×</button></div><label class="search-input-wrap"><svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="search-input" type="search" autocomplete="off" placeholder="Ex.: carry, latch, pipeline…" aria-label="Buscar assuntos"></label><div class="search-results" id="search-results" aria-live="polite"></div><p class="search-tip">Pesquise por conceito, método ou palavra do texto. Funciona sem internet.</p></section></div><div id="toast" class="toast" role="status" aria-live="polite"></div><script src="../js/search-index.js" defer></script><script src="../../shared/site.js" defer></script><script src="../../shared/navigation.js" defer></script><script src="../js/sims.js" defer></script><script>document.addEventListener("DOMContentLoaded",()=>window.initMod1Sim());</script></body></html>
