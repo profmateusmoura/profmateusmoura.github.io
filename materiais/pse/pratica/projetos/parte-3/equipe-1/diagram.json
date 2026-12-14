@@ -1,0 +1,98 @@
+{
+  "version": 1,
+  "author": "Prof. Mateus Moura",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-devkit-c-v4",
+      "id": "esp",
+      "top": 0,
+      "left": 0
+    },
+    {
+      "type": "wokwi-ntc-temperature-sensor",
+      "id": "ntc1",
+      "top": -80,
+      "left": -220,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot_sp",
+      "top": 15,
+      "left": -185,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-slide-switch",
+      "id": "sw_emg",
+      "top": 115,
+      "left": -175,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn_cmd",
+      "top": 180,
+      "left": -215,
+      "attrs": {
+        "color": "green",
+        "label": "INI/RST"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn_save",
+      "top": 180,
+      "left": -125,
+      "attrs": {
+        "color": "blue",
+        "label": "SALVAR"
+      }
+    },
+    {
+      "type": "board-ssd1306",
+      "id": "oled1",
+      "top": -65,
+      "left": 185,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_aq",
+      "top": 70,
+      "left": 195,
+      "attrs": {
+        "color": "yellow"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_alm",
+      "top": 140,
+      "left": 195,
+      "attrs": {
+        "color": "red"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 95,
+      "left": 120,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r2",
+      "top": 165,
+      "left": 120,
+      "attrs": {
+        "value": "220"
+      }
+    }
+  ],
+  "connections": []
+}

@@ -1,0 +1,982 @@
+[
+  {
+    "aula": 1,
+    "titulo": "Primeiro Programa e Saídas Digitais",
+    "parte": 1,
+    "blocos": [
+      {
+        "file": "01_terminal.py",
+        "kind": "python",
+        "role": "terminal"
+      },
+      {
+        "file": "02_circuito_demonstracao.json",
+        "kind": "json",
+        "role": "circuito_demonstracao"
+      },
+      {
+        "file": "03_demonstracao.py",
+        "kind": "python",
+        "role": "demonstracao"
+      },
+      {
+        "file": "04_circuito_exercicio.json",
+        "kind": "json",
+        "role": "circuito_exercicio"
+      },
+      {
+        "file": "05_gabarito.py",
+        "kind": "python",
+        "role": "gabarito"
+      },
+      {
+        "file": "06_gabarito.py",
+        "kind": "python",
+        "role": "gabarito"
+      }
+    ]
+  },
+  {
+    "aula": 2,
+    "titulo": "Algoritmo, Pseudocódigo e Morse",
+    "parte": 1,
+    "blocos": [
+      {
+        "file": "01_terminal.py",
+        "kind": "python",
+        "role": "terminal"
+      },
+      {
+        "file": "02_pseudocodigo.txt",
+        "kind": "text",
+        "role": "pseudocodigo"
+      },
+      {
+        "file": "03_circuito_demonstracao.json",
+        "kind": "json",
+        "role": "circuito_demonstracao"
+      },
+      {
+        "file": "04_demonstracao.py",
+        "kind": "python",
+        "role": "demonstracao"
+      },
+      {
+        "file": "05_circuito_exercicio.json",
+        "kind": "json",
+        "role": "circuito_exercicio"
+      },
+      {
+        "file": "06_gabarito.py",
+        "kind": "python",
+        "role": "gabarito"
+      },
+      {
+        "file": "07_gabarito.py",
+        "kind": "python",
+        "role": "gabarito"
+      }
+    ]
+  },
+  {
+    "aula": 3,
+    "titulo": "Entradas Digitais, Pull-down e Pin.PULL_UP",
+    "parte": 1,
+    "blocos": [
+      {
+        "file": "01_terminal.py",
+        "kind": "python",
+        "role": "terminal"
+      },
+      {
+        "file": "02_circuito_demonstracao.json",
+        "kind": "json",
+        "role": "circuito_demonstracao"
+      },
+      {
+        "file": "03_demonstracao.py",
+        "kind": "python",
+        "role": "demonstracao"
+      },
+      {
+        "file": "04_circuito_exercicio.json",
+        "kind": "json",
+        "role": "circuito_exercicio"
+      },
+      {
+        "file": "05_gabarito.py",
+        "kind": "python",
+        "role": "gabarito"
+      }
+    ]
+  },
+  {
+    "aula": 4,
+    "titulo": "Entrada Analógica (ADC1) e Console",
+    "parte": 1,
+    "blocos": [
+      {
+        "file": "01_terminal.py",
+        "kind": "python",
+        "role": "terminal"
+      },
+      {
+        "file": "02_circuito_demonstracao.json",
+        "kind": "json",
+        "role": "circuito_demonstracao"
+      },
+      {
+        "file": "03_demonstracao.py",
+        "kind": "python",
+        "role": "demonstracao"
+      },
+      {
+        "file": "04_circuito_exercicio.json",
+        "kind": "json",
+        "role": "circuito_exercicio"
+      },
+      {
+        "file": "05_gabarito.py",
+        "kind": "python",
+        "role": "gabarito"
+      }
+    ]
+  },
+  {
+    "aula": 5,
+    "titulo": "Operadores, Conversão de Escala e Limites",
+    "parte": 1,
+    "blocos": [
+      {
+        "file": "01_terminal.py",
+        "kind": "python",
+        "role": "terminal"
+      },
+      {
+        "file": "02_circuito_demonstracao.json",
+        "kind": "json",
+        "role": "circuito_demonstracao"
+      },
+      {
+        "file": "03_demonstracao.py",
+        "kind": "python",
+        "role": "demonstracao"
+      },
+      {
+        "file": "04_circuito_exercicio.json",
+        "kind": "json",
+        "role": "circuito_exercicio"
+      },
+      {
+        "file": "05_gabarito.py",
+        "kind": "python",
+        "role": "gabarito"
+      }
+    ]
+  },
+  {
+    "aula": 6,
+    "titulo": "Condicionais ( if/elif/else ) e Histerese",
+    "parte": 1,
+    "blocos": [
+      {
+        "file": "01_terminal.py",
+        "kind": "python",
+        "role": "terminal"
+      },
+      {
+        "file": "02_circuito_demonstracao.json",
+        "kind": "json",
+        "role": "circuito_demonstracao"
+      },
+      {
+        "file": "03_demonstracao.py",
+        "kind": "python",
+        "role": "demonstracao"
+      },
+      {
+        "file": "04_circuito_exercicio.json",
+        "kind": "json",
+        "role": "circuito_exercicio"
+      },
+      {
+        "file": "05_gabarito.py",
+        "kind": "python",
+        "role": "gabarito"
+      }
+    ]
+  },
+  {
+    "aula": 7,
+    "titulo": "Detecção de Borda e Debounce",
+    "parte": 1,
+    "blocos": [
+      {
+        "file": "01_terminal.py",
+        "kind": "python",
+        "role": "terminal"
+      },
+      {
+        "file": "02_circuito_demonstracao.json",
+        "kind": "json",
+        "role": "circuito_demonstracao"
+      },
+      {
+        "file": "03_demonstracao.py",
+        "kind": "python",
+        "role": "demonstracao"
+      },
+      {
+        "file": "04_circuito_exercicio.json",
+        "kind": "json",
+        "role": "circuito_exercicio"
+      },
+      {
+        "file": "05_gabarito.py",
+        "kind": "python",
+        "role": "gabarito"
+      }
+    ]
+  },
+  {
+    "aula": 8,
+    "titulo": "Seleção de Modos e Laço for",
+    "parte": 1,
+    "blocos": [
+      {
+        "file": "01_terminal.py",
+        "kind": "python",
+        "role": "terminal"
+      },
+      {
+        "file": "02_circuito_demonstracao.json",
+        "kind": "json",
+        "role": "circuito_demonstracao"
+      },
+      {
+        "file": "03_demonstracao.py",
+        "kind": "python",
+        "role": "demonstracao"
+      },
+      {
+        "file": "04_circuito_exercicio.json",
+        "kind": "json",
+        "role": "circuito_exercicio"
+      },
+      {
+        "file": "05_gabarito.py",
+        "kind": "python",
+        "role": "gabarito"
+      }
+    ]
+  },
+  {
+    "aula": 9,
+    "titulo": "Laço while e Saída PWM",
+    "parte": 1,
+    "blocos": [
+      {
+        "file": "01_terminal.py",
+        "kind": "python",
+        "role": "terminal"
+      },
+      {
+        "file": "02_circuito_demonstracao.json",
+        "kind": "json",
+        "role": "circuito_demonstracao"
+      },
+      {
+        "file": "03_demonstracao.py",
+        "kind": "python",
+        "role": "demonstracao"
+      },
+      {
+        "file": "04_circuito_exercicio.json",
+        "kind": "json",
+        "role": "circuito_exercicio"
+      },
+      {
+        "file": "05_gabarito.py",
+        "kind": "python",
+        "role": "gabarito"
+      }
+    ]
+  },
+  {
+    "aula": 10,
+    "titulo": "Intertravamento e Prioridade de Emergência",
+    "parte": 1,
+    "blocos": [
+      {
+        "file": "01_terminal.py",
+        "kind": "python",
+        "role": "terminal"
+      },
+      {
+        "file": "02_circuito_demonstracao.json",
+        "kind": "json",
+        "role": "circuito_demonstracao"
+      },
+      {
+        "file": "03_demonstracao.py",
+        "kind": "python",
+        "role": "demonstracao"
+      },
+      {
+        "file": "04_circuito_exercicio.json",
+        "kind": "json",
+        "role": "circuito_exercicio"
+      },
+      {
+        "file": "05_gabarito.py",
+        "kind": "python",
+        "role": "gabarito"
+      }
+    ]
+  },
+  {
+    "aula": 11,
+    "titulo": "Funções, Parâmetros, Retorno e Escopo",
+    "parte": 2,
+    "blocos": [
+      {
+        "file": "01_terminal.py",
+        "kind": "python",
+        "role": "terminal"
+      },
+      {
+        "file": "02_circuito_demonstracao.json",
+        "kind": "json",
+        "role": "circuito_demonstracao"
+      },
+      {
+        "file": "03_demonstracao.py",
+        "kind": "python",
+        "role": "demonstracao"
+      },
+      {
+        "file": "04_circuito_exercicio.json",
+        "kind": "json",
+        "role": "circuito_exercicio"
+      },
+      {
+        "file": "05_gabarito.py",
+        "kind": "python",
+        "role": "gabarito"
+      }
+    ]
+  },
+  {
+    "aula": 12,
+    "titulo": "Divisor de Tensão e adc.read_uv()",
+    "parte": 2,
+    "blocos": [
+      {
+        "file": "01_terminal.py",
+        "kind": "python",
+        "role": "terminal"
+      },
+      {
+        "file": "02_circuito_demonstracao.json",
+        "kind": "json",
+        "role": "circuito_demonstracao"
+      },
+      {
+        "file": "03_demonstracao.py",
+        "kind": "python",
+        "role": "demonstracao"
+      },
+      {
+        "file": "04_circuito_exercicio.json",
+        "kind": "json",
+        "role": "circuito_exercicio"
+      },
+      {
+        "file": "05_gabarito.py",
+        "kind": "python",
+        "role": "gabarito"
+      }
+    ]
+  },
+  {
+    "aula": 13,
+    "titulo": "Listas ( list ), Índices e Extremos",
+    "parte": 2,
+    "blocos": [
+      {
+        "file": "01_terminal.py",
+        "kind": "python",
+        "role": "terminal"
+      },
+      {
+        "file": "02_circuito_demonstracao.json",
+        "kind": "json",
+        "role": "circuito_demonstracao"
+      },
+      {
+        "file": "03_demonstracao.py",
+        "kind": "python",
+        "role": "demonstracao"
+      },
+      {
+        "file": "04_circuito_exercicio.json",
+        "kind": "json",
+        "role": "circuito_exercicio"
+      },
+      {
+        "file": "05_gabarito.py",
+        "kind": "python",
+        "role": "gabarito"
+      }
+    ]
+  },
+  {
+    "aula": 14,
+    "titulo": "Filtro de Média Móvel e Filtro RC",
+    "parte": 2,
+    "blocos": [
+      {
+        "file": "01_terminal.py",
+        "kind": "python",
+        "role": "terminal"
+      },
+      {
+        "file": "02_circuito_demonstracao.json",
+        "kind": "json",
+        "role": "circuito_demonstracao"
+      },
+      {
+        "file": "03_demonstracao.py",
+        "kind": "python",
+        "role": "demonstracao"
+      },
+      {
+        "file": "04_circuito_exercicio.json",
+        "kind": "json",
+        "role": "circuito_exercicio"
+      },
+      {
+        "file": "05_gabarito.py",
+        "kind": "python",
+        "role": "gabarito"
+      }
+    ]
+  },
+  {
+    "aula": 15,
+    "titulo": "Filtro de Mediana e Rejeição de Outliers",
+    "parte": 2,
+    "blocos": [
+      {
+        "file": "01_terminal.py",
+        "kind": "python",
+        "role": "terminal"
+      },
+      {
+        "file": "02_circuito_demonstracao.json",
+        "kind": "json",
+        "role": "circuito_demonstracao"
+      },
+      {
+        "file": "03_demonstracao.py",
+        "kind": "python",
+        "role": "demonstracao"
+      },
+      {
+        "file": "04_circuito_exercicio.json",
+        "kind": "json",
+        "role": "circuito_exercicio"
+      },
+      {
+        "file": "05_gabarito.py",
+        "kind": "python",
+        "role": "gabarito"
+      }
+    ]
+  },
+  {
+    "aula": 16,
+    "titulo": "Linearização de NTC 10k e Comparação de Medidas",
+    "parte": 2,
+    "blocos": [
+      {
+        "file": "01_terminal.py",
+        "kind": "python",
+        "role": "terminal"
+      },
+      {
+        "file": "02_circuito_demonstracao.json",
+        "kind": "json",
+        "role": "circuito_demonstracao"
+      },
+      {
+        "file": "03_demonstracao.py",
+        "kind": "python",
+        "role": "demonstracao"
+      },
+      {
+        "file": "04_circuito_exercicio.json",
+        "kind": "json",
+        "role": "circuito_exercicio"
+      },
+      {
+        "file": "05_gabarito.py",
+        "kind": "python",
+        "role": "gabarito"
+      }
+    ]
+  },
+  {
+    "aula": 17,
+    "titulo": "Matrizes e Teclado 4×4 sem Biblioteca",
+    "parte": 2,
+    "blocos": [
+      {
+        "file": "01_terminal.py",
+        "kind": "python",
+        "role": "terminal"
+      },
+      {
+        "file": "02_circuito_demonstracao.json",
+        "kind": "json",
+        "role": "circuito_demonstracao"
+      },
+      {
+        "file": "03_demonstracao.py",
+        "kind": "python",
+        "role": "demonstracao"
+      },
+      {
+        "file": "04_circuito_exercicio.json",
+        "kind": "json",
+        "role": "circuito_exercicio"
+      },
+      {
+        "file": "05_gabarito.py",
+        "kind": "python",
+        "role": "gabarito"
+      }
+    ]
+  },
+  {
+    "aula": 18,
+    "titulo": "Barramentos I2C e Display OLED SSD1306",
+    "parte": 2,
+    "blocos": [
+      {
+        "file": "01_terminal.py",
+        "kind": "python",
+        "role": "terminal"
+      },
+      {
+        "file": "02_demonstracao.py",
+        "kind": "python",
+        "role": "demonstracao"
+      },
+      {
+        "file": "03_circuito_demonstracao.json",
+        "kind": "json",
+        "role": "circuito_demonstracao"
+      },
+      {
+        "file": "04_demonstracao.py",
+        "kind": "python",
+        "role": "demonstracao"
+      },
+      {
+        "file": "05_circuito_exercicio.json",
+        "kind": "json",
+        "role": "circuito_exercicio"
+      },
+      {
+        "file": "06_gabarito.py",
+        "kind": "python",
+        "role": "gabarito"
+      }
+    ]
+  },
+  {
+    "aula": 19,
+    "titulo": "Dicionários ( dict ), Busca e Buffer Circular",
+    "parte": 2,
+    "blocos": [
+      {
+        "file": "01_terminal.py",
+        "kind": "python",
+        "role": "terminal"
+      },
+      {
+        "file": "02_circuito_demonstracao.json",
+        "kind": "json",
+        "role": "circuito_demonstracao"
+      },
+      {
+        "file": "03_demonstracao.py",
+        "kind": "python",
+        "role": "demonstracao"
+      },
+      {
+        "file": "04_circuito_exercicio.json",
+        "kind": "json",
+        "role": "circuito_exercicio"
+      },
+      {
+        "file": "05_gabarito.py",
+        "kind": "python",
+        "role": "gabarito"
+      }
+    ]
+  },
+  {
+    "aula": 20,
+    "titulo": "Menu de Operação e Relatório Padronizado",
+    "parte": 2,
+    "blocos": [
+      {
+        "file": "01_terminal.py",
+        "kind": "python",
+        "role": "terminal"
+      },
+      {
+        "file": "02_circuito_demonstracao.json",
+        "kind": "json",
+        "role": "circuito_demonstracao"
+      },
+      {
+        "file": "03_demonstracao.py",
+        "kind": "python",
+        "role": "demonstracao"
+      },
+      {
+        "file": "04_circuito_exercicio.json",
+        "kind": "json",
+        "role": "circuito_exercicio"
+      },
+      {
+        "file": "05_gabarito.py",
+        "kind": "python",
+        "role": "gabarito"
+      }
+    ]
+  },
+  {
+    "aula": 21,
+    "titulo": "Temporização Não Bloqueante ( ticks_ms )",
+    "parte": 3,
+    "blocos": [
+      {
+        "file": "01_terminal.py",
+        "kind": "python",
+        "role": "terminal"
+      },
+      {
+        "file": "02_circuito_demonstracao.json",
+        "kind": "json",
+        "role": "circuito_demonstracao"
+      },
+      {
+        "file": "03_demonstracao.py",
+        "kind": "python",
+        "role": "demonstracao"
+      },
+      {
+        "file": "04_circuito_exercicio.json",
+        "kind": "json",
+        "role": "circuito_exercicio"
+      },
+      {
+        "file": "05_gabarito.py",
+        "kind": "python",
+        "role": "gabarito"
+      }
+    ]
+  },
+  {
+    "aula": 22,
+    "titulo": "Máquina de Estados Finitos (FSM)",
+    "parte": 3,
+    "blocos": [
+      {
+        "file": "01_terminal.py",
+        "kind": "python",
+        "role": "terminal"
+      },
+      {
+        "file": "02_circuito_demonstracao.json",
+        "kind": "json",
+        "role": "circuito_demonstracao"
+      },
+      {
+        "file": "03_demonstracao.py",
+        "kind": "python",
+        "role": "demonstracao"
+      },
+      {
+        "file": "04_circuito_exercicio.json",
+        "kind": "json",
+        "role": "circuito_exercicio"
+      },
+      {
+        "file": "05_gabarito.py",
+        "kind": "python",
+        "role": "gabarito"
+      }
+    ]
+  },
+  {
+    "aula": 23,
+    "titulo": "Interrupções de Hardware ( Pin.irq ) e Flags",
+    "parte": 3,
+    "blocos": [
+      {
+        "file": "01_terminal.py",
+        "kind": "python",
+        "role": "terminal"
+      },
+      {
+        "file": "02_circuito_demonstracao.json",
+        "kind": "json",
+        "role": "circuito_demonstracao"
+      },
+      {
+        "file": "03_demonstracao.py",
+        "kind": "python",
+        "role": "demonstracao"
+      },
+      {
+        "file": "04_circuito_exercicio.json",
+        "kind": "json",
+        "role": "circuito_exercicio"
+      },
+      {
+        "file": "05_gabarito.py",
+        "kind": "python",
+        "role": "gabarito"
+      }
+    ]
+  },
+  {
+    "aula": 24,
+    "titulo": "Atuadores: Servo Motor e Ponte H",
+    "parte": 3,
+    "blocos": [
+      {
+        "file": "01_terminal.py",
+        "kind": "python",
+        "role": "terminal"
+      },
+      {
+        "file": "02_circuito_demonstracao.json",
+        "kind": "json",
+        "role": "circuito_demonstracao"
+      },
+      {
+        "file": "03_demonstracao.py",
+        "kind": "python",
+        "role": "demonstracao"
+      },
+      {
+        "file": "04_circuito_exercicio.json",
+        "kind": "json",
+        "role": "circuito_exercicio"
+      },
+      {
+        "file": "05_gabarito.py",
+        "kind": "python",
+        "role": "gabarito"
+      }
+    ]
+  },
+  {
+    "aula": 25,
+    "titulo": "Controle em Malha Fechada (Proporcional P)",
+    "parte": 3,
+    "blocos": [
+      {
+        "file": "01_terminal.py",
+        "kind": "python",
+        "role": "terminal"
+      },
+      {
+        "file": "02_circuito_demonstracao.json",
+        "kind": "json",
+        "role": "circuito_demonstracao"
+      },
+      {
+        "file": "03_demonstracao.py",
+        "kind": "python",
+        "role": "demonstracao"
+      },
+      {
+        "file": "04_circuito_exercicio.json",
+        "kind": "json",
+        "role": "circuito_exercicio"
+      },
+      {
+        "file": "05_gabarito.py",
+        "kind": "python",
+        "role": "gabarito"
+      }
+    ]
+  },
+  {
+    "aula": 26,
+    "titulo": "Controle PI e PID Básico com Anti-Windup",
+    "parte": 3,
+    "blocos": [
+      {
+        "file": "01_terminal.py",
+        "kind": "python",
+        "role": "terminal"
+      },
+      {
+        "file": "02_circuito_demonstracao.json",
+        "kind": "json",
+        "role": "circuito_demonstracao"
+      },
+      {
+        "file": "03_demonstracao.py",
+        "kind": "python",
+        "role": "demonstracao"
+      },
+      {
+        "file": "04_circuito_exercicio.json",
+        "kind": "json",
+        "role": "circuito_exercicio"
+      },
+      {
+        "file": "05_gabarito.py",
+        "kind": "python",
+        "role": "gabarito"
+      }
+    ]
+  },
+  {
+    "aula": 27,
+    "titulo": "Persistência em JSON na Memória Flash",
+    "parte": 3,
+    "blocos": [
+      {
+        "file": "01_terminal.py",
+        "kind": "python",
+        "role": "terminal"
+      },
+      {
+        "file": "02_circuito_demonstracao.json",
+        "kind": "json",
+        "role": "circuito_demonstracao"
+      },
+      {
+        "file": "03_demonstracao.py",
+        "kind": "python",
+        "role": "demonstracao"
+      },
+      {
+        "file": "04_circuito_exercicio.json",
+        "kind": "json",
+        "role": "circuito_exercicio"
+      },
+      {
+        "file": "05_gabarito.py",
+        "kind": "python",
+        "role": "gabarito"
+      }
+    ]
+  },
+  {
+    "aula": 28,
+    "titulo": "Conectividade Wi-Fi e Servidor Web / API JSON",
+    "parte": 3,
+    "blocos": [
+      {
+        "file": "01_terminal.py",
+        "kind": "python",
+        "role": "terminal"
+      },
+      {
+        "file": "02_circuito_demonstracao.json",
+        "kind": "json",
+        "role": "circuito_demonstracao"
+      },
+      {
+        "file": "03_demonstracao.py",
+        "kind": "python",
+        "role": "demonstracao"
+      },
+      {
+        "file": "04_circuito_exercicio.json",
+        "kind": "json",
+        "role": "circuito_exercicio"
+      },
+      {
+        "file": "05_gabarito.py",
+        "kind": "python",
+        "role": "gabarito"
+      }
+    ]
+  },
+  {
+    "aula": 29,
+    "titulo": "Protocolo MQTT e Telemetria IoT",
+    "parte": 3,
+    "blocos": [
+      {
+        "file": "01_terminal.py",
+        "kind": "python",
+        "role": "terminal"
+      },
+      {
+        "file": "02_circuito_demonstracao.json",
+        "kind": "json",
+        "role": "circuito_demonstracao"
+      },
+      {
+        "file": "03_demonstracao.py",
+        "kind": "python",
+        "role": "demonstracao"
+      },
+      {
+        "file": "04_circuito_exercicio.json",
+        "kind": "json",
+        "role": "circuito_exercicio"
+      },
+      {
+        "file": "05_gabarito.py",
+        "kind": "python",
+        "role": "gabarito"
+      }
+    ]
+  },
+  {
+    "aula": 30,
+    "titulo": "Arquitetura Integrada: FSM, PID e Watchdog ( WDT )",
+    "parte": 3,
+    "blocos": [
+      {
+        "file": "01_terminal.py",
+        "kind": "python",
+        "role": "terminal"
+      },
+      {
+        "file": "02_circuito_demonstracao.json",
+        "kind": "json",
+        "role": "circuito_demonstracao"
+      },
+      {
+        "file": "03_demonstracao.py",
+        "kind": "python",
+        "role": "demonstracao"
+      },
+      {
+        "file": "04_circuito_exercicio.json",
+        "kind": "json",
+        "role": "circuito_exercicio"
+      },
+      {
+        "file": "05_gabarito.py",
+        "kind": "python",
+        "role": "gabarito"
+      }
+    ]
+  }
+]

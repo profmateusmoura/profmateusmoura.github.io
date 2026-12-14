@@ -1,0 +1,105 @@
+{
+  "version": 1,
+  "author": "Prof. Mateus Moura",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-devkit-c-v4",
+      "id": "esp",
+      "top": 0,
+      "left": 0
+    },
+    {
+      "type": "wokwi-slide-switch",
+      "id": "b1_baixa",
+      "top": -60,
+      "left": -165,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-slide-switch",
+      "id": "b2_media",
+      "top": 15,
+      "left": -165,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-slide-switch",
+      "id": "b3_alta",
+      "top": 90,
+      "left": -165,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-relay-module",
+      "id": "bomba",
+      "top": -80,
+      "left": 180,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_v",
+      "top": 20,
+      "left": 210,
+      "attrs": {
+        "color": "green"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_a",
+      "top": 75,
+      "left": 210,
+      "attrs": {
+        "color": "yellow"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_r",
+      "top": 130,
+      "left": 210,
+      "attrs": {
+        "color": "red"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 35,
+      "left": 140,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r2",
+      "top": 90,
+      "left": 140,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r3",
+      "top": 145,
+      "left": 140,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-buzzer",
+      "id": "bz1",
+      "top": 185,
+      "left": 195,
+      "attrs": {
+        "volume": "0.1"
+      }
+    }
+  ],
+  "connections": []
+}

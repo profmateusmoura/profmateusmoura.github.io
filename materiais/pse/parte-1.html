@@ -1,0 +1,360 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><title>Parte 1 · Base e Acionamentos · PSE</title><meta name="description" content="Programação de Sistemas Embarcados: ESP32, MicroPython, Wokwi e práticas de Mecatrônica."><script>try{document.documentElement.dataset.theme=localStorage.getItem('pi-theme')||'light'}catch(e){}</script><link rel="stylesheet" href="../shared/style.css"><link rel="stylesheet" href="../shared/pygments.css"><link rel="stylesheet" href="../shared/navigation.css"><link rel="stylesheet" href="./assets/pse.css"></head><body data-course="pse" data-root="./" data-progress-key="pse_v1_progresso" data-page="Parte 1 · Base e Acionamentos"><a class="skip-link" href="#conteudo">Pular para o conteúdo</a><div class="app-frame"><aside class="sidebar" id="sidebar"><a class="portal-return" href="../../index.html" aria-label="Voltar ao portal de materiais"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg><span>Todos os materiais</span></a><a class="brand" href="./index.html"><span class="brand-mark"><svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg></span><span><strong>PSE</strong><small>Sistemas Embarcados</small></span></a><nav class="site-nav" aria-label="Aulas de PSE"><div class="sidebar-section-title"><a href="./parte-1.html">1. Base e Acionamentos</a></div><a class="nav-module" href="./aulas/01.html"><span class="nav-index">01</span><span class="nav-label">Primeiro Programa e Saídas Digitais</span><span data-visited="01" class="visit-dot"></span></a><a class="nav-module" href="./aulas/02.html"><span class="nav-index">02</span><span class="nav-label">Algoritmo, Pseudocódigo e Morse</span><span data-visited="02" class="visit-dot"></span></a><a class="nav-module" href="./aulas/03.html"><span class="nav-index">03</span><span class="nav-label">Entradas Digitais, Pull-down e Pin.PULL_UP</span><span data-visited="03" class="visit-dot"></span></a><a class="nav-module" href="./aulas/04.html"><span class="nav-index">04</span><span class="nav-label">Entrada Analógica (ADC1) e Console</span><span data-visited="04" class="visit-dot"></span></a><a class="nav-module" href="./aulas/05.html"><span class="nav-index">05</span><span class="nav-label">Operadores, Conversão de Escala e Limites</span><span data-visited="05" class="visit-dot"></span></a><a class="nav-module" href="./aulas/06.html"><span class="nav-index">06</span><span class="nav-label">Condicionais ( if/elif/else ) e Histerese</span><span data-visited="06" class="visit-dot"></span></a><a class="nav-module" href="./aulas/07.html"><span class="nav-index">07</span><span class="nav-label">Detecção de Borda e Debounce</span><span data-visited="07" class="visit-dot"></span></a><a class="nav-module" href="./aulas/08.html"><span class="nav-index">08</span><span class="nav-label">Seleção de Modos e Laço for</span><span data-visited="08" class="visit-dot"></span></a><a class="nav-module" href="./aulas/09.html"><span class="nav-index">09</span><span class="nav-label">Laço while e Saída PWM</span><span data-visited="09" class="visit-dot"></span></a><a class="nav-module" href="./aulas/10.html"><span class="nav-index">10</span><span class="nav-label">Intertravamento e Prioridade de Emergência</span><span data-visited="10" class="visit-dot"></span></a><div class="sidebar-section-title"><a href="./parte-2.html">2. Sensores e Sinais</a></div><a class="nav-module" href="./aulas/11.html"><span class="nav-index">11</span><span class="nav-label">Funções, Parâmetros, Retorno e Escopo</span><span data-visited="11" class="visit-dot"></span></a><a class="nav-module" href="./aulas/12.html"><span class="nav-index">12</span><span class="nav-label">Divisor de Tensão e adc.read_uv()</span><span data-visited="12" class="visit-dot"></span></a><a class="nav-module" href="./aulas/13.html"><span class="nav-index">13</span><span class="nav-label">Listas ( list ), Índices e Extremos</span><span data-visited="13" class="visit-dot"></span></a><a class="nav-module" href="./aulas/14.html"><span class="nav-index">14</span><span class="nav-label">Filtro de Média Móvel e Filtro RC</span><span data-visited="14" class="visit-dot"></span></a><a class="nav-module" href="./aulas/15.html"><span class="nav-index">15</span><span class="nav-label">Filtro de Mediana e Rejeição de Outliers</span><span data-visited="15" class="visit-dot"></span></a><a class="nav-module" href="./aulas/16.html"><span class="nav-index">16</span><span class="nav-label">Linearização de NTC 10k e Comparação de Medidas</span><span data-visited="16" class="visit-dot"></span></a><a class="nav-module" href="./aulas/17.html"><span class="nav-index">17</span><span class="nav-label">Matrizes e Teclado 4×4 sem Biblioteca</span><span data-visited="17" class="visit-dot"></span></a><a class="nav-module" href="./aulas/18.html"><span class="nav-index">18</span><span class="nav-label">Barramentos I2C e Display OLED SSD1306</span><span data-visited="18" class="visit-dot"></span></a><a class="nav-module" href="./aulas/19.html"><span class="nav-index">19</span><span class="nav-label">Dicionários ( dict ), Busca e Buffer Circular</span><span data-visited="19" class="visit-dot"></span></a><a class="nav-module" href="./aulas/20.html"><span class="nav-index">20</span><span class="nav-label">Menu de Operação e Relatório Padronizado</span><span data-visited="20" class="visit-dot"></span></a><div class="sidebar-section-title"><a href="./parte-3.html">3. Controle e Conectividade</a></div><a class="nav-module" href="./aulas/21.html"><span class="nav-index">21</span><span class="nav-label">Temporização Não Bloqueante ( ticks_ms )</span><span data-visited="21" class="visit-dot"></span></a><a class="nav-module" href="./aulas/22.html"><span class="nav-index">22</span><span class="nav-label">Máquina de Estados Finitos (FSM)</span><span data-visited="22" class="visit-dot"></span></a><a class="nav-module" href="./aulas/23.html"><span class="nav-index">23</span><span class="nav-label">Interrupções de Hardware ( Pin.irq ) e Flags</span><span data-visited="23" class="visit-dot"></span></a><a class="nav-module" href="./aulas/24.html"><span class="nav-index">24</span><span class="nav-label">Atuadores: Servo Motor e Ponte H</span><span data-visited="24" class="visit-dot"></span></a><a class="nav-module" href="./aulas/25.html"><span class="nav-index">25</span><span class="nav-label">Controle em Malha Fechada (Proporcional P)</span><span data-visited="25" class="visit-dot"></span></a><a class="nav-module" href="./aulas/26.html"><span class="nav-index">26</span><span class="nav-label">Controle PI e PID Básico com Anti-Windup</span><span data-visited="26" class="visit-dot"></span></a><a class="nav-module" href="./aulas/27.html"><span class="nav-index">27</span><span class="nav-label">Persistência em JSON na Memória Flash</span><span data-visited="27" class="visit-dot"></span></a><a class="nav-module" href="./aulas/28.html"><span class="nav-index">28</span><span class="nav-label">Conectividade Wi-Fi e Servidor Web / API JSON</span><span data-visited="28" class="visit-dot"></span></a><a class="nav-module" href="./aulas/29.html"><span class="nav-index">29</span><span class="nav-label">Protocolo MQTT e Telemetria IoT</span><span data-visited="29" class="visit-dot"></span></a><a class="nav-module" href="./aulas/30.html"><span class="nav-index">30</span><span class="nav-label">Arquitetura Integrada: FSM, PID e Watchdog ( WDT )</span><span data-visited="30" class="visit-dot"></span></a><a class="nav-module" href="./avaliacao.html"><span class="nav-index">✓</span><span class="nav-label">Projetos e avaliação</span></a></nav><div class="sidebar-foot"><div class="progress-title">Seu percurso <span id="progress-count">0/30</span></div><div class="progress-bar"><span id="progress-line" style="width:0%"></span></div><p>Seu progresso fica salvo apenas neste navegador.</p></div></aside><div class="main-area"><header class="topbar"><div class="top-left"><button type="button" class="icon-button menu-toggle" id="menu-toggle" aria-label="Abrir menu" aria-controls="sidebar" aria-expanded="false"><svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><a href="./index.html" class="top-home">PSE <span class="top-sep">/</span> <span class="top-current">Parte 1 · Base e Acionamentos</span></a></div><div class="top-actions"><a class="icon-button portal-top" href="../../index.html" aria-label="Voltar a todos os materiais" title="Todos os materiais"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg><span>Materiais</span></a><button type="button" class="search-open" id="search-open"><svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span>Buscar no material</span><kbd>Ctrl K</kbd></button><button type="button" class="icon-button theme-toggle" id="theme-toggle" aria-label="Alternar tema claro e escuro"><svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.1A8 8 0 0 1 9.9 3.5 8 8 0 1 0 20.5 14.1Z"/></svg></button></div></header><main id="conteudo"><div class="reading-layout"><article class="article"><div class="article-header"><div class="article-path">PSE · MECATRÔNICA</div><h1>Parte 1 · Base e Acionamentos</h1></div><div class="article-content pse-content"><p class="article-subtitle">Parte 1 · aulas 01 a 10. Estude na ordem e retome os testes da aula anterior.</p><h2 id="sec-01">As dez aulas desta parte</h2><div class="pse-card-grid"><a class="pse-card" href="aulas/01.html"><span class="pse-kicker">AULA 01</span><h3>Primeiro Programa e Saídas Digitais</h3><p>Imagine um indicador de prontidão de uma bancada.</p><span class="text-link">Estudar e praticar →</span></a><a class="pse-card" href="aulas/02.html"><span class="pse-kicker">AULA 02</span><h3>Algoritmo, Pseudocódigo e Morse</h3><p>Um algoritmo é a sequência de ações; o pseudocódigo é uma maneira de descrevê-la sem exigir sintaxe Python.</p><span class="text-link">Estudar e praticar →</span></a><a class="pse-card" href="aulas/03.html"><span class="pse-kicker">AULA 03</span><h3>Entradas Digitais, Pull-down e Pin.PULL_UP</h3><p>Com PULL_UP, o pino solto lê 1 e pressionado lê 0.</p><span class="text-link">Estudar e praticar →</span></a><a class="pse-card" href="aulas/04.html"><span class="pse-kicker">AULA 04</span><h3>Entrada Analógica (ADC1) e Console</h3><p>A resolução de 12 bits produz 4096 códigos: 0 até 4095.</p><span class="text-link">Estudar e praticar →</span></a><a class="pse-card" href="aulas/05.html"><span class="pse-kicker">AULA 05</span><h3>Operadores, Conversão de Escala e Limites</h3><p>Para converter uma faixa, retire o mínimo de entrada, divida pela amplitude de entrada e multiplique pela amplitude de saída.</p><span class="text-link">Estudar e praticar →</span></a><a class="pse-card" href="aulas/06.html"><span class="pse-kicker">AULA 06</span><h3>Condicionais ( if/elif/else ) e Histerese</h3><p>Uma comparação com um único limiar não tem memória: perto dele, ruído pode alternar a saída a cada leitura.</p><span class="text-link">Estudar e praticar →</span></a><a class="pse-card" href="aulas/07.html"><span class="pse-kicker">AULA 07</span><h3>Detecção de Borda e Debounce</h3><p>Nível é a leitura atual; borda é uma mudança entre duas leituras.</p><span class="text-link">Estudar e praticar →</span></a><a class="pse-card" href="aulas/08.html"><span class="pse-kicker">AULA 08</span><h3>Seleção de Modos e Laço for</h3><p>range(3) produz 0, 1 e 2: são três passagens, não quatro.</p><span class="text-link">Estudar e praticar →</span></a><a class="pse-card" href="aulas/09.html"><span class="pse-kicker">AULA 09</span><h3>Laço while e Saída PWM</h3><p>PWM alterna nível alto e baixo.</p><span class="text-link">Estudar e praticar →</span></a><a class="pse-card" href="aulas/10.html"><span class="pse-kicker">AULA 10</span><h3>Intertravamento e Prioridade de Emergência</h3><p>Se duas saídas comandam sentidos opostos, desligue a saída anterior antes de ligar a outra.</p><span class="text-link">Estudar e praticar →</span></a></div><p><a class="btn" href="downloads/parte-1.zip" download>Baixar prática da parte 1</a></p><h2 id="sec-02">Oficinas e projeto integrador</h2><p>Após os conceitos, reserve encontros complementares para integração, testes e apresentação. Escolha uma das seis propostas abaixo. Datas de oficina e banca são definidas pelo professor e não alteram a numeração das aulas.</p><aside class="callout"><strong>Do modelo à bancada:</strong> projetos com prensa, motor, aquecimento ou reservatório começam com LEDs e sinais simulados. A demonstração de prioridade de software não substitui proteções físicas. Se a saída não modifica a grandeza medida no simulador, registre que a PV é manual; não apresente isso como validação de estabilidade em malha fechada.</aside><p class="subtitle">
+      Fichas técnicas oficiais das equipes. Nas oficinas (Aulas 11 e 12), use o <code>diagram.json</code> de <strong>peças soltas</strong> para fazer as ligações no Wokwi. Na banca (Aulas 14 e 15), a entrega é em <strong>montagem física na protoboard</strong>.
+    </p>
+
+    <div class="callout warn">
+      <strong>Regras Gerais de Hardware e Avaliação:</strong>
+      <br>• Entradas analógicas sempre no <strong>ADC1</strong> (<code>GPIO 32–39</code>); evite <em>strapping pins</em> (<code>0, 2, 12, 15</code>).
+      <br>• <strong>Nota do Projeto (60% do módulo):</strong> Funcionalidade e Testes de Contorno (35% equipe) + Qualidade do Código (20% equipe) + Arguição Técnica Individual (35% individual) + Previsões como Audiência (10% individual).
+    </div>
+
+    <nav class="nav-pills" aria-label="Navegação rápida das equipes">
+      <a href="#eq1">Eq. 1 — Prensa Bi-Manual</a>
+      <a href="#eq2">Eq. 2 — Caixa d'Água</a>
+      <a href="#eq3">Eq. 3 — Esteira Reversível</a>
+      <a href="#eq4">Eq. 4 — Exaustor PWM</a>
+      <a href="#eq5">Eq. 5 — Contador de Lote</a>
+      <a href="#eq6">Eq. 6 — Iluminação Histerese</a>
+    </nav>
+
+    <!-- EQUIPE 1 -->
+    <section id="eq1">
+      <h2 id="sec-03">
+        Equipe 1 — Prensa Bimanual · Simulação de Lógica
+        <span class="badge">Banca · Bloco A · data a combinar</span>
+      </h2>
+      <h3>Lista de Componentes</h3>
+      <ul>
+        <li>1x ESP32 DevKitC (ESP32 clássico)</li>
+        <li>2x Botões táteis (<code>KY-004</code>) — Comando Esquerdo e Comando Direito</li>
+        <li>1x Chave trava / deslizante — Botão de Emergência</li>
+        <li>1x Módulo Relé 1 canal (3,3 V) — Atuador da Prensa</li>
+        <li>2x LEDs (Verde = Prensa Ativa, Vermelho = Emergência) + 2x Resistores 220 Ω</li>
+      </ul>
+
+      <h3>Regras de Operação</h3>
+      <ol>
+        <li>A prensa (Relé + LED Verde) só aciona quando <strong>ambos os botões (Esq. e Dir.)</strong> estiverem pressionados simultaneamente.</li>
+        <li>Soltar qualquer um dos dois botões desliga a prensa na próxima verificação do programa.</li>
+        <li>A <strong>Emergência</strong> tem prioridade absoluta: desliga a prensa na hora, acende o LED Vermelho e impede qualquer novo acionamento enquanto estiver ativa.</li>
+        <li>Imprimir o estado atual da prensa no console.</li>
+      </ol>
+
+      <div class="callout ok">
+        <strong>Testes de Contorno Obrigatórios na Banca:</strong>
+        <ul class="checklist">
+          <li>Pressionar apenas o botão Esquerdo (e depois apenas o Direito) — a prensa permanece desligada?</li>
+          <li>Com a prensa acionada pelos dois botões, soltar apenas um deles — desliga na próxima verificação do programa?</li>
+          <li>Com a prensa acionada, ativar a Emergência — desliga na hora e acende o LED Vermelho?</li>
+        </ul>
+      </div>
+
+      <details>
+        <summary>Copiar diagram.json (Peças Soltas — Sem Fios) para Oficina no Wokwi</summary>
+        <div class="code-group">
+
+          <div class="code-shell"><div class="code-head"><span>diagram.json · componentes sem fios</span><button class="copy-code" type="button">Copiar</button></div><pre class="highlight"><code>{
+  &quot;version&quot;: 1,
+  &quot;author&quot;: &quot;Prof. Mateus Moura&quot;,
+  &quot;editor&quot;: &quot;wokwi&quot;,
+  &quot;parts&quot;: [
+    { &quot;type&quot;: &quot;board-esp32-devkit-c-v4&quot;, &quot;id&quot;: &quot;esp&quot;, &quot;top&quot;: 0, &quot;left&quot;: 0 },
+    { &quot;type&quot;: &quot;wokwi-pushbutton&quot;, &quot;id&quot;: &quot;btn_esq&quot;, &quot;top&quot;: -70, &quot;left&quot;: -170, &quot;attrs&quot;: { &quot;color&quot;: &quot;green&quot;, &quot;label&quot;: &quot;ESQ&quot; } },
+    { &quot;type&quot;: &quot;wokwi-pushbutton&quot;, &quot;id&quot;: &quot;btn_dir&quot;, &quot;top&quot;: 10, &quot;left&quot;: -170, &quot;attrs&quot;: { &quot;color&quot;: &quot;green&quot;, &quot;label&quot;: &quot;DIR&quot; } },
+    { &quot;type&quot;: &quot;wokwi-slide-switch&quot;, &quot;id&quot;: &quot;sw_emg&quot;, &quot;top&quot;: 100, &quot;left&quot;: -165, &quot;attrs&quot;: {} },
+    { &quot;type&quot;: &quot;wokwi-relay-module&quot;, &quot;id&quot;: &quot;rele1&quot;, &quot;top&quot;: -70, &quot;left&quot;: 180, &quot;attrs&quot;: {} },
+    { &quot;type&quot;: &quot;wokwi-led&quot;, &quot;id&quot;: &quot;led_ok&quot;, &quot;top&quot;: 40, &quot;left&quot;: 210, &quot;attrs&quot;: { &quot;color&quot;: &quot;green&quot; } },
+    { &quot;type&quot;: &quot;wokwi-led&quot;, &quot;id&quot;: &quot;led_emg&quot;, &quot;top&quot;: 110, &quot;left&quot;: 210, &quot;attrs&quot;: { &quot;color&quot;: &quot;red&quot; } },
+    { &quot;type&quot;: &quot;wokwi-resistor&quot;, &quot;id&quot;: &quot;r1&quot;, &quot;top&quot;: 60, &quot;left&quot;: 140, &quot;attrs&quot;: { &quot;value&quot;: &quot;220&quot; } },
+    { &quot;type&quot;: &quot;wokwi-resistor&quot;, &quot;id&quot;: &quot;r2&quot;, &quot;top&quot;: 130, &quot;left&quot;: 140, &quot;attrs&quot;: { &quot;value&quot;: &quot;220&quot; } }
+  ],
+  &quot;connections&quot;: []
+}
+</code></pre></div>
+        </div>
+      </details>
+    </section>
+
+    <!-- EQUIPE 2 -->
+    <section id="eq2">
+      <h2 id="sec-04">
+        Equipe 2 — Controle de Nível de Caixa d'Água (3 Boias)
+        <span class="badge">Banca · Bloco A · data a combinar</span>
+      </h2>
+      <h3>Lista de Componentes</h3>
+      <ul>
+        <li>1x ESP32 DevKitC (ESP32 clássico)</li>
+        <li>3x Chaves deslizantes / gangorra — Boia Baixa (B1), Boia Média (B2) e Boia Alta (B3)</li>
+        <li>1x Módulo Relé 1 canal — Bomba d'Água</li>
+        <li>3x LEDs (Verde = Cheio, Amarelo = Enchendo, Vermelho = Falha de Sensor) + 3x Resistores 220 Ω</li>
+        <li>1x Buzzer ativo (<code>KY-012</code>) — Alarme de falha de boia</li>
+      </ul>
+
+      <h3>Regras de Operação</h3>
+      <ol>
+        <li><strong>Operação normal:</strong> quando a água cair abaixo da Boia Baixa (<code>B1=0, B2=0, B3=0</code>), ligar a bomba (Relé + LED Amarelo). Só desligar a bomba quando atingir a Boia Alta (<code>B1=1, B2=1, B3=1</code>, acendendo LED Verde).</li>
+        <li><strong>Detecção de falha física:</strong> qualquer combinação fisicamente impossível (ex.: Boia Alta ativa com Boia Baixa desligada, ou Média ativa com Baixa desligada) deve <strong>desligar a bomba na próxima verificação do programa</strong>, acender o LED Vermelho e acionar o Buzzer.</li>
+        <li>Exibir no console o estado das 3 boias e o diagnóstico (<code>ENCHENDO</code>, <code>CHEIO</code> ou <code>ERRO DE SENSOR</code>).</li>
+      </ol>
+
+      <div class="callout ok">
+        <strong>Testes de Contorno Obrigatórios na Banca:</strong>
+        <ul class="checklist">
+          <li>Simular esvaziamento completo e enchimento gradual (<code>000 → 100 → 110 → 111</code>): a bomba permanece ligada no meio do caminho?</li>
+          <li>Simular falha de boia (ex.: <code>B1=0, B2=0, B3=1</code>): a bomba desliga e o alarme dispara na próxima verificação do programa?</li>
+          <li>Corrigir a boia para uma combinação válida: o sistema sai do estado de erro?</li>
+        </ul>
+      </div>
+
+      <details>
+        <summary>Copiar diagram.json (Peças Soltas — Sem Fios) para Oficina no Wokwi</summary>
+        <div class="code-group">
+
+          <div class="code-shell"><div class="code-head"><span>diagram.json · componentes sem fios</span><button class="copy-code" type="button">Copiar</button></div><pre class="highlight"><code>{
+  &quot;version&quot;: 1,
+  &quot;author&quot;: &quot;Prof. Mateus Moura&quot;,
+  &quot;editor&quot;: &quot;wokwi&quot;,
+  &quot;parts&quot;: [
+    { &quot;type&quot;: &quot;board-esp32-devkit-c-v4&quot;, &quot;id&quot;: &quot;esp&quot;, &quot;top&quot;: 0, &quot;left&quot;: 0 },
+    { &quot;type&quot;: &quot;wokwi-slide-switch&quot;, &quot;id&quot;: &quot;b1_baixa&quot;, &quot;top&quot;: -60, &quot;left&quot;: -165, &quot;attrs&quot;: {} },
+    { &quot;type&quot;: &quot;wokwi-slide-switch&quot;, &quot;id&quot;: &quot;b2_media&quot;, &quot;top&quot;: 15, &quot;left&quot;: -165, &quot;attrs&quot;: {} },
+    { &quot;type&quot;: &quot;wokwi-slide-switch&quot;, &quot;id&quot;: &quot;b3_alta&quot;, &quot;top&quot;: 90, &quot;left&quot;: -165, &quot;attrs&quot;: {} },
+    { &quot;type&quot;: &quot;wokwi-relay-module&quot;, &quot;id&quot;: &quot;bomba&quot;, &quot;top&quot;: -80, &quot;left&quot;: 180, &quot;attrs&quot;: {} },
+    { &quot;type&quot;: &quot;wokwi-led&quot;, &quot;id&quot;: &quot;led_v&quot;, &quot;top&quot;: 20, &quot;left&quot;: 210, &quot;attrs&quot;: { &quot;color&quot;: &quot;green&quot; } },
+    { &quot;type&quot;: &quot;wokwi-led&quot;, &quot;id&quot;: &quot;led_a&quot;, &quot;top&quot;: 75, &quot;left&quot;: 210, &quot;attrs&quot;: { &quot;color&quot;: &quot;yellow&quot; } },
+    { &quot;type&quot;: &quot;wokwi-led&quot;, &quot;id&quot;: &quot;led_r&quot;, &quot;top&quot;: 130, &quot;left&quot;: 210, &quot;attrs&quot;: { &quot;color&quot;: &quot;red&quot; } },
+    { &quot;type&quot;: &quot;wokwi-resistor&quot;, &quot;id&quot;: &quot;r1&quot;, &quot;top&quot;: 35, &quot;left&quot;: 140, &quot;attrs&quot;: { &quot;value&quot;: &quot;220&quot; } },
+    { &quot;type&quot;: &quot;wokwi-resistor&quot;, &quot;id&quot;: &quot;r2&quot;, &quot;top&quot;: 90, &quot;left&quot;: 140, &quot;attrs&quot;: { &quot;value&quot;: &quot;220&quot; } },
+    { &quot;type&quot;: &quot;wokwi-resistor&quot;, &quot;id&quot;: &quot;r3&quot;, &quot;top&quot;: 145, &quot;left&quot;: 140, &quot;attrs&quot;: { &quot;value&quot;: &quot;220&quot; } },
+    { &quot;type&quot;: &quot;wokwi-buzzer&quot;, &quot;id&quot;: &quot;bz1&quot;, &quot;top&quot;: 185, &quot;left&quot;: 195, &quot;attrs&quot;: { &quot;volume&quot;: &quot;0.1&quot; } }
+  ],
+  &quot;connections&quot;: []
+}
+</code></pre></div>
+        </div>
+      </details>
+    </section>
+
+    <!-- EQUIPE 3 -->
+    <section id="eq3">
+      <h2 id="sec-05">
+        Equipe 3 — Esteira Reversível com Fim de Curso
+        <span class="badge">Banca · Bloco A · data a combinar</span>
+      </h2>
+      <h3>Lista de Componentes</h3>
+      <ul>
+        <li>1x ESP32 DevKitC (ESP32 clássico)</li>
+        <li>2x Botões táteis — Avança e Recua</li>
+        <li>2x Chaves deslizantes / microswitches — Fim de Curso Avanço e Fim de Curso Recuo</li>
+        <li>2x Módulos Relé (ou Relé 2 canais) — Motor Sentido Horário e Anti-Horário</li>
+        <li>2x LEDs indicadores (Verde = Avança, Amarelo = Recua) + 2x Resistores 220 Ω</li>
+      </ul>
+
+      <h3>Regras de Operação</h3>
+      <ol>
+        <li><strong>Intertravamento rígido:</strong> se Avança e Recua forem pressionados ao mesmo tempo, ambos os relés devem ficar desligados.</li>
+        <li><strong>Proteção de curso:</strong> só permite Avançar se o Fim de Curso de Avanço não estiver acionado; só permite Recuar se o Fim de Curso de Recuo não estiver acionado.</li>
+        <li>Ao tocar um fim de curso durante o movimento, o motor para na próxima verificação do programa naquele sentido, mas continua liberado para retornar no sentido oposto.</li>
+      </ol>
+
+      <div class="callout ok">
+        <strong>Testes de Contorno Obrigatórios na Banca:</strong>
+        <ul class="checklist">
+          <li>Pressionar Avança e Recua simultaneamente — confirmar que os dois relés nunca ligam juntos.</li>
+          <li>Acionar o Fim de Curso de Avanço e tentar Avançar (bloqueia) e depois Recuar (libera).</li>
+          <li>Repetir o teste no Fim de Curso de Recuo.</li>
+        </ul>
+      </div>
+
+      <details>
+        <summary>Copiar diagram.json (Peças Soltas — Sem Fios) para Oficina no Wokwi</summary>
+        <div class="code-group">
+
+          <div class="code-shell"><div class="code-head"><span>diagram.json · componentes sem fios</span><button class="copy-code" type="button">Copiar</button></div><pre class="highlight"><code>{
+  &quot;version&quot;: 1,
+  &quot;author&quot;: &quot;Prof. Mateus Moura&quot;,
+  &quot;editor&quot;: &quot;wokwi&quot;,
+  &quot;parts&quot;: [
+    { &quot;type&quot;: &quot;board-esp32-devkit-c-v4&quot;, &quot;id&quot;: &quot;esp&quot;, &quot;top&quot;: 0, &quot;left&quot;: 0 },
+    { &quot;type&quot;: &quot;wokwi-pushbutton&quot;, &quot;id&quot;: &quot;btn_av&quot;, &quot;top&quot;: -80, &quot;left&quot;: -170, &quot;attrs&quot;: { &quot;color&quot;: &quot;green&quot;, &quot;label&quot;: &quot;AVANCA&quot; } },
+    { &quot;type&quot;: &quot;wokwi-pushbutton&quot;, &quot;id&quot;: &quot;btn_rec&quot;, &quot;top&quot;: -5, &quot;left&quot;: -170, &quot;attrs&quot;: { &quot;color&quot;: &quot;yellow&quot;, &quot;label&quot;: &quot;RECUA&quot; } },
+    { &quot;type&quot;: &quot;wokwi-slide-switch&quot;, &quot;id&quot;: &quot;fc_av&quot;, &quot;top&quot;: 75, &quot;left&quot;: -165, &quot;attrs&quot;: {} },
+    { &quot;type&quot;: &quot;wokwi-slide-switch&quot;, &quot;id&quot;: &quot;fc_rec&quot;, &quot;top&quot;: 135, &quot;left&quot;: -165, &quot;attrs&quot;: {} },
+    { &quot;type&quot;: &quot;wokwi-relay-module&quot;, &quot;id&quot;: &quot;rele_av&quot;, &quot;top&quot;: -75, &quot;left&quot;: 180, &quot;attrs&quot;: {} },
+    { &quot;type&quot;: &quot;wokwi-relay-module&quot;, &quot;id&quot;: &quot;rele_rec&quot;, &quot;top&quot;: 25, &quot;left&quot;: 180, &quot;attrs&quot;: {} },
+    { &quot;type&quot;: &quot;wokwi-led&quot;, &quot;id&quot;: &quot;led_av&quot;, &quot;top&quot;: 125, &quot;left&quot;: 210, &quot;attrs&quot;: { &quot;color&quot;: &quot;green&quot; } },
+    { &quot;type&quot;: &quot;wokwi-led&quot;, &quot;id&quot;: &quot;led_rec&quot;, &quot;top&quot;: 180, &quot;left&quot;: 210, &quot;attrs&quot;: { &quot;color&quot;: &quot;yellow&quot; } },
+    { &quot;type&quot;: &quot;wokwi-resistor&quot;, &quot;id&quot;: &quot;r1&quot;, &quot;top&quot;: 140, &quot;left&quot;: 140, &quot;attrs&quot;: { &quot;value&quot;: &quot;220&quot; } },
+    { &quot;type&quot;: &quot;wokwi-resistor&quot;, &quot;id&quot;: &quot;r2&quot;, &quot;top&quot;: 195, &quot;left&quot;: 140, &quot;attrs&quot;: { &quot;value&quot;: &quot;220&quot; } }
+  ],
+  &quot;connections&quot;: []
+}
+</code></pre></div>
+        </div>
+      </details>
+    </section>
+
+    <!-- EQUIPE 4 -->
+    <section id="eq4">
+      <h2 id="sec-06">
+        Equipe 4 — Exaustor Proporcional com Zona Morta (PWM)
+        <span class="badge">Banca · Bloco B · data a combinar</span>
+      </h2>
+      <h3>Lista de Componentes</h3>
+      <ul>
+        <li>1x ESP32 DevKitC (ESP32 clássico)</li>
+        <li>1x Potenciômetro 10 kΩ (simula concentração de vapor na cabine)</li>
+        <li>1x Chave deslizante — Habilitação Geral</li>
+        <li>1x LED Azul (no Wokwi) / Módulo MOSFET <code>IRF520</code> + LED ou Ventoinha (na bancada física) + Resistor 220 Ω</li>
+      </ul>
+
+      <h3>Regras de Operação</h3>
+      <ol>
+        <li><strong>Trava de partida segura (<code>while</code>):</strong> se o sistema ligar com o potenciômetro acima de 20%, manter saída em <code>0</code> e aguardar o operador reduzir para <code>&lt;= 20%</code>.</li>
+        <li><strong>Zona morta:</strong> abaixo de 20% de ajuste, a saída PWM permanece zerada (<code>duty_u16(0)</code>).</li>
+        <li><strong>Faixa proporcional:</strong> de 20% a 100%, o PWM cresce linearmente de <code>0</code> até <code>65535</code>.</li>
+        <li><strong>Corte imediato:</strong> desligar a chave de habilitação zera o PWM instantaneamente, mesmo com o potenciômetro em 100%.</li>
+      </ol>
+
+      <div class="callout ok">
+        <strong>Testes de Contorno Obrigatórios na Banca:</strong>
+        <ul class="checklist">
+          <li>Reiniciar o ESP32 com o potenciômetro em 80% — confirmar bloqueio de partida segura.</li>
+          <li>Conferir no console que 0% a 19% geram exatamente <code>duty_u16 = 0</code> e 100% gera <code>65535</code>.</li>
+          <li>Desligar a chave de habilitação com o exaustor no máximo e confirmar corte imediato.</li>
+        </ul>
+      </div>
+
+      <details>
+        <summary>Copiar diagram.json (Peças Soltas — Sem Fios) para Oficina no Wokwi</summary>
+        <div class="code-group">
+
+          <div class="code-shell"><div class="code-head"><span>diagram.json · componentes sem fios</span><button class="copy-code" type="button">Copiar</button></div><pre class="highlight"><code>{
+  &quot;version&quot;: 1,
+  &quot;author&quot;: &quot;Prof. Mateus Moura&quot;,
+  &quot;editor&quot;: &quot;wokwi&quot;,
+  &quot;parts&quot;: [
+    { &quot;type&quot;: &quot;board-esp32-devkit-c-v4&quot;, &quot;id&quot;: &quot;esp&quot;, &quot;top&quot;: 0, &quot;left&quot;: 0 },
+    { &quot;type&quot;: &quot;wokwi-potentiometer&quot;, &quot;id&quot;: &quot;pot_vap&quot;, &quot;top&quot;: -40, &quot;left&quot;: -170, &quot;attrs&quot;: {} },
+    { &quot;type&quot;: &quot;wokwi-slide-switch&quot;, &quot;id&quot;: &quot;sw_hab&quot;, &quot;top&quot;: 90, &quot;left&quot;: -165, &quot;attrs&quot;: {} },
+    { &quot;type&quot;: &quot;wokwi-led&quot;, &quot;id&quot;: &quot;led_pwm&quot;, &quot;top&quot;: 10, &quot;left&quot;: 200, &quot;attrs&quot;: { &quot;color&quot;: &quot;blue&quot; } },
+    { &quot;type&quot;: &quot;wokwi-resistor&quot;, &quot;id&quot;: &quot;r1&quot;, &quot;top&quot;: 60, &quot;left&quot;: 135, &quot;attrs&quot;: { &quot;value&quot;: &quot;220&quot; } }
+  ],
+  &quot;connections&quot;: []
+}
+</code></pre></div>
+        </div>
+      </details>
+    </section>
+
+    <!-- EQUIPE 5 -->
+    <section id="eq5">
+      <h2 id="sec-07">
+        Equipe 5 — Contador de Lote de Peças com Reset
+        <span class="badge">Banca · Bloco B · data a combinar</span>
+      </h2>
+      <h3>Lista de Componentes</h3>
+      <ul>
+        <li>1x ESP32 DevKitC (ESP32 clássico)</li>
+        <li>1x Botão tátil (Wokwi) / Sensor de Obstáculo IR <code>FC-51</code> (bancada física) — Passagem de Peça</li>
+        <li>1x Botão tátil — Reset de Lote</li>
+        <li>3x LEDs (Verde = Contando, Amarelo = Última Peça, Vermelho = Lote Cheio) + 3x Resistores 220 Ω</li>
+        <li>1x Buzzer ativo (<code>KY-012</code>)</li>
+      </ul>
+
+      <h3>Regras de Operação</h3>
+      <ol>
+        <li>Contar peças por <strong>detecção de borda + <em>debounce</em></strong> até o lote de <strong>6 peças</strong>.</li>
+        <li>De 0 a 4 peças: LED Verde aceso. Na 5ª peça (falta 1): LED Amarelo aceso. Na 6ª peça (lote completo): LED Vermelho aceso + 2 bipes curtos no Buzzer.</li>
+        <li>Com o lote cheio, novas passagens de peças devem ser ignoradas até o operador pressionar <strong>Reset</strong>.</li>
+      </ol>
+
+      <div class="callout ok">
+        <strong>Testes de Contorno Obrigatórios na Banca:</strong>
+        <ul class="checklist">
+          <li>Manter o sensor/botão bloqueado por 3 segundos — confirmar que soma apenas <code>+1</code>.</li>
+          <li>Conferir a transição Verde → Amarelo (peça 5) → Vermelho + Buzzer (peça 6).</li>
+          <li>Tentar contar a 7ª peça (bloqueada) e depois acionar Reset para reiniciar em <code>0/6</code>.</li>
+        </ul>
+      </div>
+
+      <details>
+        <summary>Copiar diagram.json (Peças Soltas — Sem Fios) para Oficina no Wokwi</summary>
+        <div class="code-group">
+
+          <div class="code-shell"><div class="code-head"><span>diagram.json · componentes sem fios</span><button class="copy-code" type="button">Copiar</button></div><pre class="highlight"><code>{
+  &quot;version&quot;: 1,
+  &quot;author&quot;: &quot;Prof. Mateus Moura&quot;,
+  &quot;editor&quot;: &quot;wokwi&quot;,
+  &quot;parts&quot;: [
+    { &quot;type&quot;: &quot;board-esp32-devkit-c-v4&quot;, &quot;id&quot;: &quot;esp&quot;, &quot;top&quot;: 0, &quot;left&quot;: 0 },
+    { &quot;type&quot;: &quot;wokwi-pushbutton&quot;, &quot;id&quot;: &quot;btn_peca&quot;, &quot;top&quot;: -45, &quot;left&quot;: -170, &quot;attrs&quot;: { &quot;color&quot;: &quot;green&quot;, &quot;label&quot;: &quot;PECA&quot; } },
+    { &quot;type&quot;: &quot;wokwi-pushbutton&quot;, &quot;id&quot;: &quot;btn_rst&quot;, &quot;top&quot;: 65, &quot;left&quot;: -170, &quot;attrs&quot;: { &quot;color&quot;: &quot;red&quot;, &quot;label&quot;: &quot;RESET&quot; } },
+    { &quot;type&quot;: &quot;wokwi-led&quot;, &quot;id&quot;: &quot;led_v&quot;, &quot;top&quot;: -55, &quot;left&quot;: 200, &quot;attrs&quot;: { &quot;color&quot;: &quot;green&quot; } },
+    { &quot;type&quot;: &quot;wokwi-led&quot;, &quot;id&quot;: &quot;led_a&quot;, &quot;top&quot;: 10, &quot;left&quot;: 200, &quot;attrs&quot;: { &quot;color&quot;: &quot;yellow&quot; } },
+    { &quot;type&quot;: &quot;wokwi-led&quot;, &quot;id&quot;: &quot;led_r&quot;, &quot;top&quot;: 75, &quot;left&quot;: 200, &quot;attrs&quot;: { &quot;color&quot;: &quot;red&quot; } },
+    { &quot;type&quot;: &quot;wokwi-resistor&quot;, &quot;id&quot;: &quot;r1&quot;, &quot;top&quot;: -30, &quot;left&quot;: 135, &quot;attrs&quot;: { &quot;value&quot;: &quot;220&quot; } },
+    { &quot;type&quot;: &quot;wokwi-resistor&quot;, &quot;id&quot;: &quot;r2&quot;, &quot;top&quot;: 35, &quot;left&quot;: 135, &quot;attrs&quot;: { &quot;value&quot;: &quot;220&quot; } },
+    { &quot;type&quot;: &quot;wokwi-resistor&quot;, &quot;id&quot;: &quot;r3&quot;, &quot;top&quot;: 100, &quot;left&quot;: 135, &quot;attrs&quot;: { &quot;value&quot;: &quot;220&quot; } },
+    { &quot;type&quot;: &quot;wokwi-buzzer&quot;, &quot;id&quot;: &quot;bz1&quot;, &quot;top&quot;: 145, &quot;left&quot;: 195, &quot;attrs&quot;: { &quot;volume&quot;: &quot;0.1&quot; } }
+  ],
+  &quot;connections&quot;: []
+}
+</code></pre></div>
+        </div>
+      </details>
+    </section>
+
+    <!-- EQUIPE 6 -->
+    <section id="eq6">
+      <h2 id="sec-08">
+        Equipe 6 — Controle de Iluminação com Histerese
+        <span class="badge">Banca · Bloco B · data a combinar</span>
+      </h2>
+      <h3>Lista de Componentes</h3>
+      <ul>
+        <li>1x ESP32 DevKitC (ESP32 clássico)</li>
+        <li>1x Módulo Sensor LDR (<code>KY-018</code> / <code>photoresistor-sensor</code>)</li>
+        <li>1x Chave deslizante — Seletor Manual / Automático</li>
+        <li>1x Módulo Relé 1 canal — Circuito de Iluminação</li>
+        <li>1x LED Amarelo (indicador de lâmpada) + 1x Resistor 220 Ω</li>
+      </ul>
+
+      <h3>Regras de Operação</h3>
+      <ol>
+        <li><strong>Modo Manual:</strong> iluminação permanece sempre ligada (Relé + LED Amarelo), independente do LDR.</li>
+        <li><strong>Modo Automático:</strong> aplica <strong>histerese</strong> com dois limiares claros (ex.: liga no escuro quando <code>ADC &gt;= 2600</code> e só desliga no claro quando <code>ADC &lt;= 1400</code>).</li>
+        <li>Exibir no console o modo ativo, a leitura bruta do ADC1 e o estado da iluminação.</li>
+      </ol>
+
+      <div class="callout ok">
+        <strong>Testes de Contorno Obrigatórios na Banca:</strong>
+        <ul class="checklist">
+          <li>No modo Automático, levar o LDR à faixa intermediária (<code>~2000</code>) vindo do escuro — a luz permanece acesa?</li>
+          <li>Levar o LDR à mesma faixa intermediária (<code>~2000</code>) vindo do claro — a luz permanece apagada?</li>
+          <li>Alternar para Manual em ambiente totalmente iluminado — a luz acende na próxima verificação do programa?</li>
+        </ul>
+      </div>
+
+      <details>
+        <summary>Copiar diagram.json (Peças Soltas — Sem Fios) para Oficina no Wokwi</summary>
+        <div class="code-group">
+
+          <div class="code-shell"><div class="code-head"><span>diagram.json · componentes sem fios</span><button class="copy-code" type="button">Copiar</button></div><pre class="highlight"><code>{
+  &quot;version&quot;: 1,
+  &quot;author&quot;: &quot;Prof. Mateus Moura&quot;,
+  &quot;editor&quot;: &quot;wokwi&quot;,
+  &quot;parts&quot;: [
+    { &quot;type&quot;: &quot;board-esp32-devkit-c-v4&quot;, &quot;id&quot;: &quot;esp&quot;, &quot;top&quot;: 0, &quot;left&quot;: 0 },
+    { &quot;type&quot;: &quot;wokwi-photoresistor-sensor&quot;, &quot;id&quot;: &quot;ldr1&quot;, &quot;top&quot;: -45, &quot;left&quot;: -220, &quot;attrs&quot;: {} },
+    { &quot;type&quot;: &quot;wokwi-slide-switch&quot;, &quot;id&quot;: &quot;sw_modo&quot;, &quot;top&quot;: 85, &quot;left&quot;: -165, &quot;attrs&quot;: {} },
+    { &quot;type&quot;: &quot;wokwi-relay-module&quot;, &quot;id&quot;: &quot;rele_luz&quot;, &quot;top&quot;: -55, &quot;left&quot;: 180, &quot;attrs&quot;: {} },
+    { &quot;type&quot;: &quot;wokwi-led&quot;, &quot;id&quot;: &quot;led_luz&quot;, &quot;top&quot;: 60, &quot;left&quot;: 205, &quot;attrs&quot;: { &quot;color&quot;: &quot;yellow&quot; } },
+    { &quot;type&quot;: &quot;wokwi-resistor&quot;, &quot;id&quot;: &quot;r1&quot;, &quot;top&quot;: 100, &quot;left&quot;: 140, &quot;attrs&quot;: { &quot;value&quot;: &quot;220&quot; } }
+  ],
+  &quot;connections&quot;: []
+}
+</code></pre></div>
+        </div>
+      </details>
+    </section><nav class="pager" aria-label="Sequência de aulas"><a class="pager-link" href="index.html">← Índice geral</a><a class="pager-link" href="parte-2.html">Sensores e Sinais →</a></nav></div></article><aside class="page-toc"><div class="toc-title">NESTA PÁGINA</div><a class="toc-link" href="#sec-01">As dez aulas desta parte</a><a class="toc-link" href="#sec-02">Oficinas e projeto integrador</a><a class="toc-link" href="#sec-03">Equipe 1 — Prensa Bimanual · Simulação de Lógica Banca · Bloco A · data a combinar</a><a class="toc-link" href="#sec-04">Equipe 2 — Controle de Nível de Caixa d&#x27;Água (3 Boias) Banca · Bloco A · data a combinar</a><a class="toc-link" href="#sec-05">Equipe 3 — Esteira Reversível com Fim de Curso Banca · Bloco A · data a combinar</a><a class="toc-link" href="#sec-06">Equipe 4 — Exaustor Proporcional com Zona Morta (PWM) Banca · Bloco B · data a combinar</a><a class="toc-link" href="#sec-07">Equipe 5 — Contador de Lote de Peças com Reset Banca · Bloco B · data a combinar</a><a class="toc-link" href="#sec-08">Equipe 6 — Controle de Iluminação com Histerese Banca · Bloco B · data a combinar</a></aside></div></main><footer class="site-footer"><span>PSE · Programação de Sistemas Embarcados</span><span>ESP32 clássico · MicroPython · Mecatrônica</span></footer></div></div><div class="sidebar-scrim" id="sidebar-scrim"></div><div class="search-backdrop" id="search-backdrop" hidden><section class="search-dialog" role="dialog" aria-modal="true" aria-labelledby="search-title"><div class="search-dialog-head"><h2 id="search-title">Encontre um assunto</h2><button type="button" class="search-close" id="search-close" aria-label="Fechar busca">Esc ×</button></div><label class="search-input-wrap"><svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="search-input" type="search" autocomplete="off" placeholder="Ex.: ADC, histerese, PID…" aria-label="Buscar assuntos"></label><div class="search-results" id="search-results" aria-live="polite"></div><p class="search-tip">Pesquise por conceito, método ou palavra do texto. Funciona sem internet.</p></section></div><div id="toast" class="toast" role="status" aria-live="polite"></div><script src="./assets/search-index.js" defer></script><script src="../shared/site.js" defer></script><script src="../shared/navigation.js" defer></script><script src="./assets/pse.js" defer></script></body></html>

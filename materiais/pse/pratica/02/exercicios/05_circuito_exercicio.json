@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "author": "Prof. Mateus Moura",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 0 },
+    { "type": "wokwi-led", "id": "led_p", "top": -40, "left": 185, "attrs": { "color": "green" } },
+    { "type": "wokwi-led", "id": "led_f", "top": 35, "left": 185, "attrs": { "color": "red" } },
+    { "type": "wokwi-resistor", "id": "r1", "top": 15, "left": 115, "attrs": { "value": "220" } },
+    { "type": "wokwi-resistor", "id": "r2", "top": 90, "left": 115, "attrs": { "value": "220" } },
+    { "type": "wokwi-buzzer", "id": "bz1", "top": 120, "left": 185, "attrs": { "volume": "0.1" } }
+  ],
+  "connections": [
+    [ "esp:25", "r1:1", "green", [] ],
+    [ "r1:2", "led_p:A", "green", [] ],
+    [ "led_p:C", "esp:GND.2", "black", [] ],
+    [ "esp:26", "r2:1", "red", [] ],
+    [ "r2:2", "led_f:A", "red", [] ],
+    [ "led_f:C", "esp:GND.2", "black", [] ],
+    [ "esp:27", "bz1:2", "orange", [] ],
+    [ "bz1:1", "esp:GND.2", "black", [] ]
+  ]
+}

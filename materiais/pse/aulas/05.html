@@ -1,0 +1,233 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><title>Operadores, Conversão de Escala e Limites · PSE</title><meta name="description" content="Programação de Sistemas Embarcados: ESP32, MicroPython, Wokwi e práticas de Mecatrônica."><script>try{document.documentElement.dataset.theme=localStorage.getItem('pi-theme')||'light'}catch(e){}</script><link rel="stylesheet" href="../../shared/style.css"><link rel="stylesheet" href="../../shared/pygments.css"><link rel="stylesheet" href="../../shared/navigation.css"><link rel="stylesheet" href="../assets/pse.css"></head><body data-course="pse" data-root="../" data-progress-key="pse_v1_progresso" data-page="Operadores, Conversão de Escala e Limites"><a class="skip-link" href="#conteudo">Pular para o conteúdo</a><div class="app-frame"><aside class="sidebar" id="sidebar"><a class="portal-return" href="../../../index.html" aria-label="Voltar ao portal de materiais"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg><span>Todos os materiais</span></a><a class="brand" href="../index.html"><span class="brand-mark"><svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg></span><span><strong>PSE</strong><small>Sistemas Embarcados</small></span></a><nav class="site-nav" aria-label="Aulas de PSE"><div class="sidebar-section-title"><a href="../parte-1.html">1. Base e Acionamentos</a></div><a class="nav-module" href="../aulas/01.html"><span class="nav-index">01</span><span class="nav-label">Primeiro Programa e Saídas Digitais</span><span data-visited="01" class="visit-dot"></span></a><a class="nav-module" href="../aulas/02.html"><span class="nav-index">02</span><span class="nav-label">Algoritmo, Pseudocódigo e Morse</span><span data-visited="02" class="visit-dot"></span></a><a class="nav-module" href="../aulas/03.html"><span class="nav-index">03</span><span class="nav-label">Entradas Digitais, Pull-down e Pin.PULL_UP</span><span data-visited="03" class="visit-dot"></span></a><a class="nav-module" href="../aulas/04.html"><span class="nav-index">04</span><span class="nav-label">Entrada Analógica (ADC1) e Console</span><span data-visited="04" class="visit-dot"></span></a><a class="nav-module active" href="../aulas/05.html" aria-current="page"><span class="nav-index">05</span><span class="nav-label">Operadores, Conversão de Escala e Limites</span><span data-visited="05" class="visit-dot"></span></a><a class="nav-module" href="../aulas/06.html"><span class="nav-index">06</span><span class="nav-label">Condicionais ( if/elif/else ) e Histerese</span><span data-visited="06" class="visit-dot"></span></a><a class="nav-module" href="../aulas/07.html"><span class="nav-index">07</span><span class="nav-label">Detecção de Borda e Debounce</span><span data-visited="07" class="visit-dot"></span></a><a class="nav-module" href="../aulas/08.html"><span class="nav-index">08</span><span class="nav-label">Seleção de Modos e Laço for</span><span data-visited="08" class="visit-dot"></span></a><a class="nav-module" href="../aulas/09.html"><span class="nav-index">09</span><span class="nav-label">Laço while e Saída PWM</span><span data-visited="09" class="visit-dot"></span></a><a class="nav-module" href="../aulas/10.html"><span class="nav-index">10</span><span class="nav-label">Intertravamento e Prioridade de Emergência</span><span data-visited="10" class="visit-dot"></span></a><div class="sidebar-section-title"><a href="../parte-2.html">2. Sensores e Sinais</a></div><a class="nav-module" href="../aulas/11.html"><span class="nav-index">11</span><span class="nav-label">Funções, Parâmetros, Retorno e Escopo</span><span data-visited="11" class="visit-dot"></span></a><a class="nav-module" href="../aulas/12.html"><span class="nav-index">12</span><span class="nav-label">Divisor de Tensão e adc.read_uv()</span><span data-visited="12" class="visit-dot"></span></a><a class="nav-module" href="../aulas/13.html"><span class="nav-index">13</span><span class="nav-label">Listas ( list ), Índices e Extremos</span><span data-visited="13" class="visit-dot"></span></a><a class="nav-module" href="../aulas/14.html"><span class="nav-index">14</span><span class="nav-label">Filtro de Média Móvel e Filtro RC</span><span data-visited="14" class="visit-dot"></span></a><a class="nav-module" href="../aulas/15.html"><span class="nav-index">15</span><span class="nav-label">Filtro de Mediana e Rejeição de Outliers</span><span data-visited="15" class="visit-dot"></span></a><a class="nav-module" href="../aulas/16.html"><span class="nav-index">16</span><span class="nav-label">Linearização de NTC 10k e Comparação de Medidas</span><span data-visited="16" class="visit-dot"></span></a><a class="nav-module" href="../aulas/17.html"><span class="nav-index">17</span><span class="nav-label">Matrizes e Teclado 4×4 sem Biblioteca</span><span data-visited="17" class="visit-dot"></span></a><a class="nav-module" href="../aulas/18.html"><span class="nav-index">18</span><span class="nav-label">Barramentos I2C e Display OLED SSD1306</span><span data-visited="18" class="visit-dot"></span></a><a class="nav-module" href="../aulas/19.html"><span class="nav-index">19</span><span class="nav-label">Dicionários ( dict ), Busca e Buffer Circular</span><span data-visited="19" class="visit-dot"></span></a><a class="nav-module" href="../aulas/20.html"><span class="nav-index">20</span><span class="nav-label">Menu de Operação e Relatório Padronizado</span><span data-visited="20" class="visit-dot"></span></a><div class="sidebar-section-title"><a href="../parte-3.html">3. Controle e Conectividade</a></div><a class="nav-module" href="../aulas/21.html"><span class="nav-index">21</span><span class="nav-label">Temporização Não Bloqueante ( ticks_ms )</span><span data-visited="21" class="visit-dot"></span></a><a class="nav-module" href="../aulas/22.html"><span class="nav-index">22</span><span class="nav-label">Máquina de Estados Finitos (FSM)</span><span data-visited="22" class="visit-dot"></span></a><a class="nav-module" href="../aulas/23.html"><span class="nav-index">23</span><span class="nav-label">Interrupções de Hardware ( Pin.irq ) e Flags</span><span data-visited="23" class="visit-dot"></span></a><a class="nav-module" href="../aulas/24.html"><span class="nav-index">24</span><span class="nav-label">Atuadores: Servo Motor e Ponte H</span><span data-visited="24" class="visit-dot"></span></a><a class="nav-module" href="../aulas/25.html"><span class="nav-index">25</span><span class="nav-label">Controle em Malha Fechada (Proporcional P)</span><span data-visited="25" class="visit-dot"></span></a><a class="nav-module" href="../aulas/26.html"><span class="nav-index">26</span><span class="nav-label">Controle PI e PID Básico com Anti-Windup</span><span data-visited="26" class="visit-dot"></span></a><a class="nav-module" href="../aulas/27.html"><span class="nav-index">27</span><span class="nav-label">Persistência em JSON na Memória Flash</span><span data-visited="27" class="visit-dot"></span></a><a class="nav-module" href="../aulas/28.html"><span class="nav-index">28</span><span class="nav-label">Conectividade Wi-Fi e Servidor Web / API JSON</span><span data-visited="28" class="visit-dot"></span></a><a class="nav-module" href="../aulas/29.html"><span class="nav-index">29</span><span class="nav-label">Protocolo MQTT e Telemetria IoT</span><span data-visited="29" class="visit-dot"></span></a><a class="nav-module" href="../aulas/30.html"><span class="nav-index">30</span><span class="nav-label">Arquitetura Integrada: FSM, PID e Watchdog ( WDT )</span><span data-visited="30" class="visit-dot"></span></a><a class="nav-module" href="../avaliacao.html"><span class="nav-index">✓</span><span class="nav-label">Projetos e avaliação</span></a></nav><div class="sidebar-foot"><div class="progress-title">Seu percurso <span id="progress-count">0/30</span></div><div class="progress-bar"><span id="progress-line" style="width:0%"></span></div><p>Seu progresso fica salvo apenas neste navegador.</p></div></aside><div class="main-area"><header class="topbar"><div class="top-left"><button type="button" class="icon-button menu-toggle" id="menu-toggle" aria-label="Abrir menu" aria-controls="sidebar" aria-expanded="false"><svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><a href="../index.html" class="top-home">PSE <span class="top-sep">/</span> <span class="top-current">Operadores, Conversão de Escala e Limites</span></a></div><div class="top-actions"><a class="icon-button portal-top" href="../../../index.html" aria-label="Voltar a todos os materiais" title="Todos os materiais"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg><span>Materiais</span></a><button type="button" class="search-open" id="search-open"><svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span>Buscar no material</span><kbd>Ctrl K</kbd></button><button type="button" class="icon-button theme-toggle" id="theme-toggle" aria-label="Alternar tema claro e escuro"><svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.1A8 8 0 0 1 9.9 3.5 8 8 0 1 0 20.5 14.1Z"/></svg></button></div></header><main id="conteudo"><div class="reading-layout"><article class="article"><div class="article-header"><div class="article-path">PSE · AULA 05</div><h1>Operadores, Conversão de Escala e Limites</h1></div><div class="article-content pse-content"><p class="part-trail"><a href="../parte-1.html">Parte 1 · Base e Acionamentos</a> <span>Aula 05 de 30</span></p><section class="lesson-bridge"><h2 id="sec-01">Escala é um contrato entre entrada e saída</h2><p>Para converter uma faixa, retire o mínimo de entrada, divida pela amplitude de entrada e multiplique pela amplitude de saída. A divisão // descarta a parte fracionária; / preserva decimais. Primeiro confira as unidades: largura × altura dá área, não comprimento.</p><p><strong>Experimente e explique:</strong> Preveja a saída para 0, 2048 e 4095. Um valor fora da faixa deve ser rejeitado ou limitado de maneira explícita; não suponha que o sensor sempre fornecerá uma entrada válida.</p></section><p class="subtitle">
+      Transformando leituras brutas do ADC (0 a 4095) em grandezas físicas úteis com divisão inteira, resto, números decimais e operadores relacionais.
+    </p>
+
+    <div class="meta-grid">
+      <div class="meta-card">
+        <strong>Objetivo</strong>
+        Aplicar <code>/</code>, <code>//</code>, <code>%</code>, regra de três e comparações (<code>&lt;</code>, <code>==</code>, <code>&gt;=</code>) sobre leituras analógicas.
+      </div>
+      <div class="meta-card">
+        <strong>Modo da Aula</strong>
+        Aula de conceito: <code>diagram.json</code> completo + <strong>Distribuição dos 6 projetos</strong>.
+      </div>
+      <div class="meta-card">
+        <strong>Hardware</strong>
+        ESP32 DevKitC (ESP32 clássico) + 2x Potenciômetros 10 kΩ no ADC1 (<code>GPIO 34</code> e <code>GPIO 35</code>).
+      </div>
+    </div>
+
+    <!-- PARTE 1 -->
+    <section>
+      <h2 id="sec-02">Parte 1 — Aquecimento no Terminal (REPL, sem fios)</h2>
+      <p>
+        Em Python, existem três operadores de divisão com propósitos bem distintos — confundir um com o outro é causa comum de erro em cálculos de engenharia:
+      </p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Operador</th>
+            <th>Nome</th>
+            <th>Exemplo (<code>135</code> e <code>60</code>)</th>
+            <th>Resultado</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>/</code></td>
+            <td>Divisão real (<code>float</code>)</td>
+            <td><code>135 / 60</code></td>
+            <td><code>2.25</code></td>
+          </tr>
+          <tr>
+            <td><code>//</code></td>
+            <td>Divisão inteira (quociente)</td>
+            <td><code>135 // 60</code></td>
+            <td><code>2</code> (horas cheias)</td>
+          </tr>
+          <tr>
+            <td><code>%</code></td>
+            <td>Resto da divisão (módulo)</td>
+            <td><code>135 % 60</code></td>
+            <td><code>15</code> (minutos restantes)</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>Exemplo copiável — Regra de três (ADC para Porcentagem) e Relacionais</h3>
+      <div class="code-group">
+
+        <div class="code-shell"><div class="code-head"><span>MicroPython · terminal</span><button type="button" class="copy-code" aria-label="Copiar MicroPython · terminal">Copiar</button></div><pre class="highlight"><code>leitura_adc = 2048
+porcentagem = (leitura_adc * 100) / 4095
+
+print(f&quot;Leitura: {leitura_adc} -&gt; {porcentagem:.1f}%&quot;)
+print(&quot;Abaixo de 50%?&quot;, porcentagem &lt; 50.0)
+print(&quot;Pelo menos 50%?&quot;, porcentagem &gt;= 50.0)
+</code></pre></div>
+      </div>
+
+      <div class="callout">
+        <strong>Previsão antes de rodar:</strong> qual será o resultado de <code>185 // 60</code> e <code>185 % 60</code>? E o que o formato <code>:.1f</code> faz na exibição da <code>porcentagem</code>?
+      </div>
+
+      <h3>Bateria rápida no Terminal (3 microexercícios)</h3>
+      <ol>
+        <li><strong>Horas e minutos:</strong> peça um total de minutos via <code>int(input("Minutos: "))</code> e imprima no formato <code>Xh Ymin</code> usando <code>//</code> e <code>%</code>.</li>
+        <li><strong>Escala de pressão:</strong> converta uma leitura ADC simulada (0 a 4095) para uma faixa de <code>0.0</code> a <code>10.0 bar</code> usando regra de três e imprima com 2 casas decimais (<code>:.2f</code>).</li>
+        <li><strong>Teste de limite exato:</strong> dado <code>area = 100</code> e <code>MINIMO = 100</code>, imprima o resultado de <code>area &lt; MINIMO</code>, <code>area == MINIMO</code> e <code>area &gt;= MINIMO</code>.</li>
+      </ol>
+    </section>
+
+    <!-- PARTE 2 -->
+    <section>
+      <h2 id="sec-03">Parte 2 — Demonstração Guiada (Estimativa de Autonomia de Bateria)</h2>
+      <p>
+        Um potenciômetro no <code>GPIO 34</code> simula o tempo restante de uma bateria industrial, variando de <strong>0 a 300 minutos</strong> (5 horas).
+        O programa converte a leitura bruta (<code>0–4095</code>) em minutos inteiros e depois separa em <strong>horas e minutos</strong>.
+      </p>
+
+      <details>
+        <summary>Copiar circuito Wokwi (diagram.json) — Demonstração (1 Potenciômetro)</summary>
+        <div class="code-group">
+
+          <div class="code-shell"><div class="code-head"><span>diagram.json · demonstração</span><button type="button" class="copy-code" aria-label="Copiar diagram.json · demonstração">Copiar</button></div><pre class="highlight"><code>{
+  &quot;version&quot;: 1,
+  &quot;author&quot;: &quot;Prof. Mateus Moura&quot;,
+  &quot;editor&quot;: &quot;wokwi&quot;,
+  &quot;parts&quot;: [
+    { &quot;type&quot;: &quot;board-esp32-devkit-c-v4&quot;, &quot;id&quot;: &quot;esp&quot;, &quot;top&quot;: 0, &quot;left&quot;: 0 },
+    { &quot;type&quot;: &quot;wokwi-potentiometer&quot;, &quot;id&quot;: &quot;pot1&quot;, &quot;top&quot;: 20, &quot;left&quot;: -160, &quot;attrs&quot;: {} }
+  ],
+  &quot;connections&quot;: [
+    [ &quot;pot1:VCC&quot;, &quot;esp:3V3&quot;, &quot;red&quot;, [] ],
+    [ &quot;pot1:GND&quot;, &quot;esp:GND.1&quot;, &quot;black&quot;, [] ],
+    [ &quot;pot1:SIG&quot;, &quot;esp:34&quot;, &quot;green&quot;, [] ]
+  ]
+}
+</code></pre></div>
+        </div>
+      </details>
+
+      <h3>Código da Demonstração (<code>main.py</code>)</h3>
+      <div class="code-group">
+
+        <div class="code-shell"><div class="code-head"><span>MicroPython · demonstracao</span><button type="button" class="copy-code" aria-label="Copiar MicroPython · demonstracao">Copiar</button></div><pre class="highlight"><code>from machine import Pin, ADC
+import time
+
+pot_bateria = ADC(Pin(34))
+pot_bateria.atten(ADC.ATTN_11DB)
+pot_bateria.width(ADC.WIDTH_12BIT)
+
+MAX_MINUTOS = 300
+
+while True:
+    bruto = pot_bateria.read()                     # 0 a 4095
+    total_min = (bruto * MAX_MINUTOS) // 4095      # 0 a 300 min (inteiro)
+
+    horas = total_min // 60
+    minutos = total_min % 60
+    bateria_baixa = (total_min &lt; 30)
+
+    print(f&quot;ADC: {bruto:4d} | Autonomia: {horas}h {minutos:02d}min | Baixa? {bateria_baixa}&quot;)
+    time.sleep(0.3)
+</code></pre></div>
+      </div>
+    </section>
+
+    <!-- PARTE 3 -->
+    <section>
+      <h2 id="sec-04">Parte 3 — Exercício Prático (Conferência de Área de Etiqueta)</h2>
+      <p>
+        Uma estação de inspeção dimensional usa dois potenciômetros para simular os sensores de <strong>largura</strong> e <strong>altura</strong> de etiquetas industriais:
+      </p>
+      <ul>
+        <li><strong>Potenciômetro 1 (<code>GPIO 34</code>):</strong> Largura de <strong>0 a 20 cm</strong> (valor inteiro).</li>
+        <li><strong>Potenciômetro 2 (<code>GPIO 35</code>):</strong> Altura de <strong>0 a 15 cm</strong> (valor inteiro).</li>
+        <li><strong>Área mínima exigida:</strong> <code>100 cm²</code>.</li>
+      </ul>
+
+      <details>
+        <summary>Copiar circuito Wokwi (diagram.json) — Exercício (2 Potenciômetros no ADC1)</summary>
+        <div class="code-group">
+
+          <div class="code-shell"><div class="code-head"><span>diagram.json · exercício</span><button type="button" class="copy-code" aria-label="Copiar diagram.json · exercício">Copiar</button></div><pre class="highlight"><code>{
+  &quot;version&quot;: 1,
+  &quot;author&quot;: &quot;Prof. Mateus Moura&quot;,
+  &quot;editor&quot;: &quot;wokwi&quot;,
+  &quot;parts&quot;: [
+    { &quot;type&quot;: &quot;board-esp32-devkit-c-v4&quot;, &quot;id&quot;: &quot;esp&quot;, &quot;top&quot;: 0, &quot;left&quot;: 0 },
+    { &quot;type&quot;: &quot;wokwi-potentiometer&quot;, &quot;id&quot;: &quot;pot_larg&quot;, &quot;top&quot;: -40, &quot;left&quot;: -160, &quot;attrs&quot;: {} },
+    { &quot;type&quot;: &quot;wokwi-potentiometer&quot;, &quot;id&quot;: &quot;pot_alt&quot;, &quot;top&quot;: 80, &quot;left&quot;: -160, &quot;attrs&quot;: {} }
+  ],
+  &quot;connections&quot;: [
+    [ &quot;pot_larg:VCC&quot;, &quot;esp:3V3&quot;, &quot;red&quot;, [] ],
+    [ &quot;pot_larg:GND&quot;, &quot;esp:GND.1&quot;, &quot;black&quot;, [] ],
+    [ &quot;pot_larg:SIG&quot;, &quot;esp:34&quot;, &quot;green&quot;, [] ],
+    [ &quot;pot_alt:VCC&quot;, &quot;esp:3V3&quot;, &quot;red&quot;, [] ],
+    [ &quot;pot_alt:GND&quot;, &quot;esp:GND.1&quot;, &quot;black&quot;, [] ],
+    [ &quot;pot_alt:SIG&quot;, &quot;esp:35&quot;, &quot;blue&quot;, [] ]
+  ]
+}
+</code></pre></div>
+        </div>
+      </details>
+
+      <h3>Regras de operação</h3>
+      <ol>
+        <li>Converta a leitura do <code>GPIO 34</code> para <code>0 a 20 cm</code> e a do <code>GPIO 35</code> para <code>0 a 15 cm</code> (usando divisão inteira <code>// 4095</code>).</li>
+        <li>Calcule <code>area = largura * altura</code>.</li>
+        <li>Use operadores relacionais para calcular três sinais booleanos: <code>abaixo</code> (<code>&lt; 100</code>), <code>no_limite</code> (<code>== 100</code>) e <code>aprovada</code> (<code>&gt;= 100</code>).</li>
+        <li>Imprima no console a largura, altura, área e o resultado das três comparações.</li>
+      </ol>
+
+      <div class="callout ok">
+        <strong>Verificação obrigatória ao final da aula:</strong>
+        <ul class="checklist">
+          <li>Ajuste os potenciômetros para obter uma área <strong>abaixo</strong> de 100 cm² e confira os booleanos.</li>
+          <li>Ajuste para obter <strong>exatamente 100 cm²</strong> (ex.: <code>10 x 10</code> ou <code>20 x 5</code>) e verifique que <code>no_limite</code> e <code>aprovada</code> ficam <code>True</code> juntos.</li>
+          <li>Ajuste para uma área <strong>acima</strong> de 100 cm² e confirme o resultado.</li>
+        </ul>
+      </div>
+
+      <div class="callout warn">
+        <strong>Marco da Aula 05 — Distribuição dos 6 Projetos do Parte 1:</strong> ao final desta aula, cada equipe recebe a ficha do seu projeto (<em>Prensa Bi-Manual, Caixa d'Água 3 Boias, Esteira Reversível, Exaustor PWM, Contador de Lote ou Iluminação com Histerese</em>). A primeira conferência de andamento ocorre na <strong>Aula 07</strong>.
+      </div>
+    </section>
+
+    <!-- GABARITO RECOLHÍVEL -->
+    <section>
+      <h2 id="sec-05">Gabarito Comentado (Conferir somente após tentar)</h2>
+
+      <details>
+        <summary>Ver gabarito — Exercício Prático (Conferência de Área de Etiqueta)</summary>
+        <div class="code-group">
+
+          <div class="code-shell"><div class="code-head"><span>MicroPython · gabarito</span><button type="button" class="copy-code" aria-label="Copiar MicroPython · gabarito">Copiar</button></div><pre class="highlight"><code>from machine import Pin, ADC
+import time
+
+pot_larg = ADC(Pin(34))
+pot_alt = ADC(Pin(35))
+pot_larg.atten(ADC.ATTN_11DB)
+pot_larg.width(ADC.WIDTH_12BIT)
+pot_alt.atten(ADC.ATTN_11DB)
+pot_alt.width(ADC.WIDTH_12BIT)
+
+AREA_MINIMA = 100
+
+while True:
+    largura = (pot_larg.read() * 20) // 4095
+    altura = (pot_alt.read() * 15) // 4095
+    area = largura * altura
+
+    abaixo = (area &lt; AREA_MINIMA)
+    no_limite = (area == AREA_MINIMA)
+    aprovada = (area &gt;= AREA_MINIMA)
+
+    print(f&quot;L:{largura:2d}cm x A:{altura:2d}cm = {area:3d}cm2 | &quot;
+          f&quot;Abaixo:{abaixo} | Limite:{no_limite} | Aprovada:{aprovada}&quot;)
+    time.sleep(0.3)
+</code></pre></div>
+        </div>
+      </details>
+    </section><section class="practice-download"><h2 id="sec-06">Arquivos para praticar</h2><p>Baixe os códigos desta aula e o enunciado no próprio arquivo Python. No Wokwi, copie um programa por vez para <code>main.py</code> e o circuito correspondente para <code>diagram.json</code>. Gabaritos ficam separados.</p><a class="btn btn-primary" href="../downloads/aula-05.zip" download>Baixar aula 05 · ZIP</a> <a class="btn" href="../downloads/pse-completo.zip" download>Pacote completo · 30 aulas</a></section><div class="article-finish"><h2>Concluiu a prática?</h2><p>Confira os testes do enunciado e explique o resultado antes de marcar.</p><button class="complete-btn" data-complete="05"><span>Marcar como lido</span></button></div><nav class="pager" aria-label="Sequência de aulas"><a class="pager-link" href="04.html">← Aula 04</a><a class="pager-link" href="06.html">Aula 06 →</a></nav></div></article><aside class="page-toc"><div class="toc-title">NESTA PÁGINA</div><a class="toc-link" href="#sec-01">Escala é um contrato entre entrada e saída</a><a class="toc-link" href="#sec-02">Parte 1 — Aquecimento no Terminal (REPL, sem fios)</a><a class="toc-link" href="#sec-03">Parte 2 — Demonstração Guiada (Estimativa de Autonomia de Bateria)</a><a class="toc-link" href="#sec-04">Parte 3 — Exercício Prático (Conferência de Área de Etiqueta)</a><a class="toc-link" href="#sec-05">Gabarito Comentado (Conferir somente após tentar)</a><a class="toc-link" href="#sec-06">Arquivos para praticar</a></aside></div></main><footer class="site-footer"><span>PSE · Programação de Sistemas Embarcados</span><span>ESP32 clássico · MicroPython · Mecatrônica</span></footer></div></div><div class="sidebar-scrim" id="sidebar-scrim"></div><div class="search-backdrop" id="search-backdrop" hidden><section class="search-dialog" role="dialog" aria-modal="true" aria-labelledby="search-title"><div class="search-dialog-head"><h2 id="search-title">Encontre um assunto</h2><button type="button" class="search-close" id="search-close" aria-label="Fechar busca">Esc ×</button></div><label class="search-input-wrap"><svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="search-input" type="search" autocomplete="off" placeholder="Ex.: ADC, histerese, PID…" aria-label="Buscar assuntos"></label><div class="search-results" id="search-results" aria-live="polite"></div><p class="search-tip">Pesquise por conceito, método ou palavra do texto. Funciona sem internet.</p></section></div><div id="toast" class="toast" role="status" aria-live="polite"></div><script src="../assets/search-index.js" defer></script><script src="../../shared/site.js" defer></script><script src="../../shared/navigation.js" defer></script><script src="../assets/pse.js" defer></script></body></html>

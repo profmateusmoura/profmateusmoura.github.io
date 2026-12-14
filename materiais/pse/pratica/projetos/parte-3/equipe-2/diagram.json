@@ -1,0 +1,98 @@
+{
+  "version": 1,
+  "author": "Prof. Mateus Moura",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-devkit-c-v4",
+      "id": "esp",
+      "top": 0,
+      "left": 0
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot_vel",
+      "top": -80,
+      "left": -185,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn_irq",
+      "top": 25,
+      "left": -185,
+      "attrs": {
+        "color": "green",
+        "label": "PULSO"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn_desv",
+      "top": 100,
+      "left": -185,
+      "attrs": {
+        "color": "blue",
+        "label": "DESVIO"
+      }
+    },
+    {
+      "type": "wokwi-slide-switch",
+      "id": "sw_emg",
+      "top": 175,
+      "left": -175,
+      "attrs": {}
+    },
+    {
+      "type": "board-ssd1306",
+      "id": "oled1",
+      "top": -90,
+      "left": 185,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-servo",
+      "id": "servo1",
+      "top": 25,
+      "left": 185,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_in1",
+      "top": 135,
+      "left": 185,
+      "attrs": {
+        "color": "green"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_ena",
+      "top": 195,
+      "left": 185,
+      "attrs": {
+        "color": "blue"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 155,
+      "left": 120,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r2",
+      "top": 215,
+      "left": 120,
+      "attrs": {
+        "value": "220"
+      }
+    }
+  ],
+  "connections": []
+}

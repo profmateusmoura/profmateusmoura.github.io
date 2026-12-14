@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "author": "Prof. Mateus Moura",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 0 },
+    { "type": "wokwi-ntc-temperature-sensor", "id": "ntc1", "top": -40, "left": -210, "attrs": {} },
+    { "type": "wokwi-dht22", "id": "dht1", "top": 70, "left": -190, "attrs": {} }
+  ],
+  "connections": [
+    [ "ntc1:VCC", "esp:3V3", "red", [] ],
+    [ "ntc1:GND", "esp:GND.1", "black", [] ],
+    [ "ntc1:OUT", "esp:34", "green", [] ],
+    [ "dht1:VCC", "esp:3V3", "red", [] ],
+    [ "dht1:GND", "esp:GND.1", "black", [] ],
+    [ "dht1:SDA", "esp:18", "blue", [] ]
+  ]
+}

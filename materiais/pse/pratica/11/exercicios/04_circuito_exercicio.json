@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "author": "Prof. Mateus Moura",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 0 },
+    { "type": "wokwi-potentiometer", "id": "pot_d1", "top": -40, "left": -160, "attrs": {} },
+    { "type": "wokwi-potentiometer", "id": "pot_d2", "top": 80, "left": -160, "attrs": {} }
+  ],
+  "connections": [
+    [ "pot_d1:VCC", "esp:3V3", "red", [] ],
+    [ "pot_d1:GND", "esp:GND.1", "black", [] ],
+    [ "pot_d1:SIG", "esp:34", "green", [] ],
+    [ "pot_d2:VCC", "esp:3V3", "red", [] ],
+    [ "pot_d2:GND", "esp:GND.1", "black", [] ],
+    [ "pot_d2:SIG", "esp:35", "blue", [] ]
+  ]
+}

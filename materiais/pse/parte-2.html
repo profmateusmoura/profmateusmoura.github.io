@@ -1,0 +1,330 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><title>Parte 2 · Sensores e Sinais · PSE</title><meta name="description" content="Programação de Sistemas Embarcados: ESP32, MicroPython, Wokwi e práticas de Mecatrônica."><script>try{document.documentElement.dataset.theme=localStorage.getItem('pi-theme')||'light'}catch(e){}</script><link rel="stylesheet" href="../shared/style.css"><link rel="stylesheet" href="../shared/pygments.css"><link rel="stylesheet" href="../shared/navigation.css"><link rel="stylesheet" href="./assets/pse.css"></head><body data-course="pse" data-root="./" data-progress-key="pse_v1_progresso" data-page="Parte 2 · Sensores e Sinais"><a class="skip-link" href="#conteudo">Pular para o conteúdo</a><div class="app-frame"><aside class="sidebar" id="sidebar"><a class="portal-return" href="../../index.html" aria-label="Voltar ao portal de materiais"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg><span>Todos os materiais</span></a><a class="brand" href="./index.html"><span class="brand-mark"><svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg></span><span><strong>PSE</strong><small>Sistemas Embarcados</small></span></a><nav class="site-nav" aria-label="Aulas de PSE"><div class="sidebar-section-title"><a href="./parte-1.html">1. Base e Acionamentos</a></div><a class="nav-module" href="./aulas/01.html"><span class="nav-index">01</span><span class="nav-label">Primeiro Programa e Saídas Digitais</span><span data-visited="01" class="visit-dot"></span></a><a class="nav-module" href="./aulas/02.html"><span class="nav-index">02</span><span class="nav-label">Algoritmo, Pseudocódigo e Morse</span><span data-visited="02" class="visit-dot"></span></a><a class="nav-module" href="./aulas/03.html"><span class="nav-index">03</span><span class="nav-label">Entradas Digitais, Pull-down e Pin.PULL_UP</span><span data-visited="03" class="visit-dot"></span></a><a class="nav-module" href="./aulas/04.html"><span class="nav-index">04</span><span class="nav-label">Entrada Analógica (ADC1) e Console</span><span data-visited="04" class="visit-dot"></span></a><a class="nav-module" href="./aulas/05.html"><span class="nav-index">05</span><span class="nav-label">Operadores, Conversão de Escala e Limites</span><span data-visited="05" class="visit-dot"></span></a><a class="nav-module" href="./aulas/06.html"><span class="nav-index">06</span><span class="nav-label">Condicionais ( if/elif/else ) e Histerese</span><span data-visited="06" class="visit-dot"></span></a><a class="nav-module" href="./aulas/07.html"><span class="nav-index">07</span><span class="nav-label">Detecção de Borda e Debounce</span><span data-visited="07" class="visit-dot"></span></a><a class="nav-module" href="./aulas/08.html"><span class="nav-index">08</span><span class="nav-label">Seleção de Modos e Laço for</span><span data-visited="08" class="visit-dot"></span></a><a class="nav-module" href="./aulas/09.html"><span class="nav-index">09</span><span class="nav-label">Laço while e Saída PWM</span><span data-visited="09" class="visit-dot"></span></a><a class="nav-module" href="./aulas/10.html"><span class="nav-index">10</span><span class="nav-label">Intertravamento e Prioridade de Emergência</span><span data-visited="10" class="visit-dot"></span></a><div class="sidebar-section-title"><a href="./parte-2.html">2. Sensores e Sinais</a></div><a class="nav-module" href="./aulas/11.html"><span class="nav-index">11</span><span class="nav-label">Funções, Parâmetros, Retorno e Escopo</span><span data-visited="11" class="visit-dot"></span></a><a class="nav-module" href="./aulas/12.html"><span class="nav-index">12</span><span class="nav-label">Divisor de Tensão e adc.read_uv()</span><span data-visited="12" class="visit-dot"></span></a><a class="nav-module" href="./aulas/13.html"><span class="nav-index">13</span><span class="nav-label">Listas ( list ), Índices e Extremos</span><span data-visited="13" class="visit-dot"></span></a><a class="nav-module" href="./aulas/14.html"><span class="nav-index">14</span><span class="nav-label">Filtro de Média Móvel e Filtro RC</span><span data-visited="14" class="visit-dot"></span></a><a class="nav-module" href="./aulas/15.html"><span class="nav-index">15</span><span class="nav-label">Filtro de Mediana e Rejeição de Outliers</span><span data-visited="15" class="visit-dot"></span></a><a class="nav-module" href="./aulas/16.html"><span class="nav-index">16</span><span class="nav-label">Linearização de NTC 10k e Comparação de Medidas</span><span data-visited="16" class="visit-dot"></span></a><a class="nav-module" href="./aulas/17.html"><span class="nav-index">17</span><span class="nav-label">Matrizes e Teclado 4×4 sem Biblioteca</span><span data-visited="17" class="visit-dot"></span></a><a class="nav-module" href="./aulas/18.html"><span class="nav-index">18</span><span class="nav-label">Barramentos I2C e Display OLED SSD1306</span><span data-visited="18" class="visit-dot"></span></a><a class="nav-module" href="./aulas/19.html"><span class="nav-index">19</span><span class="nav-label">Dicionários ( dict ), Busca e Buffer Circular</span><span data-visited="19" class="visit-dot"></span></a><a class="nav-module" href="./aulas/20.html"><span class="nav-index">20</span><span class="nav-label">Menu de Operação e Relatório Padronizado</span><span data-visited="20" class="visit-dot"></span></a><div class="sidebar-section-title"><a href="./parte-3.html">3. Controle e Conectividade</a></div><a class="nav-module" href="./aulas/21.html"><span class="nav-index">21</span><span class="nav-label">Temporização Não Bloqueante ( ticks_ms )</span><span data-visited="21" class="visit-dot"></span></a><a class="nav-module" href="./aulas/22.html"><span class="nav-index">22</span><span class="nav-label">Máquina de Estados Finitos (FSM)</span><span data-visited="22" class="visit-dot"></span></a><a class="nav-module" href="./aulas/23.html"><span class="nav-index">23</span><span class="nav-label">Interrupções de Hardware ( Pin.irq ) e Flags</span><span data-visited="23" class="visit-dot"></span></a><a class="nav-module" href="./aulas/24.html"><span class="nav-index">24</span><span class="nav-label">Atuadores: Servo Motor e Ponte H</span><span data-visited="24" class="visit-dot"></span></a><a class="nav-module" href="./aulas/25.html"><span class="nav-index">25</span><span class="nav-label">Controle em Malha Fechada (Proporcional P)</span><span data-visited="25" class="visit-dot"></span></a><a class="nav-module" href="./aulas/26.html"><span class="nav-index">26</span><span class="nav-label">Controle PI e PID Básico com Anti-Windup</span><span data-visited="26" class="visit-dot"></span></a><a class="nav-module" href="./aulas/27.html"><span class="nav-index">27</span><span class="nav-label">Persistência em JSON na Memória Flash</span><span data-visited="27" class="visit-dot"></span></a><a class="nav-module" href="./aulas/28.html"><span class="nav-index">28</span><span class="nav-label">Conectividade Wi-Fi e Servidor Web / API JSON</span><span data-visited="28" class="visit-dot"></span></a><a class="nav-module" href="./aulas/29.html"><span class="nav-index">29</span><span class="nav-label">Protocolo MQTT e Telemetria IoT</span><span data-visited="29" class="visit-dot"></span></a><a class="nav-module" href="./aulas/30.html"><span class="nav-index">30</span><span class="nav-label">Arquitetura Integrada: FSM, PID e Watchdog ( WDT )</span><span data-visited="30" class="visit-dot"></span></a><a class="nav-module" href="./avaliacao.html"><span class="nav-index">✓</span><span class="nav-label">Projetos e avaliação</span></a></nav><div class="sidebar-foot"><div class="progress-title">Seu percurso <span id="progress-count">0/30</span></div><div class="progress-bar"><span id="progress-line" style="width:0%"></span></div><p>Seu progresso fica salvo apenas neste navegador.</p></div></aside><div class="main-area"><header class="topbar"><div class="top-left"><button type="button" class="icon-button menu-toggle" id="menu-toggle" aria-label="Abrir menu" aria-controls="sidebar" aria-expanded="false"><svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><a href="./index.html" class="top-home">PSE <span class="top-sep">/</span> <span class="top-current">Parte 2 · Sensores e Sinais</span></a></div><div class="top-actions"><a class="icon-button portal-top" href="../../index.html" aria-label="Voltar a todos os materiais" title="Todos os materiais"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg><span>Materiais</span></a><button type="button" class="search-open" id="search-open"><svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span>Buscar no material</span><kbd>Ctrl K</kbd></button><button type="button" class="icon-button theme-toggle" id="theme-toggle" aria-label="Alternar tema claro e escuro"><svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.1A8 8 0 0 1 9.9 3.5 8 8 0 1 0 20.5 14.1Z"/></svg></button></div></header><main id="conteudo"><div class="reading-layout"><article class="article"><div class="article-header"><div class="article-path">PSE · MECATRÔNICA</div><h1>Parte 2 · Sensores e Sinais</h1></div><div class="article-content pse-content"><p class="article-subtitle">Parte 2 · aulas 11 a 20. Estude na ordem e retome os testes da aula anterior.</p><h2 id="sec-01">As dez aulas desta parte</h2><div class="pse-card-grid"><a class="pse-card" href="aulas/11.html"><span class="pse-kicker">AULA 11</span><h3>Funções, Parâmetros, Retorno e Escopo</h3><p>Parâmetros recebem dados, variáveis locais guardam o trabalho interno e return entrega um resultado.</p><span class="text-link">Estudar e praticar →</span></a><a class="pse-card" href="aulas/12.html"><span class="pse-kicker">AULA 12</span><h3>Divisor de Tensão e adc.read_uv()</h3><p>Use R1 = 22 kΩ entre Vin e Vout e R2 = 3,3 kΩ entre Vout e GND.</p><span class="text-link">Estudar e praticar →</span></a><a class="pse-card" href="aulas/13.html"><span class="pse-kicker">AULA 13</span><h3>Listas ( list ), Índices e Extremos</h3><p>Uma lista permite guardar amostras e percorrê-las por índice.</p><span class="text-link">Estudar e praticar →</span></a><a class="pse-card" href="aulas/14.html"><span class="pse-kicker">AULA 14</span><h3>Filtro de Média Móvel e Filtro RC</h3><p>A média móvel de N amostras suaviza e introduz atraso.</p><span class="text-link">Estudar e praticar →</span></a><a class="pse-card" href="aulas/15.html"><span class="pse-kicker">AULA 15</span><h3>Filtro de Mediana e Rejeição de Outliers</h3><p>Para uma janela ímpar, ordene uma cópia e escolha o elemento central.</p><span class="text-link">Estudar e praticar →</span></a><a class="pse-card" href="aulas/16.html"><span class="pse-kicker">AULA 16</span><h3>Linearização de NTC 10k e Comparação de Medidas</h3><p>O divisor do módulo NTC usado aqui corresponde a Rntc = Rfixo × Vout / (Vcc − Vout); a montagem física precisa ter essa orientação.</p><span class="text-link">Estudar e praticar →</span></a><a class="pse-card" href="aulas/17.html"><span class="pse-kicker">AULA 17</span><h3>Matrizes e Teclado 4×4 sem Biblioteca</h3><p>Cada linha selecionada vai a zero; as demais ficam liberadas em alta impedância por OPEN_DRAIN.</p><span class="text-link">Estudar e praticar →</span></a><a class="pse-card" href="aulas/18.html"><span class="pse-kicker">AULA 18</span><h3>Barramentos I2C e Display OLED SSD1306</h3><p>SDA e SCL precisam de pull-ups para 3,3 V; muitos módulos já os incluem, e resistores em paralelo alteram o valor equivalente.</p><span class="text-link">Estudar e praticar →</span></a><a class="pse-card" href="aulas/19.html"><span class="pse-kicker">AULA 19</span><h3>Dicionários ( dict ), Busca e Buffer Circular</h3><p>O índice de escrita avança com módulo N.</p><span class="text-link">Estudar e praticar →</span></a><a class="pse-card" href="aulas/20.html"><span class="pse-kicker">AULA 20</span><h3>Menu de Operação e Relatório Padronizado</h3><p>As colunas bruta, filtrada e digital devem informar a mesma unidade.</p><span class="text-link">Estudar e praticar →</span></a></div><p><a class="btn" href="downloads/parte-2.zip" download>Baixar prática da parte 2</a></p><h2 id="sec-02">Oficinas e projeto integrador</h2><p>Após os conceitos, reserve encontros complementares para integração, testes e apresentação. Escolha uma das seis propostas abaixo. Datas de oficina e banca são definidas pelo professor e não alteram a numeração das aulas.</p><aside class="callout"><strong>Do modelo à bancada:</strong> projetos com prensa, motor, aquecimento ou reservatório começam com LEDs e sinais simulados. A demonstração de prioridade de software não substitui proteções físicas. Se a saída não modifica a grandeza medida no simulador, registre que a PV é manual; não apresente isso como validação de estabilidade em malha fechada.</aside><p class="subtitle">
+      Fichas técnicas oficiais das 6 equipes. Cada equipe compara um <strong>sensor analógico "raiz"</strong> (condicionado e filtrado em software) contra um <strong>sensor digital de comparação</strong>, exibindo o diagnóstico no console e no <strong>Display OLED SSD1306</strong>.
+    </p>
+
+    <div class="callout warn">
+      <strong>Requisitos Obrigatórios Comuns a Todas as 6 Equipes:</strong>
+      <br>• <strong>Código modular:</strong> funções separadas para aquisição, filtragem (<code>MEDIA</code> e <code>MEDIANA</code>), cálculo de erro e atualização da IHM.
+      <br>• <strong>Relatório padrão no Serial:</strong> <code>Raiz Bruta | Raiz Filtrada | Digital | Diferença relativa / unidade definida</code>.
+      <br>• <strong>IHM Local (OLED SSD1306 I2C):</strong> exibir filtro ativo, leitura filtrada do sensor raiz, leitura digital e erro percentual.
+      <br>• <strong>Buffer Circular (5 posições) + Menu:</strong> botão <code>MENU</code> para alternar filtro e imprimir as últimas 5 amostras em ordem cronológica + erro médio/máximo.
+      <br>• <strong>Hardware:</strong> sensores analógicos sempre no <strong>ADC1</strong> (<code>GPIO 32–39</code>) usando <code>adc.read_uv()</code>; I2C em <code>SDA=21</code> e <code>SCL=22</code>.
+    </div>
+
+    <nav class="nav-pills" aria-label="Navegação rápida das equipes">
+      <a href="#eq1">Eq. 1 — NTC vs. DS18B20</a>
+      <a href="#eq2">Eq. 2 — LDR vs. BH1750</a>
+      <a href="#eq3">Eq. 3 — Divisor vs. INA219</a>
+      <a href="#eq4">Eq. 4 — Pot. vs. AS5600</a>
+      <a href="#eq5">Eq. 5 — Sharp vs. VL53L0X</a>
+      <a href="#eq6">Eq. 6 — Piezo vs. MPU-6050</a>
+    </nav>
+
+    <!-- EQUIPE 1 -->
+    <section id="eq1">
+      <h2 id="sec-03">
+        Equipe 1 — Termometria: NTC 10 kΩ vs. DS18B20
+        <span class="badge">Banca · Bloco A · data a combinar</span>
+      </h2>
+      <h3>Lista de Componentes</h3>
+      <ul>
+        <li>1x ESP32 DevKitC (ESP32 clássico) + 1x Display OLED SSD1306 (I2C) + 1x Botão <code>MENU</code></li>
+        <li><strong>Sensor Raiz:</strong> Termistor NTC 10 kΩ + Resistor 10 kΩ (divisor) + Capacitor 100 nF (filtro RC na bancada)</li>
+        <li><strong>Sensor Digital:</strong> DS18B20 (barramento 1-Wire) + Resistor <em>pull-up</em> 4,7 kΩ</li>
+      </ul>
+
+      <h3>Regras de Operação</h3>
+      <ol>
+        <li>Ler o NTC com <code>adc.read_uv()</code> e converter para °C pela <strong>Equação Beta</strong> (<code>BETA = 3950</code>), protegendo contra curto/fio solto.</li>
+        <li>Ler o DS18B20 via módulos nativos <code>onewire</code> e <code>ds18x20</code> (respeitando o tempo de conversão de <code>750 ms</code>).</li>
+        <li>Aplicar filtro selecionável (Média ou Mediana, janela 5) no NTC, calcular o <strong>Diferença relativa / unidade definida</strong> contra o DS18B20 e atualizar o OLED e o Buffer Circular.</li>
+      </ol>
+
+      <div class="callout ok">
+        <strong>Testes de Contorno Obrigatórios na Banca:</strong>
+        <ul class="checklist">
+          <li>Aquecer ambos os sensores juntos (sopro/dedo) e mostrar a curva acompanhando no console com erro percentual estável.</li>
+          <li>Desconectar temporariamente o fio de sinal do NTC: o código informa falha sem travar por <code>ZeroDivisionError</code> ou <code>ValueError</code> no <code>math.log()</code>?</li>
+          <li>Abrir o <code>MENU</code>, trocar o filtro para <code>MEDIANA</code> e imprimir o histórico cronológico das últimas 5 amostras.</li>
+        </ul>
+      </div>
+
+      <details>
+        <summary>Copiar diagram.json (Peças Soltas — Sem Fios) para Oficina no Wokwi</summary>
+        <div class="code-group">
+
+          <div class="code-shell"><div class="code-head"><span>diagram.json · componentes sem fios</span><button class="copy-code" type="button">Copiar</button></div><pre class="highlight"><code>{
+  &quot;version&quot;: 1,
+  &quot;author&quot;: &quot;Prof. Mateus Moura&quot;,
+  &quot;editor&quot;: &quot;wokwi&quot;,
+  &quot;parts&quot;: [
+    { &quot;type&quot;: &quot;board-esp32-devkit-c-v4&quot;, &quot;id&quot;: &quot;esp&quot;, &quot;top&quot;: 0, &quot;left&quot;: 0 },
+    { &quot;type&quot;: &quot;wokwi-ntc-temperature-sensor&quot;, &quot;id&quot;: &quot;ntc1&quot;, &quot;top&quot;: -65, &quot;left&quot;: -220, &quot;attrs&quot;: {} },
+    { &quot;type&quot;: &quot;wokwi-ds18b20&quot;, &quot;id&quot;: &quot;ds1&quot;, &quot;top&quot;: 40, &quot;left&quot;: -190, &quot;attrs&quot;: {} },
+    { &quot;type&quot;: &quot;wokwi-resistor&quot;, &quot;id&quot;: &quot;r_pullup&quot;, &quot;top&quot;: 95, &quot;left&quot;: -190, &quot;attrs&quot;: { &quot;value&quot;: &quot;4700&quot; } },
+    { &quot;type&quot;: &quot;wokwi-pushbutton&quot;, &quot;id&quot;: &quot;btn_menu&quot;, &quot;top&quot;: 150, &quot;left&quot;: -165, &quot;attrs&quot;: { &quot;color&quot;: &quot;blue&quot;, &quot;label&quot;: &quot;MENU&quot; } },
+    { &quot;type&quot;: &quot;board-ssd1306&quot;, &quot;id&quot;: &quot;oled1&quot;, &quot;top&quot;: -15, &quot;left&quot;: 185, &quot;attrs&quot;: {} }
+  ],
+  &quot;connections&quot;: []
+}
+</code></pre></div>
+        </div>
+      </details>
+    </section>
+
+    <!-- EQUIPE 2 -->
+    <section id="eq2">
+      <h2 id="sec-04">
+        Equipe 2 — Luminosidade: LDR vs. BH1750
+        <span class="badge">Banca · Bloco A · data a combinar</span>
+      </h2>
+      <h3>Lista de Componentes</h3>
+      <ul>
+        <li>1x ESP32 DevKitC (ESP32 clássico) + 1x Display OLED SSD1306 (I2C) + 1x Botão <code>MENU</code></li>
+        <li><strong>Sensor Raiz:</strong> Módulo LDR (ou LDR + resistor 10 kΩ em divisor) + Capacitor 100 nF (bancada)</li>
+        <li><strong>Sensor Digital:</strong> BH1750 (I2C, endereço <code>0x23</code> — compartilha <code>SDA/SCL</code> com o OLED). <em>No Wokwi, usar potenciômetro como referência simulada de lux para validar a lógica antes da bancada.</em></li>
+      </ul>
+
+      <h3>Regras de Operação</h3>
+      <ol>
+        <li>Executar <code>i2c.scan()</code> na partida e confirmar ambos os endereços no barramento (<code>0x3c</code> OLED e <code>0x23</code> BH1750 na bancada).</li>
+        <li>Converter a tensão do LDR em <strong>lux estimados</strong> (curva de calibração de 2 pontos ou potência) e aplicar filtro de Média/Mediana.</li>
+        <li>Comparar com a leitura direta em lux do BH1750, exibindo <code>Raiz Bruta | Raiz Filtrada | Digital | Diferença relativa / unidade definida</code> no console e no OLED.</li>
+      </ol>
+
+      <div class="callout ok">
+        <strong>Testes de Contorno Obrigatórios na Banca:</strong>
+        <ul class="checklist">
+          <li>Testar 3 patamares de iluminação (escuro total, luz ambiente e lanterna do celular) comparando a resposta dos dois sensores.</li>
+          <li>Demonstrar que o barramento I2C opera sem conflito com o OLED e o BH1750 nos mesmos pinos <code>21/22</code>.</li>
+          <li>Usar o botão <code>MENU</code> para exibir o erro médio e o erro máximo no buffer circular.</li>
+        </ul>
+      </div>
+
+      <details>
+        <summary>Copiar diagram.json (Peças Soltas — Sem Fios) para Oficina no Wokwi</summary>
+        <div class="code-group">
+
+          <div class="code-shell"><div class="code-head"><span>diagram.json · componentes sem fios</span><button class="copy-code" type="button">Copiar</button></div><pre class="highlight"><code>{
+  &quot;version&quot;: 1,
+  &quot;author&quot;: &quot;Prof. Mateus Moura&quot;,
+  &quot;editor&quot;: &quot;wokwi&quot;,
+  &quot;parts&quot;: [
+    { &quot;type&quot;: &quot;board-esp32-devkit-c-v4&quot;, &quot;id&quot;: &quot;esp&quot;, &quot;top&quot;: 0, &quot;left&quot;: 0 },
+    { &quot;type&quot;: &quot;wokwi-photoresistor-sensor&quot;, &quot;id&quot;: &quot;ldr1&quot;, &quot;top&quot;: -65, &quot;left&quot;: -230, &quot;attrs&quot;: {} },
+    { &quot;type&quot;: &quot;wokwi-potentiometer&quot;, &quot;id&quot;: &quot;ref_bh1750&quot;, &quot;top&quot;: 40, &quot;left&quot;: -180, &quot;attrs&quot;: {} },
+    { &quot;type&quot;: &quot;wokwi-pushbutton&quot;, &quot;id&quot;: &quot;btn_menu&quot;, &quot;top&quot;: 150, &quot;left&quot;: -165, &quot;attrs&quot;: { &quot;color&quot;: &quot;blue&quot;, &quot;label&quot;: &quot;MENU&quot; } },
+    { &quot;type&quot;: &quot;board-ssd1306&quot;, &quot;id&quot;: &quot;oled1&quot;, &quot;top&quot;: -15, &quot;left&quot;: 185, &quot;attrs&quot;: {} }
+  ],
+  &quot;connections&quot;: []
+}
+</code></pre></div>
+        </div>
+      </details>
+    </section>
+
+    <!-- EQUIPE 3 -->
+    <section id="eq3">
+      <h2 id="sec-05">
+        Equipe 3 — Tensão DC: Divisor Resistivo vs. INA219
+        <span class="badge">Banca · Bloco A · data a combinar</span>
+      </h2>
+      <h3>Lista de Componentes</h3>
+      <ul>
+        <li>1x ESP32 DevKitC (ESP32 clássico) + 1x Display OLED SSD1306 (I2C) + 1x Botão <code>MENU</code></li>
+        <li><strong>Sensor Raiz:</strong> Divisor de tensão (<code>R1 = 10 kΩ</code>, <code>R2 = 3,3 kΩ</code>) medindo fonte DC de bancada (0 a 12 V) + Capacitor 100 nF</li>
+        <li><strong>Sensor Digital:</strong> INA219 (I2C, endereço <code>0x40</code> — mede tensão de barramento e corrente). <em>No Wokwi, usar 2 potenciômetros para simular Vout do divisor e referência digital.</em></li>
+      </ul>
+
+      <h3>Regras de Operação</h3>
+      <ol>
+        <li>Ler <code>Vout</code> no ADC1 com <code>adc.read_uv()</code> e reconstruir <code>Vin = Vout * ((R1 + R2) / R2)</code>.</li>
+        <li>Ler a tensão de barramento diretamente no INA219 via I2C (compartilhando <code>GPIO 21/22</code> com o OLED).</li>
+        <li>Aplicar filtro Média/Mediana na leitura raiz, calcular o <strong>Diferença relativa / unidade definida</strong> contra o INA219 e sinalizar <code>SOBRETENSAO</code> se <code>Vin &gt; 12.6 V</code>.</li>
+      </ol>
+
+      <div class="callout ok">
+        <strong>Testes de Contorno Obrigatórios na Banca:</strong>
+        <ul class="checklist">
+          <li>Variar a fonte de bancada em 3 valores (ex.: <code>5 V</code>, <code>9 V</code> e <code>12 V</code>) e conferir o erro percentual abaixo de 3%.</li>
+          <li>Confirmar com multímetro na bancada que <code>Vout</code> no pino do ESP32 nunca ultrapassa <code>3,3 V</code>.</li>
+          <li>Pressionar <code>MENU</code> para alternar o filtro e exibir o histórico cronológico das últimas 5 leituras.</li>
+        </ul>
+      </div>
+
+      <details>
+        <summary>Copiar diagram.json (Peças Soltas — Sem Fios) para Oficina no Wokwi</summary>
+        <div class="code-group">
+
+          <div class="code-shell"><div class="code-head"><span>diagram.json · componentes sem fios</span><button class="copy-code" type="button">Copiar</button></div><pre class="highlight"><code>{
+  &quot;version&quot;: 1,
+  &quot;author&quot;: &quot;Prof. Mateus Moura&quot;,
+  &quot;editor&quot;: &quot;wokwi&quot;,
+  &quot;parts&quot;: [
+    { &quot;type&quot;: &quot;board-esp32-devkit-c-v4&quot;, &quot;id&quot;: &quot;esp&quot;, &quot;top&quot;: 0, &quot;left&quot;: 0 },
+    { &quot;type&quot;: &quot;wokwi-potentiometer&quot;, &quot;id&quot;: &quot;pot_div&quot;, &quot;top&quot;: -65, &quot;left&quot;: -180, &quot;attrs&quot;: {} },
+    { &quot;type&quot;: &quot;wokwi-resistor&quot;, &quot;id&quot;: &quot;r1_10k&quot;, &quot;top&quot;: 25, &quot;left&quot;: -210, &quot;attrs&quot;: { &quot;value&quot;: &quot;10000&quot; } },
+    { &quot;type&quot;: &quot;wokwi-resistor&quot;, &quot;id&quot;: &quot;r2_3k3&quot;, &quot;top&quot;: 25, &quot;left&quot;: -130, &quot;attrs&quot;: { &quot;value&quot;: &quot;3300&quot; } },
+    { &quot;type&quot;: &quot;wokwi-potentiometer&quot;, &quot;id&quot;: &quot;ref_ina219&quot;, &quot;top&quot;: 70, &quot;left&quot;: -180, &quot;attrs&quot;: {} },
+    { &quot;type&quot;: &quot;wokwi-pushbutton&quot;, &quot;id&quot;: &quot;btn_menu&quot;, &quot;top&quot;: 175, &quot;left&quot;: -165, &quot;attrs&quot;: { &quot;color&quot;: &quot;blue&quot;, &quot;label&quot;: &quot;MENU&quot; } },
+    { &quot;type&quot;: &quot;board-ssd1306&quot;, &quot;id&quot;: &quot;oled1&quot;, &quot;top&quot;: -15, &quot;left&quot;: 185, &quot;attrs&quot;: {} }
+  ],
+  &quot;connections&quot;: []
+}
+</code></pre></div>
+        </div>
+      </details>
+    </section>
+
+    <!-- EQUIPE 4 -->
+    <section id="eq4">
+      <h2 id="sec-06">
+        Equipe 4 — Posição Angular: Potenciômetro vs. AS5600
+        <span class="badge">Banca · Bloco B · data a combinar</span>
+      </h2>
+      <h3>Lista de Componentes</h3>
+      <ul>
+        <li>1x ESP32 DevKitC (ESP32 clássico) + 1x Display OLED SSD1306 (I2C) + 1x Botão <code>MENU</code></li>
+        <li><strong>Sensor Raiz:</strong> Potenciômetro rotativo 10 kΩ (curso útil de 0° a 270°) + Capacitor 100 nF</li>
+        <li><strong>Sensor Digital:</strong> Encoder Magnético AS5600 (I2C, endereço <code>0x36</code>, 12 bits, 0° a 360° sem contato). <em>No Wokwi, usar segundo potenciômetro como referência angular digital.</em></li>
+      </ul>
+
+      <h3>Regras de Operação</h3>
+      <ol>
+        <li>Converter a leitura de <code>adc.read_uv()</code> do potenciômetro para graus (<code>0.0° a 270.0°</code>) e aplicar filtro de Média/Mediana.</li>
+        <li>Ler o ângulo absoluto de 12 bits no AS5600 via I2C (<code>(raw * 360.0) / 4096</code>).</li>
+        <li>Comparar os dois ângulos no formato padrão e exibir no OLED, destacando no menu a diferença de resolução e ruído entre o contato mecânico e o sensor magnético.</li>
+      </ol>
+
+      <div class="callout ok">
+        <strong>Testes de Contorno Obrigatórios na Banca:</strong>
+        <ul class="checklist">
+          <li>Posicionar o eixo em <code>0°</code>, <code>90°</code> e <code>180°</code> e conferir o erro percentual entre ambos.</li>
+          <li>Demonstrar estabilidade da leitura filtrada quando o potenciômetro fica parado em um ângulo intermediário.</li>
+          <li>Abrir o <code>MENU</code>, trocar o filtro e exibir o resumo de erro médio e máximo do buffer circular.</li>
+        </ul>
+      </div>
+
+      <details>
+        <summary>Copiar diagram.json (Peças Soltas — Sem Fios) para Oficina no Wokwi</summary>
+        <div class="code-group">
+
+          <div class="code-shell"><div class="code-head"><span>diagram.json · componentes sem fios</span><button class="copy-code" type="button">Copiar</button></div><pre class="highlight"><code>{
+  &quot;version&quot;: 1,
+  &quot;author&quot;: &quot;Prof. Mateus Moura&quot;,
+  &quot;editor&quot;: &quot;wokwi&quot;,
+  &quot;parts&quot;: [
+    { &quot;type&quot;: &quot;board-esp32-devkit-c-v4&quot;, &quot;id&quot;: &quot;esp&quot;, &quot;top&quot;: 0, &quot;left&quot;: 0 },
+    { &quot;type&quot;: &quot;wokwi-potentiometer&quot;, &quot;id&quot;: &quot;pot_raiz&quot;, &quot;top&quot;: -60, &quot;left&quot;: -180, &quot;attrs&quot;: {} },
+    { &quot;type&quot;: &quot;wokwi-potentiometer&quot;, &quot;id&quot;: &quot;ref_as5600&quot;, &quot;top&quot;: 50, &quot;left&quot;: -180, &quot;attrs&quot;: {} },
+    { &quot;type&quot;: &quot;wokwi-pushbutton&quot;, &quot;id&quot;: &quot;btn_menu&quot;, &quot;top&quot;: 160, &quot;left&quot;: -165, &quot;attrs&quot;: { &quot;color&quot;: &quot;blue&quot;, &quot;label&quot;: &quot;MENU&quot; } },
+    { &quot;type&quot;: &quot;board-ssd1306&quot;, &quot;id&quot;: &quot;oled1&quot;, &quot;top&quot;: -15, &quot;left&quot;: 185, &quot;attrs&quot;: {} }
+  ],
+  &quot;connections&quot;: []
+}
+</code></pre></div>
+        </div>
+      </details>
+    </section>
+
+    <!-- EQUIPE 5 -->
+    <section id="eq5">
+      <h2 id="sec-07">
+        Equipe 5 — Distância: IR Sharp vs. VL53L0X (ToF)
+        <span class="badge">Banca · Bloco B · data a combinar</span>
+      </h2>
+      <h3>Lista de Componentes</h3>
+      <ul>
+        <li>1x ESP32 DevKitC (ESP32 clássico) + 1x Display OLED SSD1306 (I2C) + 1x Botão <code>MENU</code></li>
+        <li><strong>Sensor Raiz:</strong> Sensor Óptico Analógico IR Sharp <code>GP2Y0A21</code> (10 a 80 cm, saída não linear) + Capacitor 100 nF</li>
+        <li><strong>Sensor Digital:</strong> Laser ToF VL53L0X (I2C, endereço <code>0x29</code>, saída em mm). <em>No Wokwi, usar potenciômetro (Sharp) e <code>HC-SR04</code> (referência digital de distância).</em></li>
+      </ul>
+
+      <h3>Regras de Operação</h3>
+      <ol>
+        <li>Linearizar a tensão do IR Sharp (curva inversa <code>d_cm = 27.86 * (vout ** -1.15)</code> ou tabela de pontos) usando <code>adc.read_uv()</code> e aplicar <strong>Filtro de Mediana</strong> (essencial para rejeitar picos de distância).</li>
+        <li>Ler a distância em centímetros no VL53L0X (I2C) e calcular o <strong>Diferença relativa / unidade definida</strong> na faixa útil (10 a 60 cm).</li>
+        <li>Tratar leituras fora de faixa (ex.: objeto muito perto &lt; 10 cm ou longe &gt; 80 cm) exibindo <code>FORA DE FAIXA</code> sem travar.</li>
+      </ol>
+
+      <div class="callout ok">
+        <strong>Testes de Contorno Obrigatórios na Banca:</strong>
+        <ul class="checklist">
+          <li>Posicionar um anteparo em <code>15 cm</code>, <code>30 cm</code> e <code>50 cm</code> (conferido com régua) e comparar ambos os sensores.</li>
+          <li>Passar a mão rapidamente na frente do sensor (pico isolado) e provar que o filtro de <strong>Mediana</strong> rejeita o <em>outlier</em> melhor que a Média.</li>
+          <li>Colocar o obstáculo fora da faixa útil (&lt; 8 cm) e confirmar tratamento seguro sem erro matemático.</li>
+        </ul>
+      </div>
+
+      <details>
+        <summary>Copiar diagram.json (Peças Soltas — Sem Fios) para Oficina no Wokwi</summary>
+        <div class="code-group">
+
+          <div class="code-shell"><div class="code-head"><span>diagram.json · componentes sem fios</span><button class="copy-code" type="button">Copiar</button></div><pre class="highlight"><code>{
+  &quot;version&quot;: 1,
+  &quot;author&quot;: &quot;Prof. Mateus Moura&quot;,
+  &quot;editor&quot;: &quot;wokwi&quot;,
+  &quot;parts&quot;: [
+    { &quot;type&quot;: &quot;board-esp32-devkit-c-v4&quot;, &quot;id&quot;: &quot;esp&quot;, &quot;top&quot;: 0, &quot;left&quot;: 0 },
+    { &quot;type&quot;: &quot;wokwi-potentiometer&quot;, &quot;id&quot;: &quot;sharp_sim&quot;, &quot;top&quot;: -65, &quot;left&quot;: -180, &quot;attrs&quot;: {} },
+    { &quot;type&quot;: &quot;wokwi-hc-sr04&quot;, &quot;id&quot;: &quot;dist_dig&quot;, &quot;top&quot;: 40, &quot;left&quot;: -220, &quot;attrs&quot;: {} },
+    { &quot;type&quot;: &quot;wokwi-pushbutton&quot;, &quot;id&quot;: &quot;btn_menu&quot;, &quot;top&quot;: 165, &quot;left&quot;: -165, &quot;attrs&quot;: { &quot;color&quot;: &quot;blue&quot;, &quot;label&quot;: &quot;MENU&quot; } },
+    { &quot;type&quot;: &quot;board-ssd1306&quot;, &quot;id&quot;: &quot;oled1&quot;, &quot;top&quot;: -15, &quot;left&quot;: 185, &quot;attrs&quot;: {} }
+  ],
+  &quot;connections&quot;: []
+}
+</code></pre></div>
+        </div>
+      </details>
+    </section>
+
+    <!-- EQUIPE 6 -->
+    <section id="eq6">
+      <h2 id="sec-08">
+        Equipe 6 — Vibração / Inclinação: Analógico vs. MPU-6050
+        <span class="badge">Banca · Bloco B · data a combinar</span>
+      </h2>
+      <h3>Lista de Componentes</h3>
+      <ul>
+        <li>1x ESP32 DevKitC (ESP32 clássico) + 1x Display OLED SSD1306 (I2C) + 1x Botão <code>MENU</code></li>
+        <li><strong>Sensor Raiz:</strong> Sensor Piezoelétrico de Vibração (ou acelerômetro analógico ADXL335) no ADC1 + Resistor 1 MΩ em paralelo</li>
+        <li><strong>Sensor Digital:</strong> IMU MPU-6050 (I2C, endereço <code>0x68</code> — acelerômetro + giroscópio 6 eixos, nativo no Wokwi!)</li>
+      </ul>
+
+      <h3>Regras de Operação</h3>
+      <ol>
+        <li>Executar <code>i2c.scan()</code> e confirmar o OLED (<code>0x3c</code>) e o MPU-6050 (<code>0x68</code>) no mesmo barramento I2C.</li>
+        <li>Ler a amplitude do sinal analógico raiz (com filtro Média/Mediana) e comparar com o módulo da aceleração do eixo Z/X lido no MPU-6050.</li>
+        <li>Registrar no <strong>Buffer Circular</strong> qualquer evento de vibração/inclinação acima do limiar, exibindo o diagnóstico no OLED e no menu.</li>
+      </ol>
+
+      <div class="callout ok">
+        <strong>Testes de Contorno Obrigatórios na Banca:</strong>
+        <ul class="checklist">
+          <li>Manter a bancada em repouso e depois aplicar inclinação/vibração controlada, comparando a resposta dos dois sensores.</li>
+          <li>Confirmar que o MPU-6050 e o OLED compartilham os pinos <code>GPIO 21/22</code> sem travamento de barramento.</li>
+          <li>Usar o botão <code>MENU</code> para alternar entre Média e Mediana e imprimir o relatório cronológico das últimas 5 leituras.</li>
+        </ul>
+      </div>
+
+      <details>
+        <summary>Copiar diagram.json (Peças Soltas — Sem Fios) para Oficina no Wokwi</summary>
+        <div class="code-group">
+
+          <div class="code-shell"><div class="code-head"><span>diagram.json · componentes sem fios</span><button class="copy-code" type="button">Copiar</button></div><pre class="highlight"><code>{
+  &quot;version&quot;: 1,
+  &quot;author&quot;: &quot;Prof. Mateus Moura&quot;,
+  &quot;editor&quot;: &quot;wokwi&quot;,
+  &quot;parts&quot;: [
+    { &quot;type&quot;: &quot;board-esp32-devkit-c-v4&quot;, &quot;id&quot;: &quot;esp&quot;, &quot;top&quot;: 0, &quot;left&quot;: 0 },
+    { &quot;type&quot;: &quot;wokwi-potentiometer&quot;, &quot;id&quot;: &quot;piezo_sim&quot;, &quot;top&quot;: -65, &quot;left&quot;: -180, &quot;attrs&quot;: {} },
+    { &quot;type&quot;: &quot;wokwi-mpu6050&quot;, &quot;id&quot;: &quot;mpu1&quot;, &quot;top&quot;: 55, &quot;left&quot;: -200, &quot;attrs&quot;: {} },
+    { &quot;type&quot;: &quot;wokwi-pushbutton&quot;, &quot;id&quot;: &quot;btn_menu&quot;, &quot;top&quot;: 165, &quot;left&quot;: -165, &quot;attrs&quot;: { &quot;color&quot;: &quot;blue&quot;, &quot;label&quot;: &quot;MENU&quot; } },
+    { &quot;type&quot;: &quot;board-ssd1306&quot;, &quot;id&quot;: &quot;oled1&quot;, &quot;top&quot;: -15, &quot;left&quot;: 185, &quot;attrs&quot;: {} }
+  ],
+  &quot;connections&quot;: []
+}
+</code></pre></div>
+        </div>
+      </details>
+    </section><nav class="pager" aria-label="Sequência de aulas"><a class="pager-link" href="index.html">← Índice geral</a><a class="pager-link" href="parte-3.html">Controle e Conectividade →</a></nav></div></article><aside class="page-toc"><div class="toc-title">NESTA PÁGINA</div><a class="toc-link" href="#sec-01">As dez aulas desta parte</a><a class="toc-link" href="#sec-02">Oficinas e projeto integrador</a><a class="toc-link" href="#sec-03">Equipe 1 — Termometria: NTC 10 kΩ vs. DS18B20 Banca · Bloco A · data a combinar</a><a class="toc-link" href="#sec-04">Equipe 2 — Luminosidade: LDR vs. BH1750 Banca · Bloco A · data a combinar</a><a class="toc-link" href="#sec-05">Equipe 3 — Tensão DC: Divisor Resistivo vs. INA219 Banca · Bloco A · data a combinar</a><a class="toc-link" href="#sec-06">Equipe 4 — Posição Angular: Potenciômetro vs. AS5600 Banca · Bloco B · data a combinar</a><a class="toc-link" href="#sec-07">Equipe 5 — Distância: IR Sharp vs. VL53L0X (ToF) Banca · Bloco B · data a combinar</a><a class="toc-link" href="#sec-08">Equipe 6 — Vibração / Inclinação: Analógico vs. MPU-6050 Banca · Bloco B · data a combinar</a></aside></div></main><footer class="site-footer"><span>PSE · Programação de Sistemas Embarcados</span><span>ESP32 clássico · MicroPython · Mecatrônica</span></footer></div></div><div class="sidebar-scrim" id="sidebar-scrim"></div><div class="search-backdrop" id="search-backdrop" hidden><section class="search-dialog" role="dialog" aria-modal="true" aria-labelledby="search-title"><div class="search-dialog-head"><h2 id="search-title">Encontre um assunto</h2><button type="button" class="search-close" id="search-close" aria-label="Fechar busca">Esc ×</button></div><label class="search-input-wrap"><svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="search-input" type="search" autocomplete="off" placeholder="Ex.: ADC, histerese, PID…" aria-label="Buscar assuntos"></label><div class="search-results" id="search-results" aria-live="polite"></div><p class="search-tip">Pesquise por conceito, método ou palavra do texto. Funciona sem internet.</p></section></div><div id="toast" class="toast" role="status" aria-live="polite"></div><script src="./assets/search-index.js" defer></script><script src="../shared/site.js" defer></script><script src="../shared/navigation.js" defer></script><script src="./assets/pse.js" defer></script></body></html>

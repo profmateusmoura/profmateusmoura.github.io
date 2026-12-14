@@ -1,0 +1,256 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><title>Laço while e Saída PWM · PSE</title><meta name="description" content="Programação de Sistemas Embarcados: ESP32, MicroPython, Wokwi e práticas de Mecatrônica."><script>try{document.documentElement.dataset.theme=localStorage.getItem('pi-theme')||'light'}catch(e){}</script><link rel="stylesheet" href="../../shared/style.css"><link rel="stylesheet" href="../../shared/pygments.css"><link rel="stylesheet" href="../../shared/navigation.css"><link rel="stylesheet" href="../assets/pse.css"></head><body data-course="pse" data-root="../" data-progress-key="pse_v1_progresso" data-page="Laço while e Saída PWM"><a class="skip-link" href="#conteudo">Pular para o conteúdo</a><div class="app-frame"><aside class="sidebar" id="sidebar"><a class="portal-return" href="../../../index.html" aria-label="Voltar ao portal de materiais"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg><span>Todos os materiais</span></a><a class="brand" href="../index.html"><span class="brand-mark"><svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg></span><span><strong>PSE</strong><small>Sistemas Embarcados</small></span></a><nav class="site-nav" aria-label="Aulas de PSE"><div class="sidebar-section-title"><a href="../parte-1.html">1. Base e Acionamentos</a></div><a class="nav-module" href="../aulas/01.html"><span class="nav-index">01</span><span class="nav-label">Primeiro Programa e Saídas Digitais</span><span data-visited="01" class="visit-dot"></span></a><a class="nav-module" href="../aulas/02.html"><span class="nav-index">02</span><span class="nav-label">Algoritmo, Pseudocódigo e Morse</span><span data-visited="02" class="visit-dot"></span></a><a class="nav-module" href="../aulas/03.html"><span class="nav-index">03</span><span class="nav-label">Entradas Digitais, Pull-down e Pin.PULL_UP</span><span data-visited="03" class="visit-dot"></span></a><a class="nav-module" href="../aulas/04.html"><span class="nav-index">04</span><span class="nav-label">Entrada Analógica (ADC1) e Console</span><span data-visited="04" class="visit-dot"></span></a><a class="nav-module" href="../aulas/05.html"><span class="nav-index">05</span><span class="nav-label">Operadores, Conversão de Escala e Limites</span><span data-visited="05" class="visit-dot"></span></a><a class="nav-module" href="../aulas/06.html"><span class="nav-index">06</span><span class="nav-label">Condicionais ( if/elif/else ) e Histerese</span><span data-visited="06" class="visit-dot"></span></a><a class="nav-module" href="../aulas/07.html"><span class="nav-index">07</span><span class="nav-label">Detecção de Borda e Debounce</span><span data-visited="07" class="visit-dot"></span></a><a class="nav-module" href="../aulas/08.html"><span class="nav-index">08</span><span class="nav-label">Seleção de Modos e Laço for</span><span data-visited="08" class="visit-dot"></span></a><a class="nav-module active" href="../aulas/09.html" aria-current="page"><span class="nav-index">09</span><span class="nav-label">Laço while e Saída PWM</span><span data-visited="09" class="visit-dot"></span></a><a class="nav-module" href="../aulas/10.html"><span class="nav-index">10</span><span class="nav-label">Intertravamento e Prioridade de Emergência</span><span data-visited="10" class="visit-dot"></span></a><div class="sidebar-section-title"><a href="../parte-2.html">2. Sensores e Sinais</a></div><a class="nav-module" href="../aulas/11.html"><span class="nav-index">11</span><span class="nav-label">Funções, Parâmetros, Retorno e Escopo</span><span data-visited="11" class="visit-dot"></span></a><a class="nav-module" href="../aulas/12.html"><span class="nav-index">12</span><span class="nav-label">Divisor de Tensão e adc.read_uv()</span><span data-visited="12" class="visit-dot"></span></a><a class="nav-module" href="../aulas/13.html"><span class="nav-index">13</span><span class="nav-label">Listas ( list ), Índices e Extremos</span><span data-visited="13" class="visit-dot"></span></a><a class="nav-module" href="../aulas/14.html"><span class="nav-index">14</span><span class="nav-label">Filtro de Média Móvel e Filtro RC</span><span data-visited="14" class="visit-dot"></span></a><a class="nav-module" href="../aulas/15.html"><span class="nav-index">15</span><span class="nav-label">Filtro de Mediana e Rejeição de Outliers</span><span data-visited="15" class="visit-dot"></span></a><a class="nav-module" href="../aulas/16.html"><span class="nav-index">16</span><span class="nav-label">Linearização de NTC 10k e Comparação de Medidas</span><span data-visited="16" class="visit-dot"></span></a><a class="nav-module" href="../aulas/17.html"><span class="nav-index">17</span><span class="nav-label">Matrizes e Teclado 4×4 sem Biblioteca</span><span data-visited="17" class="visit-dot"></span></a><a class="nav-module" href="../aulas/18.html"><span class="nav-index">18</span><span class="nav-label">Barramentos I2C e Display OLED SSD1306</span><span data-visited="18" class="visit-dot"></span></a><a class="nav-module" href="../aulas/19.html"><span class="nav-index">19</span><span class="nav-label">Dicionários ( dict ), Busca e Buffer Circular</span><span data-visited="19" class="visit-dot"></span></a><a class="nav-module" href="../aulas/20.html"><span class="nav-index">20</span><span class="nav-label">Menu de Operação e Relatório Padronizado</span><span data-visited="20" class="visit-dot"></span></a><div class="sidebar-section-title"><a href="../parte-3.html">3. Controle e Conectividade</a></div><a class="nav-module" href="../aulas/21.html"><span class="nav-index">21</span><span class="nav-label">Temporização Não Bloqueante ( ticks_ms )</span><span data-visited="21" class="visit-dot"></span></a><a class="nav-module" href="../aulas/22.html"><span class="nav-index">22</span><span class="nav-label">Máquina de Estados Finitos (FSM)</span><span data-visited="22" class="visit-dot"></span></a><a class="nav-module" href="../aulas/23.html"><span class="nav-index">23</span><span class="nav-label">Interrupções de Hardware ( Pin.irq ) e Flags</span><span data-visited="23" class="visit-dot"></span></a><a class="nav-module" href="../aulas/24.html"><span class="nav-index">24</span><span class="nav-label">Atuadores: Servo Motor e Ponte H</span><span data-visited="24" class="visit-dot"></span></a><a class="nav-module" href="../aulas/25.html"><span class="nav-index">25</span><span class="nav-label">Controle em Malha Fechada (Proporcional P)</span><span data-visited="25" class="visit-dot"></span></a><a class="nav-module" href="../aulas/26.html"><span class="nav-index">26</span><span class="nav-label">Controle PI e PID Básico com Anti-Windup</span><span data-visited="26" class="visit-dot"></span></a><a class="nav-module" href="../aulas/27.html"><span class="nav-index">27</span><span class="nav-label">Persistência em JSON na Memória Flash</span><span data-visited="27" class="visit-dot"></span></a><a class="nav-module" href="../aulas/28.html"><span class="nav-index">28</span><span class="nav-label">Conectividade Wi-Fi e Servidor Web / API JSON</span><span data-visited="28" class="visit-dot"></span></a><a class="nav-module" href="../aulas/29.html"><span class="nav-index">29</span><span class="nav-label">Protocolo MQTT e Telemetria IoT</span><span data-visited="29" class="visit-dot"></span></a><a class="nav-module" href="../aulas/30.html"><span class="nav-index">30</span><span class="nav-label">Arquitetura Integrada: FSM, PID e Watchdog ( WDT )</span><span data-visited="30" class="visit-dot"></span></a><a class="nav-module" href="../avaliacao.html"><span class="nav-index">✓</span><span class="nav-label">Projetos e avaliação</span></a></nav><div class="sidebar-foot"><div class="progress-title">Seu percurso <span id="progress-count">0/30</span></div><div class="progress-bar"><span id="progress-line" style="width:0%"></span></div><p>Seu progresso fica salvo apenas neste navegador.</p></div></aside><div class="main-area"><header class="topbar"><div class="top-left"><button type="button" class="icon-button menu-toggle" id="menu-toggle" aria-label="Abrir menu" aria-controls="sidebar" aria-expanded="false"><svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><a href="../index.html" class="top-home">PSE <span class="top-sep">/</span> <span class="top-current">Laço while e Saída PWM</span></a></div><div class="top-actions"><a class="icon-button portal-top" href="../../../index.html" aria-label="Voltar a todos os materiais" title="Todos os materiais"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg><span>Materiais</span></a><button type="button" class="search-open" id="search-open"><svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span>Buscar no material</span><kbd>Ctrl K</kbd></button><button type="button" class="icon-button theme-toggle" id="theme-toggle" aria-label="Alternar tema claro e escuro"><svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.1A8 8 0 0 1 9.9 3.5 8 8 0 1 0 20.5 14.1Z"/></svg></button></div></header><main id="conteudo"><div class="reading-layout"><article class="article"><div class="article-header"><div class="article-path">PSE · AULA 09</div><h1>Laço while e Saída PWM</h1></div><div class="article-content pse-content"><p class="part-trail"><a href="../parte-1.html">Parte 1 · Base e Acionamentos</a> <span>Aula 09 de 30</span></p><section class="lesson-bridge"><h2 id="sec-01">PWM não é uma tensão analógica contínua</h2><p>PWM alterna nível alto e baixo. A frequência informa quantos ciclos existem por segundo; o duty informa a fração ligada. duty_u16 vai de 0 a 65535 e não depende de uma resolução ADC de 12 bits. O LED representa um driver, não deve ser substituído diretamente por um motor.</p><p><strong>Experimente e explique:</strong> Em 1000 Hz, cada período dura 1 ms. Em 25%, a saída fica alta por aproximadamente 0,25 ms. Confira zero, limite da zona morta e máximo; a desabilitação ocorre na próxima leitura do laço.</p></section><p class="subtitle">
+      Repetindo ações enquanto uma condição física permanecer ativa (renovando a leitura dentro do laço) e gerando comandos graduados com <code>PWM</code>, <code>duty_u16()</code> e zona morta.
+    </p>
+
+    <div class="meta-grid">
+      <div class="meta-card">
+        <strong>Objetivo</strong>
+        Usar <code>while</code> condicional sem travar em loop infinito e controlar intensidade com <code>PWM.duty_u16()</code> e zona morta.
+      </div>
+      <div class="meta-card">
+        <strong>Modo da Aula</strong>
+        Aula de conceito: <code>diagram.json</code> completo para colar no Wokwi.
+      </div>
+      <div class="meta-card">
+        <strong>Hardware</strong>
+        ESP32 DevKitC (ESP32 clássico) + Potenciômetro (<code>GPIO 34</code>) + Chave (<code>GPIO 18</code>) + LED PWM (<code>GPIO 25</code>).
+      </div>
+    </div>
+
+    <!-- PARTE 1 -->
+    <section>
+      <h2 id="sec-02">Parte 1 — Aquecimento no Terminal (REPL, sem fios)</h2>
+      <p>
+        Diferente do <code>for</code> (que repete um número conhecido de vezes), o laço <strong><code>while</code></strong> repete <em>enquanto uma condição for verdadeira</em>.
+        A regra mais importante do <code>while</code> é <strong>atualizar a variável de controle dentro do laço</strong> — caso contrário, o programa fica preso para sempre.
+      </p>
+
+      <h3>Exemplo copiável — Despressurização com <code>while</code></h3>
+      <div class="code-group">
+
+        <div class="code-shell"><div class="code-head"><span>MicroPython · terminal</span><button type="button" class="copy-code" aria-label="Copiar MicroPython · terminal">Copiar</button></div><pre class="highlight"><code>pressao = int(input(&quot;Pressao inicial (bar): &quot;))
+
+while pressao &gt; 2:
+    print(f&quot;AVISO: Pressao alta ({pressao} bar). Aliviando...&quot;)
+    pressao = int(input(&quot;Nova leitura de pressao (bar): &quot;))
+
+print(&quot;Pressao segura! Acesso liberado.&quot;)
+</code></pre></div>
+      </div>
+
+      <div class="callout">
+        <strong>Previsão antes de rodar:</strong> o que acontece se você digitar <code>1</code> logo na primeira pergunta? O bloco dentro do <code>while</code> chega a executar alguma vez?
+      </div>
+
+      <h3>Bateria rápida no Terminal (3 microexercícios)</h3>
+      <ol>
+        <li><strong>Secagem de peça (executa ao menos uma vez):</strong> usando <code>while True:</code> e <code>break</code>, leia a umidade (<code>0–100</code>), imprima o valor e só saia do laço quando a umidade for <code>&lt;= 30</code>. Teste digitando <code>20</code> de primeira.</li>
+        <li><strong>Conversão para 16 bits:</strong> dada uma porcentagem <code>pct</code> (0 a 100), calcule <code>duty = int((pct / 100) * 65535)</code> para <code>0%</code>, <code>50%</code> e <code>100%</code>.</li>
+        <li><strong>Cálculo de zona morta:</strong> se <code>pct &lt; 20</code>, o comando deve ser <code>0</code>; se <code>pct &gt;= 20</code>, converta a faixa <code>20..100</code> para <code>0..65535</code> usando <code>int(((pct - 20) / 80) * 65535)</code>. Teste com <code>15</code>, <code>20</code>, <code>60</code> e <code>100</code>.</li>
+      </ol>
+    </section>
+
+    <!-- PARTE 2 -->
+    <section>
+      <h2 id="sec-03">Parte 2 — Como funciona o PWM no ESP32 (MicroPython)</h2>
+      <p>
+        Uma saída digital só entrega <code>0 V</code> ou <code>3,3 V</code>. Para controlar o brilho de um LED ou a velocidade de um motor DC (via módulo MOSFET <code>IRF520</code> na bancada), usamos <strong>PWM (Modulação por Largura de Pulso)</strong>: o pino liga e desliga muito rápido (ex.: 1000 vezes por segundo) variando o percentual de tempo ligado (<em>duty cycle</em>).
+      </p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Comando MicroPython</th>
+            <th>O que faz no ESP32</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>from machine import Pin, PWM</code></td>
+            <td>Importa o controlador de PWM.</td>
+          </tr>
+          <tr>
+            <td><code>saida = PWM(Pin(25), freq=1000)</code></td>
+            <td>Configura o <strong>GPIO 25</strong> como saída PWM em <strong>1 kHz</strong>.</td>
+          </tr>
+          <tr>
+            <td><code>saida.duty_u16(0)</code></td>
+            <td><strong>0%</strong> de potência (desligado).</td>
+          </tr>
+          <tr>
+            <td><code>saida.duty_u16(32768)</code></td>
+            <td><strong>50%</strong> de potência (metade do brilho/velocidade).</td>
+          </tr>
+          <tr>
+            <td><code>saida.duty_u16(65535)</code></td>
+            <td><strong>100%</strong> de potência (máximo).</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- PARTE 3 -->
+    <section>
+      <h2 id="sec-04">Parte 3 — Demonstração Guiada (Luminária Regulável)</h2>
+      <p>
+        Primeiro testamos três patamares fixos (<code>0%</code>, <code>50%</code> e <code>100%</code>) ao iniciar e depois deixamos o potenciômetro (<code>GPIO 34</code>) controlar continuamente o brilho do LED azul (<code>GPIO 25</code>).
+      </p>
+
+      <details>
+        <summary>Copiar circuito Wokwi (diagram.json) — Demonstração (Luminária PWM)</summary>
+        <div class="code-group">
+
+          <div class="code-shell"><div class="code-head"><span>diagram.json · demonstração</span><button type="button" class="copy-code" aria-label="Copiar diagram.json · demonstração">Copiar</button></div><pre class="highlight"><code>{
+  &quot;version&quot;: 1,
+  &quot;author&quot;: &quot;Prof. Mateus Moura&quot;,
+  &quot;editor&quot;: &quot;wokwi&quot;,
+  &quot;parts&quot;: [
+    { &quot;type&quot;: &quot;board-esp32-devkit-c-v4&quot;, &quot;id&quot;: &quot;esp&quot;, &quot;top&quot;: 0, &quot;left&quot;: 0 },
+    { &quot;type&quot;: &quot;wokwi-potentiometer&quot;, &quot;id&quot;: &quot;pot1&quot;, &quot;top&quot;: 10, &quot;left&quot;: -160, &quot;attrs&quot;: {} },
+    { &quot;type&quot;: &quot;wokwi-led&quot;, &quot;id&quot;: &quot;led_pwm&quot;, &quot;top&quot;: 0, &quot;left&quot;: 185, &quot;attrs&quot;: { &quot;color&quot;: &quot;blue&quot; } },
+    { &quot;type&quot;: &quot;wokwi-resistor&quot;, &quot;id&quot;: &quot;r1&quot;, &quot;top&quot;: 55, &quot;left&quot;: 115, &quot;attrs&quot;: { &quot;value&quot;: &quot;220&quot; } }
+  ],
+  &quot;connections&quot;: [
+    [ &quot;pot1:VCC&quot;, &quot;esp:3V3&quot;, &quot;red&quot;, [] ],
+    [ &quot;pot1:GND&quot;, &quot;esp:GND.1&quot;, &quot;black&quot;, [] ],
+    [ &quot;pot1:SIG&quot;, &quot;esp:34&quot;, &quot;green&quot;, [] ],
+    [ &quot;esp:25&quot;, &quot;r1:1&quot;, &quot;blue&quot;, [] ],
+    [ &quot;r1:2&quot;, &quot;led_pwm:A&quot;, &quot;blue&quot;, [] ],
+    [ &quot;led_pwm:C&quot;, &quot;esp:GND.2&quot;, &quot;black&quot;, [] ]
+  ]
+}
+</code></pre></div>
+        </div>
+      </details>
+
+      <h3>Código da Demonstração (<code>main.py</code>)</h3>
+      <div class="code-group">
+
+        <div class="code-shell"><div class="code-head"><span>MicroPython · demonstracao</span><button type="button" class="copy-code" aria-label="Copiar MicroPython · demonstracao">Copiar</button></div><pre class="highlight"><code>from machine import Pin, ADC, PWM
+import time
+
+pot = ADC(Pin(34))
+pot.atten(ADC.ATTN_11DB)
+pot.width(ADC.WIDTH_12BIT)
+
+luminaria = PWM(Pin(25), freq=1000, duty_u16=0)
+
+# Teste de patamares fixos na inicializacao
+for pct, duty in [(0, 0), (50, 32768), (100, 65535)]:
+    print(f&quot;Teste de patamar: {pct}% (duty={duty})&quot;)
+    luminaria.duty_u16(duty)
+    time.sleep(1)
+
+print(&quot;Controle continuo pelo potenciometro iniciado...&quot;)
+
+while True:
+    leitura = pot.read()                        # 0 a 4095
+    duty = int((leitura * 65535) / 4095)        # 0 a 65535
+    luminaria.duty_u16(duty)
+    pct = (leitura * 100) // 4095
+    print(f&quot;ADC: {leitura:4d} | Potencia: {pct:3d}% | duty_u16: {duty:5d}&quot;)
+    time.sleep(0.15)
+</code></pre></div>
+      </div>
+    </section>
+
+    <!-- PARTE 4 -->
+    <section>
+      <h2 id="sec-05">Parte 4 — Exercício Prático (Alimentador Vibratório com Zona Morta)</h2>
+      <p>
+        Um alimentador vibratório industrial usa um potenciômetro (<code>GPIO 34</code>) para ajustar a intensidade, uma chave de habilitação (<code>GPIO 18</code>, <code>Pin.PULL_UP</code>) e uma saída PWM no <code>GPIO 25</code> (LED verde simulando o driver MOSFET).
+      </p>
+
+      <details>
+        <summary>Copiar circuito Wokwi (diagram.json) — Exercício (Alimentador Vibratório)</summary>
+        <div class="code-group">
+
+          <div class="code-shell"><div class="code-head"><span>diagram.json · exercício</span><button type="button" class="copy-code" aria-label="Copiar diagram.json · exercício">Copiar</button></div><pre class="highlight"><code>{
+  &quot;version&quot;: 1,
+  &quot;author&quot;: &quot;Prof. Mateus Moura&quot;,
+  &quot;editor&quot;: &quot;wokwi&quot;,
+  &quot;parts&quot;: [
+    { &quot;type&quot;: &quot;board-esp32-devkit-c-v4&quot;, &quot;id&quot;: &quot;esp&quot;, &quot;top&quot;: 0, &quot;left&quot;: 0 },
+    { &quot;type&quot;: &quot;wokwi-potentiometer&quot;, &quot;id&quot;: &quot;pot_vib&quot;, &quot;top&quot;: -40, &quot;left&quot;: -160, &quot;attrs&quot;: {} },
+    { &quot;type&quot;: &quot;wokwi-slide-switch&quot;, &quot;id&quot;: &quot;sw_hab&quot;, &quot;top&quot;: 90, &quot;left&quot;: -150, &quot;attrs&quot;: {} },
+    { &quot;type&quot;: &quot;wokwi-led&quot;, &quot;id&quot;: &quot;led_vib&quot;, &quot;top&quot;: 0, &quot;left&quot;: 185, &quot;attrs&quot;: { &quot;color&quot;: &quot;green&quot; } },
+    { &quot;type&quot;: &quot;wokwi-resistor&quot;, &quot;id&quot;: &quot;r1&quot;, &quot;top&quot;: 55, &quot;left&quot;: 115, &quot;attrs&quot;: { &quot;value&quot;: &quot;220&quot; } }
+  ],
+  &quot;connections&quot;: [
+    [ &quot;pot_vib:VCC&quot;, &quot;esp:3V3&quot;, &quot;red&quot;, [] ],
+    [ &quot;pot_vib:GND&quot;, &quot;esp:GND.1&quot;, &quot;black&quot;, [] ],
+    [ &quot;pot_vib:SIG&quot;, &quot;esp:34&quot;, &quot;green&quot;, [] ],
+    [ &quot;sw_hab:2&quot;, &quot;esp:18&quot;, &quot;orange&quot;, [] ],
+    [ &quot;sw_hab:3&quot;, &quot;esp:GND.1&quot;, &quot;black&quot;, [] ],
+    [ &quot;esp:25&quot;, &quot;r1:1&quot;, &quot;green&quot;, [] ],
+    [ &quot;r1:2&quot;, &quot;led_vib:A&quot;, &quot;green&quot;, [] ],
+    [ &quot;led_vib:C&quot;, &quot;esp:GND.2&quot;, &quot;black&quot;, [] ]
+  ]
+}
+</code></pre></div>
+        </div>
+      </details>
+
+      <h3>Regras de operação</h3>
+      <ol>
+        <li><strong>Trava de segurança na partida (laço <code>while</code>):</strong> se o sistema for ligado com o potenciômetro acima de <code>20%</code>, o programa deve manter a saída zerada e ficar em um <code>while</code> imprimindo <code>"REDUZA O POTENCIOMETRO PARA INICIAR"</code> até o operador abaixar para <code>&lt;= 20%</code>.</li>
+        <li><strong>Zona morta:</strong> com o sistema habilitado (chave em <code>0</code>), qualquer ajuste abaixo de <strong>20%</strong> mantém <code>duty_u16(0)</code> (saída zerada).</li>
+        <li><strong>Faixa proporcional:</strong> de <strong>20% até 100%</strong>, a saída PWM cresce linearmente de <code>0</code> até <code>65535</code>.</li>
+        <li><strong>Desabilitação imediata:</strong> se a chave for desligada (<code>1</code>) mesmo com o potenciômetro no máximo, a saída deve ir na próxima verificação do programa para <code>0</code>.</li>
+      </ol>
+
+      <div class="callout ok">
+        <strong>Verificação obrigatória ao final da aula:</strong>
+        <ul class="checklist">
+          <li>Deixe o potenciômetro em 80% e reinicie o ESP32: o laço <code>while</code> bloqueou a partida até você abaixar?</li>
+          <li>Entre 0% e 19%, o <code>duty_u16</code> permanece exatamente em <code>0</code>?</li>
+          <li>Com o potenciômetro em 100%, desligue a chave de habilitação e confirme que o LED apaga na próxima verificação do programa.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- GABARITO RECOLHÍVEL -->
+    <section>
+      <h2 id="sec-06">Gabarito Comentado (Conferir somente após tentar)</h2>
+
+      <details>
+        <summary>Ver gabarito — Exercício Prático (Alimentador Vibratório com Zona Morta)</summary>
+        <div class="code-group">
+
+          <div class="code-shell"><div class="code-head"><span>MicroPython · gabarito</span><button type="button" class="copy-code" aria-label="Copiar MicroPython · gabarito">Copiar</button></div><pre class="highlight"><code>from machine import Pin, ADC, PWM
+import time
+
+pot = ADC(Pin(34))
+pot.atten(ADC.ATTN_11DB)
+pot.width(ADC.WIDTH_12BIT)
+
+chave_hab = Pin(18, Pin.IN, Pin.PULL_UP)   # 0 = Habilitado
+alimentador = PWM(Pin(25), freq=1000, duty_u16=0)
+alimentador.duty_u16(0)
+
+# 1. Trava de partida segura usando while
+pct = (pot.read() * 100) // 4095
+while pct &gt; 20:
+    print(f&quot;BLOQUEADO ({pct}%): reduza o potenciometro para &lt;= 20%!&quot;)
+    time.sleep(0.4)
+    pct = (pot.read() * 100) // 4095       # Renova a leitura dentro do laco!
+
+print(&quot;Partida segura liberada!&quot;)
+
+# 2. Operacao continua com zona morta e habilitacao
+while True:
+    pct = (pot.read() * 100) // 4095
+    habilitado = (chave_hab.value() == 0)
+
+    if not habilitado or pct &lt; 20:
+        duty = 0
+    else:
+        duty = int(((pct - 20) / 80) * 65535)
+
+    alimentador.duty_u16(duty)
+    print(f&quot;Hab: {habilitado} | Ajuste: {pct:3d}% | duty_u16: {duty:5d}&quot;)
+    time.sleep(0.15)
+</code></pre></div>
+        </div>
+      </details>
+    </section><section class="practice-download"><h2 id="sec-07">Arquivos para praticar</h2><p>Baixe os códigos desta aula e o enunciado no próprio arquivo Python. No Wokwi, copie um programa por vez para <code>main.py</code> e o circuito correspondente para <code>diagram.json</code>. Gabaritos ficam separados.</p><a class="btn btn-primary" href="../downloads/aula-09.zip" download>Baixar aula 09 · ZIP</a> <a class="btn" href="../downloads/pse-completo.zip" download>Pacote completo · 30 aulas</a></section><div class="article-finish"><h2>Concluiu a prática?</h2><p>Confira os testes do enunciado e explique o resultado antes de marcar.</p><button class="complete-btn" data-complete="09"><span>Marcar como lido</span></button></div><nav class="pager" aria-label="Sequência de aulas"><a class="pager-link" href="08.html">← Aula 08</a><a class="pager-link" href="10.html">Aula 10 →</a></nav></div></article><aside class="page-toc"><div class="toc-title">NESTA PÁGINA</div><a class="toc-link" href="#sec-01">PWM não é uma tensão analógica contínua</a><a class="toc-link" href="#sec-02">Parte 1 — Aquecimento no Terminal (REPL, sem fios)</a><a class="toc-link" href="#sec-03">Parte 2 — Como funciona o PWM no ESP32 (MicroPython)</a><a class="toc-link" href="#sec-04">Parte 3 — Demonstração Guiada (Luminária Regulável)</a><a class="toc-link" href="#sec-05">Parte 4 — Exercício Prático (Alimentador Vibratório com Zona Morta)</a><a class="toc-link" href="#sec-06">Gabarito Comentado (Conferir somente após tentar)</a><a class="toc-link" href="#sec-07">Arquivos para praticar</a></aside></div></main><footer class="site-footer"><span>PSE · Programação de Sistemas Embarcados</span><span>ESP32 clássico · MicroPython · Mecatrônica</span></footer></div></div><div class="sidebar-scrim" id="sidebar-scrim"></div><div class="search-backdrop" id="search-backdrop" hidden><section class="search-dialog" role="dialog" aria-modal="true" aria-labelledby="search-title"><div class="search-dialog-head"><h2 id="search-title">Encontre um assunto</h2><button type="button" class="search-close" id="search-close" aria-label="Fechar busca">Esc ×</button></div><label class="search-input-wrap"><svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="search-input" type="search" autocomplete="off" placeholder="Ex.: ADC, histerese, PID…" aria-label="Buscar assuntos"></label><div class="search-results" id="search-results" aria-live="polite"></div><p class="search-tip">Pesquise por conceito, método ou palavra do texto. Funciona sem internet.</p></section></div><div id="toast" class="toast" role="status" aria-live="polite"></div><script src="../assets/search-index.js" defer></script><script src="../../shared/site.js" defer></script><script src="../../shared/navigation.js" defer></script><script src="../assets/pse.js" defer></script></body></html>

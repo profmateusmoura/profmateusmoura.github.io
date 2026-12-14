@@ -1,0 +1,98 @@
+{
+  "version": 1,
+  "author": "Prof. Mateus Moura",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-devkit-c-v4",
+      "id": "esp",
+      "top": 0,
+      "left": 0
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn_av",
+      "top": -80,
+      "left": -170,
+      "attrs": {
+        "color": "green",
+        "label": "AVANCA"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn_rec",
+      "top": -5,
+      "left": -170,
+      "attrs": {
+        "color": "yellow",
+        "label": "RECUA"
+      }
+    },
+    {
+      "type": "wokwi-slide-switch",
+      "id": "fc_av",
+      "top": 75,
+      "left": -165,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-slide-switch",
+      "id": "fc_rec",
+      "top": 135,
+      "left": -165,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-relay-module",
+      "id": "rele_av",
+      "top": -75,
+      "left": 180,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-relay-module",
+      "id": "rele_rec",
+      "top": 25,
+      "left": 180,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_av",
+      "top": 125,
+      "left": 210,
+      "attrs": {
+        "color": "green"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_rec",
+      "top": 180,
+      "left": 210,
+      "attrs": {
+        "color": "yellow"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 140,
+      "left": 140,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r2",
+      "top": 195,
+      "left": 140,
+      "attrs": {
+        "value": "220"
+      }
+    }
+  ],
+  "connections": []
+}

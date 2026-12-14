@@ -1,0 +1,53 @@
+/* Extensões locais; estrutura, navegação e temas pertencem a shared/. */
+.pse-content{--text:var(--ink);--surface:var(--paper);--primary:var(--green);--primary-soft:var(--mint);--code-bg:var(--code);--code-text:var(--ink);overflow-wrap:anywhere}
+.pse-content .article-subtitle{font-size:1.12rem;color:var(--muted);line-height:1.8}
+.pse-content .part-trail{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.8rem;color:var(--green);font-weight:700}
+.pse-content .lesson-bridge{padding:1.3rem 1.5rem;border:1px solid var(--border);border-left:4px solid var(--green);background:var(--mint);border-radius:12px;margin:1.5rem 0 2rem}
+.pse-content .lesson-bridge h2{margin-top:0;font-size:1.35rem}
+.pse-content section{scroll-margin-top:6rem;min-width:0}
+.pse-content .meta-grid,.pse-content .protocol-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:.8rem;margin:1.5rem 0}
+.pse-content .meta-card,.pse-content .protocol-card{padding:1rem;border:1px solid var(--border);border-radius:10px;background:var(--paper);font-size:.85rem}
+.pse-content .meta-card strong,.pse-content .protocol-card strong{display:block;color:var(--green);margin-bottom:.3rem}
+.pse-content .callout{margin:1.5rem 0;padding:1.2rem 1.4rem;border:1px solid var(--border);border-left:4px solid var(--green);border-radius:10px;background:var(--mint)}
+.pse-content .callout.warn{border-left-color:#ae6d1d;background:color-mix(in srgb,var(--paper) 90%,#dba54a)}
+.pse-content .callout.ok{border-left-color:var(--green)}
+.pse-content details{margin:1.3rem 0;border:1px solid var(--border);border-radius:10px;min-width:0;background:var(--paper)}
+.pse-content summary{padding:1rem;font-weight:700;color:var(--green);cursor:pointer}
+.pse-content details>p,.pse-content details>ul{margin:1rem}
+.pse-content details .code-shell{margin:.5rem;border-radius:8px}
+.pse-content .code-shell{max-width:100%;min-width:0;overflow:hidden}
+.pse-content pre.highlight{margin:0;max-width:100%;overflow:auto;line-height:1.7;tab-size:4}
+.pse-content pre code{white-space:pre;background:none;color:inherit;padding:0;font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+.pse-content .table-wrap,.pse-content .table-scroll{overflow-x:auto;margin:1.25rem 0;max-width:100%}
+.pse-content table{width:100%;border-collapse:collapse;font-size:.85rem;line-height:1.6}
+.pse-content th,.pse-content td{border:1px solid var(--border);padding:.7rem;text-align:left;vertical-align:top;min-width:90px}
+.pse-content th{background:var(--mint);font-weight:700}
+.pse-content .checklist{padding:1rem 1.2rem 1rem 2.4rem;border:1px solid var(--border);border-radius:10px;background:var(--paper)}
+.pse-card-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:1.5rem 0 2rem}
+.pse-content .pse-card{display:flex;flex-direction:column;align-items:flex-start;padding:1.4rem;border:1px solid var(--border);border-radius:14px;background:var(--paper);text-decoration:none;transition:border-color .15s,box-shadow .15s}
+.pse-content .pse-card:hover{border-color:var(--green);box-shadow:var(--shadow)}
+.pse-content .pse-card h3{margin:.6rem 0;font-size:1.15rem;line-height:1.4}
+.pse-content .pse-card p{font-size:.85rem;color:var(--muted);margin:0 0 1rem}
+.pse-content .pse-card .text-link{margin-top:auto}
+.pse-content .pse-kicker{font-size:.7rem;font-weight:800;letter-spacing:.06em;color:var(--green)}
+.pse-stats{display:flex;flex-wrap:wrap;gap:2rem;padding:1rem 0 1.5rem;color:var(--muted)}
+.pse-stats strong{display:block;font-size:1.8rem;color:var(--green)}
+.pse-content .badge{display:inline-block;font-size:.7rem;font-weight:600;padding:.2rem .6rem;border-radius:99px;background:var(--mint);color:var(--green);vertical-align:middle}
+.pse-content .team-nav{display:flex;flex-wrap:wrap;gap:.6rem;margin:1rem 0}
+.pse-content .team-nav a{padding:.4rem .7rem;border:1px solid var(--border);border-radius:8px}
+.pse-content .practice-download{padding:1.2rem;border:1px solid var(--border);border-radius:12px;margin:2rem 0}
+.pse-content .btn{margin:.3rem .4rem .3rem 0;white-space:normal;text-align:center}
+.pse-content .sheet{border:1px solid var(--border);padding:1.25rem;border-radius:12px}
+.pse-content .sheet-header{border-bottom:2px solid var(--green);margin-bottom:1rem;padding-bottom:.8rem}
+.pse-content .info-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.pse-content .field{border-bottom:1px solid var(--border);min-height:2.5rem;padding:.4rem}
+.pse-content .field label{display:block;font-weight:600}
+.pse-content .field input{display:block;width:100%;max-width:100%;background:var(--paper);color:var(--ink);border:1px solid var(--border);border-radius:6px;padding:.5rem;margin-top:.3rem}
+.pse-content .mod-select,.pse-content .check-row{display:flex;flex-wrap:wrap;gap:.7rem;margin:1rem 0;font-size:.8rem}
+.pse-content .box{display:inline-block;width:12px;height:12px;border:1px solid currentColor;margin-right:.3rem}
+.pse-content .checkbox{display:inline-block;width:12px;height:12px;border:1px solid currentColor;margin-right:.3rem}
+.pse-content .notes-area{width:100%;min-height:80px;padding:.7rem;background:var(--paper);color:var(--ink);border:1px solid var(--border);font:inherit;border-radius:6px}
+.pse-content .sign-row{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin:2rem 0}
+.pse-content .sign-line{border-top:1px solid var(--ink);padding-top:.4rem;text-align:center;font-size:.8rem}
+@media(max-width:650px){.pse-card-grid{grid-template-columns:1fr}.pse-content .lesson-bridge{padding:1rem}.pse-content .info-grid{grid-template-columns:1fr}.pse-content th,.pse-content td{min-width:120px}.pse-content .code-head{gap:.5rem}.pse-content .code-head span{font-size:.7rem}}
+@media print{.pse-content .practice-download,.pse-content .btn{display:none!important}.pse-content details{break-inside:auto}.pse-content .sheet{padding:0;border:0}.pse-content .sheet table{font-size:8pt}.pse-content .sheet th,.pse-content .sheet td{min-width:0;padding:4px}.print-sheet .article-header,.print-sheet .pse-content>*:not(.sheet){display:none!important}.print-sheet .pse-content>.sheet{display:block!important}textarea{border:1px solid #999!important}a{color:inherit!important}}

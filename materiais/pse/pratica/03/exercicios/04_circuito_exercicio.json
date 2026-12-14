@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "author": "Prof. Mateus Moura",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 0 },
+    { "type": "wokwi-pushbutton", "id": "pedal", "top": -60, "left": -150, "attrs": { "color": "green", "label": "PEDAL" } },
+    { "type": "wokwi-resistor", "id": "r_pd", "top": 20, "left": -150, "attrs": { "value": "10000" } },
+    { "type": "wokwi-pushbutton", "id": "sensor", "top": 90, "left": -150, "attrs": { "color": "yellow", "label": "SENSOR" } },
+    { "type": "wokwi-led", "id": "led_pedal", "top": -40, "left": 185, "attrs": { "color": "green" } },
+    { "type": "wokwi-led", "id": "led_sensor", "top": 40, "left": 185, "attrs": { "color": "yellow" } },
+    { "type": "wokwi-resistor", "id": "r1", "top": 15, "left": 115, "attrs": { "value": "220" } },
+    { "type": "wokwi-resistor", "id": "r2", "top": 95, "left": 115, "attrs": { "value": "220" } }
+  ],
+  "connections": [
+    [ "esp:3V3", "pedal:2.l", "red", [] ],
+    [ "pedal:1.l", "esp:18", "green", [] ],
+    [ "pedal:1.l", "r_pd:1", "green", [] ],
+    [ "r_pd:2", "esp:GND.1", "black", [] ],
+    [ "sensor:1.l", "esp:19", "gold", [] ],
+    [ "sensor:2.l", "esp:GND.1", "black", [] ],
+    [ "esp:25", "r1:1", "green", [] ],
+    [ "r1:2", "led_pedal:A", "green", [] ],
+    [ "led_pedal:C", "esp:GND.2", "black", [] ],
+    [ "esp:26", "r2:1", "gold", [] ],
+    [ "r2:2", "led_sensor:A", "gold", [] ],
+    [ "led_sensor:C", "esp:GND.2", "black", [] ]
+  ]
+}

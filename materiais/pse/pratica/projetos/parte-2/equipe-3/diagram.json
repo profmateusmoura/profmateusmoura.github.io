@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "author": "Prof. Mateus Moura",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-devkit-c-v4",
+      "id": "esp",
+      "top": 0,
+      "left": 0
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot_div",
+      "top": -65,
+      "left": -180,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1_10k",
+      "top": 25,
+      "left": -210,
+      "attrs": {
+        "value": "10000"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r2_3k3",
+      "top": 25,
+      "left": -130,
+      "attrs": {
+        "value": "3300"
+      }
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "ref_ina219",
+      "top": 70,
+      "left": -180,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn_menu",
+      "top": 175,
+      "left": -165,
+      "attrs": {
+        "color": "blue",
+        "label": "MENU"
+      }
+    },
+    {
+      "type": "board-ssd1306",
+      "id": "oled1",
+      "top": -15,
+      "left": 185,
+      "attrs": {}
+    }
+  ],
+  "connections": []
+}

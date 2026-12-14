@@ -1,0 +1,321 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><title>Controle em Malha Fechada (Proporcional P) · PSE</title><meta name="description" content="Programação de Sistemas Embarcados: ESP32, MicroPython, Wokwi e práticas de Mecatrônica."><script>try{document.documentElement.dataset.theme=localStorage.getItem('pi-theme')||'light'}catch(e){}</script><link rel="stylesheet" href="../../shared/style.css"><link rel="stylesheet" href="../../shared/pygments.css"><link rel="stylesheet" href="../../shared/navigation.css"><link rel="stylesheet" href="../assets/pse.css"></head><body data-course="pse" data-root="../" data-progress-key="pse_v1_progresso" data-page="Controle em Malha Fechada (Proporcional P)"><a class="skip-link" href="#conteudo">Pular para o conteúdo</a><div class="app-frame"><aside class="sidebar" id="sidebar"><a class="portal-return" href="../../../index.html" aria-label="Voltar ao portal de materiais"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg><span>Todos os materiais</span></a><a class="brand" href="../index.html"><span class="brand-mark"><svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg></span><span><strong>PSE</strong><small>Sistemas Embarcados</small></span></a><nav class="site-nav" aria-label="Aulas de PSE"><div class="sidebar-section-title"><a href="../parte-1.html">1. Base e Acionamentos</a></div><a class="nav-module" href="../aulas/01.html"><span class="nav-index">01</span><span class="nav-label">Primeiro Programa e Saídas Digitais</span><span data-visited="01" class="visit-dot"></span></a><a class="nav-module" href="../aulas/02.html"><span class="nav-index">02</span><span class="nav-label">Algoritmo, Pseudocódigo e Morse</span><span data-visited="02" class="visit-dot"></span></a><a class="nav-module" href="../aulas/03.html"><span class="nav-index">03</span><span class="nav-label">Entradas Digitais, Pull-down e Pin.PULL_UP</span><span data-visited="03" class="visit-dot"></span></a><a class="nav-module" href="../aulas/04.html"><span class="nav-index">04</span><span class="nav-label">Entrada Analógica (ADC1) e Console</span><span data-visited="04" class="visit-dot"></span></a><a class="nav-module" href="../aulas/05.html"><span class="nav-index">05</span><span class="nav-label">Operadores, Conversão de Escala e Limites</span><span data-visited="05" class="visit-dot"></span></a><a class="nav-module" href="../aulas/06.html"><span class="nav-index">06</span><span class="nav-label">Condicionais ( if/elif/else ) e Histerese</span><span data-visited="06" class="visit-dot"></span></a><a class="nav-module" href="../aulas/07.html"><span class="nav-index">07</span><span class="nav-label">Detecção de Borda e Debounce</span><span data-visited="07" class="visit-dot"></span></a><a class="nav-module" href="../aulas/08.html"><span class="nav-index">08</span><span class="nav-label">Seleção de Modos e Laço for</span><span data-visited="08" class="visit-dot"></span></a><a class="nav-module" href="../aulas/09.html"><span class="nav-index">09</span><span class="nav-label">Laço while e Saída PWM</span><span data-visited="09" class="visit-dot"></span></a><a class="nav-module" href="../aulas/10.html"><span class="nav-index">10</span><span class="nav-label">Intertravamento e Prioridade de Emergência</span><span data-visited="10" class="visit-dot"></span></a><div class="sidebar-section-title"><a href="../parte-2.html">2. Sensores e Sinais</a></div><a class="nav-module" href="../aulas/11.html"><span class="nav-index">11</span><span class="nav-label">Funções, Parâmetros, Retorno e Escopo</span><span data-visited="11" class="visit-dot"></span></a><a class="nav-module" href="../aulas/12.html"><span class="nav-index">12</span><span class="nav-label">Divisor de Tensão e adc.read_uv()</span><span data-visited="12" class="visit-dot"></span></a><a class="nav-module" href="../aulas/13.html"><span class="nav-index">13</span><span class="nav-label">Listas ( list ), Índices e Extremos</span><span data-visited="13" class="visit-dot"></span></a><a class="nav-module" href="../aulas/14.html"><span class="nav-index">14</span><span class="nav-label">Filtro de Média Móvel e Filtro RC</span><span data-visited="14" class="visit-dot"></span></a><a class="nav-module" href="../aulas/15.html"><span class="nav-index">15</span><span class="nav-label">Filtro de Mediana e Rejeição de Outliers</span><span data-visited="15" class="visit-dot"></span></a><a class="nav-module" href="../aulas/16.html"><span class="nav-index">16</span><span class="nav-label">Linearização de NTC 10k e Comparação de Medidas</span><span data-visited="16" class="visit-dot"></span></a><a class="nav-module" href="../aulas/17.html"><span class="nav-index">17</span><span class="nav-label">Matrizes e Teclado 4×4 sem Biblioteca</span><span data-visited="17" class="visit-dot"></span></a><a class="nav-module" href="../aulas/18.html"><span class="nav-index">18</span><span class="nav-label">Barramentos I2C e Display OLED SSD1306</span><span data-visited="18" class="visit-dot"></span></a><a class="nav-module" href="../aulas/19.html"><span class="nav-index">19</span><span class="nav-label">Dicionários ( dict ), Busca e Buffer Circular</span><span data-visited="19" class="visit-dot"></span></a><a class="nav-module" href="../aulas/20.html"><span class="nav-index">20</span><span class="nav-label">Menu de Operação e Relatório Padronizado</span><span data-visited="20" class="visit-dot"></span></a><div class="sidebar-section-title"><a href="../parte-3.html">3. Controle e Conectividade</a></div><a class="nav-module" href="../aulas/21.html"><span class="nav-index">21</span><span class="nav-label">Temporização Não Bloqueante ( ticks_ms )</span><span data-visited="21" class="visit-dot"></span></a><a class="nav-module" href="../aulas/22.html"><span class="nav-index">22</span><span class="nav-label">Máquina de Estados Finitos (FSM)</span><span data-visited="22" class="visit-dot"></span></a><a class="nav-module" href="../aulas/23.html"><span class="nav-index">23</span><span class="nav-label">Interrupções de Hardware ( Pin.irq ) e Flags</span><span data-visited="23" class="visit-dot"></span></a><a class="nav-module" href="../aulas/24.html"><span class="nav-index">24</span><span class="nav-label">Atuadores: Servo Motor e Ponte H</span><span data-visited="24" class="visit-dot"></span></a><a class="nav-module active" href="../aulas/25.html" aria-current="page"><span class="nav-index">25</span><span class="nav-label">Controle em Malha Fechada (Proporcional P)</span><span data-visited="25" class="visit-dot"></span></a><a class="nav-module" href="../aulas/26.html"><span class="nav-index">26</span><span class="nav-label">Controle PI e PID Básico com Anti-Windup</span><span data-visited="26" class="visit-dot"></span></a><a class="nav-module" href="../aulas/27.html"><span class="nav-index">27</span><span class="nav-label">Persistência em JSON na Memória Flash</span><span data-visited="27" class="visit-dot"></span></a><a class="nav-module" href="../aulas/28.html"><span class="nav-index">28</span><span class="nav-label">Conectividade Wi-Fi e Servidor Web / API JSON</span><span data-visited="28" class="visit-dot"></span></a><a class="nav-module" href="../aulas/29.html"><span class="nav-index">29</span><span class="nav-label">Protocolo MQTT e Telemetria IoT</span><span data-visited="29" class="visit-dot"></span></a><a class="nav-module" href="../aulas/30.html"><span class="nav-index">30</span><span class="nav-label">Arquitetura Integrada: FSM, PID e Watchdog ( WDT )</span><span data-visited="30" class="visit-dot"></span></a><a class="nav-module" href="../avaliacao.html"><span class="nav-index">✓</span><span class="nav-label">Projetos e avaliação</span></a></nav><div class="sidebar-foot"><div class="progress-title">Seu percurso <span id="progress-count">0/30</span></div><div class="progress-bar"><span id="progress-line" style="width:0%"></span></div><p>Seu progresso fica salvo apenas neste navegador.</p></div></aside><div class="main-area"><header class="topbar"><div class="top-left"><button type="button" class="icon-button menu-toggle" id="menu-toggle" aria-label="Abrir menu" aria-controls="sidebar" aria-expanded="false"><svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><a href="../index.html" class="top-home">PSE <span class="top-sep">/</span> <span class="top-current">Controle em Malha Fechada (Proporcional P)</span></a></div><div class="top-actions"><a class="icon-button portal-top" href="../../../index.html" aria-label="Voltar a todos os materiais" title="Todos os materiais"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg><span>Materiais</span></a><button type="button" class="search-open" id="search-open"><svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span>Buscar no material</span><kbd>Ctrl K</kbd></button><button type="button" class="icon-button theme-toggle" id="theme-toggle" aria-label="Alternar tema claro e escuro"><svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.1A8 8 0 0 1 9.9 3.5 8 8 0 1 0 20.5 14.1Z"/></svg></button></div></header><main id="conteudo"><div class="reading-layout"><article class="article"><div class="article-header"><div class="article-path">PSE · AULA 25</div><h1>Controle em Malha Fechada (Proporcional P)</h1></div><div class="article-content pse-content"><p class="part-trail"><a href="../parte-3.html">Parte 3 · Controle e Conectividade</a> <span>Aula 25 de 30</span></p><section class="lesson-bridge"><h2 id="sec-01">Malha fechada exige que a saída influencie a entrada</h2><p>SP é o alvo, PV a variável medida e erro = SP − PV. Em um aquecedor, ganho positivo aumenta o comando quando está frio. O sinal seria diferente em um resfriador. Um controlador P pode ter erro permanente quando precisa de esforço de equilíbrio; isso depende da planta.</p><p><strong>Experimente e explique:</strong> O potenciômetro e o NTC ajustáveis do Wokwi não respondem ao LED aquecedor. Aqui se inspeciona o cálculo do controlador com PV manual; isso não comprova estabilidade de uma planta térmica. Para estudar a malha, use uma planta simulada dinâmica ou uma bancada física supervisionada.</p></section><p class="subtitle">
+      Substituindo o liga/desliga bruto por uma ação graduada proporcional ao erro (<code>u = Kp × erro</code>), com saturação segura do atuador PWM.
+    </p>
+
+    <div class="meta-grid">
+      <div class="meta-card">
+        <strong>Objetivo</strong>
+        Calcular <code>erro = SP - PV</code>, aplicar o ganho proporcional <code>Kp</code> e limitar (saturar) a saída PWM entre <code>0%</code> e <code>100%</code>.
+      </div>
+      <div class="meta-card">
+        <strong>Modo da Aula</strong>
+        Aula de conceito: <code>diagram.json</code> completo + <strong>Distribuição dos 6 projetos</strong>.
+      </div>
+      <div class="meta-card">
+        <strong>Hardware</strong>
+        ESP32 DevKitC (ESP32 clássico) + Potenciômetro (<code>GPIO 34</code>) + NTC 10 kΩ (<code>GPIO 35</code>) + Chave (<code>GPIO 18</code>) + 2 LEDs (<code>GPIO 25, 26</code>).
+      </div>
+    </div>
+
+    <!-- PARTE 1 -->
+    <section>
+      <h2 id="sec-02">Parte 1 — Aquecimento no Terminal (REPL, sem fios)</h2>
+      <p>
+        Em um controle <strong>On/Off</strong> (como o da Aula 26 do Parte 1), o atuador só sabe ficar em <code>0%</code> ou <code>100%</code> — gerando oscilações constantes em torno do alvo.
+        No <strong>Controle Proporcional (P)</strong> em malha fechada, o esforço do atuador cresce proporcionalmente à distância até o alvo: quanto maior o erro, mais forte ele atua; quanto mais perto do alvo, mais suave ele fica.
+      </p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Sigla</th>
+            <th>Significado</th>
+            <th>Fórmula / Papel</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>SP</strong> (<em>Setpoint</em>)</td>
+            <td>Valor desejado (referência)</td>
+            <td>Ex.: temperatura alvo de <code>40.0 °C</code></td>
+          </tr>
+          <tr>
+            <td><strong>PV</strong> (<em>Process Variable</em>)</td>
+            <td>Valor medido pelo sensor</td>
+            <td>Ex.: leitura atual do NTC = <code>32.0 °C</code></td>
+          </tr>
+          <tr>
+            <td><strong>Erro (<code>e</code>)</strong></td>
+            <td>Diferença entre alvo e medição</td>
+            <td><code>erro = SP - PV</code> (ex.: <code>+8.0 °C</code>)</td>
+          </tr>
+          <tr>
+            <td><strong>Ação (<code>u</code>)</strong></td>
+            <td>Comando enviado ao atuador (PWM)</td>
+            <td><code>u = max(0, min(100, Kp * erro))</code> (com saturação!)</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>Exemplo copiável — Testando o Controlador P e Saturação no Terminal</h3>
+      <div class="code-group">
+
+        <div class="code-shell"><div class="code-head"><span>MicroPython · terminal</span><button type="button" class="copy-code" aria-label="Copiar MicroPython · terminal">Copiar</button></div><pre class="highlight"><code>def controlador_p(sp, pv, kp):
+    erro = sp - pv
+    u_bruto = kp * erro
+    u_saturado = max(0.0, min(100.0, u_bruto))   # Saturacao entre 0% e 100%
+    return erro, u_bruto, u_saturado
+
+SP = 40.0
+KP = 10.0   # 10% de potencia para cada 1 °C de erro
+
+for pv in [20.0, 35.0, 38.5, 40.0, 43.0]:
+    e, ub, us = controlador_p(SP, pv, KP)
+    print(f&quot;PV: {pv:4.1f}C | Erro: {e:+5.1f}C | u_bruto: {ub:+6.1f}% | PWM final: {us:5.1f}%&quot;)
+</code></pre></div>
+      </div>
+
+      <div class="callout">
+        <strong>Previsão antes de rodar:</strong> para <code>PV = 20.0 °C</code>, quanto vale <code>u_bruto</code>? Por que precisamos saturar o resultado entre <code>0%</code> e <code>100%</code> antes de enviar ao <code>duty_u16()</code>? E o que acontece quando <code>PV = 40.0 °C</code> (erro zero) em uma estufa que perde calor para o ambiente?
+      </div>
+
+      <h3>Bateria rápida no Terminal (3 microexercícios)</h3>
+      <ol>
+        <li><strong>Efeito do ganho <code>Kp</code>:</strong> rode o exemplo acima com <code>KP = 5.0</code> e depois com <code>KP = 25.0</code>. Em qual caso o atuador satura em 100% mais cedo?</li>
+        <li><strong>Erro em regime permanente (<em>offset</em>):</strong> se uma estufa precisa de <code>30%</code> de potência apenas para empatar com a perda de calor a <code>40 °C</code>, e usamos <code>KP = 10.0</code>, em qual temperatura <code>PV</code> o controlador P vai estabilizar? (Dica: <code>10 * (40 - PV) = 30</code>).</li>
+        <li><strong>Conversão para 16 bits:</strong> crie <code>def pct_para_u16(pct):</code> que converte <code>0.0..100.0%</code> em <code>0..65535</code>.</li>
+      </ol>
+    </section>
+
+    <!-- PARTE 2 -->
+    <section>
+      <h2 id="sec-03">Parte 2 — Demonstração Guiada (Controlador P Genérico com 2 Potenciômetros)</h2>
+      <p>
+        Dois potenciômetros permitem experimentar o comportamento do ganho <code>Kp</code> com clareza total:
+      </p>
+      <ul>
+        <li><strong>Potenciômetro 1 (<code>GPIO 34</code>):</strong> ajusta o <strong>Setpoint (SP)</strong> de <code>0%</code> a <code>100%</code>.</li>
+        <li><strong>Potenciômetro 2 (<code>GPIO 35</code>):</strong> simula a <strong>Variável de Processo (PV)</strong> de <code>0%</code> a <code>100%</code>.</li>
+        <li><strong>LED Azul em PWM (<code>GPIO 25</code>):</strong> mostra visualmente a potência de saída <code>u</code> calculada pelo controlador P.</li>
+      </ul>
+
+      <details>
+        <summary>Copiar circuito Wokwi (diagram.json) — Demonstração (Controlador P com 2 Potenciômetros)</summary>
+        <div class="code-group">
+
+          <div class="code-shell"><div class="code-head"><span>diagram.json · demonstração</span><button type="button" class="copy-code" aria-label="Copiar diagram.json · demonstração">Copiar</button></div><pre class="highlight"><code>{
+  &quot;version&quot;: 1,
+  &quot;author&quot;: &quot;Prof. Mateus Moura&quot;,
+  &quot;editor&quot;: &quot;wokwi&quot;,
+  &quot;parts&quot;: [
+    { &quot;type&quot;: &quot;board-esp32-devkit-c-v4&quot;, &quot;id&quot;: &quot;esp&quot;, &quot;top&quot;: 0, &quot;left&quot;: 0 },
+    { &quot;type&quot;: &quot;wokwi-potentiometer&quot;, &quot;id&quot;: &quot;pot_sp&quot;, &quot;top&quot;: -55, &quot;left&quot;: -175, &quot;attrs&quot;: {} },
+    { &quot;type&quot;: &quot;wokwi-potentiometer&quot;, &quot;id&quot;: &quot;pot_pv&quot;, &quot;top&quot;: 65, &quot;left&quot;: -175, &quot;attrs&quot;: {} },
+    { &quot;type&quot;: &quot;wokwi-led&quot;, &quot;id&quot;: &quot;led_atuador&quot;, &quot;top&quot;: 5, &quot;left&quot;: 190, &quot;attrs&quot;: { &quot;color&quot;: &quot;blue&quot; } },
+    { &quot;type&quot;: &quot;wokwi-resistor&quot;, &quot;id&quot;: &quot;r1&quot;, &quot;top&quot;: 55, &quot;left&quot;: 120, &quot;attrs&quot;: { &quot;value&quot;: &quot;220&quot; } }
+  ],
+  &quot;connections&quot;: [
+    [ &quot;pot_sp:VCC&quot;, &quot;esp:3V3&quot;, &quot;red&quot;, [] ],
+    [ &quot;pot_sp:GND&quot;, &quot;esp:GND.1&quot;, &quot;black&quot;, [] ],
+    [ &quot;pot_sp:SIG&quot;, &quot;esp:34&quot;, &quot;green&quot;, [] ],
+    [ &quot;pot_pv:VCC&quot;, &quot;esp:3V3&quot;, &quot;red&quot;, [] ],
+    [ &quot;pot_pv:GND&quot;, &quot;esp:GND.1&quot;, &quot;black&quot;, [] ],
+    [ &quot;pot_pv:SIG&quot;, &quot;esp:35&quot;, &quot;cyan&quot;, [] ],
+    [ &quot;esp:25&quot;, &quot;r1:1&quot;, &quot;blue&quot;, [] ],
+    [ &quot;r1:2&quot;, &quot;led_atuador:A&quot;, &quot;blue&quot;, [] ],
+    [ &quot;led_atuador:C&quot;, &quot;esp:GND.2&quot;, &quot;black&quot;, [] ]
+  ]
+}
+</code></pre></div>
+        </div>
+      </details>
+
+      <h3>Código da Demonstração (<code>main.py</code>)</h3>
+      <div class="code-group">
+
+        <div class="code-shell"><div class="code-head"><span>MicroPython · demonstracao</span><button type="button" class="copy-code" aria-label="Copiar MicroPython · demonstracao">Copiar</button></div><pre class="highlight"><code>from machine import Pin, ADC, PWM
+import time
+
+adc_sp = ADC(Pin(34))
+adc_pv = ADC(Pin(35))
+adc_sp.atten(ADC.ATTN_11DB)
+adc_sp.width(ADC.WIDTH_12BIT)
+adc_pv.atten(ADC.ATTN_11DB)
+adc_pv.width(ADC.WIDTH_12BIT)
+
+atuador = PWM(Pin(25), freq=1000, duty_u16=0)
+
+KP = 2.5   # Ganho proporcional (2.5% de PWM por 1% de erro)
+
+def calcular_p(sp, pv, kp):
+    erro = sp - pv
+    u = max(0.0, min(100.0, kp * erro))
+    return erro, u
+
+t_ctrl = time.ticks_ms()
+
+while True:
+    agora = time.ticks_ms()
+
+    # Malha de controle executada com periodo fixo Ts = 200 ms
+    if time.ticks_diff(agora, t_ctrl) &gt;= 200:
+        t_ctrl = agora
+        sp = (adc_sp.read() * 100.0) / 4095
+        pv = (adc_pv.read() * 100.0) / 4095
+
+        erro, u_pct = calcular_p(sp, pv, KP)
+        duty = int((u_pct / 100.0) * 65535)
+        atuador.duty_u16(duty)
+
+        print(f&quot;SP: {sp:5.1f}% | PV: {pv:5.1f}% | Erro: {erro:+5.1f}% | PWM: {u_pct:5.1f}%&quot;)
+</code></pre></div>
+      </div>
+    </section>
+
+    <!-- PARTE 3 -->
+    <section>
+      <h2 id="sec-04">Parte 3 — Exercício Prático (Estufa Térmica Proporcional com NTC 10 kΩ)</h2>
+      <p>
+        Uma estufa de secagem utiliza um <strong>NTC 10 kΩ</strong> (<code>GPIO 35</code>) para medir a temperatura real (<code>PV</code>), um potenciômetro (<code>GPIO 34</code>) para escolher a temperatura desejada (<code>SP</code> entre <strong>20 °C e 60 °C</strong>) e uma chave de habilitação (<code>GPIO 18</code>, <code>Pin.PULL_UP</code>).
+      </p>
+      <ul>
+        <li><strong>Resistência Aquecedora (LED Laranja/Amarelo PWM, <code>GPIO 25</code>):</strong> comandada pelo controlador P com <code>KP = 12.0</code> (12% de potência por °C de erro).</li>
+        <li><strong>LED Verde (<code>GPIO 26</code>):</strong> acende quando a temperatura está <strong>dentro da faixa de tolerância</strong> (<code>abs(erro) &lt;= 1.5 °C</code>) e o sistema está habilitado.</li>
+      </ul>
+
+      <details>
+        <summary>Copiar circuito Wokwi (diagram.json) — Exercício (Estufa Térmica Proporcional)</summary>
+        <div class="code-group">
+
+          <div class="code-shell"><div class="code-head"><span>diagram.json · exercício</span><button type="button" class="copy-code" aria-label="Copiar diagram.json · exercício">Copiar</button></div><pre class="highlight"><code>{
+  &quot;version&quot;: 1,
+  &quot;author&quot;: &quot;Prof. Mateus Moura&quot;,
+  &quot;editor&quot;: &quot;wokwi&quot;,
+  &quot;parts&quot;: [
+    { &quot;type&quot;: &quot;board-esp32-devkit-c-v4&quot;, &quot;id&quot;: &quot;esp&quot;, &quot;top&quot;: 0, &quot;left&quot;: 0 },
+    { &quot;type&quot;: &quot;wokwi-potentiometer&quot;, &quot;id&quot;: &quot;pot_sp&quot;, &quot;top&quot;: -75, &quot;left&quot;: -180, &quot;attrs&quot;: {} },
+    { &quot;type&quot;: &quot;wokwi-ntc-temperature-sensor&quot;, &quot;id&quot;: &quot;ntc1&quot;, &quot;top&quot;: 35, &quot;left&quot;: -220, &quot;attrs&quot;: {} },
+    { &quot;type&quot;: &quot;wokwi-slide-switch&quot;, &quot;id&quot;: &quot;sw_hab&quot;, &quot;top&quot;: 135, &quot;left&quot;: -165, &quot;attrs&quot;: {} },
+    { &quot;type&quot;: &quot;wokwi-led&quot;, &quot;id&quot;: &quot;led_aq&quot;, &quot;top&quot;: -35, &quot;left&quot;: 185, &quot;attrs&quot;: { &quot;color&quot;: &quot;yellow&quot; } },
+    { &quot;type&quot;: &quot;wokwi-led&quot;, &quot;id&quot;: &quot;led_ok&quot;, &quot;top&quot;: 45, &quot;left&quot;: 185, &quot;attrs&quot;: { &quot;color&quot;: &quot;green&quot; } },
+    { &quot;type&quot;: &quot;wokwi-resistor&quot;, &quot;id&quot;: &quot;r1&quot;, &quot;top&quot;: 20, &quot;left&quot;: 115, &quot;attrs&quot;: { &quot;value&quot;: &quot;220&quot; } },
+    { &quot;type&quot;: &quot;wokwi-resistor&quot;, &quot;id&quot;: &quot;r2&quot;, &quot;top&quot;: 100, &quot;left&quot;: 115, &quot;attrs&quot;: { &quot;value&quot;: &quot;220&quot; } }
+  ],
+  &quot;connections&quot;: [
+    [ &quot;pot_sp:VCC&quot;, &quot;esp:3V3&quot;, &quot;red&quot;, [] ],
+    [ &quot;pot_sp:GND&quot;, &quot;esp:GND.1&quot;, &quot;black&quot;, [] ],
+    [ &quot;pot_sp:SIG&quot;, &quot;esp:34&quot;, &quot;blue&quot;, [] ],
+    [ &quot;ntc1:VCC&quot;, &quot;esp:3V3&quot;, &quot;red&quot;, [] ],
+    [ &quot;ntc1:GND&quot;, &quot;esp:GND.1&quot;, &quot;black&quot;, [] ],
+    [ &quot;ntc1:OUT&quot;, &quot;esp:35&quot;, &quot;green&quot;, [] ],
+    [ &quot;sw_hab:2&quot;, &quot;esp:18&quot;, &quot;orange&quot;, [] ],
+    [ &quot;sw_hab:3&quot;, &quot;esp:GND.1&quot;, &quot;black&quot;, [] ],
+    [ &quot;esp:25&quot;, &quot;r1:1&quot;, &quot;gold&quot;, [] ],
+    [ &quot;r1:2&quot;, &quot;led_aq:A&quot;, &quot;gold&quot;, [] ],
+    [ &quot;led_aq:C&quot;, &quot;esp:GND.2&quot;, &quot;black&quot;, [] ],
+    [ &quot;esp:26&quot;, &quot;r2:1&quot;, &quot;green&quot;, [] ],
+    [ &quot;r2:2&quot;, &quot;led_ok:A&quot;, &quot;green&quot;, [] ],
+    [ &quot;led_ok:C&quot;, &quot;esp:GND.2&quot;, &quot;black&quot;, [] ]
+  ]
+}
+</code></pre></div>
+        </div>
+      </details>
+
+      <h3>Regras de operação</h3>
+      <ol>
+        <li>Execute a malha de controle a cada <strong>250 ms</strong> usando <code>time.ticks_ms()</code> (sem <code>time.sleep()</code>).</li>
+        <li>Converta o potenciômetro (<code>GPIO 34</code>) para <code>SP</code> entre <strong>20.0 °C e 60.0 °C</strong> e leia a temperatura <code>PV</code> do NTC (<code>GPIO 35</code>) pela equação Beta com <code>adc.read_uv()</code>.</li>
+        <li>Se a chave de habilitação estiver desligada (<code>1</code>) ou o NTC retornar falha (<code>None</code>), zere na próxima verificação do programa o PWM (<code>0</code>) e apague o LED Verde.</li>
+        <li>Com o sistema habilitado, calcule <code>erro = SP - PV</code>, aplique <code>u = max(0.0, min(100.0, KP * erro))</code> com <code>KP = 12.0</code>, acione o PWM e acenda o LED Verde se <code>abs(erro) &lt;= 1.5</code>.</li>
+        <li>Imprima no console: <code>SP | PV | Erro | PWM % | Status</code>.</li>
+      </ol>
+
+      <div class="callout ok">
+        <strong>Verificação obrigatória ao final da aula:</strong>
+        <ul class="checklist">
+          <li>Ajuste <code>SP ≈ 40 °C</code> e deixe o NTC em <code>25 °C</code> (erro de <code>+15 °C</code>): o PWM satura exatamente em <code>100.0%</code>?</li>
+          <li>Suba o NTC para <code>36 °C</code> (erro de <code>+4 °C</code>): o PWM cai suavemente para perto de <code>48%</code>?</li>
+          <li>Aproxime o NTC de <code>40 °C</code> (erro entre <code>-1.5</code> e <code>+1.5 °C</code>): o LED Verde acende?</li>
+          <li>Desligue a chave de habilitação e confirme o corte imediato do aquecedor.</li>
+        </ul>
+      </div>
+
+      <div class="callout warn">
+        <strong>Marco da Aula 25 — Distribuição dos 6 Projetos do Parte 3 (Automação, Controle e Conectividade):</strong> ao final desta aula, cada equipe recebe sua planta integradora (combinando FSM, <code>ticks_ms</code>, controle em malha fechada e telemetria). A primeira conferência ocorre na <strong>Aula 27</strong>.
+      </div>
+    </section>
+
+    <!-- GABARITO RECOLHÍVEL -->
+    <section>
+      <h2 id="sec-05">Gabarito Comentado (Conferir somente após tentar)</h2>
+
+      <details>
+        <summary>Ver gabarito — Exercício Prático (Estufa Térmica Proporcional)</summary>
+        <div class="code-group">
+
+          <div class="code-shell"><div class="code-head"><span>MicroPython · gabarito</span><button type="button" class="copy-code" aria-label="Copiar MicroPython · gabarito">Copiar</button></div><pre class="highlight"><code>from machine import Pin, ADC, PWM
+import time, math
+
+adc_sp  = ADC(Pin(34))
+adc_ntc = ADC(Pin(35))
+adc_sp.atten(ADC.ATTN_11DB)
+adc_sp.width(ADC.WIDTH_12BIT)
+adc_ntc.atten(ADC.ATTN_11DB)
+adc_ntc.width(ADC.WIDTH_12BIT)
+
+sw_hab   = Pin(18, Pin.IN, Pin.PULL_UP)   # 0 = Habilitado
+aquecedor = PWM(Pin(25), freq=1000, duty_u16=0)
+led_ok    = Pin(26, Pin.OUT, value=0)
+
+KP = 12.0
+BETA = 3950
+R_FIXO = 10000.0
+R0 = 10000.0
+T0 = 298.15
+VCC = 3.3
+
+def ler_ntc_c():
+    vout = adc_ntc.read_uv() / 1_000_000
+    if vout &lt;= 0.01 or vout &gt;= (VCC - 0.01):
+        return None
+    r_ntc = R_FIXO * (vout / (VCC - vout))
+    inv_t = (1.0 / T0) + (math.log(r_ntc / R0) / BETA)
+    return (1.0 / inv_t) - 273.15
+
+def ler_setpoint_c():
+    return 20.0 + (adc_sp.read() * 40.0) / 4095
+
+t_ctrl = time.ticks_ms()
+
+while True:
+    agora = time.ticks_ms()
+
+    if time.ticks_diff(agora, t_ctrl) &gt;= 250:
+        t_ctrl = agora
+        habilitado = (sw_hab.value() == 0)
+        sp = ler_setpoint_c()
+        pv = ler_ntc_c()
+
+        if not habilitado:
+            aquecedor.duty_u16(0)
+            led_ok.value(0)
+            print(&quot;DESABILITADO | Aquecedor: 0.0%&quot;)
+        elif pv is None:
+            aquecedor.duty_u16(0)
+            led_ok.value(0)
+            print(&quot;FALHA SENSOR NTC | Aquecedor desligado por seguranca!&quot;)
+        else:
+            erro = sp - pv
+            u_pct = max(0.0, min(100.0, KP * erro))
+            aquecedor.duty_u16(int((u_pct / 100.0) * 65535))
+
+            estavel = abs(erro) &lt;= 1.5
+            led_ok.value(1 if estavel else 0)
+            st = &quot;ESTAVEL&quot; if estavel else &quot;AQUECENDO&quot; if erro &gt; 0 else &quot;ACIMA DO ALVO&quot;
+
+            print(f&quot;SP: {sp:4.1f}C | PV: {pv:4.1f}C | Erro: {erro:+5.1f}C | PWM: {u_pct:5.1f}% | {st}&quot;)
+</code></pre></div>
+        </div>
+      </details>
+    </section><section class="practice-download"><h2 id="sec-06">Arquivos para praticar</h2><p>Baixe os códigos desta aula e o enunciado no próprio arquivo Python. No Wokwi, copie um programa por vez para <code>main.py</code> e o circuito correspondente para <code>diagram.json</code>. Gabaritos ficam separados.</p><a class="btn btn-primary" href="../downloads/aula-25.zip" download>Baixar aula 25 · ZIP</a> <a class="btn" href="../downloads/pse-completo.zip" download>Pacote completo · 30 aulas</a></section><div class="article-finish"><h2>Concluiu a prática?</h2><p>Confira os testes do enunciado e explique o resultado antes de marcar.</p><button class="complete-btn" data-complete="25"><span>Marcar como lido</span></button></div><nav class="pager" aria-label="Sequência de aulas"><a class="pager-link" href="24.html">← Aula 24</a><a class="pager-link" href="26.html">Aula 26 →</a></nav></div></article><aside class="page-toc"><div class="toc-title">NESTA PÁGINA</div><a class="toc-link" href="#sec-01">Malha fechada exige que a saída influencie a entrada</a><a class="toc-link" href="#sec-02">Parte 1 — Aquecimento no Terminal (REPL, sem fios)</a><a class="toc-link" href="#sec-03">Parte 2 — Demonstração Guiada (Controlador P Genérico com 2 Potenciômetros)</a><a class="toc-link" href="#sec-04">Parte 3 — Exercício Prático (Estufa Térmica Proporcional com NTC 10 kΩ)</a><a class="toc-link" href="#sec-05">Gabarito Comentado (Conferir somente após tentar)</a><a class="toc-link" href="#sec-06">Arquivos para praticar</a></aside></div></main><footer class="site-footer"><span>PSE · Programação de Sistemas Embarcados</span><span>ESP32 clássico · MicroPython · Mecatrônica</span></footer></div></div><div class="sidebar-scrim" id="sidebar-scrim"></div><div class="search-backdrop" id="search-backdrop" hidden><section class="search-dialog" role="dialog" aria-modal="true" aria-labelledby="search-title"><div class="search-dialog-head"><h2 id="search-title">Encontre um assunto</h2><button type="button" class="search-close" id="search-close" aria-label="Fechar busca">Esc ×</button></div><label class="search-input-wrap"><svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="search-input" type="search" autocomplete="off" placeholder="Ex.: ADC, histerese, PID…" aria-label="Buscar assuntos"></label><div class="search-results" id="search-results" aria-live="polite"></div><p class="search-tip">Pesquise por conceito, método ou palavra do texto. Funciona sem internet.</p></section></div><div id="toast" class="toast" role="status" aria-live="polite"></div><script src="../assets/search-index.js" defer></script><script src="../../shared/site.js" defer></script><script src="../../shared/navigation.js" defer></script><script src="../assets/pse.js" defer></script></body></html>
