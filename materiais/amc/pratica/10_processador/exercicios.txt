@@ -1,7 +1,0 @@
-1. Decodifique o byte 01010010. Ele contém o resultado da operação?
-
-2. Em três bits, compare carry e overflow em 111 + 001 e 011 + 001.
-
-3. Se R1 = 101 e R2 = 111, qual o efeito de NOT R2, R1?
-
-Extensão: escreva um programa de portas lógicas e confira cada operação em três bits.
