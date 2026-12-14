@@ -1,28 +1,25 @@
-"""AULA 19 — Dicionários ( dict ), Busca e Buffer Circular
+"""AULA 19 — Funções, Parâmetros, Retorno e Escopo
 
 OBJETIVO E ENUNCIADO
-Parte 3 — Exercício Prático (Caixa-Preta de Anomalias com Busca por ID) Uma máquina industrial
-monitora vibração/corrente no GPIO 34 . O sistema precisa funcionar como uma caixa-preta :
-Potenciômetro ( GPIO 34 ): sinal do sensor ( 0 a 4095 ). Limiar de anomalia: >= 3200 . LED
-Vermelho ( GPIO 26 ) e Buzzer ( GPIO 27 ): sinalizam o disparo da anomalia. Botão Consulta (
-GPIO 18 , PULL_UP ): pausa o monitoramento para buscar um registro pelo seu ID via terminal.
-Regras de operação A cada 0.4 s , grave no buffer circular de 5 posições um dicionário: {"id":
-seq, "valor": leitura, "status": "ALERTA" ou "OK"} . Se a leitura atingir >= 3200 , acenda o LED
-Vermelho, emita um pulso de 150 ms no Buzzer e imprima automaticamente as 5 amostras mais
-recentes em ordem cronológica (mostrando o que aconteceu na próxima verificação do programa
-antes da falha). Ao pressionar o botão BUSCAR ( GPIO 18 ), peça um número de ID via input() e
-use uma função buscar_registro(id_alvo) para exibir os dados daquele registro — ou "ID nao
-encontrado no buffer atual." caso já tenha sido sobrescrito. Verificação obrigatória ao final da
-aula: Deixe o programa rodar por mais de 10 leituras e depois gire o potenciômetro acima de 3200
-: o relatório mostra exatamente as 5 últimas leituras em ordem crescente de ID ? Clique em
-BUSCAR e digite um ID que está entre os últimos 5 — o registro aparece completo? Digite um ID
-antigo (ex.: 1 ) que já foi sobrescrito — o programa informa que não foi encontrado sem gerar
-erro?
+Parte 3 — Exercício Prático (Calculadora de Relação entre Polias) Em transmissões mecânicas por
+correia, a relação de transmissão é dada por i = D2 / D1 (diâmetro da polia movida dividido pelo
+diâmetro da polia motora): Potenciômetro 1 ( GPIO 34 ): Diâmetro da polia motora D1 (de 20 mm a
+200 mm ). Potenciômetro 2 ( GPIO 35 ): Diâmetro da polia movida D2 (de 20 mm a 200 mm ). Por que
+começar em 20 mm (e não 0 mm)? Além de não existir polia de diâmetro zero na mecânica, evitar D1
+= 0 impede erro de divisão por zero ( ZeroDivisionError ) no MicroPython. Regras de operação
+(Arquitetura modular obrigatória) Crie a função de aquisição ler_diametro_mm(canal_adc) que lê o
+ADC e retorna o diâmetro inteiro entre 20 e 200 mm . Crie a função de cálculo
+calcular_relacao(d1, d2) que recebe os dois diâmetros e retorna d2 / d1 . Crie a função de
+classificação tipo_transmissao(relacao) que retorna: "MULTIPLICADORA (mais velocidade)" se
+relacao 1.05 No while True: principal, apenas chame essas três funções e imprima o relatório
+formatado no console. Verificação obrigatória ao final da aula: Ajuste D2 D1 e confirme que a
+relação é maior que 1 ( REDUTORA ). Mostre ao professor que não há nenhuma conta matemática
+solta dentro do while True: .
 
 CONFERÊNCIA
-Grave sete IDs em cinco posições e preveja quais ainda podem ser encontrados. O menu input pausa
-a aquisição nesta demonstração; explique essa limitação antes de chamá-la de registrador
-contínuo.
+Informe entradas permitidas, unidade e retorno de cada função. Teste um valor de fronteira e
+explique por que uma variável local não altera automaticamente uma variável de mesmo nome fora
+da função.
 
 AMBIENTE
 ESP32 clássico com MicroPython. Não execute código machine no CPython.

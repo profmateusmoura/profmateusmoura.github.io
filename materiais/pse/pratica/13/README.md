@@ -1,9 +1,9 @@
-# Aula 13 — Listas ( list ), Índices e Extremos
+# Aula 13 — Operadores, Conversão de Escala e Limites
 
-Parte 2: Sensores e Sinais.
+Parte 1: Base e Acionamentos.
 
 ## Objetivo e domínio
-Uma lista permite guardar amostras e percorrê-las por índice. O índice inicial é 0; o último é len(lista) - 1. Mínimo e máximo resumem os dados, mas não revelam necessariamente quando ocorreram.
+Para converter uma faixa, retire o mínimo de entrada, divida pela amplitude de entrada e multiplique pela amplitude de saída. A divisão // descarta a parte fracionária; / preserva decimais. Primeiro confira as unidades: largura × altura dá área, não comprimento.
 
 ## Montagem e execução
 ESP32 DevKitC clássico (WROOM), MicroPython. Os exemplos que importam machine,
@@ -18,10 +18,10 @@ Para OLED, copie bibliotecas/ssd1306.py para a raiz do projeto.
 Para MQTT, instale umqtt.simple conforme instruções do README geral.
 
 ## Exercício
-Parte 3 — Exercício Prático (Histórico de 6 Leituras de Tensão com Proteção) Um registrador de bancada armazena até 6 leituras de tensão (em Volts, usando adc.read_uv() ) no GPIO 34 : Botão Gravar ( GPIO 18 , PULL_UP ): registra a tensão atual na próxima posição livre. Botão Limpar ( GPIO 19 , PULL_UP ): zera o contador e libera a lista para um novo lote. LED Verde ( GPIO 25 ): aceso enquanto houver espaço disponível ( contador < 6 ). LED Vermelho ( GPIO 26 ): acende quando a memória atingir 6 leituras (cheia). Regras de operação Crie uma lista de tamanho fixo CAPACIDADE = 6 e use uma função ler_volts() baseada em adc.read_uv() / 1_000_000 . A cada clique em Gravar (detecção de borda + debounce ), armazene a leitura arredondada para 2 casas decimais e imprima [X/6] Gravado: Y.YY V . Ao tentar gravar a 7ª leitura (ou mais), o programa não pode travar nem sobrescrever os dados anteriores: deve imprimir "MEMORIA CHEIA! Nenhum dado alterado." e mostrar novamente a lista intacta com Mínimo , Máximo e Amplitude . Ao clicar em Limpar , zere o índice, limpe a lista, acenda o LED Verde e apague o Vermelho. Verificação obrigatória ao final da aula: Grave 6 valores diferentes girando o potenciômetro entre cada clique — o LED muda de Verde para Vermelho na 6ª gravação? Clique em Gravar uma 7ª vez e confirme no console que os 6 valores originais permaneceram idênticos e sem erro de índice. Clique em Limpar e confirme que o registrador aceita um novo lote de 6 leituras normalmente.
+Parte 3 — Exercício Prático (Conferência de Área de Etiqueta) Uma estação de inspeção dimensional usa dois potenciômetros para simular os sensores de largura e altura de etiquetas industriais: Potenciômetro 1 ( GPIO 34 ): Largura de 0 a 20 cm (valor inteiro). Potenciômetro 2 ( GPIO 35 ): Altura de 0 a 15 cm (valor inteiro). Área mínima exigida: 100 cm² . Regras de operação Converta a leitura do GPIO 34 para 0 a 20 cm e a do GPIO 35 para 0 a 15 cm (usando divisão inteira // 4095 ). Calcule area = largura * altura . Use operadores relacionais para calcular três sinais booleanos: abaixo ( = 100 ). Imprima no console a largura, altura, área e o resultado das três comparações. Verificação obrigatória ao final da aula: Ajuste os potenciômetros para obter uma área abaixo de 100 cm² e confira os booleanos. Ajuste para obter exatamente 100 cm² (ex.: 10 x 10 ou 20 x 5 ) e verifique que no_limite e aprovada ficam True juntos. Ajuste para uma área acima de 100 cm² e confirme o resultado. Marco da Aula 13 — Distribuição dos 6 Projetos do Parte 1: ao final desta aula, cada equipe recebe a ficha do seu projeto ( Prensa Bi-Manual, Caixa d'Água 3 Boias, Esteira Reversível, Exaustor PWM, Contador de Lote ou Iluminação com Histerese ). A primeira conferência de andamento ocorre na Aula 15 .
 
 ## Critério de conferência
-Experimente lista vazia e apenas uma amostra antes de aplicar min, max ou média. Defina se a função deve rejeitar a entrada ou retornar um resultado especial.
+Preveja a saída para 0, 2048 e 4095. Um valor fora da faixa deve ser rejeitado ou limitado de maneira explícita; não suponha que o sensor sempre fornecerá uma entrada válida.
 
 ## Blocos independentes
 - 01_terminal.py: python, terminal.

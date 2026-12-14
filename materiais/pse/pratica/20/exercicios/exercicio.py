@@ -1,32 +1,25 @@
-"""AULA 20 — Menu de Operação e Relatório Padronizado
+"""AULA 20 — Divisor de Tensão e adc.read_uv()
 
 OBJETIVO E ENUNCIADO
-Parte 3 — Exercício Prático (Estação de Calibração Completa com OLED + Menu) Este exercício
-reúne todas as competências do Parte 2 em um único firmware modular (modelo direto para os
-projetos das oficinas complementares): NTC 10 kΩ ( GPIO 34 ) + DHT22 ( GPIO 18 ) + OLED SSD1306
-( GPIO 21/22 ) . Botão MENU ( GPIO 19 , Pin.PULL_UP ): abre o menu de configuração e relatórios
-no console sem perder o histórico. Lembrete do OLED: mantenha o arquivo ssd1306.py (da Aula 18)
-salvo na mesma pasta do main.py no Wokwi/ESP32. Regras de operação Modo Monitoramento (padrão):
-a cada 2 segundos, leia NTC e DHT22, aplique o filtro ativo ( MEDIA ou MEDIANA ), grave o
-registro {"b": bruta, "f": filtrada, "d": digital, "e": erro} em um Buffer Circular de 5
-posições e atualize o Display OLED mostrando o filtro ativo, NTC , DIG e ERR % . Modo Menu (ao
-pressionar o botão MENU ): pause o loop de leitura e exiba no console: 1 — Alternar filtro entre
-MEDIA e MEDIANA . 2 — Imprimir relatório padronizado das últimas 5 leituras do buffer circular
-em ordem cronológica. 3 — Imprimir resumo estatístico ( Erro Médio e Erro Máximo do buffer
-atual). 0 — Voltar ao monitoramento contínuo. Qualquer outra entrada no menu deve exibir "Opcao
-invalida!" e continuar no menu sem travar. Verificação obrigatória ao final da aula: Deixe
-coletar ao menos 5 amostras, pressione MENU e use a opção 2 : a tabela sai no formato Raiz Bruta
-| Raiz Filtrada | Digital | Diferença relativa K % ? Teste a opção 1 e volte ao monitoramento (
-0 ): o nome do filtro no OLED muda de MEDIA para MEDIANA ? Digite uma opção inválida (ex.: 9 ou
-abc ) no menu e confirme que o sistema rejeita sem travar. Próxima etapa (Aulas 11 a 15): nas
-Aulas 11 e 12 entraremos nas Oficinas de Calibração usando os diagram.json de peças soltas dos 6
-pares (Raiz vs. Digital) antes da montagem física na bancada , Code Freeze (Aula 13) e
-apresentações (Aulas 14 e 15).
+Parte 3 — Exercício Prático (Monitor de Bateria 12 V + Referência de Divisor Real) Vamos montar
+dois canais no ADC1 do ESP32: Canal de Referência ( GPIO 35 ): um divisor de tensão físico real
+formado por dois resistores de 10 kΩ entre 3V3 e GND (deve marcar ~ 1,65 V ). Canal da Bateria (
+GPIO 34 ): um potenciômetro que simula a saída Vout de um divisor R1 = 22 kΩ / R2 = 3,3 kΩ
+ligado a uma bateria automotiva (0 a 25,3 V no modelo ideal; para simular 14,7 V, ajuste Vout
+até cerca de 1,917 V). Regras de operação Crie a função ler_volts(canal_adc) usando
+canal_adc.read_uv() / 1_000_000 . Crie a função recuperar_vin(vout, r1, r2) para calcular a
+tensão real da bateria a partir de GPIO 34 (com R1 = 10000 e R2 = 3300 ). Crie a função
+status_bateria(vin) que retorna: "DESCARREGADA" se vin 13.0 Imprima no console a leitura do
+divisor fixo ( GPIO 35 ), o Vout lido no GPIO 34 , a tensão Vin reconstruída e o status da
+bateria. Verificação obrigatória ao final da aula: O divisor físico de dois resistores de 10 kΩ
+no GPIO 35 marca próximo de 1.65 V ? Ao girar o potenciômetro do GPIO 34 até o máximo (3,3 V), o
+Vin reconstruído chega próximo de 13.3 V ( SOBRETENSAO )? Na bancada física, meça o ponto médio
+dos dois resistores de 10 kΩ com o multímetro e compare com o valor impresso por read_uv() .
 
 CONFERÊNCIA
-Menus com input interrompem este monitoramento; isso é deliberado na parte 2. Preserve pelo
-menos 2 s entre leituras do DHT22, inclusive quando o usuário pede novas leituras rapidamente. A
-parte 3 apresenta temporização cooperativa.
+Calcule antes de montar, confira tolerâncias e meça com multímetro. read_uv utiliza a calibração
+disponível no port/firmware; não elimina ruído, saturação nem incerteza. O limite de tensão do
+pino não é sinônimo de faixa de medição do ADC.
 
 AMBIENTE
 ESP32 clássico com MicroPython. Não execute código machine no CPython.

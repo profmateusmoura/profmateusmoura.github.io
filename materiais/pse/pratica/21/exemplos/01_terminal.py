@@ -1,20 +1,20 @@
-# Aula 21: Temporização Não Bloqueante ( ticks_ms )
+# Aula 21: Listas ( list ), Índices e Extremos
 # Objetivo: acompanhar o bloco terminal da página correspondente.
 # Entradas, pinagem e comportamento esperado: consulte README.md desta aula.
 # Ambiente: terminal Python/MicroPython; confira input/loops/arquivos antes de executar.
-import time
+CAPACIDADE = 4
+leituras = [0.0] * CAPACIDADE
+indice = 0
 
-ultimo_a = time.ticks_ms()
-ultimo_b = time.ticks_ms()
-inicio = time.ticks_ms()
+novos_dados = [1.2, 2.5, 1.8, 3.1, 2.9]   # 5 dados para uma lista de 4!
 
-while time.ticks_diff(time.ticks_ms(), inicio) < 4000:
-    agora = time.ticks_ms()
+for valor in novos_dados:
+    if indice < CAPACIDADE:
+        leituras[indice] = valor
+        indice += 1
+        print(f"Gravado [{indice}/{CAPACIDADE}]: {valor}")
+    else:
+        print(f"BLOQUEADO: lista cheia! Valor {valor} ignorado.")
 
-    if time.ticks_diff(agora, ultimo_a) >= 500:
-        ultimo_a = agora
-        print(f"[{time.ticks_diff(agora, inicio):4d} ms] Tarefa A (a cada 500 ms)")
-
-    if time.ticks_diff(agora, ultimo_b) >= 1200:
-        ultimo_b = agora
-        print(f"[{time.ticks_diff(agora, inicio):4d} ms] ---> Tarefa B (a cada 1200 ms)")
+print("Lista final:", leituras)
+print(f"Min: {min(leituras)} | Max: {max(leituras)} | Amplitude: {max(leituras) - min(leituras):.2f}")

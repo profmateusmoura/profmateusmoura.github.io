@@ -1,6 +1,127 @@
 [
   {
     "aula": 1,
+    "titulo": "Pensar um sistema no papel: entrada, processamento e saída",
+    "parte": 1,
+    "blocos": [
+      {
+        "file": "01_terminal.py",
+        "kind": "python",
+        "role": "terminal"
+      }
+    ]
+  },
+  {
+    "aula": 2,
+    "titulo": "Algoritmo, fluxograma e pseudocódigo",
+    "parte": 1,
+    "blocos": [
+      {
+        "file": "01_pseudocodigo.txt",
+        "kind": "text",
+        "role": "pseudocodigo"
+      }
+    ]
+  },
+  {
+    "aula": 3,
+    "titulo": "Primeiro programa: ambiente, print e sequência",
+    "parte": 1,
+    "blocos": [
+      {
+        "file": "01_terminal.py",
+        "kind": "python",
+        "role": "terminal"
+      },
+      {
+        "file": "02_terminal.py",
+        "kind": "python",
+        "role": "terminal"
+      }
+    ]
+  },
+  {
+    "aula": 4,
+    "titulo": "Variáveis, valores e nomes",
+    "parte": 1,
+    "blocos": [
+      {
+        "file": "01_terminal.py",
+        "kind": "python",
+        "role": "terminal"
+      },
+      {
+        "file": "02_terminal.py",
+        "kind": "python",
+        "role": "terminal"
+      }
+    ]
+  },
+  {
+    "aula": 5,
+    "titulo": "Sequência temporal: import e pausas",
+    "parte": 1,
+    "blocos": [
+      {
+        "file": "01_terminal.py",
+        "kind": "python",
+        "role": "terminal"
+      },
+      {
+        "file": "02_terminal.py",
+        "kind": "python",
+        "role": "terminal"
+      }
+    ]
+  },
+  {
+    "aula": 6,
+    "titulo": "Comparações e decisões: se e senão",
+    "parte": 1,
+    "blocos": [
+      {
+        "file": "01_terminal.py",
+        "kind": "python",
+        "role": "terminal"
+      },
+      {
+        "file": "02_terminal.py",
+        "kind": "python",
+        "role": "terminal"
+      }
+    ]
+  },
+  {
+    "aula": 7,
+    "titulo": "Repetições e o modelo configuração + laço",
+    "parte": 1,
+    "blocos": [
+      {
+        "file": "01_terminal.py",
+        "kind": "python",
+        "role": "terminal"
+      },
+      {
+        "file": "02_terminal.py",
+        "kind": "python",
+        "role": "terminal"
+      }
+    ]
+  },
+  {
+    "aula": 8,
+    "titulo": "Depurar e preparar a primeira bancada",
+    "parte": 1,
+    "blocos": [
+      {
+        "file": "01_terminal.py",
+        "kind": "python",
+        "role": "terminal"
+      }
+    ]
+  },
+  {
+    "aula": 9,
     "titulo": "Primeiro Programa e Saídas Digitais",
     "parte": 1,
     "blocos": [
@@ -37,7 +158,7 @@
     ]
   },
   {
-    "aula": 2,
+    "aula": 10,
     "titulo": "Algoritmo, Pseudocódigo e Morse",
     "parte": 1,
     "blocos": [
@@ -79,7 +200,7 @@
     ]
   },
   {
-    "aula": 3,
+    "aula": 11,
     "titulo": "Entradas Digitais, Pull-down e Pin.PULL_UP",
     "parte": 1,
     "blocos": [
@@ -111,7 +232,7 @@
     ]
   },
   {
-    "aula": 4,
+    "aula": 12,
     "titulo": "Entrada Analógica (ADC1) e Console",
     "parte": 1,
     "blocos": [
@@ -143,7 +264,7 @@
     ]
   },
   {
-    "aula": 5,
+    "aula": 13,
     "titulo": "Operadores, Conversão de Escala e Limites",
     "parte": 1,
     "blocos": [
@@ -175,7 +296,7 @@
     ]
   },
   {
-    "aula": 6,
+    "aula": 14,
     "titulo": "Condicionais ( if/elif/else ) e Histerese",
     "parte": 1,
     "blocos": [
@@ -207,7 +328,7 @@
     ]
   },
   {
-    "aula": 7,
+    "aula": 15,
     "titulo": "Detecção de Borda e Debounce",
     "parte": 1,
     "blocos": [
@@ -239,7 +360,7 @@
     ]
   },
   {
-    "aula": 8,
+    "aula": 16,
     "titulo": "Seleção de Modos e Laço for",
     "parte": 1,
     "blocos": [
@@ -271,7 +392,7 @@
     ]
   },
   {
-    "aula": 9,
+    "aula": 17,
     "titulo": "Laço while e Saída PWM",
     "parte": 1,
     "blocos": [
@@ -303,7 +424,7 @@
     ]
   },
   {
-    "aula": 10,
+    "aula": 18,
     "titulo": "Intertravamento e Prioridade de Emergência",
     "parte": 1,
     "blocos": [
@@ -335,7 +456,7 @@
     ]
   },
   {
-    "aula": 11,
+    "aula": 19,
     "titulo": "Funções, Parâmetros, Retorno e Escopo",
     "parte": 2,
     "blocos": [
@@ -367,7 +488,7 @@
     ]
   },
   {
-    "aula": 12,
+    "aula": 20,
     "titulo": "Divisor de Tensão e adc.read_uv()",
     "parte": 2,
     "blocos": [
@@ -399,7 +520,7 @@
     ]
   },
   {
-    "aula": 13,
+    "aula": 21,
     "titulo": "Listas ( list ), Índices e Extremos",
     "parte": 2,
     "blocos": [
@@ -431,7 +552,7 @@
     ]
   },
   {
-    "aula": 14,
+    "aula": 22,
     "titulo": "Filtro de Média Móvel e Filtro RC",
     "parte": 2,
     "blocos": [
@@ -463,7 +584,7 @@
     ]
   },
   {
-    "aula": 15,
+    "aula": 23,
     "titulo": "Filtro de Mediana e Rejeição de Outliers",
     "parte": 2,
     "blocos": [
@@ -495,7 +616,7 @@
     ]
   },
   {
-    "aula": 16,
+    "aula": 24,
     "titulo": "Linearização de NTC 10k e Comparação de Medidas",
     "parte": 2,
     "blocos": [
@@ -527,7 +648,7 @@
     ]
   },
   {
-    "aula": 17,
+    "aula": 25,
     "titulo": "Matrizes e Teclado 4×4 sem Biblioteca",
     "parte": 2,
     "blocos": [
@@ -559,7 +680,7 @@
     ]
   },
   {
-    "aula": 18,
+    "aula": 26,
     "titulo": "Barramentos I2C e Display OLED SSD1306",
     "parte": 2,
     "blocos": [
@@ -596,7 +717,7 @@
     ]
   },
   {
-    "aula": 19,
+    "aula": 27,
     "titulo": "Dicionários ( dict ), Busca e Buffer Circular",
     "parte": 2,
     "blocos": [
@@ -628,7 +749,7 @@
     ]
   },
   {
-    "aula": 20,
+    "aula": 28,
     "titulo": "Menu de Operação e Relatório Padronizado",
     "parte": 2,
     "blocos": [
@@ -660,7 +781,7 @@
     ]
   },
   {
-    "aula": 21,
+    "aula": 29,
     "titulo": "Temporização Não Bloqueante ( ticks_ms )",
     "parte": 3,
     "blocos": [
@@ -692,7 +813,7 @@
     ]
   },
   {
-    "aula": 22,
+    "aula": 30,
     "titulo": "Máquina de Estados Finitos (FSM)",
     "parte": 3,
     "blocos": [
@@ -724,7 +845,7 @@
     ]
   },
   {
-    "aula": 23,
+    "aula": 31,
     "titulo": "Interrupções de Hardware ( Pin.irq ) e Flags",
     "parte": 3,
     "blocos": [
@@ -756,7 +877,7 @@
     ]
   },
   {
-    "aula": 24,
+    "aula": 32,
     "titulo": "Atuadores: Servo Motor e Ponte H",
     "parte": 3,
     "blocos": [
@@ -788,7 +909,7 @@
     ]
   },
   {
-    "aula": 25,
+    "aula": 33,
     "titulo": "Controle em Malha Fechada (Proporcional P)",
     "parte": 3,
     "blocos": [
@@ -820,7 +941,7 @@
     ]
   },
   {
-    "aula": 26,
+    "aula": 34,
     "titulo": "Controle PI e PID Básico com Anti-Windup",
     "parte": 3,
     "blocos": [
@@ -852,7 +973,7 @@
     ]
   },
   {
-    "aula": 27,
+    "aula": 35,
     "titulo": "Persistência em JSON na Memória Flash",
     "parte": 3,
     "blocos": [
@@ -884,7 +1005,7 @@
     ]
   },
   {
-    "aula": 28,
+    "aula": 36,
     "titulo": "Conectividade Wi-Fi e Servidor Web / API JSON",
     "parte": 3,
     "blocos": [
@@ -916,7 +1037,7 @@
     ]
   },
   {
-    "aula": 29,
+    "aula": 37,
     "titulo": "Protocolo MQTT e Telemetria IoT",
     "parte": 3,
     "blocos": [
@@ -948,7 +1069,7 @@
     ]
   },
   {
-    "aula": 30,
+    "aula": 38,
     "titulo": "Arquitetura Integrada: FSM, PID e Watchdog ( WDT )",
     "parte": 3,
     "blocos": [

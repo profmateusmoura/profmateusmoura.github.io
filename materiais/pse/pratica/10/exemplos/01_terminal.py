@@ -1,24 +1,23 @@
-# Aula 10: Intertravamento e Prioridade de Emergência
+# Aula 10: Algoritmo, Pseudocódigo e Morse
 # Objetivo: acompanhar o bloco terminal da página correspondente.
 # Entradas, pinagem e comportamento esperado: consulte README.md desta aula.
 # Ambiente: terminal Python/MicroPython; confira input/loops/arquivos antes de executar.
-cenarios = [
-    (False, True,  False),  # So avanca
-    (False, False, True),   # So recua
-    (False, True,  True),   # Conflito!
-    (True,  True,  False),  # Emergencia durante avanco!
-]
+import time
 
-for emerg, avanca, recua in cenarios:
-    if emerg:
-        estado = "EMERGENCIA -> Tudo desligado + Alarme"
-    elif avanca and recua:
-        estado = "CONFLITO -> Intertravado (desligado)"
-    elif avanca:
-        estado = "AVANCANDO"
-    elif recua:
-        estado = "RECUANDO"
-    else:
-        estado = "PARADO"
+PONTO = 0.25
+TRACO = 0.75
+PAUSA_PULSO = 0.25
+PAUSA_LETRA = 1.25
 
-    print(f"E={emerg} A={avanca} R={recua}  =>  {estado}")
+print("Iniciando transmissao da letra A (.-)")
+
+while True:
+    print(". (curto)")
+    time.sleep(PONTO)
+    time.sleep(PAUSA_PULSO)
+
+    print("- (longo)")
+    time.sleep(TRACO)
+
+    print("--- pausa ---")
+    time.sleep(PAUSA_LETRA)

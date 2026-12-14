@@ -1,9 +1,9 @@
-# Aula 21 — Temporização Não Bloqueante ( ticks_ms )
+# Aula 21 — Listas ( list ), Índices e Extremos
 
-Parte 3: Controle e Conectividade.
+Parte 2: Sensores e Sinais.
 
 ## Objetivo e domínio
-Guarde a marca anterior e teste ticks_diff(agora, anterior) contra o período. Não subtraia ticks diretamente: o contador dá a volta. Cada tarefa deve devolver o controle rapidamente para que outra tarefa possa executar.
+Uma lista permite guardar amostras e percorrê-las por índice. O índice inicial é 0; o último é len(lista) - 1. Mínimo e máximo resumem os dados, mas não revelam necessariamente quando ocorreram.
 
 ## Montagem e execução
 ESP32 DevKitC clássico (WROOM), MicroPython. Os exemplos que importam machine,
@@ -18,10 +18,10 @@ Para OLED, copie bibliotecas/ssd1306.py para a raiz do projeto.
 Para MQTT, instale umqtt.simple conforme instruções do README geral.
 
 ## Exercício
-Parte 3 — Exercício Prático (Painel Multitarefa com 3 Ritmos + Emergência) Uma estação de supervisão precisa executar quatro tarefas simultâneas sem usar nenhum time.sleep() bloqueante no loop principal: LED Verde ( GPIO 25 ): sinalizador de vida ( heartbeat ), pisca a cada 500 ms . LED Azul ( GPIO 26 ): ciclo de bomba auxiliar, pisca a cada 1200 ms . Potenciômetro ( GPIO 34 ): telemetria enviada ao console a cada 2000 ms ( ADC e tensão via read_uv() ). Botão Emergência ( GPIO 18 , PULL_UP ) + LED Vermelho ( GPIO 27 ): enquanto pressionado, apaga na próxima verificação do programa Verde e Azul, acende o Vermelho e pausa os piscas sem atraso. Regras de operação Proibido usar time.sleep() dentro do while True: principal. Mantenha três variáveis de tempo independentes: t_verde ( 500 ms ), t_azul ( 1200 ms ) e t_telemetria ( 2000 ms ). Quando o botão de Emergência estiver pressionado ( 0 ), apague na próxima verificação do programa os LEDs Verde e Azul e acenda o LED Vermelho. Ao soltar a Emergência, o LED Vermelho apaga e as tarefas periódicas retomam normalmente. Verificação obrigatória ao final da aula: Os LEDs Verde ( 500 ms ) e Azul ( 1200 ms ) piscam em ritmos claramente diferentes e independentes? A telemetria do potenciômetro aparece no console exatamente a cada 2 segundos sem afetar o ritmo dos LEDs? Ao clicar e segurar EMERG , a resposta do LED Vermelho e o corte dos outros LEDs são instantâneos?
+Parte 3 — Exercício Prático (Histórico de 6 Leituras de Tensão com Proteção) Um registrador de bancada armazena até 6 leituras de tensão (em Volts, usando adc.read_uv() ) no GPIO 34 : Botão Gravar ( GPIO 18 , PULL_UP ): registra a tensão atual na próxima posição livre. Botão Limpar ( GPIO 19 , PULL_UP ): zera o contador e libera a lista para um novo lote. LED Verde ( GPIO 25 ): aceso enquanto houver espaço disponível ( contador < 6 ). LED Vermelho ( GPIO 26 ): acende quando a memória atingir 6 leituras (cheia). Regras de operação Crie uma lista de tamanho fixo CAPACIDADE = 6 e use uma função ler_volts() baseada em adc.read_uv() / 1_000_000 . A cada clique em Gravar (detecção de borda + debounce ), armazene a leitura arredondada para 2 casas decimais e imprima [X/6] Gravado: Y.YY V . Ao tentar gravar a 7ª leitura (ou mais), o programa não pode travar nem sobrescrever os dados anteriores: deve imprimir "MEMORIA CHEIA! Nenhum dado alterado." e mostrar novamente a lista intacta com Mínimo , Máximo e Amplitude . Ao clicar em Limpar , zere o índice, limpe a lista, acenda o LED Verde e apague o Vermelho. Verificação obrigatória ao final da aula: Grave 6 valores diferentes girando o potenciômetro entre cada clique — o LED muda de Verde para Vermelho na 6ª gravação? Clique em Gravar uma 7ª vez e confirme no console que os 6 valores originais permaneceram idênticos e sem erro de índice. Clique em Limpar e confirme que o registrador aceita um novo lote de 6 leituras normalmente.
 
 ## Critério de conferência
-Se um laço demora 30 ms, um evento pode esperar esse tempo até ser lido. Não bloqueante não significa simultâneo nem prazo garantido. Meça o maior intervalo entre duas leituras de entrada.
+Experimente lista vazia e apenas uma amostra antes de aplicar min, max ou média. Defina se a função deve rejeitar a entrada ou retornar um resultado especial.
 
 ## Blocos independentes
 - 01_terminal.py: python, terminal.

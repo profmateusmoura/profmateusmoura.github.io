@@ -1,35 +1,27 @@
-# Aula 15: Filtro de Mediana e Rejeição de Outliers
+# Aula 15: Detecção de Borda e Debounce
 # Objetivo: acompanhar o bloco demonstracao da página correspondente.
 # Entradas, pinagem e comportamento esperado: consulte README.md desta aula.
 # Ambiente: MicroPython/ESP32; requer montagem ou Wokwi.
-from machine import Pin, ADC
+from machine import Pin
 import time
 
-sensor = ADC(Pin(34))
-sensor.atten(ADC.ATTN_11DB)
-sensor.width(ADC.WIDTH_12BIT)
-btn_pico = Pin(18, Pin.IN, Pin.PULL_UP)
+btn_captura = Pin(19, Pin.IN, Pin.PULL_UP)
+led_camera = Pin(25, Pin.OUT, value=0)
 
-TAMANHO = 5
-janela = []
+anterior = 1
+fotos = 0
 
-def ler_sensor_com_falha():
-    if btn_pico.value() == 0:    # Simula pico eletrico de 4095
-        return 4095
-    return sensor.read()
-
-def calcular_mediana(lista):
-    ordenada = sorted(lista)
-    return ordenada[len(ordenada) // 2]
+print("Camera pronta. Pressione o botao para capturar.")
 
 while True:
-    bruto = ler_sensor_com_falha()
-    janela.append(bruto)
-    if len(janela) > TAMANHO:
-        janela.pop(0)
+    atual = btn_captura.value()
 
-    media = sum(janela) // len(janela)
-    mediana = calcular_mediana(janela)
+    if atual == 0 and anterior == 1:    # Borda de descida
+        fotos += 1
+        print(f"Captura #{fotos} realizada!")
+        led_camera.value(1)
+        time.sleep_ms(150)              # Pulso de flash + debounce
+        led_camera.value(0)
 
-    print(f"Bruto: {bruto:4d} | Media(5): {media:4d} | Mediana(5): {mediana:4d}")
-    time.sleep(0.25)
+    anterior = atual
+    time.sleep_ms(20)                   # Pequena pausa de estabilidade

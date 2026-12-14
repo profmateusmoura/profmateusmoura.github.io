@@ -1,16 +1,18 @@
-# Aula 25: Controle em Malha Fechada (Proporcional P)
+# Aula 25: Matrizes e Teclado 4×4 sem Biblioteca
 # Objetivo: acompanhar o bloco terminal da página correspondente.
 # Entradas, pinagem e comportamento esperado: consulte README.md desta aula.
 # Ambiente: terminal Python/MicroPython; confira input/loops/arquivos antes de executar.
-def controlador_p(sp, pv, kp):
-    erro = sp - pv
-    u_bruto = kp * erro
-    u_saturado = max(0.0, min(100.0, u_bruto))   # Saturacao entre 0% e 100%
-    return erro, u_bruto, u_saturado
+TECLAS = [
+    ["1", "2", "3", "A"],
+    ["4", "5", "6", "B"],
+    ["7", "8", "9", "C"],
+    ["*", "0", "#", "D"]
+]
 
-SP = 40.0
-KP = 10.0   # 10% de potencia para cada 1 °C de erro
+print("Linha 0, Coluna 2:", TECLAS[0][2])
+print("Linha 3, Coluna 1:", TECLAS[3][1])
 
-for pv in [20.0, 35.0, 38.5, 40.0, 43.0]:
-    e, ub, us = controlador_p(SP, pv, KP)
-    print(f"PV: {pv:4.1f}C | Erro: {e:+5.1f}C | u_bruto: {ub:+6.1f}% | PWM final: {us:5.1f}%")
+for l in range(4):
+    for c in range(4):
+        print(f"[{l},{c}]={TECLAS[l][c]}", end="  ")
+    print()

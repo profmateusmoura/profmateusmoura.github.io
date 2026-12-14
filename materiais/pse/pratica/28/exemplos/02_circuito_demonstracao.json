@@ -4,12 +4,15 @@
   "editor": "wokwi",
   "parts": [
     { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 0 },
-    { "type": "wokwi-led", "id": "led_wifi", "top": 10, "left": 185, "attrs": { "color": "blue" } },
-    { "type": "wokwi-resistor", "id": "r1", "top": 60, "left": 115, "attrs": { "value": "220" } }
+    { "type": "wokwi-ntc-temperature-sensor", "id": "ntc1", "top": -40, "left": -210, "attrs": {} },
+    { "type": "wokwi-dht22", "id": "dht1", "top": 70, "left": -190, "attrs": {} }
   ],
   "connections": [
-    [ "esp:25", "r1:1", "blue", [] ],
-    [ "r1:2", "led_wifi:A", "blue", [] ],
-    [ "led_wifi:C", "esp:GND.2", "black", [] ]
+    [ "ntc1:VCC", "esp:3V3", "red", [] ],
+    [ "ntc1:GND", "esp:GND.1", "black", [] ],
+    [ "ntc1:OUT", "esp:34", "green", [] ],
+    [ "dht1:VCC", "esp:3V3", "red", [] ],
+    [ "dht1:GND", "esp:GND.1", "black", [] ],
+    [ "dht1:SDA", "esp:18", "blue", [] ]
   ]
 }

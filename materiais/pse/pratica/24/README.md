@@ -1,9 +1,9 @@
-# Aula 24 — Atuadores: Servo Motor e Ponte H
+# Aula 24 — Linearização de NTC 10k e Comparação de Medidas
 
-Parte 3: Controle e Conectividade.
+Parte 2: Sensores e Sinais.
 
 ## Objetivo e domínio
-O pulso PWM pede um ângulo ao servo; a variável impressa indica o ângulo comandado, não o ângulo efetivamente medido. 0,5–2,5 ms é a faixa do modelo Wokwi, não uma especificação universal. Alimente o servo físico por fonte apropriada, com GND comum e sem exigir corrente do GPIO.
+O divisor do módulo NTC usado aqui corresponde a Rntc = Rfixo × Vout / (Vcc − Vout); a montagem física precisa ter essa orientação. A equação Beta usa log natural e temperatura absoluta. Em 10 kΩ, o cálculo deve produzir 25 °C. Um DHT22 é uma segunda medição, não um padrão metrológico automaticamente confiável.
 
 ## Montagem e execução
 ESP32 DevKitC clássico (WROOM), MicroPython. Os exemplos que importam machine,
@@ -18,10 +18,10 @@ Para OLED, copie bibliotecas/ssd1306.py para a raiz do projeto.
 Para MQTT, instale umqtt.simple conforme instruções do README geral.
 
 ## Exercício
-Parte 3 — Exercício Prático (Estação Combinada: Comporta Servo + Esteira Ponte H) Uma estação de triagem possui dois atuadores simultâneos controlados sem time.sleep() : Comporta Desviadora (Servo no GPIO 25 ): controlada pelo Potenciômetro 1 ( GPIO 34 ) , com limite de segurança entre 30° e 150° . Esteira DC com Ponte H (simulada pelos 3 sinais reais do driver L298N): IN1 (LED Verde, GPIO 26 ) = Sentido Horário (Botão HOR no GPIO 18 ). IN2 (LED Amarelo, GPIO 27 ) = Sentido Anti-horário (Botão ANTI no GPIO 19 ). ENA (LED Azul em PWM 1000 Hz, GPIO 14 ) = Velocidade ajustada pelo Potenciômetro 2 ( GPIO 35 ) . Regras de operação Servo ( GPIO 25 ): mapeie o Potenciômetro 1 para a faixa segura de 30° a 150° (nunca ultrapassando esses limites). Ponte H ( IN1, IN2, ENA ): Se HOR e ANTI forem pressionados juntos: intertravamento ( IN1=0, IN2=0, ENA=0 ). Se apenas HOR : IN1=1, IN2=0 e ENA recebe o PWM proporcional do Potenciômetro 2. Se apenas ANTI : IN1=0, IN2=1 e ENA recebe o PWM proporcional do Potenciômetro 2. Se nenhum botão: IN1=0, IN2=0, ENA=0 . Envie o resumo no console a cada 500 ms usando time.ticks_ms() : Servo: XX° | Esteira: [ESTADO] | Vel: YY% . Verificação obrigatória ao final da aula: Gire o Potenciômetro 1 de ponta a ponta e confirme que o servo para exatamente em 30° e 150° . Segure HOR e gire o Potenciômetro 2: o brilho do LED Azul ( ENA ) varia suavemente junto com o LED Verde ( IN1 ) aceso? Pressione HOR e ANTI ao mesmo tempo: todos os 3 LEDs da Ponte H apagam na próxima verificação do programa?
+Parte 3 — Exercício Prático (Bancada Comparativa: NTC Raiz vs. DHT22 Digital) Este exercício antecipa a arquitetura oficial dos projetos do Parte 2: comparar um sensor analógico "raiz" (NTC 10 kΩ no GPIO 34 ) com um sensor digital de comparação ( DHT22 no GPIO 18 ). Regras de operação Leia a temperatura do NTC usando ler_temp_ntc() e passe a leitura por um filtro de média móvel de 5 amostras . Leia a temperatura de referência do DHT22 usando o módulo nativo import dht ( sensor_dig = dht.DHT22(Pin(18)) , chamando sensor_dig.measure() e sensor_dig.temperature() a cada 2 segundos). Calcule o erro percentual entre a média filtrada do NTC e o valor do DHT22. Imprima no formato padrão do Parte 2: NTC Bruto | NTC Filtrado | Digital (DHT22) | Diferença relativa K % . Verificação obrigatória ao final da aula: Ajuste o NTC e o DHT22 para a mesma temperatura no Wokwi (ex.: 25 °C e depois 40 °C ) e verifique se o erro percentual fica próximo de 0% . Altere o NTC para 27 °C mantendo o DHT22 em 25 °C e confira manualmente se o erro percentual calculado bate com 8.00% . Confirme que o intervalo de leitura respeita o tempo mínimo do DHT22 ( 2.0 s ).
 
 ## Critério de conferência
-Para inverter a ponte H, primeiro zere ENA e ambas as entradas, aguarde o intervalo exigido pelo driver e só então habilite o novo sentido. O exercício usa LEDs: o intervalo de 10 ms é didático. A função de frenagem/roda livre depende do driver real.
+Registre primeiro a diferença absoluta em °C. Quando o relatório mostrar diferença relativa, o denominador será referência + 273,15, em kelvin. Assim 0 °C continua válido. Essa porcentagem não mede exatidão. Em 25,6 °C contra 25,0 °C, a diferença é 0,6 °C e cerca de 0,20% em K.
 
 ## Blocos independentes
 - 01_terminal.py: python, terminal.

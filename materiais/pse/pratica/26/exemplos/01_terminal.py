@@ -1,22 +1,12 @@
-# Aula 26: Controle PI e PID Básico com Anti-Windup
+# Aula 26: Barramentos I2C e Display OLED SSD1306
 # Objetivo: acompanhar o bloco terminal da página correspondente.
 # Entradas, pinagem e comportamento esperado: consulte README.md desta aula.
 # Ambiente: terminal Python/MicroPython; confira input/loops/arquivos antes de executar.
-KP, KI = 8.0, 2.0
-DT = 0.5          # 500 ms
-I_MAX = 50.0      # Limite anti-windup para o acumulador integral
+enderecos_encontrados = [60, 104]   # Retorno tipico de i2c.scan() em decimal
 
-integral = 0.0
-sp = 40.0
-pv = 37.0         # Erro constante simulado de +3.0 C
+for addr in enderecos_encontrados:
+    print(f"Decimal: {addr:3d} -> Hexadecimal: {hex(addr)}")
 
-for passo in range(1, 7):
-    erro = sp - pv
-    p = KP * erro
-
-    integral += erro * DT
-    integral = max(-I_MAX, min(I_MAX, integral))   # Anti-windup!
-    i = KI * integral
-
-    u = max(0.0, min(100.0, p + i))
-    print(f"Passo {passo} | P={p:5.1f}% | I={i:5.1f}% (acc={integral:4.1f}) | PWM={u:5.1f}%")
+# Um OLED 128x64 com fonte padrao (8x8 px) comporta 16 caracteres por linha!
+linha = f"NTC: {25.43:5.1f} C"
+print(f"Texto: '{linha}' | Tamanho: {len(linha)}/16 caracteres")

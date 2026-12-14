@@ -1,72 +1,40 @@
-# Aula 27: Persistência em JSON na Memória Flash
+# Aula 27: Dicionários ( dict ), Busca e Buffer Circular
 # Objetivo: acompanhar o bloco demonstracao da página correspondente.
 # Entradas, pinagem e comportamento esperado: consulte README.md desta aula.
 # Ambiente: MicroPython/ESP32; requer montagem ou Wokwi.
 from machine import Pin, ADC
-import time, json
+import time
 
-pot = ADC(Pin(34))
-pot.atten(ADC.ATTN_11DB)
-pot.width(ADC.WIDTH_12BIT)
-btn_salvar = Pin(18, Pin.IN, Pin.PULL_UP)
-led_ok = Pin(25, Pin.OUT, value=0)
+sensor = ADC(Pin(34))
+sensor.atten(ADC.ATTN_11DB)
+sensor.width(ADC.WIDTH_12BIT)
+btn_insp = Pin(18, Pin.IN, Pin.PULL_UP)
 
-ARQUIVO = "config.json"
+N = 5
+buffer = [None] * N
+idx = 0
+seq = 0
 
-def validar_config(dados):
-    padrao = {"setpoint": 50, "gravacoes": 0}
-    if not isinstance(dados, dict) or set(dados) != set(padrao):
-        raise ValueError("Campos de configuracao invalidos")
-    for chave, valor in dados.items():
-        if chave == "logs":
-            if not isinstance(valor, list) or len(valor) > 5:
-                raise ValueError("Historico invalido")
-            if any(type(v) not in (int, float) or not 0 <= v <= 100 for v in valor):
-                raise ValueError("Amostra invalida")
-        elif type(valor) not in (int, float) or not 0 <= valor <= (1000000000 if chave in ("boots", "gravacoes") else 100):
-            raise ValueError("Parametro fora da faixa")
-        elif chave in ("boots", "gravacoes") and type(valor) is not int:
-            raise ValueError("Contador deve ser inteiro")
-    return dados
+def gravar_amostra(valor):
+    global idx, seq
+    seq += 1
+    buffer[idx] = {"id": seq, "adc": valor}
+    idx = (idx + 1) % N
 
-def carregar():
-    try:
-        with open(ARQUIVO, "r") as f:
-            return validar_config(json.load(f))
-    except (OSError, ValueError):
-        return {"setpoint": 50, "gravacoes": 0}
-
-def salvar(dados):
-    try:
-        with open(ARQUIVO, "w") as f:
-            json.dump(validar_config(dados), f)
-        return True
-    except OSError as exc:
-        print("ERRO FLASH: alteracao em RAM, gravacao nao confirmada:", exc)
-        return False
-
-cfg = carregar()
-print("Boot concluido! Configuracao recuperada da Flash:", cfg)
-
-ant_btn = 1
-t_log = time.ticks_ms()
+def imprimir_cronologico():
+    print("\n--- ULTIMAS 5 AMOSTRAS (CRONOLOGICO) ---")
+    for i in range(N):
+        pos = (idx + i) % N
+        reg = buffer[pos]
+        if reg is not None:
+            print(f"ID #{reg['id']:03d} | ADC: {reg['adc']:4d}")
+    print("----------------------------------------\n")
 
 while True:
-    agora = time.ticks_ms()
-    ajuste_atual = (pot.read() * 100) // 4095
+    gravar_amostra(sensor.read())
 
-    atual_btn = btn_salvar.value()
-    if atual_btn == 0 and ant_btn == 1:
-        cfg["setpoint"] = ajuste_atual
-        cfg["gravacoes"] += 1
-        if not salvar(cfg):
-            continue
-        print(f"[FLASH] Salvo! Novo SP = {cfg['setpoint']}% (gravacao #{cfg['gravacoes']})")
-        led_ok.value(1)
+    if btn_insp.value() == 0:
+        imprimir_cronologico()
         time.sleep_ms(300)
-        led_ok.value(0)
-    ant_btn = atual_btn
 
-    if time.ticks_diff(agora, t_log) >= 1000:
-        t_log = agora
-        print(f"Potenciometro: {ajuste_atual:3d}% | SP salvo na Flash: {cfg['setpoint']:3d}%")
+    time.sleep(0.5)

@@ -1,15 +1,15 @@
-# Aula 14: Filtro de Média Móvel e Filtro RC
+# Aula 14: Condicionais ( if/elif/else ) e Histerese
 # Objetivo: acompanhar o bloco terminal da página correspondente.
 # Entradas, pinagem e comportamento esperado: consulte README.md desta aula.
 # Ambiente: terminal Python/MicroPython; confira input/loops/arquivos antes de executar.
-sinal = [100, 104, 97, 102, 99, 200, 203, 198, 201, 200]
-TAMANHO_JANELA = 5
-janela = []
+ventilador = False
+leituras = [1500, 2100, 2500, 2100, 1700, 2100]
 
-for amostra in sinal:
-    janela.append(amostra)
-    if len(janela) > TAMANHO_JANELA:
-        janela.pop(0)  # Remove a amostra mais antiga
+for valor in leituras:
+    if valor >= 2400:
+        ventilador = True
+    elif valor <= 1800:
+        ventilador = False
+    # Entre 1801 e 2399: nao entra em nenhum if (mantem o estado anterior!)
 
-    media = sum(janela) / len(janela)
-    print(f"Bruto: {amostra:3d} | Media({TAMANHO_JANELA}): {media:6.1f} | Janela: {janela}")
+    print(f"Leitura: {valor:4d} -> Ventilador: {ventilador}")

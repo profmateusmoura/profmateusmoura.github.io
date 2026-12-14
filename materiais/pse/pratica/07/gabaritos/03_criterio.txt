@@ -1,0 +1,1 @@
+A mensagem passa a ser repetida a cada passagem. Não significa que o ESP32 tenha reiniciado.

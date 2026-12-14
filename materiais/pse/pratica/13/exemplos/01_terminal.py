@@ -1,20 +1,10 @@
-# Aula 13: Listas ( list ), Índices e Extremos
+# Aula 13: Operadores, Conversão de Escala e Limites
 # Objetivo: acompanhar o bloco terminal da página correspondente.
 # Entradas, pinagem e comportamento esperado: consulte README.md desta aula.
 # Ambiente: terminal Python/MicroPython; confira input/loops/arquivos antes de executar.
-CAPACIDADE = 4
-leituras = [0.0] * CAPACIDADE
-indice = 0
+leitura_adc = 2048
+porcentagem = (leitura_adc * 100) / 4095
 
-novos_dados = [1.2, 2.5, 1.8, 3.1, 2.9]   # 5 dados para uma lista de 4!
-
-for valor in novos_dados:
-    if indice < CAPACIDADE:
-        leituras[indice] = valor
-        indice += 1
-        print(f"Gravado [{indice}/{CAPACIDADE}]: {valor}")
-    else:
-        print(f"BLOQUEADO: lista cheia! Valor {valor} ignorado.")
-
-print("Lista final:", leituras)
-print(f"Min: {min(leituras)} | Max: {max(leituras)} | Amplitude: {max(leituras) - min(leituras):.2f}")
+print(f"Leitura: {leitura_adc} -> {porcentagem:.1f}%")
+print("Abaixo de 50%?", porcentagem < 50.0)
+print("Pelo menos 50%?", porcentagem >= 50.0)

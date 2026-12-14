@@ -1,16 +1,7 @@
-# Aula 01: Primeiro Programa e Saídas Digitais
-# Objetivo: acompanhar o bloco terminal da página correspondente.
-# Entradas, pinagem e comportamento esperado: consulte README.md desta aula.
-# Ambiente: terminal Python/MicroPython; confira input/loops/arquivos antes de executar.
-import time
-
-maquina = "Prensa_01"
-tempo_ciclo = 1.5
-
-print("Sistema iniciado:", maquina)   # Executa apenas 1 vez ao ligar
-
-while True:                           # Repete continuamente
-    print("Etapa 1: Avancar")
-    time.sleep(tempo_ciclo)
-    print("Etapa 2: Recuar")
-    time.sleep(tempo_ciclo)
+# Aula 01: Pensar um sistema no papel: entrada, processamento e saída
+# Objetivo: Um relatório simples.
+# Entradas: valores literais do exemplo; comportamento esperado no README.
+# Ambiente: terminal; Ctrl+C interrompe o exemplo infinito.
+print("Entrada: peça presente")
+print("Regra: indicar presença")
+print("Saída: indicador aceso")

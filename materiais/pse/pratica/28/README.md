@@ -1,9 +1,9 @@
-# Aula 28 — Conectividade Wi-Fi e Servidor Web / API JSON
+# Aula 28 — Menu de Operação e Relatório Padronizado
 
-Parte 3: Controle e Conectividade.
+Parte 2: Sensores e Sinais.
 
 ## Objetivo e domínio
-GET consulta; POST altera o LED. O exemplo fecha o cliente em finally, informa Content-Length em bytes UTF-8 e limita o cabeçalho a 2048 bytes e 200 ms de recepção. Ainda há espera em rede: é um servidor didático síncrono, não um escalonador de tempo real.
+As colunas bruta, filtrada e digital devem informar a mesma unidade. Para temperatura, o campo de diferença relativa usa kelvin; diferenças absolutas em °C devem acompanhar a comparação. Uma calibração exige referência e procedimento, não somente colocar dois sensores lado a lado.
 
 ## Montagem e execução
 ESP32 DevKitC clássico (WROOM), MicroPython. Os exemplos que importam machine,
@@ -18,10 +18,10 @@ Para OLED, copie bibliotecas/ssd1306.py para a raiz do projeto.
 Para MQTT, instale umqtt.simple conforme instruções do README geral.
 
 ## Exercício
-Parte 3 — Exercício Prático (Servidor Web + API JSON + Comando Remoto) Monte um mini-supervisório embarcado no ESP32 que lê um NTC 10 kΩ no GPIO 34 (ADC1) e controla um atuador (LED Verde no GPIO 26 ) via rotas HTTP, mantendo o servidor com espera limitada com srv.settimeout(0.05) para não travar a leitura do sensor: GET / : devolve uma página HTML leve com a temperatura atual e dois links clicáveis ( Ligar Atuador e Desligar Atuador ). GET /api/status : devolve JSON puro: {"temp_c": 25.0, "atuador": 0, "ip": "..."} . POST /atuador/on e POST /atuador/off : liga/desliga o LED Verde ( GPIO 26 ) e devolve o novo JSON de status. LED Azul ( GPIO 25 ): indica Wi-Fi conectado. Regras de operação Configure o socket TCP na porta 80 com srv.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1) e srv.settimeout(0.05) . A cada 2000 ms (usando time.ticks_ms() ), atualize a leitura da temperatura do NTC (Equação Beta + read_uv() ) e imprima no console — provando que o loop continua rodando mesmo sem ninguém acessar o site. Quando chegar uma conexão HTTP, extraia a rota, execute a ação correspondente, envie a resposta e sempre feche o socket do cliente ( conn.close() ) para não vazar memória RAM! Verificação obrigatória ao final da aula: Na bancada física, acesse http://IP_DO_ESP32/ e http://IP_DO_ESP32/api/status pelo navegador do celular ou PC na mesma rede. Clique em Ligar e Desligar na página HTML e confirme que o LED Verde responde na hora. Confirme no console que a telemetria periódica de 2 segundos continua rodando sem travar enquanto aguarda requisições.
+Parte 3 — Exercício Prático (Estação de Calibração Completa com OLED + Menu) Este exercício reúne todas as competências do Parte 2 em um único firmware modular (modelo direto para os projetos das oficinas complementares): NTC 10 kΩ ( GPIO 34 ) + DHT22 ( GPIO 18 ) + OLED SSD1306 ( GPIO 21/22 ) . Botão MENU ( GPIO 19 , Pin.PULL_UP ): abre o menu de configuração e relatórios no console sem perder o histórico. Lembrete do OLED: mantenha o arquivo ssd1306.py (da Aula 26) salvo na mesma pasta do main.py no Wokwi/ESP32. Regras de operação Modo Monitoramento (padrão): a cada 2 segundos, leia NTC e DHT22, aplique o filtro ativo ( MEDIA ou MEDIANA ), grave o registro {"b": bruta, "f": filtrada, "d": digital, "e": erro} em um Buffer Circular de 5 posições e atualize o Display OLED mostrando o filtro ativo, NTC , DIG e ERR % . Modo Menu (ao pressionar o botão MENU ): pause o loop de leitura e exiba no console: 1 — Alternar filtro entre MEDIA e MEDIANA . 2 — Imprimir relatório padronizado das últimas 5 leituras do buffer circular em ordem cronológica. 3 — Imprimir resumo estatístico ( Erro Médio e Erro Máximo do buffer atual). 0 — Voltar ao monitoramento contínuo. Qualquer outra entrada no menu deve exibir "Opcao invalida!" e continuar no menu sem travar. Verificação obrigatória ao final da aula: Deixe coletar ao menos 5 amostras, pressione MENU e use a opção 2 : a tabela sai no formato Raiz Bruta | Raiz Filtrada | Digital | Diferença relativa K % ? Teste a opção 1 e volte ao monitoramento ( 0 ): o nome do filtro no OLED muda de MEDIA para MEDIANA ? Digite uma opção inválida (ex.: 9 ou abc ) no menu e confirme que o sistema rejeita sem travar. Próxima etapa (Aulas 19 a 23): nas Aulas 11 e 12 entraremos nas Oficinas de Calibração usando os diagram.json de peças soltas dos 6 pares (Raiz vs. Digital) antes da montagem física na bancada , Code Freeze (Aula 21) e apresentações (Aulas 14 e 15).
 
 ## Critério de conferência
-Use a mesma rede local na bancada. O Wokwi normalmente precisa de uma configuração de gateway/encaminhamento para receber conexões do navegador. Não espere acessar diretamente o IP virtual em qualquer rede. Este servidor sem autenticação controla apenas o LED do exercício.
+Menus com input interrompem este monitoramento; isso é deliberado na parte 2. Preserve pelo menos 2 s entre leituras do DHT22, inclusive quando o usuário pede novas leituras rapidamente. A parte 3 apresenta temporização cooperativa.
 
 ## Blocos independentes
 - 01_terminal.py: python, terminal.

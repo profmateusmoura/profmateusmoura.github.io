@@ -1,21 +1,15 @@
-# Aula 22: Máquina de Estados Finitos (FSM)
+# Aula 22: Filtro de Média Móvel e Filtro RC
 # Objetivo: acompanhar o bloco terminal da página correspondente.
 # Entradas, pinagem e comportamento esperado: consulte README.md desta aula.
 # Ambiente: terminal Python/MicroPython; confira input/loops/arquivos antes de executar.
-BLOQUEADA = "BLOQUEADA"
-LIBERADA  = "LIBERADA"
+sinal = [100, 104, 97, 102, 99, 200, 203, 198, 201, 200]
+TAMANHO_JANELA = 5
+janela = []
 
-estado = BLOQUEADA
-eventos = ["EMPURRAR", "CARTAO", "CARTAO", "PASSAR", "EMPURRAR"]
+for amostra in sinal:
+    janela.append(amostra)
+    if len(janela) > TAMANHO_JANELA:
+        janela.pop(0)  # Remove a amostra mais antiga
 
-for ev in eventos:
-    anterior = estado
-
-    if estado == BLOQUEADA:
-        if ev == "CARTAO":
-            estado = LIBERADA
-    elif estado == LIBERADA:
-        if ev == "PASSAR":
-            estado = BLOQUEADA
-
-    print(f"Evento: {ev:8s} | {anterior:9s} -> {estado}")
+    media = sum(janela) / len(janela)
+    print(f"Bruto: {amostra:3d} | Media({TAMANHO_JANELA}): {media:6.1f} | Janela: {janela}")

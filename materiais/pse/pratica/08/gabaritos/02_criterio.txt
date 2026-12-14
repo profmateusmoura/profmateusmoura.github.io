@@ -1,0 +1,1 @@
+O nome é tempo, com t minúsculo. A referência Tempo pode causar NameError.

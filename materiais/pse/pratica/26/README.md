@@ -1,9 +1,9 @@
-# Aula 26 — Controle PI e PID Básico com Anti-Windup
+# Aula 26 — Barramentos I2C e Display OLED SSD1306
 
-Parte 3: Controle e Conectividade.
+Parte 2: Sensores e Sinais.
 
 ## Objetivo e domínio
-Os exemplos usam limitação do acumulador/termo I, uma forma simples de anti-windup por clamping. Ela não equivale à integração condicional que congela o crescimento durante saturação da saída. O dt do firmware é o tempo efetivamente decorrido, em segundos.
+SDA e SCL precisam de pull-ups para 3,3 V; muitos módulos já os incluem, e resistores em paralelo alteram o valor equivalente. Os GPIO 21/22 são uma escolha desta montagem. 0x3C é o endereço esperado para o OLED; scan vazio não prova uma causa única.
 
 ## Montagem e execução
 ESP32 DevKitC clássico (WROOM), MicroPython. Os exemplos que importam machine,
@@ -18,14 +18,15 @@ Para OLED, copie bibliotecas/ssd1306.py para a raiz do projeto.
 Para MQTT, instale umqtt.simple conforme instruções do README geral.
 
 ## Exercício
-Parte 3 — Exercício Prático (Estufa Térmica com PID Completo e Anti-Windup ) Evolua a estufa da Aula 25 para um controlador PID completo ( KP = 10.0 , KI = 1.5 , KD = 2.0 ) com período fixo Ts = 250 ms ( dt = 0.25 s ): Potenciômetro ( GPIO 34 ): Setpoint SP de 20 °C a 60 °C . NTC 10 kΩ ( GPIO 35 ): Temperatura medida PV via adc.read_uv() e Equação Beta. Chave Habilitação ( GPIO 18 , PULL_UP ): quando desligada ( 1 ), zera o PWM e zera a integral e o erro anterior . Aquecedor PWM (LED Amarelo, GPIO 25 ) + LED Verde Estável ( GPIO 26 , acende se abs(erro) <= 1.0 °C ) . Regras de operação Calcule os três termos ( P , I e D ) dentro do laço não bloqueante de 250 ms . Aplique anti-windup limitando o termo I entre -50.0% e +50.0% . Sature a saída total u = P + I + D entre 0.0% e 100.0% antes de aplicar em duty_u16() . Quando a chave de habilitação for desligada (ou em falha do NTC), zere integral = 0.0 , erro_ant = 0.0 e aquecedor.duty_u16(0) . Imprima no console: SP | PV | P | I | D | PWM % . Verificação obrigatória ao final da aula: Deixe SP acima de PV por vários segundos: o termo I para exatamente em +50.0% ( anti-windup funcionando)? Mude rapidamente a temperatura do NTC no Wokwi: o termo D dá um pulso imediato na direção oposta à variação? Desligue e religue a chave de habilitação: o termo I reinicia limpo em 0.0% sem dar tranco no atuador?
+Parte 4 — Exercício Prático (IHM Local: NTC Raiz vs. DHT22 no OLED) Vamos evoluir a bancada comparativa da Aula 24 para exibir o relatório em tempo real diretamente no Display OLED SSD1306 (sem depender do computador): NTC 10 kΩ (Sensor Raiz): ligado ao GPIO 34 (ADC1). DHT22 (Referência Digital): ligado ao GPIO 18 . Display OLED SSD1306 (IHM): ligado ao I2C ( SDA = GPIO 21 , SCL = GPIO 22 ). Regras de operação Na inicialização, execute i2c.scan() e confirme no terminal que o endereço 0x3c foi detectado. A cada 2 segundos , leia o NTC 10 kΩ (com equação Beta) e o DHT22, e calcule o erro percentual. Crie uma função atualizar_oled(t_ntc, t_dig, erro) que limpa a tela ( oled.fill(0) ) e desenha 4 linhas bem alinhadas: y = 0 : "RAIZ vs DIGITAL" y = 16 : f"NTC: {t_ntc:5.1f} C" y = 32 : f"DIG: {t_dig:5.1f} C" y = 48 : f"ERR: {erro:5.1f} %" Não esqueça de chamar oled.show() ao final da função! Verificação obrigatória ao final da aula: As 4 linhas aparecem nítidas no OLED sem sobreposição de caracteres (confirmando o uso de oled.fill(0) )? Ao alterar a temperatura do NTC ou do DHT22 no simulador, o display atualiza automaticamente a cada 2 segundos? Você consegue explicar ao professor o que acontece se esquecer de chamar oled.fill(0) antes de escrever um novo número?
 
 ## Critério de conferência
-A derivada sobre o erro produz um pico se SP mudar bruscamente. Compare com derivada sobre PV e filtragem. Não conclua que limitar I garante estabilidade; verifique sinal dos ganhos, saturação, período de amostragem e dinâmica da planta.
+Antes de criar o display, confira a presença de 0x3C. Não use o primeiro endereço da lista como se ele necessariamente fosse o OLED. O pacote inclui o driver didático ssd1306.py usado nestas páginas.
 
 ## Blocos independentes
 - 01_terminal.py: python, terminal.
-- 02_circuito_demonstracao.json: json, circuito_demonstracao.
-- 03_demonstracao.py: python, demonstracao.
-- 04_circuito_exercicio.json: json, circuito_exercicio.
-- 05_gabarito.py: python, gabarito.
+- 02_demonstracao.py: python, demonstracao.
+- 03_circuito_demonstracao.json: json, circuito_demonstracao.
+- 04_demonstracao.py: python, demonstracao.
+- 05_circuito_exercicio.json: json, circuito_exercicio.
+- 06_gabarito.py: python, gabarito.

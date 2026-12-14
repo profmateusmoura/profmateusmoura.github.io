@@ -1,31 +1,32 @@
-# Aula 03 — Entradas Digitais, Pull-down e Pin.PULL_UP
+# Aula 03 — Primeiro programa: ambiente, print e sequência
 
-Parte 1: Base e Acionamentos.
+Agora vamos executar uma sequência pequena. O arquivo é o texto do programa; o interpretador MicroPython lê esse texto; o console apresenta mensagens. O código não deve ser escrito no desenho do circuito. Um programa curto pode terminar normalmente: terminar sem erro não significa travar.
 
-## Objetivo e domínio
-Com PULL_UP, o pino solto lê 1 e pressionado lê 0. A expressão acionado = pino.value() == 0 traduz o nível elétrico em significado. Um resistor de pull não fornece potência à carga: ele evita uma entrada indefinida.
 
-## Montagem e execução
-ESP32 DevKitC clássico (WROOM), MicroPython. Os exemplos que importam machine,
-network, framebuf, dht ou micropython não executam em CPython comum.
-No Wokwi, crie um projeto ESP32 MicroPython. Use SOMENTE o circuito do exemplo
-ou exercício escolhido. Copie o respectivo programa para main.py.
-Os JSON de circuito são diagram.json, não arquivos de configuração do programa.
-Não concatene os programas: eles são alternativas independentes, alguns com laço infinito.
-No terminal, Ctrl+C interrompe o programa. Pare a simulação antes de alterar fios.
-As entradas permitidas, pinos, tempos e saídas esperadas estão no enunciado abaixo.
-Para OLED, copie bibliotecas/ssd1306.py para a raiz do projeto.
-Para MQTT, instale umqtt.simple conforme instruções do README geral.
+Abrir o projeto certo
 
-## Exercício
-Parte 4 — Exercício Prático (Diagnóstico de Pedal e Sensor de Presença) Uma bancada possui dois dispositivos de entrada com ligações físicas diferentes: Pedal do Operador ( GPIO 18 ): ligado com pull-down externo (pressionado = 1 ). Sensor de Presença de Peça ( GPIO 19 ): ligado com Pin.PULL_UP interno (peça presente = 0 ). Regras de operação Programe o ESP32 para que o LED Verde ( GPIO 25 ) acenda somente quando o Pedal estiver pressionado. Programe o LED Amarelo ( GPIO 26 ) para acender somente quando o Sensor de Presença estiver acionado (ou seja, você precisará inverter a lógica do PULL_UP no código!). Imprima no terminal a leitura bruta dos pinos e o estado lógico real de cada dispositivo. Teste as 4 combinações possíveis : (1) nenhum acionado, (2) só pedal, (3) só sensor, (4) ambos acionados. Verificação obrigatória ao final da aula: Com os dois botões soltos, ambos os LEDs permanecem apagados? Você conferiu no terminal que, com ambos acionados, o GPIO 18 lê 1 enquanto o GPIO 19 lê 0 ? Você consegue explicar ao professor por que dois acionamentos físicos produzem níveis elétricos diferentes?
+Abra o modelo ESP32 com MicroPython pelo botão desta página. Você deve ver main.py e diagram.json. main.py guarda Python; diagram.json descreve a montagem. Se a aba principal for sketch.ino, você abriu Arduino/C++: não tente corrigir import adicionando opções do compilador. Abra o modelo MicroPython.
 
-## Critério de conferência
-Monte a tabela de quatro combinações antes do código. Nunca configure pull interno nos GPIO 34–39 do ESP32 clássico: esses pinos são apenas entradas e não possuem esse recurso.
 
-## Blocos independentes
-- 01_terminal.py: python, terminal.
-- 02_circuito_demonstracao.json: json, circuito_demonstracao.
-- 03_demonstracao.py: python, demonstracao.
-- 04_circuito_exercicio.json: json, circuito_exercicio.
-- 05_gabarito.py: python, gabarito.
+Ler uma instrução
+
+Em print("Bancada iniciada"), print é a função que apresenta uma mensagem; os parênteses delimitam o que ela recebe; as aspas indicam texto. As aspas não aparecem na saída. Maiúsculas e minúsculas importam: Print não é o mesmo nome que print.
+
+
+Prever, executar e alterar
+
+Antes de iniciar a simulação, escreva as três linhas de saída esperadas. Execute e compare. Depois troque duas instruções de lugar. A execução segue a ordem das instruções; não segue a ordem desejada pelo operador. Altere uma coisa por teste e anote a alteração.
+
+
+Comentários e linha vazia
+
+Um comentário começa com # e explica o programa para pessoas. Ele não é uma ordem executada. Linhas vazias organizam a leitura. Não apague parênteses ou aspas para mudar uma mensagem: substitua somente o texto entre as aspas.
+
+## Exemplos e saída esperada
+Três instruções: Bancada iniciada; Inserir peça; Retirar peça, uma mensagem por linha.
+Comentário não é saída: Somente a segunda frase aparece.
+
+## Exercícios
+1. Troque a mensagem de boas-vindas por uma que identifique sua bancada.
+2. Complete uma sequência com “Receber peça”, “Conferir peça” e “Liberar peça”, nessa ordem.
+3. Escreva quatro instruções para orientar uma montagem fictícia. Troque as duas centrais e explique por que a orientação mudou.

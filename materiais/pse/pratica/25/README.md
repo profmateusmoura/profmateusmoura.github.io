@@ -1,9 +1,9 @@
-# Aula 25 — Controle em Malha Fechada (Proporcional P)
+# Aula 25 — Matrizes e Teclado 4×4 sem Biblioteca
 
-Parte 3: Controle e Conectividade.
+Parte 2: Sensores e Sinais.
 
 ## Objetivo e domínio
-SP é o alvo, PV a variável medida e erro = SP − PV. Em um aquecedor, ganho positivo aumenta o comando quando está frio. O sinal seria diferente em um resfriador. Um controlador P pode ter erro permanente quando precisa de esforço de equilíbrio; isso depende da planta.
+Cada linha selecionada vai a zero; as demais ficam liberadas em alta impedância por OPEN_DRAIN. As colunas usam pull-up. Isso evita ligar diretamente uma saída alta a uma saída baixa ao pressionar duas teclas da mesma coluna.
 
 ## Montagem e execução
 ESP32 DevKitC clássico (WROOM), MicroPython. Os exemplos que importam machine,
@@ -18,10 +18,10 @@ Para OLED, copie bibliotecas/ssd1306.py para a raiz do projeto.
 Para MQTT, instale umqtt.simple conforme instruções do README geral.
 
 ## Exercício
-Parte 3 — Exercício Prático (Estufa Térmica Proporcional com NTC 10 kΩ) Uma estufa de secagem utiliza um NTC 10 kΩ ( GPIO 35 ) para medir a temperatura real ( PV ), um potenciômetro ( GPIO 34 ) para escolher a temperatura desejada ( SP entre 20 °C e 60 °C ) e uma chave de habilitação ( GPIO 18 , Pin.PULL_UP ). Resistência Aquecedora (LED Laranja/Amarelo PWM, GPIO 25 ): comandada pelo controlador P com KP = 12.0 (12% de potência por °C de erro). LED Verde ( GPIO 26 ): acende quando a temperatura está dentro da faixa de tolerância ( abs(erro) <= 1.5 °C ) e o sistema está habilitado. Regras de operação Execute a malha de controle a cada 250 ms usando time.ticks_ms() (sem time.sleep() ). Converta o potenciômetro ( GPIO 34 ) para SP entre 20.0 °C e 60.0 °C e leia a temperatura PV do NTC ( GPIO 35 ) pela equação Beta com adc.read_uv() . Se a chave de habilitação estiver desligada ( 1 ) ou o NTC retornar falha ( None ), zere na próxima verificação do programa o PWM ( 0 ) e apague o LED Verde. Com o sistema habilitado, calcule erro = SP - PV , aplique u = max(0.0, min(100.0, KP * erro)) com KP = 12.0 , acione o PWM e acenda o LED Verde se abs(erro) <= 1.5 . Imprima no console: SP | PV | Erro | PWM % | Status . Verificação obrigatória ao final da aula: Ajuste SP ≈ 40 °C e deixe o NTC em 25 °C (erro de +15 °C ): o PWM satura exatamente em 100.0% ? Suba o NTC para 36 °C (erro de +4 °C ): o PWM cai suavemente para perto de 48% ? Aproxime o NTC de 40 °C (erro entre -1.5 e +1.5 °C ): o LED Verde acende? Desligue a chave de habilitação e confirme o corte imediato do aquecedor. Marco da Aula 25 — Distribuição dos 6 Projetos do Parte 3 (Automação, Controle e Conectividade): ao final desta aula, cada equipe recebe sua planta integradora (combinando FSM, ticks_ms , controle em malha fechada e telemetria). A primeira conferência ocorre na Aula 27 .
+Parte 4 — Exercício Prático (Painel de Acesso por Código Multi-Dígito) Uma bancada de ensaios exige a digitação de um código de operador no teclado 4×4 antes de liberar a máquina: Código válido: "2026" . Tecla # : confirma e valida o código digitado. Tecla * : cancela e apaga o que foi digitado até o momento. LED Verde ( GPIO 19 ): acende por 2 segundos quando o código for aceito. LED Vermelho ( GPIO 21 ): acende por 2 segundos quando o código for inválido. Regras de operação Reaproveite a função ler_tecla() da demonstração. A cada dígito pressionado (exceto * e # ), concatene na variável digitado (limitando a no máximo 6 caracteres) e imprima o valor atual no console. Se pressionar * , limpe digitado = "" e imprima "Entrada cancelada." . Se pressionar # , compare digitado == "2026" , acione o LED correspondente por 2 segundos e zere digitado para a próxima tentativa. Verificação obrigatória ao final da aula: Digite 2026# e confirme que o LED Verde acende por 2 segundos. Digite 1234# e confirme que o LED Vermelho acende por 2 segundos. Digite 99*2026# e confirme que o * apagou o erro anterior e permitiu o acesso. Nota do Plano + Marco da Aula 25: o teclado 4×4 sem biblioteca é exigido somente nesta aula (não é obrigatório nos projetos do Parte 2). Reserve os últimos 15 minutos para a Conferência Rápida 1 dos Projetos : mostre ao professor a leitura inicial do seu sensor analógico "raiz".
 
 ## Critério de conferência
-O potenciômetro e o NTC ajustáveis do Wokwi não respondem ao LED aquecedor. Aqui se inspeciona o cálculo do controlador com PV manual; isso não comprova estabilidade de uma planta térmica. Para estudar a malha, use uma planta simulada dinâmica ou uma bancada física supervisionada.
+A rotina didática espera a tecla ser solta, portanto bloqueia o restante do fluxo. Trabalhe com uma tecla de cada vez: sem diodos por tecla pode ocorrer ghosting. Um teclado de senha não torna este exemplo um sistema de controle de acesso seguro.
 
 ## Blocos independentes
 - 01_terminal.py: python, terminal.

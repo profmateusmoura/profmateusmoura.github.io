@@ -1,11 +1,11 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><title>Máquina de Estados Finitos (FSM) · PSE</title><meta name="description" content="Programação de Sistemas Embarcados: ESP32, MicroPython, Wokwi e práticas de Mecatrônica."><script>try{document.documentElement.dataset.theme=localStorage.getItem('pi-theme')||'light'}catch(e){}</script><link rel="stylesheet" href="../../shared/style.css"><link rel="stylesheet" href="../../shared/pygments.css"><link rel="stylesheet" href="../../shared/navigation.css"><link rel="stylesheet" href="../assets/pse.css"></head><body data-course="pse" data-root="../" data-progress-key="pse_v1_progresso" data-page="Máquina de Estados Finitos (FSM)"><a class="skip-link" href="#conteudo">Pular para o conteúdo</a><div class="app-frame"><aside class="sidebar" id="sidebar"><a class="portal-return" href="../../../index.html" aria-label="Voltar ao portal de materiais"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg><span>Todos os materiais</span></a><a class="brand" href="../index.html"><span class="brand-mark"><svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg></span><span><strong>PSE</strong><small>Sistemas Embarcados</small></span></a><nav class="site-nav" aria-label="Aulas de PSE"><div class="sidebar-section-title"><a href="../parte-1.html">1. Base e Acionamentos</a></div><a class="nav-module" href="../aulas/01.html"><span class="nav-index">01</span><span class="nav-label">Primeiro Programa e Saídas Digitais</span><span data-visited="01" class="visit-dot"></span></a><a class="nav-module" href="../aulas/02.html"><span class="nav-index">02</span><span class="nav-label">Algoritmo, Pseudocódigo e Morse</span><span data-visited="02" class="visit-dot"></span></a><a class="nav-module" href="../aulas/03.html"><span class="nav-index">03</span><span class="nav-label">Entradas Digitais, Pull-down e Pin.PULL_UP</span><span data-visited="03" class="visit-dot"></span></a><a class="nav-module" href="../aulas/04.html"><span class="nav-index">04</span><span class="nav-label">Entrada Analógica (ADC1) e Console</span><span data-visited="04" class="visit-dot"></span></a><a class="nav-module" href="../aulas/05.html"><span class="nav-index">05</span><span class="nav-label">Operadores, Conversão de Escala e Limites</span><span data-visited="05" class="visit-dot"></span></a><a class="nav-module" href="../aulas/06.html"><span class="nav-index">06</span><span class="nav-label">Condicionais ( if/elif/else ) e Histerese</span><span data-visited="06" class="visit-dot"></span></a><a class="nav-module" href="../aulas/07.html"><span class="nav-index">07</span><span class="nav-label">Detecção de Borda e Debounce</span><span data-visited="07" class="visit-dot"></span></a><a class="nav-module" href="../aulas/08.html"><span class="nav-index">08</span><span class="nav-label">Seleção de Modos e Laço for</span><span data-visited="08" class="visit-dot"></span></a><a class="nav-module" href="../aulas/09.html"><span class="nav-index">09</span><span class="nav-label">Laço while e Saída PWM</span><span data-visited="09" class="visit-dot"></span></a><a class="nav-module" href="../aulas/10.html"><span class="nav-index">10</span><span class="nav-label">Intertravamento e Prioridade de Emergência</span><span data-visited="10" class="visit-dot"></span></a><div class="sidebar-section-title"><a href="../parte-2.html">2. Sensores e Sinais</a></div><a class="nav-module" href="../aulas/11.html"><span class="nav-index">11</span><span class="nav-label">Funções, Parâmetros, Retorno e Escopo</span><span data-visited="11" class="visit-dot"></span></a><a class="nav-module" href="../aulas/12.html"><span class="nav-index">12</span><span class="nav-label">Divisor de Tensão e adc.read_uv()</span><span data-visited="12" class="visit-dot"></span></a><a class="nav-module" href="../aulas/13.html"><span class="nav-index">13</span><span class="nav-label">Listas ( list ), Índices e Extremos</span><span data-visited="13" class="visit-dot"></span></a><a class="nav-module" href="../aulas/14.html"><span class="nav-index">14</span><span class="nav-label">Filtro de Média Móvel e Filtro RC</span><span data-visited="14" class="visit-dot"></span></a><a class="nav-module" href="../aulas/15.html"><span class="nav-index">15</span><span class="nav-label">Filtro de Mediana e Rejeição de Outliers</span><span data-visited="15" class="visit-dot"></span></a><a class="nav-module" href="../aulas/16.html"><span class="nav-index">16</span><span class="nav-label">Linearização de NTC 10k e Comparação de Medidas</span><span data-visited="16" class="visit-dot"></span></a><a class="nav-module" href="../aulas/17.html"><span class="nav-index">17</span><span class="nav-label">Matrizes e Teclado 4×4 sem Biblioteca</span><span data-visited="17" class="visit-dot"></span></a><a class="nav-module" href="../aulas/18.html"><span class="nav-index">18</span><span class="nav-label">Barramentos I2C e Display OLED SSD1306</span><span data-visited="18" class="visit-dot"></span></a><a class="nav-module" href="../aulas/19.html"><span class="nav-index">19</span><span class="nav-label">Dicionários ( dict ), Busca e Buffer Circular</span><span data-visited="19" class="visit-dot"></span></a><a class="nav-module" href="../aulas/20.html"><span class="nav-index">20</span><span class="nav-label">Menu de Operação e Relatório Padronizado</span><span data-visited="20" class="visit-dot"></span></a><div class="sidebar-section-title"><a href="../parte-3.html">3. Controle e Conectividade</a></div><a class="nav-module" href="../aulas/21.html"><span class="nav-index">21</span><span class="nav-label">Temporização Não Bloqueante ( ticks_ms )</span><span data-visited="21" class="visit-dot"></span></a><a class="nav-module active" href="../aulas/22.html" aria-current="page"><span class="nav-index">22</span><span class="nav-label">Máquina de Estados Finitos (FSM)</span><span data-visited="22" class="visit-dot"></span></a><a class="nav-module" href="../aulas/23.html"><span class="nav-index">23</span><span class="nav-label">Interrupções de Hardware ( Pin.irq ) e Flags</span><span data-visited="23" class="visit-dot"></span></a><a class="nav-module" href="../aulas/24.html"><span class="nav-index">24</span><span class="nav-label">Atuadores: Servo Motor e Ponte H</span><span data-visited="24" class="visit-dot"></span></a><a class="nav-module" href="../aulas/25.html"><span class="nav-index">25</span><span class="nav-label">Controle em Malha Fechada (Proporcional P)</span><span data-visited="25" class="visit-dot"></span></a><a class="nav-module" href="../aulas/26.html"><span class="nav-index">26</span><span class="nav-label">Controle PI e PID Básico com Anti-Windup</span><span data-visited="26" class="visit-dot"></span></a><a class="nav-module" href="../aulas/27.html"><span class="nav-index">27</span><span class="nav-label">Persistência em JSON na Memória Flash</span><span data-visited="27" class="visit-dot"></span></a><a class="nav-module" href="../aulas/28.html"><span class="nav-index">28</span><span class="nav-label">Conectividade Wi-Fi e Servidor Web / API JSON</span><span data-visited="28" class="visit-dot"></span></a><a class="nav-module" href="../aulas/29.html"><span class="nav-index">29</span><span class="nav-label">Protocolo MQTT e Telemetria IoT</span><span data-visited="29" class="visit-dot"></span></a><a class="nav-module" href="../aulas/30.html"><span class="nav-index">30</span><span class="nav-label">Arquitetura Integrada: FSM, PID e Watchdog ( WDT )</span><span data-visited="30" class="visit-dot"></span></a><a class="nav-module" href="../avaliacao.html"><span class="nav-index">✓</span><span class="nav-label">Projetos e avaliação</span></a></nav><div class="sidebar-foot"><div class="progress-title">Seu percurso <span id="progress-count">0/30</span></div><div class="progress-bar"><span id="progress-line" style="width:0%"></span></div><p>Seu progresso fica salvo apenas neste navegador.</p></div></aside><div class="main-area"><header class="topbar"><div class="top-left"><button type="button" class="icon-button menu-toggle" id="menu-toggle" aria-label="Abrir menu" aria-controls="sidebar" aria-expanded="false"><svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><a href="../index.html" class="top-home">PSE <span class="top-sep">/</span> <span class="top-current">Máquina de Estados Finitos (FSM)</span></a></div><div class="top-actions"><a class="icon-button portal-top" href="../../../index.html" aria-label="Voltar a todos os materiais" title="Todos os materiais"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg><span>Materiais</span></a><button type="button" class="search-open" id="search-open"><svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span>Buscar no material</span><kbd>Ctrl K</kbd></button><button type="button" class="icon-button theme-toggle" id="theme-toggle" aria-label="Alternar tema claro e escuro"><svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.1A8 8 0 0 1 9.9 3.5 8 8 0 1 0 20.5 14.1Z"/></svg></button></div></header><main id="conteudo"><div class="reading-layout"><article class="article"><div class="article-header"><div class="article-path">PSE · AULA 22</div><h1>Máquina de Estados Finitos (FSM)</h1></div><div class="article-content pse-content"><p class="part-trail"><a href="../parte-3.html">Parte 3 · Controle e Conectividade</a> <span>Aula 22 de 30</span></p><section class="lesson-bridge"><h2 id="sec-01">Estados tornam as permissões visíveis</h2><p>Defina o que cada estado permite, quais eventos provocam transição e quais saídas devem ser desativadas ao sair. Uma emergência retida exige rearme explícito, mesmo que a entrada volte ao normal.</p><p><strong>Experimente e explique:</strong> Desenhe uma tabela estado × evento. Teste partida com emergência ativa, acionamento no meio de uma fase e tentativa de rearme ainda com a emergência ativa.</p></section><p class="subtitle">
-      Substituindo flags booleanas soltas e <code>if</code>s emaranhados por estados nomeados, transições seguras e ciclos temporizados não bloqueantes.
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><title>Filtro de Média Móvel e Filtro RC · PSE</title><meta name="description" content="Programação de Sistemas Embarcados: ESP32, MicroPython, Wokwi e práticas de Mecatrônica."><script>try{document.documentElement.dataset.theme=localStorage.getItem('pi-theme')||'light'}catch(e){}</script><link rel="stylesheet" href="../../shared/style.css"><link rel="stylesheet" href="../../shared/pygments.css"><link rel="stylesheet" href="../../shared/navigation.css"><link rel="stylesheet" href="../assets/pse.css"></head><body data-course="pse" data-root="../" data-progress-key="pse_v2_progresso" data-page="Filtro de Média Móvel e Filtro RC"><a class="skip-link" href="#conteudo">Pular para o conteúdo</a><div class="app-frame"><aside class="sidebar" id="sidebar"><a class="portal-return" href="../../../index.html" aria-label="Voltar ao portal de materiais"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg><span>Todos os materiais</span></a><a class="brand" href="../index.html"><span class="brand-mark"><svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg></span><span><strong>PSE</strong><small>Sistemas Embarcados</small></span></a><nav class="site-nav" aria-label="Aulas de PSE"><div class="sidebar-section-title"><a href="../parte-1.html">Base e Acionamentos</a></div><a class="nav-module" href="../aulas/01.html"><span class="nav-index">01</span><span class="nav-label">Pensar um sistema no papel: entrada, processamento e saída</span><span data-visited="01" class="visit-dot"></span></a><a class="nav-module" href="../aulas/02.html"><span class="nav-index">02</span><span class="nav-label">Algoritmo, fluxograma e pseudocódigo</span><span data-visited="02" class="visit-dot"></span></a><a class="nav-module" href="../aulas/03.html"><span class="nav-index">03</span><span class="nav-label">Primeiro programa: ambiente, print e sequência</span><span data-visited="03" class="visit-dot"></span></a><a class="nav-module" href="../aulas/04.html"><span class="nav-index">04</span><span class="nav-label">Variáveis, valores e nomes</span><span data-visited="04" class="visit-dot"></span></a><a class="nav-module" href="../aulas/05.html"><span class="nav-index">05</span><span class="nav-label">Sequência temporal: import e pausas</span><span data-visited="05" class="visit-dot"></span></a><a class="nav-module" href="../aulas/06.html"><span class="nav-index">06</span><span class="nav-label">Comparações e decisões: se e senão</span><span data-visited="06" class="visit-dot"></span></a><a class="nav-module" href="../aulas/07.html"><span class="nav-index">07</span><span class="nav-label">Repetições e o modelo configuração + laço</span><span data-visited="07" class="visit-dot"></span></a><a class="nav-module" href="../aulas/08.html"><span class="nav-index">08</span><span class="nav-label">Depurar e preparar a primeira bancada</span><span data-visited="08" class="visit-dot"></span></a><a class="nav-module" href="../aulas/09.html"><span class="nav-index">09</span><span class="nav-label">Primeiro Programa e Saídas Digitais</span><span data-visited="09" class="visit-dot"></span></a><a class="nav-module" href="../aulas/10.html"><span class="nav-index">10</span><span class="nav-label">Algoritmo, Pseudocódigo e Morse</span><span data-visited="10" class="visit-dot"></span></a><a class="nav-module" href="../aulas/11.html"><span class="nav-index">11</span><span class="nav-label">Entradas Digitais, Pull-down e Pin.PULL_UP</span><span data-visited="11" class="visit-dot"></span></a><a class="nav-module" href="../aulas/12.html"><span class="nav-index">12</span><span class="nav-label">Entrada Analógica (ADC1) e Console</span><span data-visited="12" class="visit-dot"></span></a><a class="nav-module" href="../aulas/13.html"><span class="nav-index">13</span><span class="nav-label">Operadores, Conversão de Escala e Limites</span><span data-visited="13" class="visit-dot"></span></a><a class="nav-module" href="../aulas/14.html"><span class="nav-index">14</span><span class="nav-label">Condicionais ( if/elif/else ) e Histerese</span><span data-visited="14" class="visit-dot"></span></a><a class="nav-module" href="../aulas/15.html"><span class="nav-index">15</span><span class="nav-label">Detecção de Borda e Debounce</span><span data-visited="15" class="visit-dot"></span></a><a class="nav-module" href="../aulas/16.html"><span class="nav-index">16</span><span class="nav-label">Seleção de Modos e Laço for</span><span data-visited="16" class="visit-dot"></span></a><a class="nav-module" href="../aulas/17.html"><span class="nav-index">17</span><span class="nav-label">Laço while e Saída PWM</span><span data-visited="17" class="visit-dot"></span></a><a class="nav-module" href="../aulas/18.html"><span class="nav-index">18</span><span class="nav-label">Intertravamento e Prioridade de Emergência</span><span data-visited="18" class="visit-dot"></span></a><div class="sidebar-section-title"><a href="../parte-2.html">Sensores e Sinais</a></div><a class="nav-module" href="../aulas/19.html"><span class="nav-index">19</span><span class="nav-label">Funções, Parâmetros, Retorno e Escopo</span><span data-visited="19" class="visit-dot"></span></a><a class="nav-module" href="../aulas/20.html"><span class="nav-index">20</span><span class="nav-label">Divisor de Tensão e adc.read_uv()</span><span data-visited="20" class="visit-dot"></span></a><a class="nav-module" href="../aulas/21.html"><span class="nav-index">21</span><span class="nav-label">Listas ( list ), Índices e Extremos</span><span data-visited="21" class="visit-dot"></span></a><a class="nav-module active" href="../aulas/22.html" aria-current="page"><span class="nav-index">22</span><span class="nav-label">Filtro de Média Móvel e Filtro RC</span><span data-visited="22" class="visit-dot"></span></a><a class="nav-module" href="../aulas/23.html"><span class="nav-index">23</span><span class="nav-label">Filtro de Mediana e Rejeição de Outliers</span><span data-visited="23" class="visit-dot"></span></a><a class="nav-module" href="../aulas/24.html"><span class="nav-index">24</span><span class="nav-label">Linearização de NTC 10k e Comparação de Medidas</span><span data-visited="24" class="visit-dot"></span></a><a class="nav-module" href="../aulas/25.html"><span class="nav-index">25</span><span class="nav-label">Matrizes e Teclado 4×4 sem Biblioteca</span><span data-visited="25" class="visit-dot"></span></a><a class="nav-module" href="../aulas/26.html"><span class="nav-index">26</span><span class="nav-label">Barramentos I2C e Display OLED SSD1306</span><span data-visited="26" class="visit-dot"></span></a><a class="nav-module" href="../aulas/27.html"><span class="nav-index">27</span><span class="nav-label">Dicionários ( dict ), Busca e Buffer Circular</span><span data-visited="27" class="visit-dot"></span></a><a class="nav-module" href="../aulas/28.html"><span class="nav-index">28</span><span class="nav-label">Menu de Operação e Relatório Padronizado</span><span data-visited="28" class="visit-dot"></span></a><div class="sidebar-section-title"><a href="../parte-3.html">Controle e Conectividade</a></div><a class="nav-module" href="../aulas/29.html"><span class="nav-index">29</span><span class="nav-label">Temporização Não Bloqueante ( ticks_ms )</span><span data-visited="29" class="visit-dot"></span></a><a class="nav-module" href="../aulas/30.html"><span class="nav-index">30</span><span class="nav-label">Máquina de Estados Finitos (FSM)</span><span data-visited="30" class="visit-dot"></span></a><a class="nav-module" href="../aulas/31.html"><span class="nav-index">31</span><span class="nav-label">Interrupções de Hardware ( Pin.irq ) e Flags</span><span data-visited="31" class="visit-dot"></span></a><a class="nav-module" href="../aulas/32.html"><span class="nav-index">32</span><span class="nav-label">Atuadores: Servo Motor e Ponte H</span><span data-visited="32" class="visit-dot"></span></a><a class="nav-module" href="../aulas/33.html"><span class="nav-index">33</span><span class="nav-label">Controle em Malha Fechada (Proporcional P)</span><span data-visited="33" class="visit-dot"></span></a><a class="nav-module" href="../aulas/34.html"><span class="nav-index">34</span><span class="nav-label">Controle PI e PID Básico com Anti-Windup</span><span data-visited="34" class="visit-dot"></span></a><a class="nav-module" href="../aulas/35.html"><span class="nav-index">35</span><span class="nav-label">Persistência em JSON na Memória Flash</span><span data-visited="35" class="visit-dot"></span></a><a class="nav-module" href="../aulas/36.html"><span class="nav-index">36</span><span class="nav-label">Conectividade Wi-Fi e Servidor Web / API JSON</span><span data-visited="36" class="visit-dot"></span></a><a class="nav-module" href="../aulas/37.html"><span class="nav-index">37</span><span class="nav-label">Protocolo MQTT e Telemetria IoT</span><span data-visited="37" class="visit-dot"></span></a><a class="nav-module" href="../aulas/38.html"><span class="nav-index">38</span><span class="nav-label">Arquitetura Integrada: FSM, PID e Watchdog ( WDT )</span><span data-visited="38" class="visit-dot"></span></a><a class="nav-module" href="../guia-codigo.html"><span class="nav-index">?</span><span class="nav-label">Guia de código</span></a><a class="nav-module" href="../guia-bancada.html"><span class="nav-index">⚙</span><span class="nav-label">Guia de bancada</span></a><a class="nav-module" href="../avaliacao.html"><span class="nav-index">✓</span><span class="nav-label">Avaliação</span></a></nav><div class="sidebar-foot"><div class="progress-title">Seu percurso <span id="progress-count">0/38</span></div><div class="progress-bar"><span id="progress-line" style="width:0%"></span></div><p>Seu progresso fica salvo apenas neste navegador.</p></div></aside><div class="main-area"><header class="topbar"><div class="top-left"><button type="button" class="icon-button menu-toggle" id="menu-toggle" aria-label="Abrir menu" aria-controls="sidebar" aria-expanded="false"><svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><a href="../index.html" class="top-home">PSE <span class="top-sep">/</span> <span class="top-current">Filtro de Média Móvel e Filtro RC</span></a></div><div class="top-actions"><a class="icon-button portal-top" href="../../../index.html" aria-label="Voltar a todos os materiais" title="Todos os materiais"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg><span>Materiais</span></a><button type="button" class="search-open" id="search-open"><svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span>Buscar no material</span><kbd>Ctrl K</kbd></button><button type="button" class="icon-button theme-toggle" id="theme-toggle" aria-label="Alternar tema claro e escuro"><svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.1A8 8 0 0 1 9.9 3.5 8 8 0 1 0 20.5 14.1Z"/></svg></button></div></header><main id="conteudo"><div class="reading-layout"><article class="article"><div class="article-header"><div class="article-path">PSE · AULA 22</div><h1>Filtro de Média Móvel e Filtro RC</h1></div><div class="article-content pse-content"><p class="part-trail"><a href="../parte-2.html">Parte 2 · Sensores e Sinais</a> <span>Aula 22 de 38</span></p><section class="lesson-bridge"><h2 id="sec-01">Filtrar altera o que você enxerga e quando enxerga</h2><p>A média móvel de N amostras suaviza e introduz atraso. Um filtro RC também possui dinâmica: τ = R × C e fc = 1 / (2πRC). Um capacitor isolado não define uma frequência de corte conhecida; a resistência da fonte faz parte do circuito.</p><p><strong>Experimente e explique:</strong> Para R = 1 kΩ e C = 100 nF, τ = 100 µs e fc ≈ 1592 Hz. Isso não equivale à média móvel de cinco amostras de 100 ms. Antes de digitalizar sinais rápidos, considere aliasing e filtragem analógica.</p></section><p class="subtitle">
+      Suavizando sinais analógicos ruidosos com janela deslizante em software e entendendo o papel do capacitor cerâmico (filtro RC) na bancada física.
     </p>
 
     <div class="meta-grid">
       <div class="meta-card">
         <strong>Objetivo</strong>
-        Modelar processos sequenciais industriais como FSM com estados explícitos, transições controladas e estado seguro de <code>EMERGENCIA</code>.
+        Implementar filtro de média móvel com janela ajustável e analisar o compromisso entre suavização e atraso (<em>lag</em>).
       </div>
       <div class="meta-card">
         <strong>Modo da Aula</strong>
@@ -13,7 +13,7 @@
       </div>
       <div class="meta-card">
         <strong>Hardware</strong>
-        ESP32 DevKitC (ESP32 clássico) + 2 Botões (<code>GPIO 18, 19</code>) + Chave Emergência (<code>GPIO 21</code>) + 4 LEDs (<code>GPIO 14, 25, 26, 27</code>).
+        ESP32 DevKitC (ESP32 clássico) + Potenciômetro / Módulo LDR (<code>GPIO 34</code>) + LED (<code>GPIO 25</code>) + Capacitor 100 nF (bancada).
       </div>
     </div>
 
@@ -21,87 +21,75 @@
     <section>
       <h2 id="sec-02">Parte 1 — Aquecimento no Terminal (REPL, sem fios)</h2>
       <p>
-        Quando um sistema tem várias etapas (ex.: <em>encher → misturar → drenar</em>), criar várias variáveis soltas (<code>enchendo = True</code>, <code>misturando = False</code>...) quase sempre gera combinações impossíveis e bugs perigosos.
-        Na <strong>Máquina de Estados Finitos (FSM)</strong>, o sistema está em <strong>exatamente um estado por vez</strong>, guardado em uma única variável <code>estado</code>.
+        Sensores analógicos reais sofrem oscilações constantes causadas por ruído de fonte, motores próximos e interferência elétrica.
+        O <strong>Filtro de Média Móvel</strong> mantém uma lista (<em>janela deslizante</em>) com as últimas <code>N</code> leituras: a cada nova amostra, descarta a mais antiga e calcula a média atual.
       </p>
 
-      <table>
-        <thead>
-          <tr>
-            <th>Elemento da FSM</th>
-            <th>O que define</th>
-            <th>Exemplo no código</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong>Estados Nomeados</strong></td>
-            <td>Todas as situações válidas da máquina (constantes).</td>
-            <td><code>REPOUSO, ENCHENDO, MISTURANDO, EMERGENCIA</code></td>
-          </tr>
-          <tr>
-            <td><strong>Ação do Estado</strong></td>
-            <td>O que as saídas fazem enquanto estão naquele estado.</td>
-            <td>Em <code>ENCHENDO</code>: válvula ON, motor OFF.</td>
-          </tr>
-          <tr>
-            <td><strong>Transição</strong></td>
-            <td>Evento (botão, sensor ou tempo) que troca o estado.</td>
-            <td>Se passou 3000 ms → <code>estado = MISTURANDO</code>.</td>
-          </tr>
-        </tbody>
-      </table>
-
-      <h3>Exemplo copiável — Simulando transições de uma Catraca no Terminal</h3>
+      <h3>Exemplo copiável — Média Móvel (<code>N = 5</code>) sobre sinal com ruído e degrau</h3>
       <div class="code-group">
 
-        <div class="code-shell"><div class="code-head"><span>MicroPython · terminal</span><button type="button" class="copy-code" aria-label="Copiar MicroPython · terminal">Copiar</button></div><pre class="highlight"><code>BLOQUEADA = &quot;BLOQUEADA&quot;
-LIBERADA  = &quot;LIBERADA&quot;
+        <div class="code-shell"><div class="code-head"><span>MicroPython · terminal</span><button type="button" class="copy-code" aria-label="Copiar MicroPython · terminal">Copiar</button></div><pre class="highlight"><code>sinal = [100, 104, 97, 102, 99, 200, 203, 198, 201, 200]
+TAMANHO_JANELA = 5
+janela = []
 
-estado = BLOQUEADA
-eventos = [&quot;EMPURRAR&quot;, &quot;CARTAO&quot;, &quot;CARTAO&quot;, &quot;PASSAR&quot;, &quot;EMPURRAR&quot;]
+for amostra in sinal:
+    janela.append(amostra)
+    if len(janela) &gt; TAMANHO_JANELA:
+        janela.pop(0)  # Remove a amostra mais antiga
 
-for ev in eventos:
-    anterior = estado
-
-    if estado == BLOQUEADA:
-        if ev == &quot;CARTAO&quot;:
-            estado = LIBERADA
-    elif estado == LIBERADA:
-        if ev == &quot;PASSAR&quot;:
-            estado = BLOQUEADA
-
-    print(f&quot;Evento: {ev:8s} | {anterior:9s} -&gt; {estado}&quot;)
+    media = sum(janela) / len(janela)
+    print(f&quot;Bruto: {amostra:3d} | Media({TAMANHO_JANELA}): {media:6.1f} | Janela: {janela}&quot;)
 </code></pre></div>
       </div>
 
       <div class="callout">
-        <strong>Previsão antes de rodar:</strong> o que acontece quando ocorre o evento <code>"EMPURRAR"</code> no estado <code>BLOQUEADA</code>? E quando passa um segundo <code>"CARTAO"</code> enquanto já está <code>LIBERADA</code>?
+        <strong>Previsão antes de rodar:</strong> quando o sinal salta bruscamente de ~<code>100</code> para ~<code>200</code> (um <em>degrau</em>), quantas amostras a média móvel de tamanho <code>5</code> precisa para finalmente estabilizar perto de <code>200</code>?
       </div>
 
       <h3>Bateria rápida no Terminal (3 microexercícios)</h3>
       <ol>
-        <li><strong>Função de transição segura:</strong> crie <code>def mudar_estado(novo_estado):</code> que imprime <code>"[FSM] ANTERIOR -> NOVO"</code> somente quando <code>novo_estado != estado</code> e atualiza o cronômetro <code>t_estado = time.ticks_ms()</code>.</li>
-        <li><strong>Terceiro estado:</strong> adicione o estado <code>MANUTENCAO</code> à catraca acima: o evento <code>"CHAVE"</code> leva de qualquer estado para <code>MANUTENCAO</code>, e somente <code>"RESET"</code> volta para <code>BLOQUEADA</code>.</li>
-        <li><strong>Tabela de saídas:</strong> crie um dicionário <code>SAIDAS = {"FECHADA": (1,0,0), "MOVENDO": (0,1,0), "ABERTA": (0,0,1)}</code> e teste acessar <code>SAIDAS["ABERTA"]</code>.</li>
+        <li><strong>Função reutilizável:</strong> transforme o cálculo acima em uma função <code>def media_movel(janela, novo, tamanho):</code> que atualiza a lista e retorna a média.</li>
+        <li><strong>Compromisso suavidade vs. atraso:</strong> altere <code>TAMANHO_JANELA</code> para <code>3</code> e depois para <code>8</code> no exemplo acima. Qual responde mais rápido ao degrau?</li>
+        <li><strong>Medindo o ruído removido:</strong> imprima em cada passo a diferença absoluta <code>abs(amostra - media)</code> para enxergar o quanto o filtro atuou.</li>
       </ol>
     </section>
 
     <!-- PARTE 2 -->
     <section>
-      <h2 id="sec-03">Parte 2 — Demonstração Guiada (Cancela Automática Temporizada)</h2>
+      <h2 id="sec-03">Parte 2 — Filtro RC (Hardware) vs. Média Móvel (Software)</h2>
       <p>
-        Uma cancela de estacionamento usa <strong>4 estados</strong> com temporização 100% não bloqueante (<code>time.ticks_ms()</code>):
+        Na bancada física, a melhor prática é combinar <strong>filtragem em hardware</strong> (antes do sinal entrar no ESP32) com <strong>filtragem em software</strong>:
       </p>
-      <ul>
-        <li><code>FECHADA</code> (LED Vermelho, <code>GPIO 25</code>): aguarda o botão <code>CARRO</code> (<code>GPIO 18</code>).</li>
-        <li><code>ABRINDO</code> (LED Amarelo, <code>GPIO 26</code>): dura <strong>1500 ms</strong> e passa para <code>ABERTA</code>.</li>
-        <li><code>ABERTA</code> (LED Verde, <code>GPIO 27</code>): aguarda <strong>3000 ms</strong> (se outro carro acionar o sensor, reinicia a contagem de 3000 ms!).</li>
-        <li><code>FECHANDO</code> (LED Amarelo, <code>GPIO 26</code>): dura <strong>1500 ms</strong> e volta para <code>FECHADA</code> — mas se um carro chegar durante o fechamento, <strong>reabre na próxima verificação do programa</strong> (segurança antiesmagamento).</li>
-      </ul>
 
+      <table>
+        <thead>
+          <tr>
+            <th>Abordagem</th>
+            <th>Como funciona</th>
+            <th>Vantagem / Limite</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Filtro RC (Hardware)</strong><br>Resistor + Capacitor 100 nF ao GND</td>
+            <td>O capacitor absorve variações muito rápidas de tensão diretamente no pino ADC.</td>
+            <td>Zero custo de CPU; protege contra ruído de alta frequência, mas tem resposta fixa no circuito.</td>
+          </tr>
+          <tr>
+            <td><strong>Média Móvel (Software)</strong><br>Janela deslizante de <code>N</code> amostras</td>
+            <td>Soma as últimas <code>N</code> leituras e divide por <code>N</code>.</td>
+            <td>Fácil de ajustar no código; quanto maior <code>N</code>, mais estável — porém mais lento para acompanhar mudanças bruscas.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="callout warn">
+        <strong>Simulador vs. Bancada Física:</strong> no Wokwi, o sinal do potenciômetro e do LDR é matematicamente limpo (sem ruído elétrico real). Para enxergar o filtro trabalhando no simulador, vamos <strong>injetar ruído artificial</strong> com <code>random.randint()</code>. Na bancada física, remova o ruído artificial e compare a leitura com e sem o capacitor cerâmico de <strong>100 nF</strong> entre o pino <code>GPIO 34</code> e o <code>GND</code>.
+      </div>
+
+      <h3>Demonstração Guiada — Potenciômetro com Ruído Simulado</h3>
       <details>
-        <summary>Copiar circuito Wokwi (diagram.json) — Demonstração (Cancela Automática)</summary>
+        <summary>Copiar circuito Wokwi (diagram.json) — Demonstração (Potenciômetro no ADC1)</summary>
         <div class="code-group">
 
           <div class="code-shell"><div class="code-head"><span>diagram.json · demonstração</span><button type="button" class="copy-code" aria-label="Copiar diagram.json · demonstração">Copiar</button></div><pre class="highlight"><code>{
@@ -110,106 +98,57 @@ for ev in eventos:
   &quot;editor&quot;: &quot;wokwi&quot;,
   &quot;parts&quot;: [
     { &quot;type&quot;: &quot;board-esp32-devkit-c-v4&quot;, &quot;id&quot;: &quot;esp&quot;, &quot;top&quot;: 0, &quot;left&quot;: 0 },
-    { &quot;type&quot;: &quot;wokwi-pushbutton&quot;, &quot;id&quot;: &quot;btn_carro&quot;, &quot;top&quot;: 20, &quot;left&quot;: -160, &quot;attrs&quot;: { &quot;color&quot;: &quot;blue&quot;, &quot;label&quot;: &quot;CARRO&quot; } },
-    { &quot;type&quot;: &quot;wokwi-led&quot;, &quot;id&quot;: &quot;led_fech&quot;, &quot;top&quot;: -55, &quot;left&quot;: 185, &quot;attrs&quot;: { &quot;color&quot;: &quot;red&quot; } },
-    { &quot;type&quot;: &quot;wokwi-led&quot;, &quot;id&quot;: &quot;led_mov&quot;, &quot;top&quot;: 15, &quot;left&quot;: 185, &quot;attrs&quot;: { &quot;color&quot;: &quot;yellow&quot; } },
-    { &quot;type&quot;: &quot;wokwi-led&quot;, &quot;id&quot;: &quot;led_ab&quot;, &quot;top&quot;: 85, &quot;left&quot;: 185, &quot;attrs&quot;: { &quot;color&quot;: &quot;green&quot; } },
-    { &quot;type&quot;: &quot;wokwi-resistor&quot;, &quot;id&quot;: &quot;r1&quot;, &quot;top&quot;: 0, &quot;left&quot;: 115, &quot;attrs&quot;: { &quot;value&quot;: &quot;220&quot; } },
-    { &quot;type&quot;: &quot;wokwi-resistor&quot;, &quot;id&quot;: &quot;r2&quot;, &quot;top&quot;: 70, &quot;left&quot;: 115, &quot;attrs&quot;: { &quot;value&quot;: &quot;220&quot; } },
-    { &quot;type&quot;: &quot;wokwi-resistor&quot;, &quot;id&quot;: &quot;r3&quot;, &quot;top&quot;: 140, &quot;left&quot;: 115, &quot;attrs&quot;: { &quot;value&quot;: &quot;220&quot; } }
+    { &quot;type&quot;: &quot;wokwi-potentiometer&quot;, &quot;id&quot;: &quot;pot1&quot;, &quot;top&quot;: 10, &quot;left&quot;: -160, &quot;attrs&quot;: {} }
   ],
   &quot;connections&quot;: [
-    [ &quot;btn_carro:1.l&quot;, &quot;esp:18&quot;, &quot;blue&quot;, [] ],
-    [ &quot;btn_carro:2.l&quot;, &quot;esp:GND.1&quot;, &quot;black&quot;, [] ],
-    [ &quot;esp:25&quot;, &quot;r1:1&quot;, &quot;red&quot;, [] ],
-    [ &quot;r1:2&quot;, &quot;led_fech:A&quot;, &quot;red&quot;, [] ],
-    [ &quot;led_fech:C&quot;, &quot;esp:GND.2&quot;, &quot;black&quot;, [] ],
-    [ &quot;esp:26&quot;, &quot;r2:1&quot;, &quot;gold&quot;, [] ],
-    [ &quot;r2:2&quot;, &quot;led_mov:A&quot;, &quot;gold&quot;, [] ],
-    [ &quot;led_mov:C&quot;, &quot;esp:GND.2&quot;, &quot;black&quot;, [] ],
-    [ &quot;esp:27&quot;, &quot;r3:1&quot;, &quot;green&quot;, [] ],
-    [ &quot;r3:2&quot;, &quot;led_ab:A&quot;, &quot;green&quot;, [] ],
-    [ &quot;led_ab:C&quot;, &quot;esp:GND.2&quot;, &quot;black&quot;, [] ]
+    [ &quot;pot1:VCC&quot;, &quot;esp:3V3&quot;, &quot;red&quot;, [] ],
+    [ &quot;pot1:GND&quot;, &quot;esp:GND.1&quot;, &quot;black&quot;, [] ],
+    [ &quot;pot1:SIG&quot;, &quot;esp:34&quot;, &quot;green&quot;, [] ]
   ]
 }
 </code></pre></div>
         </div>
       </details>
 
-      <h3>Código da Demonstração (<code>main.py</code>)</h3>
       <div class="code-group">
 
-        <div class="code-shell"><div class="code-head"><span>MicroPython · demonstracao</span><button type="button" class="copy-code" aria-label="Copiar MicroPython · demonstracao">Copiar</button></div><pre class="highlight"><code>from machine import Pin
-import time
+        <div class="code-shell"><div class="code-head"><span>MicroPython · demonstracao</span><button type="button" class="copy-code" aria-label="Copiar MicroPython · demonstracao">Copiar</button></div><pre class="highlight"><code>from machine import Pin, ADC
+import time, random
 
-btn_carro = Pin(18, Pin.IN, Pin.PULL_UP)
-led_verm  = Pin(25, Pin.OUT, value=0)
-led_amar  = Pin(26, Pin.OUT, value=0)
-led_verd  = Pin(27, Pin.OUT, value=0)
+pot = ADC(Pin(34))
+pot.atten(ADC.ATTN_11DB)
+pot.width(ADC.WIDTH_12BIT)
 
-FECHADA  = &quot;FECHADA&quot;
-ABRINDO  = &quot;ABRINDO&quot;
-ABERTA   = &quot;ABERTA&quot;
-FECHANDO = &quot;FECHANDO&quot;
+janela = []
+TAMANHO = 5
 
-estado = FECHADA
-t_estado = time.ticks_ms()
-
-def ir_para(novo):
-    global estado, t_estado
-    print(f&quot;[FSM] {estado} -&gt; {novo}&quot;)
-    estado = novo
-    t_estado = time.ticks_ms()
-
-print(&quot;Cancela iniciada no estado:&quot;, estado)
+def ler_com_ruido():
+    val = pot.read() + random.randint(-90, 90)
+    return max(0, min(4095, val))
 
 while True:
-    agora = time.ticks_ms()
-    decorrido = time.ticks_diff(agora, t_estado)
-    carro = (btn_carro.value() == 0)
+    bruto = ler_com_ruido()
+    janela.append(bruto)
+    if len(janela) &gt; TAMANHO:
+        janela.pop(0)
 
-    if estado == FECHADA:
-        led_verm.value(1); led_amar.value(0); led_verd.value(0)
-        if carro:
-            ir_para(ABRINDO)
-
-    elif estado == ABRINDO:
-        led_verm.value(0); led_amar.value(1); led_verd.value(0)
-        if decorrido &gt;= 1500:
-            ir_para(ABERTA)
-
-    elif estado == ABERTA:
-        led_verm.value(0); led_amar.value(0); led_verd.value(1)
-        if carro:
-            t_estado = agora               # Renova tempo de permanencia aberta
-        elif decorrido &gt;= 3000:
-            ir_para(FECHANDO)
-
-    elif estado == FECHANDO:
-        led_verm.value(0); led_amar.value(1); led_verd.value(0)
-        if carro:
-            ir_para(ABRINDO)               # Seguranca antiesmagamento!
-        elif decorrido &gt;= 1500:
-            ir_para(FECHADA)
+    filtrado = sum(janela) // len(janela)
+    print(f&quot;Bruto(ruido): {bruto:4d} | Filtrado(N={TAMANHO}): {filtrado:4d}&quot;)
+    time.sleep(0.2)
 </code></pre></div>
       </div>
     </section>
 
     <!-- PARTE 3 -->
     <section>
-      <h2 id="sec-04">Parte 3 — Exercício Prático (Misturador Industrial com FSM e Emergência)</h2>
+      <h2 id="sec-04">Parte 3 — Exercício Prático (LDR Estabilizado: Janela Curta vs. Janela Longa)</h2>
       <p>
-        Modele um <strong>misturador industrial de batelada</strong> com <strong>5 estados</strong> (<code>REPOUSO</code>, <code>ENCHENDO</code>, <code>MISTURANDO</code>, <code>DRENANDO</code> e <code>EMERGENCIA</code>), sem usar nenhum <code>time.sleep()</code> bloqueante:
+        Um sensor de luminosidade <strong>LDR</strong> (<code>GPIO 34</code>) controla uma luminária (LED amarelo no <code>GPIO 25</code>) em um galpão com interferência elétrica.
+        Vamos comparar <strong>duas médias móveis ao mesmo tempo</strong> sobre o mesmo sinal ruidoso: uma rápida (<code>N = 3</code>) e uma suave (<code>N = 10</code>).
       </p>
-      <ul>
-        <li><strong>Botão Iniciar (<code>GPIO 18</code>, <code>PULL_UP</code>):</strong> inicia o ciclo somente se estiver em <code>REPOUSO</code>.</li>
-        <li><strong>Botão Reset (<code>GPIO 19</code>, <code>PULL_UP</code>):</strong> tira a máquina de <code>EMERGENCIA</code> e retorna para <code>REPOUSO</code> (somente se a chave de emergência já estiver desativada).</li>
-        <li><strong>Chave Emergência (<code>GPIO 21</code>, <code>PULL_UP</code>):</strong> ativa em <code>0</code>; interrompe qualquer etapa na próxima verificação do programa.</li>
-        <li><strong>Atuadores (LEDs):</strong> Válvula Entrada (Azul, <code>GPIO 25</code>), Motor Misturador (Verde, <code>GPIO 26</code>), Válvula Saída (Amarelo, <code>GPIO 27</code>) e Alarme (Vermelho, <code>GPIO 14</code>).</li>
-      </ul>
 
       <details>
-        <summary>Copiar circuito Wokwi (diagram.json) — Exercício (Misturador Industrial FSM)</summary>
+        <summary>Copiar circuito Wokwi (diagram.json) — Exercício (LDR + LED Indicador)</summary>
         <div class="code-group">
 
           <div class="code-shell"><div class="code-head"><span>diagram.json · exercício</span><button type="button" class="copy-code" aria-label="Copiar diagram.json · exercício">Copiar</button></div><pre class="highlight"><code>{
@@ -218,37 +157,17 @@ while True:
   &quot;editor&quot;: &quot;wokwi&quot;,
   &quot;parts&quot;: [
     { &quot;type&quot;: &quot;board-esp32-devkit-c-v4&quot;, &quot;id&quot;: &quot;esp&quot;, &quot;top&quot;: 0, &quot;left&quot;: 0 },
-    { &quot;type&quot;: &quot;wokwi-pushbutton&quot;, &quot;id&quot;: &quot;btn_ini&quot;, &quot;top&quot;: -75, &quot;left&quot;: -165, &quot;attrs&quot;: { &quot;color&quot;: &quot;green&quot;, &quot;label&quot;: &quot;INICIAR&quot; } },
-    { &quot;type&quot;: &quot;wokwi-pushbutton&quot;, &quot;id&quot;: &quot;btn_rst&quot;, &quot;top&quot;: 5, &quot;left&quot;: -165, &quot;attrs&quot;: { &quot;color&quot;: &quot;blue&quot;, &quot;label&quot;: &quot;RESET&quot; } },
-    { &quot;type&quot;: &quot;wokwi-slide-switch&quot;, &quot;id&quot;: &quot;sw_emg&quot;, &quot;top&quot;: 95, &quot;left&quot;: -160, &quot;attrs&quot;: {} },
-    { &quot;type&quot;: &quot;wokwi-led&quot;, &quot;id&quot;: &quot;led_ent&quot;, &quot;top&quot;: -70, &quot;left&quot;: 185, &quot;attrs&quot;: { &quot;color&quot;: &quot;blue&quot; } },
-    { &quot;type&quot;: &quot;wokwi-led&quot;, &quot;id&quot;: &quot;led_mot&quot;, &quot;top&quot;: -5, &quot;left&quot;: 185, &quot;attrs&quot;: { &quot;color&quot;: &quot;green&quot; } },
-    { &quot;type&quot;: &quot;wokwi-led&quot;, &quot;id&quot;: &quot;led_sai&quot;, &quot;top&quot;: 60, &quot;left&quot;: 185, &quot;attrs&quot;: { &quot;color&quot;: &quot;yellow&quot; } },
-    { &quot;type&quot;: &quot;wokwi-led&quot;, &quot;id&quot;: &quot;led_alm&quot;, &quot;top&quot;: 125, &quot;left&quot;: 185, &quot;attrs&quot;: { &quot;color&quot;: &quot;red&quot; } },
-    { &quot;type&quot;: &quot;wokwi-resistor&quot;, &quot;id&quot;: &quot;r1&quot;, &quot;top&quot;: -45, &quot;left&quot;: 115, &quot;attrs&quot;: { &quot;value&quot;: &quot;220&quot; } },
-    { &quot;type&quot;: &quot;wokwi-resistor&quot;, &quot;id&quot;: &quot;r2&quot;, &quot;top&quot;: 20, &quot;left&quot;: 115, &quot;attrs&quot;: { &quot;value&quot;: &quot;220&quot; } },
-    { &quot;type&quot;: &quot;wokwi-resistor&quot;, &quot;id&quot;: &quot;r3&quot;, &quot;top&quot;: 85, &quot;left&quot;: 115, &quot;attrs&quot;: { &quot;value&quot;: &quot;220&quot; } },
-    { &quot;type&quot;: &quot;wokwi-resistor&quot;, &quot;id&quot;: &quot;r4&quot;, &quot;top&quot;: 150, &quot;left&quot;: 115, &quot;attrs&quot;: { &quot;value&quot;: &quot;220&quot; } }
+    { &quot;type&quot;: &quot;wokwi-photoresistor-sensor&quot;, &quot;id&quot;: &quot;ldr1&quot;, &quot;top&quot;: -20, &quot;left&quot;: -220, &quot;attrs&quot;: {} },
+    { &quot;type&quot;: &quot;wokwi-led&quot;, &quot;id&quot;: &quot;led_luz&quot;, &quot;top&quot;: 0, &quot;left&quot;: 185, &quot;attrs&quot;: { &quot;color&quot;: &quot;yellow&quot; } },
+    { &quot;type&quot;: &quot;wokwi-resistor&quot;, &quot;id&quot;: &quot;r1&quot;, &quot;top&quot;: 55, &quot;left&quot;: 115, &quot;attrs&quot;: { &quot;value&quot;: &quot;220&quot; } }
   ],
   &quot;connections&quot;: [
-    [ &quot;btn_ini:1.l&quot;, &quot;esp:18&quot;, &quot;green&quot;, [] ],
-    [ &quot;btn_ini:2.l&quot;, &quot;esp:GND.1&quot;, &quot;black&quot;, [] ],
-    [ &quot;btn_rst:1.l&quot;, &quot;esp:19&quot;, &quot;blue&quot;, [] ],
-    [ &quot;btn_rst:2.l&quot;, &quot;esp:GND.1&quot;, &quot;black&quot;, [] ],
-    [ &quot;sw_emg:2&quot;, &quot;esp:21&quot;, &quot;red&quot;, [] ],
-    [ &quot;sw_emg:3&quot;, &quot;esp:GND.1&quot;, &quot;black&quot;, [] ],
-    [ &quot;esp:25&quot;, &quot;r1:1&quot;, &quot;blue&quot;, [] ],
-    [ &quot;r1:2&quot;, &quot;led_ent:A&quot;, &quot;blue&quot;, [] ],
-    [ &quot;led_ent:C&quot;, &quot;esp:GND.2&quot;, &quot;black&quot;, [] ],
-    [ &quot;esp:26&quot;, &quot;r2:1&quot;, &quot;green&quot;, [] ],
-    [ &quot;r2:2&quot;, &quot;led_mot:A&quot;, &quot;green&quot;, [] ],
-    [ &quot;led_mot:C&quot;, &quot;esp:GND.2&quot;, &quot;black&quot;, [] ],
-    [ &quot;esp:27&quot;, &quot;r3:1&quot;, &quot;gold&quot;, [] ],
-    [ &quot;r3:2&quot;, &quot;led_sai:A&quot;, &quot;gold&quot;, [] ],
-    [ &quot;led_sai:C&quot;, &quot;esp:GND.2&quot;, &quot;black&quot;, [] ],
-    [ &quot;esp:14&quot;, &quot;r4:1&quot;, &quot;red&quot;, [] ],
-    [ &quot;r4:2&quot;, &quot;led_alm:A&quot;, &quot;red&quot;, [] ],
-    [ &quot;led_alm:C&quot;, &quot;esp:GND.1&quot;, &quot;black&quot;, [] ]
+    [ &quot;ldr1:VCC&quot;, &quot;esp:3V3&quot;, &quot;red&quot;, [] ],
+    [ &quot;ldr1:GND&quot;, &quot;esp:GND.1&quot;, &quot;black&quot;, [] ],
+    [ &quot;ldr1:AO&quot;, &quot;esp:34&quot;, &quot;green&quot;, [] ],
+    [ &quot;esp:25&quot;, &quot;r1:1&quot;, &quot;gold&quot;, [] ],
+    [ &quot;r1:2&quot;, &quot;led_luz:A&quot;, &quot;gold&quot;, [] ],
+    [ &quot;led_luz:C&quot;, &quot;esp:GND.2&quot;, &quot;black&quot;, [] ]
   ]
 }
 </code></pre></div>
@@ -257,19 +176,18 @@ while True:
 
       <h3>Regras de operação</h3>
       <ol>
-        <li><strong>Sequência automática:</strong> <code>REPOUSO</code> → (botão <code>INICIAR</code>) → <code>ENCHENDO</code> (<strong>3000 ms</strong>, só LED Azul) → <code>MISTURANDO</code> (<strong>4000 ms</strong>, só LED Verde) → <code>DRENANDO</code> (<strong>3000 ms</strong>, só LED Amarelo) → volta para <code>REPOUSO</code>.</li>
-        <li><strong>Prioridade global de Emergência:</strong> se a chave <code>sw_emg</code> for ativada (<code>0</code>) em <em>qualquer</em> estado, transite na próxima verificação do programa para <code>EMERGENCIA</code> (desliga Azul, Verde e Amarelo; liga LED Vermelho).</li>
-        <li><strong>Rearme seguro (<em>latched</em>):</strong> desativar a chave de emergência <strong>não</strong> religa a máquina sozinha! O sistema deve permanecer em <code>EMERGENCIA</code> até que a chave esteja desativada (<code>1</code>) <strong>e</strong> o operador pressione <code>RESET</code>, voltando para <code>REPOUSO</code>.</li>
-        <li>Imprima no console todas as transições de estado no formato <code>[FSM] ORIGEM -> DESTINO</code>.</li>
+        <li>Crie a função <code>ler_ldr_ruidoso()</code> somando <code>random.randint(-120, 120)</code> à leitura de <code>ldr.read()</code> (limitado entre <code>0</code> e <code>4095</code>).</li>
+        <li>Crie uma única função <code>atualizar_media(janela, valor, tamanho)</code> e use-a para manter duas listas separadas: <code>janela_3</code> (<code>N = 3</code>) e <code>janela_10</code> (<code>N = 10</code>).</li>
+        <li>Acione o LED (<code>GPIO 25</code>) usando a saída da <strong>janela de 10 amostras</strong> com histerese (acende se <code>&gt;= 2500</code>, apaga se <code>&lt;= 2000</code>).</li>
+        <li>Exiba no console, a cada <code>0.2 s</code>: <code>Bruto | Media(3) | Media(10) | LED</code>.</li>
       </ol>
 
       <div class="callout ok">
         <strong>Verificação obrigatória ao final da aula:</strong>
         <ul class="checklist">
-          <li>Inicie um ciclo completo e confirme a sequência limpa: Azul (3 s) → Verde (4 s) → Amarelo (3 s) → Tudo apagado.</li>
-          <li>Acione a chave de Emergência no meio de <code>MISTURANDO</code>: o LED Verde apaga na hora e o Vermelho acende?</li>
-          <li>Desative a chave de Emergência sem apertar <code>RESET</code>: o sistema permanece travado em <code>EMERGENCIA</code>?</li>
-          <li>Aperte <code>RESET</code> (com a chave desativada) e confirme o retorno seguro para <code>REPOUSO</code>.</li>
+          <li>Com o LDR parado, observe que <code>Media(10)</code> oscila bem menos que <code>Bruto</code> e <code>Media(3)</code>.</li>
+          <li>Mude a luminosidade do LDR bruscamente (degrau de claro para escuro) e observe que <code>Media(3)</code> acompanha rápido, enquanto <code>Media(10)</code> leva cerca de 2 segundos para estabilizar.</li>
+          <li>Explique ao professor por que usar <code>N = 100</code> seria ruim para um sensor de segurança ou fim de curso.</li>
         </ul>
       </div>
     </section>
@@ -279,82 +197,45 @@ while True:
       <h2 id="sec-05">Gabarito Comentado (Conferir somente após tentar)</h2>
 
       <details>
-        <summary>Ver gabarito — Exercício Prático (Misturador Industrial FSM)</summary>
+        <summary>Ver gabarito — Exercício Prático (LDR com Janela Curta vs. Longa)</summary>
         <div class="code-group">
 
-          <div class="code-shell"><div class="code-head"><span>MicroPython · gabarito</span><button type="button" class="copy-code" aria-label="Copiar MicroPython · gabarito">Copiar</button></div><pre class="highlight"><code>from machine import Pin
-import time
+          <div class="code-shell"><div class="code-head"><span>MicroPython · gabarito</span><button type="button" class="copy-code" aria-label="Copiar MicroPython · gabarito">Copiar</button></div><pre class="highlight"><code>from machine import Pin, ADC
+import time, random
 
-btn_ini = Pin(18, Pin.IN, Pin.PULL_UP)
-btn_rst = Pin(19, Pin.IN, Pin.PULL_UP)
-sw_emg  = Pin(21, Pin.IN, Pin.PULL_UP)
+ldr = ADC(Pin(34))
+ldr.atten(ADC.ATTN_11DB)
+ldr.width(ADC.WIDTH_12BIT)
+led = Pin(25, Pin.OUT, value=0)
 
-valv_ent = Pin(25, Pin.OUT, value=0)
-motor    = Pin(26, Pin.OUT, value=0)
-valv_sai = Pin(27, Pin.OUT, value=0)
-alarme   = Pin(14, Pin.OUT, value=0)
+janela_3 = []
+janela_10 = []
+estado_led = 0
 
-REPOUSO    = &quot;REPOUSO&quot;
-ENCHENDO   = &quot;ENCHENDO&quot;
-MISTURANDO = &quot;MISTURANDO&quot;
-DRENANDO   = &quot;DRENANDO&quot;
-EMERGENCIA = &quot;EMERGENCIA&quot;
+def ler_ldr_ruidoso():
+    val = ldr.read() + random.randint(-120, 120)
+    return max(0, min(4095, val))
 
-estado = REPOUSO
-t_estado = time.ticks_ms()
-
-def ir_para(novo):
-    global estado, t_estado
-    if novo != estado:
-        print(f&quot;[FSM] {estado} -&gt; {novo}&quot;)
-        estado = novo
-        t_estado = time.ticks_ms()
-
-def definir_saidas(ent, mot, sai, alm):
-    valv_ent.value(ent)
-    motor.value(mot)
-    valv_sai.value(sai)
-    alarme.value(alm)
-
-print(&quot;Misturador pronto no estado:&quot;, estado)
+def atualizar_media(janela, valor, tamanho):
+    janela.append(valor)
+    if len(janela) &gt; tamanho:
+        janela.pop(0)
+    return sum(janela) // len(janela)
 
 while True:
-    agora = time.ticks_ms()
-    decorrido = time.ticks_diff(agora, t_estado)
+    bruto = ler_ldr_ruidoso()
+    m3 = atualizar_media(janela_3, bruto, 3)
+    m10 = atualizar_media(janela_10, bruto, 10)
 
-    iniciar = (btn_ini.value() == 0)
-    reset   = (btn_rst.value() == 0)
-    emerg   = (sw_emg.value() == 0)
+    if m10 &gt;= 2500:
+        estado_led = 1
+    elif m10 &lt;= 2000:
+        estado_led = 0
 
-    # Prioridade global: emergencia vence qualquer estado
-    if emerg and estado != EMERGENCIA:
-        ir_para(EMERGENCIA)
-
-    if estado == EMERGENCIA:
-        definir_saidas(0, 0, 0, 1)
-        if not emerg and reset:
-            ir_para(REPOUSO)
-
-    elif estado == REPOUSO:
-        definir_saidas(0, 0, 0, 0)
-        if iniciar:
-            ir_para(ENCHENDO)
-
-    elif estado == ENCHENDO:
-        definir_saidas(1, 0, 0, 0)
-        if decorrido &gt;= 3000:
-            ir_para(MISTURANDO)
-
-    elif estado == MISTURANDO:
-        definir_saidas(0, 1, 0, 0)
-        if decorrido &gt;= 4000:
-            ir_para(DRENANDO)
-
-    elif estado == DRENANDO:
-        definir_saidas(0, 0, 1, 0)
-        if decorrido &gt;= 3000:
-            ir_para(REPOUSO)
+    led.value(estado_led)
+    print(f&quot;Bruto: {bruto:4d} | Media(3): {m3:4d} | Media(10): {m10:4d} | LED: {estado_led}&quot;)
+    time.sleep(0.2)
 </code></pre></div>
         </div>
       </details>
-    </section><section class="practice-download"><h2 id="sec-06">Arquivos para praticar</h2><p>Baixe os códigos desta aula e o enunciado no próprio arquivo Python. No Wokwi, copie um programa por vez para <code>main.py</code> e o circuito correspondente para <code>diagram.json</code>. Gabaritos ficam separados.</p><a class="btn btn-primary" href="../downloads/aula-22.zip" download>Baixar aula 22 · ZIP</a> <a class="btn" href="../downloads/pse-completo.zip" download>Pacote completo · 30 aulas</a></section><div class="article-finish"><h2>Concluiu a prática?</h2><p>Confira os testes do enunciado e explique o resultado antes de marcar.</p><button class="complete-btn" data-complete="22"><span>Marcar como lido</span></button></div><nav class="pager" aria-label="Sequência de aulas"><a class="pager-link" href="21.html">← Aula 21</a><a class="pager-link" href="23.html">Aula 23 →</a></nav></div></article><aside class="page-toc"><div class="toc-title">NESTA PÁGINA</div><a class="toc-link" href="#sec-01">Estados tornam as permissões visíveis</a><a class="toc-link" href="#sec-02">Parte 1 — Aquecimento no Terminal (REPL, sem fios)</a><a class="toc-link" href="#sec-03">Parte 2 — Demonstração Guiada (Cancela Automática Temporizada)</a><a class="toc-link" href="#sec-04">Parte 3 — Exercício Prático (Misturador Industrial com FSM e Emergência)</a><a class="toc-link" href="#sec-05">Gabarito Comentado (Conferir somente após tentar)</a><a class="toc-link" href="#sec-06">Arquivos para praticar</a></aside></div></main><footer class="site-footer"><span>PSE · Programação de Sistemas Embarcados</span><span>ESP32 clássico · MicroPython · Mecatrônica</span></footer></div></div><div class="sidebar-scrim" id="sidebar-scrim"></div><div class="search-backdrop" id="search-backdrop" hidden><section class="search-dialog" role="dialog" aria-modal="true" aria-labelledby="search-title"><div class="search-dialog-head"><h2 id="search-title">Encontre um assunto</h2><button type="button" class="search-close" id="search-close" aria-label="Fechar busca">Esc ×</button></div><label class="search-input-wrap"><svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="search-input" type="search" autocomplete="off" placeholder="Ex.: ADC, histerese, PID…" aria-label="Buscar assuntos"></label><div class="search-results" id="search-results" aria-live="polite"></div><p class="search-tip">Pesquise por conceito, método ou palavra do texto. Funciona sem internet.</p></section></div><div id="toast" class="toast" role="status" aria-live="polite"></div><script src="../assets/search-index.js" defer></script><script src="../../shared/site.js" defer></script><script src="../../shared/navigation.js" defer></script><script src="../assets/pse.js" defer></script></body></html>
+    </section><section class="practice-download"><h2 id="sec-06">Arquivos para praticar</h2><p>Baixe os códigos desta aula e o enunciado no próprio arquivo Python. No Wokwi, copie um programa por vez para <code>main.py</code> e o circuito correspondente para <code>diagram.json</code>. Gabaritos ficam separados.</p><a class="btn btn-primary" href="../downloads/aula-22.zip" download>Baixar aula 22 · ZIP</a> <a class="btn" href="../downloads/pse-completo.zip" download>Pacote completo · 38 aulas</a></section><div class="article-finish"><h2>Concluiu a prática?</h2><p>Confira os testes do enunciado e explique o resultado antes de marcar.</p><button class="complete-btn" data-complete="22"><span>Marcar como lido</span></button></div><nav class="pager" aria-label="Sequência de aulas"><a class="pager-link" href="21.html">← Aula anterior</a><a class="pager-link" href="23.html">Próxima aula →</a></nav></div></article><aside class="page-toc"><div class="toc-title">NESTA PÁGINA</div><a class="toc-link" href="#sec-01">Filtrar altera o que você enxerga e quando enxerga</a><a class="toc-link" href="#sec-02">Parte 1 — Aquecimento no Terminal (REPL, sem fios)</a><a class="toc-link" href="#sec-03">Parte 2 — Filtro RC (Hardware) vs. Média Móvel (Software)</a><a class="toc-link" href="#sec-04">Parte 3 — Exercício Prático (LDR Estabilizado: Janela Curta vs. Janela Longa)</a><a class="toc-link" href="#sec-05">Gabarito Comentado (Conferir somente após tentar)</a><a class="toc-link" href="#sec-06">Arquivos para praticar</a></aside></div></main><footer class="site-footer"><span>PSE · Programação de Sistemas Embarcados</span><span>ESP32 clássico · MicroPython · Mecatrônica</span></footer></div></div><div class="sidebar-scrim" id="sidebar-scrim"></div><div class="search-backdrop" id="search-backdrop" hidden><section class="search-dialog" role="dialog" aria-modal="true" aria-labelledby="search-title"><div class="search-dialog-head"><h2 id="search-title">Encontre um assunto</h2><button type="button" class="search-close" id="search-close" aria-label="Fechar busca">Esc ×</button></div><label class="search-input-wrap"><svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="search-input" type="search" autocomplete="off" placeholder="Ex.: ADC, histerese, PID…" aria-label="Buscar assuntos"></label><div class="search-results" id="search-results" aria-live="polite"></div><p class="search-tip">Pesquise por conceito, método ou palavra do texto. Funciona sem internet.</p></section></div><div id="toast" class="toast" role="status" aria-live="polite"></div><script src="../assets/search-index.js" defer></script><script src="../../shared/site.js" defer></script><script src="../../shared/navigation.js" defer></script><script src="../assets/pse.js" defer></script></body></html>

@@ -1,14 +1,25 @@
-# Aula 24: Atuadores: Servo Motor e Ponte H
+# Aula 24: Linearização de NTC 10k e Comparação de Medidas
 # Objetivo: acompanhar o bloco terminal da página correspondente.
 # Entradas, pinagem e comportamento esperado: consulte README.md desta aula.
 # Ambiente: terminal Python/MicroPython; confira input/loops/arquivos antes de executar.
-DUTY_MIN = 1638   # 0.5 ms em 50 Hz (0 graus)
-DUTY_MAX = 8192   # 2.5 ms em 50 Hz (180 graus)
+import math
 
-def angulo_para_duty(angulo):
-    # Limita (clamp) o angulo entre 0 e 180 no modelo Wokwi; calibrar limites no servo real.
-    angulo = max(0, min(180, angulo))
-    return int(DUTY_MIN + (angulo / 180.0) * (DUTY_MAX - DUTY_MIN))
+BETA = 3950
+R0 = 10000.0
+T0 = 298.15   # 25 °C em Kelvin
 
-for ang in [-20, 0, 45, 90, 180, 210]:
-    print(f"Angulo pedido: {ang:4d}° -> duty_u16: {angulo_para_duty(ang)}")
+def resistencia_para_celsius(r_ntc):
+    inv_t = (1.0 / T0) + (math.log(r_ntc / R0) / BETA)
+    return (1.0 / inv_t) - 273.15
+
+def erro_percentual(medido, referencia):
+    if referencia <= -273.15:
+        raise ValueError("Referencia abaixo do zero absoluto")
+    # Diferenca relativa a temperatura absoluta da referencia (kelvin).
+    return abs(medido - referencia) / (referencia + 273.15) * 100.0
+
+for r in [27200, 10000, 3600]:
+    temp = resistencia_para_celsius(r)
+    print(f"R_ntc = {r:5d} ohm -> {temp:5.1f} °C")
+
+print(f"Erro (25.6 vs 25.0): {erro_percentual(25.6, 25.0):.2f}%")

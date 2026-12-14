@@ -1,0 +1,1 @@
+Mostra 1, 2 e 3; termina com contador 4.

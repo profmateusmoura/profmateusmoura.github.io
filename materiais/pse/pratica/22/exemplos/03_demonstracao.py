@@ -1,56 +1,27 @@
-# Aula 22: Máquina de Estados Finitos (FSM)
+# Aula 22: Filtro de Média Móvel e Filtro RC
 # Objetivo: acompanhar o bloco demonstracao da página correspondente.
 # Entradas, pinagem e comportamento esperado: consulte README.md desta aula.
 # Ambiente: MicroPython/ESP32; requer montagem ou Wokwi.
-from machine import Pin
-import time
+from machine import Pin, ADC
+import time, random
 
-btn_carro = Pin(18, Pin.IN, Pin.PULL_UP)
-led_verm  = Pin(25, Pin.OUT, value=0)
-led_amar  = Pin(26, Pin.OUT, value=0)
-led_verd  = Pin(27, Pin.OUT, value=0)
+pot = ADC(Pin(34))
+pot.atten(ADC.ATTN_11DB)
+pot.width(ADC.WIDTH_12BIT)
 
-FECHADA  = "FECHADA"
-ABRINDO  = "ABRINDO"
-ABERTA   = "ABERTA"
-FECHANDO = "FECHANDO"
+janela = []
+TAMANHO = 5
 
-estado = FECHADA
-t_estado = time.ticks_ms()
-
-def ir_para(novo):
-    global estado, t_estado
-    print(f"[FSM] {estado} -> {novo}")
-    estado = novo
-    t_estado = time.ticks_ms()
-
-print("Cancela iniciada no estado:", estado)
+def ler_com_ruido():
+    val = pot.read() + random.randint(-90, 90)
+    return max(0, min(4095, val))
 
 while True:
-    agora = time.ticks_ms()
-    decorrido = time.ticks_diff(agora, t_estado)
-    carro = (btn_carro.value() == 0)
+    bruto = ler_com_ruido()
+    janela.append(bruto)
+    if len(janela) > TAMANHO:
+        janela.pop(0)
 
-    if estado == FECHADA:
-        led_verm.value(1); led_amar.value(0); led_verd.value(0)
-        if carro:
-            ir_para(ABRINDO)
-
-    elif estado == ABRINDO:
-        led_verm.value(0); led_amar.value(1); led_verd.value(0)
-        if decorrido >= 1500:
-            ir_para(ABERTA)
-
-    elif estado == ABERTA:
-        led_verm.value(0); led_amar.value(0); led_verd.value(1)
-        if carro:
-            t_estado = agora               # Renova tempo de permanencia aberta
-        elif decorrido >= 3000:
-            ir_para(FECHANDO)
-
-    elif estado == FECHANDO:
-        led_verm.value(0); led_amar.value(1); led_verd.value(0)
-        if carro:
-            ir_para(ABRINDO)               # Seguranca antiesmagamento!
-        elif decorrido >= 1500:
-            ir_para(FECHADA)
+    filtrado = sum(janela) // len(janela)
+    print(f"Bruto(ruido): {bruto:4d} | Filtrado(N={TAMANHO}): {filtrado:4d}")
+    time.sleep(0.2)

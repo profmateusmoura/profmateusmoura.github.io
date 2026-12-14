@@ -1,39 +1,41 @@
-# Aula 25: Controle em Malha Fechada (Proporcional P)
+# Aula 25: Matrizes e Teclado 4×4 sem Biblioteca
 # Objetivo: acompanhar o bloco demonstracao da página correspondente.
 # Entradas, pinagem e comportamento esperado: consulte README.md desta aula.
 # Ambiente: MicroPython/ESP32; requer montagem ou Wokwi.
-from machine import Pin, ADC, PWM
+from machine import Pin
 import time
 
-adc_sp = ADC(Pin(34))
-adc_pv = ADC(Pin(35))
-adc_sp.atten(ADC.ATTN_11DB)
-adc_sp.width(ADC.WIDTH_12BIT)
-adc_pv.atten(ADC.ATTN_11DB)
-adc_pv.width(ADC.WIDTH_12BIT)
+LINHAS = [Pin(p, Pin.OPEN_DRAIN, value=1) for p in (13, 14, 27, 26)]
+COLUNAS = [Pin(p, Pin.IN, Pin.PULL_UP) for p in (25, 33, 32, 18)]
 
-atuador = PWM(Pin(25), freq=1000, duty_u16=0)
+TECLAS = [
+    ["1", "2", "3", "A"],
+    ["4", "5", "6", "B"],
+    ["7", "8", "9", "C"],
+    ["*", "0", "#", "D"]
+]
 
-KP = 2.5   # Ganho proporcional (2.5% de PWM por 1% de erro)
+# OPEN_DRAIN: 1 libera a linha (alta impedancia); 0 a leva ao GND.
+for linha in LINHAS:
+    linha.value(1)
 
-def calcular_p(sp, pv, kp):
-    erro = sp - pv
-    u = max(0.0, min(100.0, kp * erro))
-    return erro, u
+def ler_tecla():
+    for l in range(4):
+        LINHAS[l].value(0)                # Ativa apenas a linha l
+        for c in range(4):
+            if COLUNAS[c].value() == 0:   # Tecla pressionada!
+                time.sleep_ms(30)         # Debounce
+                while COLUNAS[c].value() == 0:
+                    time.sleep_ms(10)     # Aguarda soltar a tecla
+                LINHAS[l].value(1)
+                return TECLAS[l][c]
+        LINHAS[l].value(1)                # Desativa a linha l
+    return None
 
-t_ctrl = time.ticks_ms()
+print("Teclado 4x4 pronto. Pressione qualquer tecla...")
 
 while True:
-    agora = time.ticks_ms()
-
-    # Malha de controle executada com periodo fixo Ts = 200 ms
-    if time.ticks_diff(agora, t_ctrl) >= 200:
-        t_ctrl = agora
-        sp = (adc_sp.read() * 100.0) / 4095
-        pv = (adc_pv.read() * 100.0) / 4095
-
-        erro, u_pct = calcular_p(sp, pv, KP)
-        duty = int((u_pct / 100.0) * 65535)
-        atuador.duty_u16(duty)
-
-        print(f"SP: {sp:5.1f}% | PV: {pv:5.1f}% | Erro: {erro:+5.1f}% | PWM: {u_pct:5.1f}%")
+    tecla = ler_tecla()
+    if tecla is not None:
+        print("Tecla pressionada:", tecla)
+    time.sleep_ms(20)

@@ -1,27 +1,32 @@
-# Aula 14: Filtro de Média Móvel e Filtro RC
+# Aula 14: Condicionais ( if/elif/else ) e Histerese
 # Objetivo: acompanhar o bloco demonstracao da página correspondente.
 # Entradas, pinagem e comportamento esperado: consulte README.md desta aula.
 # Ambiente: MicroPython/ESP32; requer montagem ou Wokwi.
 from machine import Pin, ADC
-import time, random
+import time
 
-pot = ADC(Pin(34))
-pot.atten(ADC.ATTN_11DB)
-pot.width(ADC.WIDTH_12BIT)
+sensor_temp = ADC(Pin(34))
+sensor_temp.atten(ADC.ATTN_11DB)
+sensor_temp.width(ADC.WIDTH_12BIT)
 
-janela = []
-TAMANHO = 5
+chave_hab = Pin(18, Pin.IN, Pin.PULL_UP)  # 0 = Habilitado, 1 = Desabilitado
+exaustor = Pin(25, Pin.OUT, value=0)
 
-def ler_com_ruido():
-    val = pot.read() + random.randint(-90, 90)
-    return max(0, min(4095, val))
+estado_exaustor = 0
 
 while True:
-    bruto = ler_com_ruido()
-    janela.append(bruto)
-    if len(janela) > TAMANHO:
-        janela.pop(0)
+    leitura = sensor_temp.read()
+    habilitado = (chave_hab.value() == 0)
 
-    filtrado = sum(janela) // len(janela)
-    print(f"Bruto(ruido): {bruto:4d} | Filtrado(N={TAMANHO}): {filtrado:4d}")
+    if not habilitado:
+        estado_exaustor = 0
+    else:
+        if leitura >= 2400:
+            estado_exaustor = 1
+        elif leitura <= 1800:
+            estado_exaustor = 0
+        # Entre 1801 e 2399 mantem estado_exaustor inalterado
+
+    exaustor.value(estado_exaustor)
+    print(f"Hab: {habilitado} | Temp(ADC): {leitura:4d} | Exaustor: {estado_exaustor}")
     time.sleep(0.2)

@@ -1,3 +1,5 @@
+> Registro da revisão inicial de 30 aulas. A sequência atual de 38 aulas está em REORGANIZACAO.md.
+
 # Revisão de PSE
 
 ## Organização didática

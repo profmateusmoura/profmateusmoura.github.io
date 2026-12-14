@@ -1,35 +1,30 @@
-"""AULA 30 — Arquitetura Integrada: FSM, PID e Watchdog ( WDT )
+"""AULA 30 — Máquina de Estados Finitos (FSM)
 
 OBJETIVO E ENUNCIADO
-Parte 3 — Exercício Prático (Planta Integrada: FSM + PID + WDT + OLED + JSON) Este exercício é o
-modelo de arquitetura oficial para os projetos das oficinas complementares. Ele reúne em um
-único firmware não bloqueante: Potenciômetro ( GPIO 34 ): Setpoint SP (20 °C a 60 °C). NTC 10 kΩ
-( GPIO 35 ): Temperatura real PV via read_uv() e Equação Beta. Chave Emergência ( GPIO 18 ,
-PULL_UP ): ativa em 0 ; leva a FSM na próxima verificação do programa para EMERGENCIA . Botão
-Iniciar / Reset ( GPIO 19 , PULL_UP ): inicia o controle (em REPOUSO ) ou rearma o sistema (em
-EMERGENCIA , se a chave já estiver solta). Aquecedor PWM (LED Amarelo, GPIO 25 ) + LED Alarme
-(Vermelho, GPIO 26 ) + OLED SSD1306 ( GPIO 21/22 ) . Lembrete do OLED: mantenha o arquivo
-ssd1306.py (do Parte 2, Aula 28) salvo junto com o main.py no Wokwi/ESP32. Regras de operação
-FSM com 3 estados: REPOUSO (tudo desligado), CONTROLE_PID (PID ativo a cada 250 ms com anti-
-windup ) e EMERGENCIA (aquecedor em 0%, LED Vermelho aceso, integral zerada). Segurança: acionar
-a chave de emergência ou detectar falha no NTC ( None ) leva na próxima verificação do programa
-para EMERGENCIA . O rearme só ocorre ao pressionar INI/RST com a chave desativada. Multitarefa
-com ticks_ms() : PID a cada 250 ms , atualização do OLED a cada 500 ms e emissão de telemetria
-JSON no console a cada 1000 ms . Watchdog: arme WDT(timeout=8000) após 2 segundos de boot e
-chame wdt.feed() em todo ciclo do while True: . Verificação obrigatória ao final da aula: Inicie
-o controle com INI/RST e confirme no OLED o estado CONTROLE_PID , SP , PV e PWM % atualizando
-sem piscar. Acione a chave de emergência: o PWM vai na próxima verificação do programa a 0% , a
-integral zera e o JSON impresso muda para "estado": "EMERGENCIA" ? Confirme que não existe
-nenhum time.sleep() bloqueante dentro do loop principal e que o WDT é alimentado continuamente.
-Próxima etapa (Aulas 11 a 15): nas Aulas 11 e 12 entraremos nas Oficinas de Integração com os
-diagram.json de peças soltas das 6 plantas do Parte 3, seguidas de Code Freeze (Aula 13) e
-apresentações finais em banca (Aulas 14 e 15).
+Parte 3 — Exercício Prático (Misturador Industrial com FSM e Emergência) Modele um misturador
+industrial de batelada com 5 estados ( REPOUSO , ENCHENDO , MISTURANDO , DRENANDO e EMERGENCIA
+), sem usar nenhum time.sleep() bloqueante: Botão Iniciar ( GPIO 18 , PULL_UP ): inicia o ciclo
+somente se estiver em REPOUSO . Botão Reset ( GPIO 19 , PULL_UP ): tira a máquina de EMERGENCIA
+e retorna para REPOUSO (somente se a chave de emergência já estiver desativada). Chave
+Emergência ( GPIO 21 , PULL_UP ): ativa em 0 ; interrompe qualquer etapa na próxima verificação
+do programa. Atuadores (LEDs): Válvula Entrada (Azul, GPIO 25 ), Motor Misturador (Verde, GPIO
+26 ), Válvula Saída (Amarelo, GPIO 27 ) e Alarme (Vermelho, GPIO 14 ). Regras de operação
+Sequência automática: REPOUSO → (botão INICIAR ) → ENCHENDO ( 3000 ms , só LED Azul) →
+MISTURANDO ( 4000 ms , só LED Verde) → DRENANDO ( 3000 ms , só LED Amarelo) → volta para REPOUSO
+. Prioridade global de Emergência: se a chave sw_emg for ativada ( 0 ) em qualquer estado,
+transite na próxima verificação do programa para EMERGENCIA (desliga Azul, Verde e Amarelo; liga
+LED Vermelho). Rearme seguro ( latched ): desativar a chave de emergência não religa a máquina
+sozinha! O sistema deve permanecer em EMERGENCIA até que a chave esteja desativada ( 1 ) e o
+operador pressione RESET , voltando para REPOUSO . Imprima no console todas as transições de
+estado no formato [FSM] ORIGEM -> DESTINO . Verificação obrigatória ao final da aula: Inicie um
+ciclo completo e confirme a sequência limpa: Azul (3 s) → Verde (4 s) → Amarelo (3 s) → Tudo
+apagado. Acione a chave de Emergência no meio de MISTURANDO : o LED Verde apaga na hora e o
+Vermelho acende? Desative a chave de Emergência sem apertar RESET : o sistema permanece travado
+em EMERGENCIA ? Aperte RESET (com a chave desativada) e confirme o retorno seguro para REPOUSO .
 
 CONFERÊNCIA
-A emergência é lida a cada passagem; a falha NTC é percebida na próxima amostragem. Teste sensor
-inválido, partida com emergência ativa e reset por WDT. O programa demonstra integração em
-bancada; medir latência e instalar proteção independente são etapas necessárias de um
-equipamento real.
+Desenhe uma tabela estado × evento. Teste partida com emergência ativa, acionamento no meio de
+uma fase e tentativa de rearme ainda com a emergência ativa.
 
 AMBIENTE
 ESP32 clássico com MicroPython. Não execute código machine no CPython.

@@ -4,14 +4,15 @@
   "editor": "wokwi",
   "parts": [
     { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 0 },
-    { "type": "wokwi-potentiometer", "id": "pot1", "top": -40, "left": -170, "attrs": {} },
-    { "type": "wokwi-pushbutton", "id": "btn_pico", "top": 85, "left": -160, "attrs": { "color": "red", "label": "PICO" } }
+    { "type": "wokwi-pushbutton", "id": "btn_cap", "top": 20, "left": -150, "attrs": { "color": "blue", "label": "CAPTURA" } },
+    { "type": "wokwi-led", "id": "led_cam", "top": 0, "left": 185, "attrs": { "color": "blue" } },
+    { "type": "wokwi-resistor", "id": "r1", "top": 55, "left": 115, "attrs": { "value": "220" } }
   ],
   "connections": [
-    [ "pot1:VCC", "esp:3V3", "red", [] ],
-    [ "pot1:GND", "esp:GND.1", "black", [] ],
-    [ "pot1:SIG", "esp:34", "green", [] ],
-    [ "btn_pico:1.l", "esp:18", "red", [] ],
-    [ "btn_pico:2.l", "esp:GND.1", "black", [] ]
+    [ "btn_cap:1.l", "esp:19", "blue", [] ],
+    [ "btn_cap:2.l", "esp:GND.1", "black", [] ],
+    [ "esp:25", "r1:1", "blue", [] ],
+    [ "r1:2", "led_cam:A", "blue", [] ],
+    [ "led_cam:C", "esp:GND.2", "black", [] ]
   ]
 }

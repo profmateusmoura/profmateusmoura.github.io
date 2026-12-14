@@ -1,9 +1,9 @@
-# Aula 09 — Laço while e Saída PWM
+# Aula 09 — Primeiro Programa e Saídas Digitais
 
 Parte 1: Base e Acionamentos.
 
 ## Objetivo e domínio
-PWM alterna nível alto e baixo. A frequência informa quantos ciclos existem por segundo; o duty informa a fração ligada. duty_u16 vai de 0 a 65535 e não depende de uma resolução ADC de 12 bits. O LED representa um driver, não deve ser substituído diretamente por um motor.
+Imagine um indicador de prontidão de uma bancada. A configuração dos pinos e o teste de lâmpadas acontecem uma vez. O corpo de while True repete enquanto a placa estiver executando. Desligar a simulação encerra essa execução; reiniciar começa novamente pela configuração.
 
 ## Montagem e execução
 ESP32 DevKitC clássico (WROOM), MicroPython. Os exemplos que importam machine,
@@ -18,10 +18,10 @@ Para OLED, copie bibliotecas/ssd1306.py para a raiz do projeto.
 Para MQTT, instale umqtt.simple conforme instruções do README geral.
 
 ## Exercício
-Parte 4 — Exercício Prático (Alimentador Vibratório com Zona Morta) Um alimentador vibratório industrial usa um potenciômetro ( GPIO 34 ) para ajustar a intensidade, uma chave de habilitação ( GPIO 18 , Pin.PULL_UP ) e uma saída PWM no GPIO 25 (LED verde simulando o driver MOSFET). Regras de operação Trava de segurança na partida (laço while ): se o sistema for ligado com o potenciômetro acima de 20% , o programa deve manter a saída zerada e ficar em um while imprimindo "REDUZA O POTENCIOMETRO PARA INICIAR" até o operador abaixar para <= 20% . Zona morta: com o sistema habilitado (chave em 0 ), qualquer ajuste abaixo de 20% mantém duty_u16(0) (saída zerada). Faixa proporcional: de 20% até 100% , a saída PWM cresce linearmente de 0 até 65535 . Desabilitação imediata: se a chave for desligada ( 1 ) mesmo com o potenciômetro no máximo, a saída deve ir na próxima verificação do programa para 0 . Verificação obrigatória ao final da aula: Deixe o potenciômetro em 80% e reinicie o ESP32: o laço while bloqueou a partida até você abaixar? Entre 0% e 19%, o duty_u16 permanece exatamente em 0 ? Com o potenciômetro em 100%, desligue a chave de habilitação e confirme que o LED apaga na próxima verificação do programa.
+Parte 4 — Exercício Prático (Guia de Montagem Manual) Substitua o conteúdo da aba diagram.json pelo circuito abaixo. Ele representa uma estação de montagem manual com dois LEDs : LED Peça A (Verde): ligado ao GPIO 25 . LED Peça B (Amarelo): ligado ao GPIO 26 . Regras de operação Ao ligar ou reiniciar o ESP32, os dois LEDs acendem juntos por 1 segundo (teste de lâmpadas) e depois apagam por 0,5 segundo. No ciclo contínuo, acenda apenas o LED Peça A por 2 segundos (imprimindo "Inserir Peca A" no terminal). Em seguida, apague A e acenda apenas o LED Peça B por 1,5 segundo (imprimindo "Inserir Peca B" no terminal). Apague ambos por 1 segundo (intervalo de retirada do conjunto) e reinicie o ciclo. Verificação obrigatória ao final da aula: Reinicie a simulação e confirme se o teste de lâmpadas ocorre apenas uma vez. Confirme que os dois LEDs nunca ficam acesos juntos durante o ciclo de montagem. Aponte para o professor qual linha do seu código garante que a Peça A acenda antes da Peça B.
 
 ## Critério de conferência
-Em 1000 Hz, cada período dura 1 ms. Em 25%, a saída fica alta por aproximadamente 0,25 ms. Confira zero, limite da zona morta e máximo; a desabilitação ocorre na próxima leitura do laço.
+Desenhe uma linha do tempo: teste inicial → pausa → peça A → peça B → retirada. Ao reiniciar, a primeira etapa reaparece; entre dois ciclos normais, ela não reaparece.
 
 ## Blocos independentes
 - 01_terminal.py: python, terminal.
@@ -29,3 +29,4 @@ Em 1000 Hz, cada período dura 1 ms. Em 25%, a saída fica alta por aproximadame
 - 03_demonstracao.py: python, demonstracao.
 - 04_circuito_exercicio.json: json, circuito_exercicio.
 - 05_gabarito.py: python, gabarito.
+- 06_gabarito.py: python, gabarito.

@@ -20,11 +20,11 @@ class Page(HTMLParser):
         if tag=='h1':self.headings+=1
 
 pages={p.resolve():Page(p.read_text(encoding='utf-8')) for p in ROOT.rglob('*.html')}
-assert len(pages)==35
+assert len(pages)==45
 for p,page in pages.items():
     assert len(page.ids)==len(set(page.ids)),('ID repetido',p)
     assert page.headings==1,('Título principal',p,page.headings)
-    assert set(page.progress)=={f'{n:02}'for n in range(1,31)},('Progresso',p)
+    assert set(page.progress)=={f'{n:02}'for n in range(1,39)},('Progresso',p)
     source=p.read_text(encoding='utf-8')
     assert 'mec_theme' not in source and 'data-course="pse"' in source
     for link in page.links:
@@ -36,7 +36,7 @@ for p,page in pages.items():
     assert source.index('assets/search-index.js')<source.index('shared/site.js')
 
 manifest=json.loads((ROOT/'pratica/manifesto.json').read_text(encoding='utf-8'))
-assert [a['aula']for a in manifest]==list(range(1,31))
+assert [a['aula']for a in manifest]==list(range(1,39))
 python_files=list((ROOT/'pratica').rglob('*.py'))
 for p in python_files:ast.parse(p.read_text(encoding='utf-8'),filename=str(p))
 circuits=[]
@@ -58,8 +58,8 @@ for part in range(1,4):
         stored=json.loads((ROOT/f'pratica/projetos/parte-{part}/equipe-{team}/diagram.json').read_text(encoding='utf-8'))
         assert diagram==stored,('Kit divergente',part,team)
     assert 'copy-btn' not in source and source.count('class="copy-code"')==6
-for n in range(1,31):
-    p=ROOT/'pratica'/f'{n:02}'/'exercicios/exercicio.py'
+for n in range(1,39):
+    p=ROOT/'pratica'/f'{n:02}'/'exercicios'/('01_exercicio.py' if n<=8 else 'exercicio.py')
     assert 'OBJETIVO E ENUNCIADO' in p.read_text(encoding='utf-8')
     page=(ROOT/'aulas'/f'{n:02}.html').read_text(encoding='utf-8')
     codes=re.findall(r'<pre[^>]*><code>(.*?)</code></pre>',page,re.S)
@@ -71,7 +71,7 @@ for n in range(1,31):
         if b['kind']=='python':text='\n'.join(text.splitlines()[4:])
         assert text.strip() in codes,('Página e arquivo divergem',n,b['file'])
 
-zips=list((ROOT/'downloads').glob('*.zip'));assert len(zips)==34
+zips=list((ROOT/'downloads').glob('*.zip'));assert len(zips)==42
 for file in zips:
     with zipfile.ZipFile(file)as z:
         assert z.testzip() is None
@@ -88,7 +88,7 @@ for item in search:
     file,anchor=item['url'].split('#');assert anchor in pages[(ROOT/file).resolve()].ids
 
 def bloco(n,role='gabarito'):
-    return next((ROOT/'pratica'/f'{n:02}').rglob('*_'+role+'.py')).read_text(encoding='utf-8')
+    return next((ROOT/'pratica'/f'{n+8:02}').rglob('*_'+role+'.py')).read_text(encoding='utf-8')
 def functions(code, env):
     nodes=[node for node in ast.parse(code).body if isinstance(node,ast.FunctionDef)]
     exec(compile(ast.Module(body=nodes,type_ignores=[]),'<funcoes isoladas>','exec'),env)
@@ -177,5 +177,5 @@ for old,direction in [(0,'recua'),(1,'avanca')]:
     exec(compile(ast.Module(body=loop.body,type_ignores=[]),'<um ciclo>','exec'),env)
     assert (a.v,r.v)==((1,0) if direction=='avanca' else (0,1))
 
-print(f'OK: {len(pages)} páginas; 30 aulas/menus; {len(search)} entradas de busca; {len(python_files)} Python; {len(circuits)} circuitos; 34 ZIPs sincronizados; conversões, configuração, HTTP, MQTT e reversão.')
+print(f'OK: {len(pages)} páginas; 38 aulas/menus; {len(search)} entradas de busca; {len(python_files)} Python; {len(circuits)} circuitos; 42 ZIPs sincronizados; conversões, configuração, HTTP, MQTT e reversão.')
 print('Limite: sem execução em ESP32, ensaio elétrico ou sessão Wokwi.')

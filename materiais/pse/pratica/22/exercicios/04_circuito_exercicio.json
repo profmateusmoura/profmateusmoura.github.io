@@ -4,36 +4,16 @@
   "editor": "wokwi",
   "parts": [
     { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 0 },
-    { "type": "wokwi-pushbutton", "id": "btn_ini", "top": -75, "left": -165, "attrs": { "color": "green", "label": "INICIAR" } },
-    { "type": "wokwi-pushbutton", "id": "btn_rst", "top": 5, "left": -165, "attrs": { "color": "blue", "label": "RESET" } },
-    { "type": "wokwi-slide-switch", "id": "sw_emg", "top": 95, "left": -160, "attrs": {} },
-    { "type": "wokwi-led", "id": "led_ent", "top": -70, "left": 185, "attrs": { "color": "blue" } },
-    { "type": "wokwi-led", "id": "led_mot", "top": -5, "left": 185, "attrs": { "color": "green" } },
-    { "type": "wokwi-led", "id": "led_sai", "top": 60, "left": 185, "attrs": { "color": "yellow" } },
-    { "type": "wokwi-led", "id": "led_alm", "top": 125, "left": 185, "attrs": { "color": "red" } },
-    { "type": "wokwi-resistor", "id": "r1", "top": -45, "left": 115, "attrs": { "value": "220" } },
-    { "type": "wokwi-resistor", "id": "r2", "top": 20, "left": 115, "attrs": { "value": "220" } },
-    { "type": "wokwi-resistor", "id": "r3", "top": 85, "left": 115, "attrs": { "value": "220" } },
-    { "type": "wokwi-resistor", "id": "r4", "top": 150, "left": 115, "attrs": { "value": "220" } }
+    { "type": "wokwi-photoresistor-sensor", "id": "ldr1", "top": -20, "left": -220, "attrs": {} },
+    { "type": "wokwi-led", "id": "led_luz", "top": 0, "left": 185, "attrs": { "color": "yellow" } },
+    { "type": "wokwi-resistor", "id": "r1", "top": 55, "left": 115, "attrs": { "value": "220" } }
   ],
   "connections": [
-    [ "btn_ini:1.l", "esp:18", "green", [] ],
-    [ "btn_ini:2.l", "esp:GND.1", "black", [] ],
-    [ "btn_rst:1.l", "esp:19", "blue", [] ],
-    [ "btn_rst:2.l", "esp:GND.1", "black", [] ],
-    [ "sw_emg:2", "esp:21", "red", [] ],
-    [ "sw_emg:3", "esp:GND.1", "black", [] ],
-    [ "esp:25", "r1:1", "blue", [] ],
-    [ "r1:2", "led_ent:A", "blue", [] ],
-    [ "led_ent:C", "esp:GND.2", "black", [] ],
-    [ "esp:26", "r2:1", "green", [] ],
-    [ "r2:2", "led_mot:A", "green", [] ],
-    [ "led_mot:C", "esp:GND.2", "black", [] ],
-    [ "esp:27", "r3:1", "gold", [] ],
-    [ "r3:2", "led_sai:A", "gold", [] ],
-    [ "led_sai:C", "esp:GND.2", "black", [] ],
-    [ "esp:14", "r4:1", "red", [] ],
-    [ "r4:2", "led_alm:A", "red", [] ],
-    [ "led_alm:C", "esp:GND.1", "black", [] ]
+    [ "ldr1:VCC", "esp:3V3", "red", [] ],
+    [ "ldr1:GND", "esp:GND.1", "black", [] ],
+    [ "ldr1:AO", "esp:34", "green", [] ],
+    [ "esp:25", "r1:1", "gold", [] ],
+    [ "r1:2", "led_luz:A", "gold", [] ],
+    [ "led_luz:C", "esp:GND.2", "black", [] ]
   ]
 }

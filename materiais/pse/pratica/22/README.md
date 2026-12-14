@@ -1,9 +1,9 @@
-# Aula 22 — Máquina de Estados Finitos (FSM)
+# Aula 22 — Filtro de Média Móvel e Filtro RC
 
-Parte 3: Controle e Conectividade.
+Parte 2: Sensores e Sinais.
 
 ## Objetivo e domínio
-Defina o que cada estado permite, quais eventos provocam transição e quais saídas devem ser desativadas ao sair. Uma emergência retida exige rearme explícito, mesmo que a entrada volte ao normal.
+A média móvel de N amostras suaviza e introduz atraso. Um filtro RC também possui dinâmica: τ = R × C e fc = 1 / (2πRC). Um capacitor isolado não define uma frequência de corte conhecida; a resistência da fonte faz parte do circuito.
 
 ## Montagem e execução
 ESP32 DevKitC clássico (WROOM), MicroPython. Os exemplos que importam machine,
@@ -18,10 +18,10 @@ Para OLED, copie bibliotecas/ssd1306.py para a raiz do projeto.
 Para MQTT, instale umqtt.simple conforme instruções do README geral.
 
 ## Exercício
-Parte 3 — Exercício Prático (Misturador Industrial com FSM e Emergência) Modele um misturador industrial de batelada com 5 estados ( REPOUSO , ENCHENDO , MISTURANDO , DRENANDO e EMERGENCIA ), sem usar nenhum time.sleep() bloqueante: Botão Iniciar ( GPIO 18 , PULL_UP ): inicia o ciclo somente se estiver em REPOUSO . Botão Reset ( GPIO 19 , PULL_UP ): tira a máquina de EMERGENCIA e retorna para REPOUSO (somente se a chave de emergência já estiver desativada). Chave Emergência ( GPIO 21 , PULL_UP ): ativa em 0 ; interrompe qualquer etapa na próxima verificação do programa. Atuadores (LEDs): Válvula Entrada (Azul, GPIO 25 ), Motor Misturador (Verde, GPIO 26 ), Válvula Saída (Amarelo, GPIO 27 ) e Alarme (Vermelho, GPIO 14 ). Regras de operação Sequência automática: REPOUSO → (botão INICIAR ) → ENCHENDO ( 3000 ms , só LED Azul) → MISTURANDO ( 4000 ms , só LED Verde) → DRENANDO ( 3000 ms , só LED Amarelo) → volta para REPOUSO . Prioridade global de Emergência: se a chave sw_emg for ativada ( 0 ) em qualquer estado, transite na próxima verificação do programa para EMERGENCIA (desliga Azul, Verde e Amarelo; liga LED Vermelho). Rearme seguro ( latched ): desativar a chave de emergência não religa a máquina sozinha! O sistema deve permanecer em EMERGENCIA até que a chave esteja desativada ( 1 ) e o operador pressione RESET , voltando para REPOUSO . Imprima no console todas as transições de estado no formato [FSM] ORIGEM -> DESTINO . Verificação obrigatória ao final da aula: Inicie um ciclo completo e confirme a sequência limpa: Azul (3 s) → Verde (4 s) → Amarelo (3 s) → Tudo apagado. Acione a chave de Emergência no meio de MISTURANDO : o LED Verde apaga na hora e o Vermelho acende? Desative a chave de Emergência sem apertar RESET : o sistema permanece travado em EMERGENCIA ? Aperte RESET (com a chave desativada) e confirme o retorno seguro para REPOUSO .
+Parte 3 — Exercício Prático (LDR Estabilizado: Janela Curta vs. Janela Longa) Um sensor de luminosidade LDR ( GPIO 34 ) controla uma luminária (LED amarelo no GPIO 25 ) em um galpão com interferência elétrica. Vamos comparar duas médias móveis ao mesmo tempo sobre o mesmo sinal ruidoso: uma rápida ( N = 3 ) e uma suave ( N = 10 ). Regras de operação Crie a função ler_ldr_ruidoso() somando random.randint(-120, 120) à leitura de ldr.read() (limitado entre 0 e 4095 ). Crie uma única função atualizar_media(janela, valor, tamanho) e use-a para manter duas listas separadas: janela_3 ( N = 3 ) e janela_10 ( N = 10 ). Acione o LED ( GPIO 25 ) usando a saída da janela de 10 amostras com histerese (acende se >= 2500 , apaga se <= 2000 ). Exiba no console, a cada 0.2 s : Bruto | Media(3) | Media(10) | LED . Verificação obrigatória ao final da aula: Com o LDR parado, observe que Media(10) oscila bem menos que Bruto e Media(3) . Mude a luminosidade do LDR bruscamente (degrau de claro para escuro) e observe que Media(3) acompanha rápido, enquanto Media(10) leva cerca de 2 segundos para estabilizar. Explique ao professor por que usar N = 100 seria ruim para um sensor de segurança ou fim de curso.
 
 ## Critério de conferência
-Desenhe uma tabela estado × evento. Teste partida com emergência ativa, acionamento no meio de uma fase e tentativa de rearme ainda com a emergência ativa.
+Para R = 1 kΩ e C = 100 nF, τ = 100 µs e fc ≈ 1592 Hz. Isso não equivale à média móvel de cinco amostras de 100 ms. Antes de digitalizar sinais rápidos, considere aliasing e filtragem analógica.
 
 ## Blocos independentes
 - 01_terminal.py: python, terminal.

@@ -1,0 +1,8 @@
+INÍCIO
+  CONFIGURAR indicador apagado
+  ENQUANTO sistema funcionando
+    LER presença
+    SE peça presente
+      ACENDER indicador
+    SENÃO
+      APAGAR indicador

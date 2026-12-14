@@ -1,39 +1,29 @@
-# Aula 12: Divisor de Tensão e adc.read_uv()
+# Aula 12: Entrada Analógica (ADC1) e Console
 # Objetivo: acompanhar o bloco gabarito da página correspondente.
 # Entradas, pinagem e comportamento esperado: consulte README.md desta aula.
 # Ambiente: MicroPython/ESP32; requer montagem ou Wokwi.
 from machine import Pin, ADC
 import time
 
-adc_bat = ADC(Pin(34))
-adc_ref = ADC(Pin(35))
-adc_bat.atten(ADC.ATTN_11DB)
-adc_bat.width(ADC.WIDTH_12BIT)
-adc_ref.atten(ADC.ATTN_11DB)
-adc_ref.width(ADC.WIDTH_12BIT)
+PINO_X = 34
+PINO_Y = 35
+PINO_BTN = 18
 
-R1 = 22000
-R2 = 3300
+eixo_x = ADC(Pin(PINO_X))
+eixo_y = ADC(Pin(PINO_Y))
+eixo_x.atten(ADC.ATTN_11DB)
+eixo_x.width(ADC.WIDTH_12BIT)
+eixo_y.atten(ADC.ATTN_11DB)
+eixo_y.width(ADC.WIDTH_12BIT)
 
-def ler_volts(canal_adc):
-    return canal_adc.read_uv() / 1_000_000
+botao = Pin(PINO_BTN, Pin.IN, Pin.PULL_UP)
 
-def recuperar_vin(vout, r1, r2):
-    return vout * ((r1 + r2) / r2)
-
-def status_bateria(vin):
-    if vin < 10.5:
-        return "DESCARREGADA"
-    elif vin <= 13.0:
-        return "NORMAL"
-    else:
-        return "SOBRETENSAO"
+print("Diagnostico de Joystick (X, Y e SEL) iniciado...")
 
 while True:
-    v_ref = ler_volts(adc_ref)
-    v_out = ler_volts(adc_bat)
-    v_bat = recuperar_vin(v_out, R1, R2)
-    st = status_bateria(v_bat)
+    x = eixo_x.read()
+    y = eixo_y.read()
+    btn = botao.value()
 
-    print(f"Ref(10k/10k): {v_ref:.2f}V | Vout: {v_out:.2f}V | Bateria: {v_bat:5.2f}V [{st}]")
-    time.sleep(0.3)
+    print(f"X: {x:4d} | Y: {y:4d} | Botao (PULL_UP): {btn}")
+    time.sleep(0.2)

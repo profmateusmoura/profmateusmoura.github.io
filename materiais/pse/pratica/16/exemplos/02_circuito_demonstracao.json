@@ -4,11 +4,20 @@
   "editor": "wokwi",
   "parts": [
     { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 0 },
-    { "type": "wokwi-ntc-temperature-sensor", "id": "ntc1", "top": 10, "left": -210, "attrs": {} }
+    { "type": "wokwi-led", "id": "led_aviso", "top": -40, "left": 185, "attrs": { "color": "blue" } },
+    { "type": "wokwi-led", "id": "led_erro", "top": 35, "left": 185, "attrs": { "color": "red" } },
+    { "type": "wokwi-resistor", "id": "r1", "top": 15, "left": 115, "attrs": { "value": "220" } },
+    { "type": "wokwi-resistor", "id": "r2", "top": 90, "left": 115, "attrs": { "value": "220" } },
+    { "type": "wokwi-buzzer", "id": "bz1", "top": 120, "left": 185, "attrs": { "volume": "0.1" } }
   ],
   "connections": [
-    [ "ntc1:VCC", "esp:3V3", "red", [] ],
-    [ "ntc1:GND", "esp:GND.1", "black", [] ],
-    [ "ntc1:OUT", "esp:34", "green", [] ]
+    [ "esp:25", "r1:1", "blue", [] ],
+    [ "r1:2", "led_aviso:A", "blue", [] ],
+    [ "led_aviso:C", "esp:GND.2", "black", [] ],
+    [ "esp:26", "r2:1", "red", [] ],
+    [ "r2:2", "led_erro:A", "red", [] ],
+    [ "led_erro:C", "esp:GND.2", "black", [] ],
+    [ "esp:27", "bz1:2", "orange", [] ],
+    [ "bz1:1", "esp:GND.2", "black", [] ]
   ]
 }

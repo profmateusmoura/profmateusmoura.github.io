@@ -1,0 +1,1 @@
+A soma das pausas é 4 segundos. O tempo real inclui execução e apresentação das mensagens.
