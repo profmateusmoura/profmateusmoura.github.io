@@ -1,5 +1,0 @@
-CPU3 — ARQUITETURA DIDÁTICA PRÓPRIA
-
-Objetivo: acompanhar busca, decodificação, execução e gravação usando dados de três bits e instruções de um byte.
-Os arquivos .asm usam a linguagem desta CPU do material AMC, não o conjunto MIPS. Copie o programa para o laboratório do caderno 10 e clique em Montar e carregar.
-LDI aceita constantes de 0 a 7. Registre cada estado antes de conferir o seguinte. Não há saltos nem memória de dados nesta versão.
