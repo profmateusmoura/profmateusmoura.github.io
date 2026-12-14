@@ -27,4 +27,3 @@ Os oito capítulos foram abertos na prévia em 390 px. Conferidos zero negativo,
 ## Tela inteira dos laboratórios
 Cada uma das 48 bancadas recebe um único botão Abrir em tela inteira / Voltar ao material. Usa Fullscreen API quando permitida e expansão fixa quando bloqueada ou indisponível. A tecla Esc fecha a expansão, Tab permanece nos controles e o foco retorna ao ponto anterior. Os diagramas ampliam no modo de demonstração sem reiniciar a simulação.
 Validação automatizada: node materiais/aoc/testes-tela-cheia.cjs cobre os 48 painéis nos três caminhos (nativo, bloqueado, indisponível), saída, foco, Tab e ausência de controles duplicados. A regressão de AOC também passou. Não houve nova conferência visual em navegador nesta alteração.
-
