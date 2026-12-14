@@ -422,3 +422,13 @@
 @media(prefers-reduced-motion:reduce){.aoc-content *{animation:none!important;transition:none!important}}
 
 .aoc-content .sim-box{overflow:auto}.aoc-content .gen-card{min-width:0;overflow:auto}
+
+/* Projector view: one control per laboratory, same interaction as PED. */
+.aoc-expand-button{display:block;margin:0 0 1rem auto;min-height:44px;padding:.65rem 1rem;border:1px solid var(--green);border-radius:.5rem;background:var(--paper);color:var(--ink);font:inherit;cursor:pointer}
+.aoc-expanded-open{overflow:hidden}
+.aoc-content .sim-box:fullscreen,.aoc-content .sim-box.aoc-expanded{box-sizing:border-box;width:100%;max-width:none;height:100%;margin:0;padding:clamp(1rem,3vw,2.5rem);border:0;border-radius:0;overflow:auto;background:var(--bg);color:var(--ink);font-size:clamp(1rem,1.4vw,1.25rem)}
+.aoc-content .sim-box.aoc-expanded{position:fixed;inset:0;z-index:10000;height:100dvh}
+.sim-box:fullscreen>.aoc-expand-button,.sim-box.aoc-expanded>.aoc-expand-button{position:sticky;top:0;z-index:5;box-shadow:var(--shadow)}
+.sim-box:fullscreen .svg-wrap svg,.sim-box.aoc-expanded .svg-wrap svg{height:auto;max-height:70dvh}
+.sim-box:fullscreen .sim-title,.sim-box.aoc-expanded .sim-title{font-size:1.25em}
+@media print{.aoc-expand-button{display:none}}
