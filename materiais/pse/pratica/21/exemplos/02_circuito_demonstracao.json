@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "author": "Prof. Mateus Moura",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 0 },
+    { "type": "wokwi-pushbutton", "id": "btn_resp", "top": 20, "left": -160, "attrs": { "color": "red", "label": "ALERTA" } },
+    { "type": "wokwi-led", "id": "led_status", "top": -35, "left": 185, "attrs": { "color": "blue" } },
+    { "type": "wokwi-led", "id": "led_alerta", "top": 45, "left": 185, "attrs": { "color": "red" } },
+    { "type": "wokwi-resistor", "id": "r1", "top": 20, "left": 115, "attrs": { "value": "220" } },
+    { "type": "wokwi-resistor", "id": "r2", "top": 100, "left": 115, "attrs": { "value": "220" } }
+  ],
+  "connections": [
+    [ "btn_resp:1.l", "esp:18", "red", [] ],
+    [ "btn_resp:2.l", "esp:GND.1", "black", [] ],
+    [ "esp:25", "r1:1", "blue", [] ],
+    [ "r1:2", "led_status:A", "blue", [] ],
+    [ "led_status:C", "esp:GND.2", "black", [] ],
+    [ "esp:27", "r2:1", "red", [] ],
+    [ "r2:2", "led_alerta:A", "red", [] ],
+    [ "led_alerta:C", "esp:GND.2", "black", [] ]
+  ]
+}

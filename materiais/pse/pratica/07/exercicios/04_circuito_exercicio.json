@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "author": "Prof. Mateus Moura",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 0 },
+    { "type": "wokwi-pushbutton", "id": "btn_peca", "top": -40, "left": -150, "attrs": { "color": "green", "label": "PECA" } },
+    { "type": "wokwi-pushbutton", "id": "btn_reset", "top": 70, "left": -150, "attrs": { "color": "red", "label": "RESET" } },
+    { "type": "wokwi-led", "id": "led_verde", "top": -50, "left": 185, "attrs": { "color": "green" } },
+    { "type": "wokwi-led", "id": "led_verm", "top": 25, "left": 185, "attrs": { "color": "red" } },
+    { "type": "wokwi-resistor", "id": "r1", "top": 5, "left": 115, "attrs": { "value": "220" } },
+    { "type": "wokwi-resistor", "id": "r2", "top": 80, "left": 115, "attrs": { "value": "220" } },
+    { "type": "wokwi-buzzer", "id": "bz1", "top": 110, "left": 185, "attrs": { "volume": "0.1" } }
+  ],
+  "connections": [
+    [ "btn_peca:1.l", "esp:19", "green", [] ],
+    [ "btn_peca:2.l", "esp:GND.1", "black", [] ],
+    [ "btn_reset:1.l", "esp:18", "red", [] ],
+    [ "btn_reset:2.l", "esp:GND.1", "black", [] ],
+    [ "esp:25", "r1:1", "green", [] ],
+    [ "r1:2", "led_verde:A", "green", [] ],
+    [ "led_verde:C", "esp:GND.2", "black", [] ],
+    [ "esp:26", "r2:1", "red", [] ],
+    [ "r2:2", "led_verm:A", "red", [] ],
+    [ "led_verm:C", "esp:GND.2", "black", [] ],
+    [ "esp:27", "bz1:2", "orange", [] ],
+    [ "bz1:1", "esp:GND.2", "black", [] ]
+  ]
+}

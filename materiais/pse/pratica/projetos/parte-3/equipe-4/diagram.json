@@ -1,0 +1,88 @@
+{
+  "version": 1,
+  "author": "Prof. Mateus Moura",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-devkit-c-v4",
+      "id": "esp",
+      "top": 0,
+      "left": 0
+    },
+    {
+      "type": "wokwi-photoresistor-sensor",
+      "id": "ldr1",
+      "top": -80,
+      "left": -230,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot_sp",
+      "top": 25,
+      "left": -185,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn_modo",
+      "top": 125,
+      "left": -185,
+      "attrs": {
+        "color": "blue",
+        "label": "MODO"
+      }
+    },
+    {
+      "type": "wokwi-slide-switch",
+      "id": "sw_emg",
+      "top": 195,
+      "left": -175,
+      "attrs": {}
+    },
+    {
+      "type": "board-ssd1306",
+      "id": "oled1",
+      "top": -65,
+      "left": 185,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_dim",
+      "top": 70,
+      "left": 195,
+      "attrs": {
+        "color": "yellow"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_net",
+      "top": 140,
+      "left": 195,
+      "attrs": {
+        "color": "blue"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 95,
+      "left": 120,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r2",
+      "top": 165,
+      "left": 120,
+      "attrs": {
+        "value": "220"
+      }
+    }
+  ],
+  "connections": []
+}

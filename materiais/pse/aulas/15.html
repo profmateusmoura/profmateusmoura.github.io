@@ -1,0 +1,281 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><title>Filtro de Mediana e Rejeição de Outliers · PSE</title><meta name="description" content="Programação de Sistemas Embarcados: ESP32, MicroPython, Wokwi e práticas de Mecatrônica."><script>try{document.documentElement.dataset.theme=localStorage.getItem('pi-theme')||'light'}catch(e){}</script><link rel="stylesheet" href="../../shared/style.css"><link rel="stylesheet" href="../../shared/pygments.css"><link rel="stylesheet" href="../../shared/navigation.css"><link rel="stylesheet" href="../assets/pse.css"></head><body data-course="pse" data-root="../" data-progress-key="pse_v1_progresso" data-page="Filtro de Mediana e Rejeição de Outliers"><a class="skip-link" href="#conteudo">Pular para o conteúdo</a><div class="app-frame"><aside class="sidebar" id="sidebar"><a class="portal-return" href="../../../index.html" aria-label="Voltar ao portal de materiais"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg><span>Todos os materiais</span></a><a class="brand" href="../index.html"><span class="brand-mark"><svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg></span><span><strong>PSE</strong><small>Sistemas Embarcados</small></span></a><nav class="site-nav" aria-label="Aulas de PSE"><div class="sidebar-section-title"><a href="../parte-1.html">1. Base e Acionamentos</a></div><a class="nav-module" href="../aulas/01.html"><span class="nav-index">01</span><span class="nav-label">Primeiro Programa e Saídas Digitais</span><span data-visited="01" class="visit-dot"></span></a><a class="nav-module" href="../aulas/02.html"><span class="nav-index">02</span><span class="nav-label">Algoritmo, Pseudocódigo e Morse</span><span data-visited="02" class="visit-dot"></span></a><a class="nav-module" href="../aulas/03.html"><span class="nav-index">03</span><span class="nav-label">Entradas Digitais, Pull-down e Pin.PULL_UP</span><span data-visited="03" class="visit-dot"></span></a><a class="nav-module" href="../aulas/04.html"><span class="nav-index">04</span><span class="nav-label">Entrada Analógica (ADC1) e Console</span><span data-visited="04" class="visit-dot"></span></a><a class="nav-module" href="../aulas/05.html"><span class="nav-index">05</span><span class="nav-label">Operadores, Conversão de Escala e Limites</span><span data-visited="05" class="visit-dot"></span></a><a class="nav-module" href="../aulas/06.html"><span class="nav-index">06</span><span class="nav-label">Condicionais ( if/elif/else ) e Histerese</span><span data-visited="06" class="visit-dot"></span></a><a class="nav-module" href="../aulas/07.html"><span class="nav-index">07</span><span class="nav-label">Detecção de Borda e Debounce</span><span data-visited="07" class="visit-dot"></span></a><a class="nav-module" href="../aulas/08.html"><span class="nav-index">08</span><span class="nav-label">Seleção de Modos e Laço for</span><span data-visited="08" class="visit-dot"></span></a><a class="nav-module" href="../aulas/09.html"><span class="nav-index">09</span><span class="nav-label">Laço while e Saída PWM</span><span data-visited="09" class="visit-dot"></span></a><a class="nav-module" href="../aulas/10.html"><span class="nav-index">10</span><span class="nav-label">Intertravamento e Prioridade de Emergência</span><span data-visited="10" class="visit-dot"></span></a><div class="sidebar-section-title"><a href="../parte-2.html">2. Sensores e Sinais</a></div><a class="nav-module" href="../aulas/11.html"><span class="nav-index">11</span><span class="nav-label">Funções, Parâmetros, Retorno e Escopo</span><span data-visited="11" class="visit-dot"></span></a><a class="nav-module" href="../aulas/12.html"><span class="nav-index">12</span><span class="nav-label">Divisor de Tensão e adc.read_uv()</span><span data-visited="12" class="visit-dot"></span></a><a class="nav-module" href="../aulas/13.html"><span class="nav-index">13</span><span class="nav-label">Listas ( list ), Índices e Extremos</span><span data-visited="13" class="visit-dot"></span></a><a class="nav-module" href="../aulas/14.html"><span class="nav-index">14</span><span class="nav-label">Filtro de Média Móvel e Filtro RC</span><span data-visited="14" class="visit-dot"></span></a><a class="nav-module active" href="../aulas/15.html" aria-current="page"><span class="nav-index">15</span><span class="nav-label">Filtro de Mediana e Rejeição de Outliers</span><span data-visited="15" class="visit-dot"></span></a><a class="nav-module" href="../aulas/16.html"><span class="nav-index">16</span><span class="nav-label">Linearização de NTC 10k e Comparação de Medidas</span><span data-visited="16" class="visit-dot"></span></a><a class="nav-module" href="../aulas/17.html"><span class="nav-index">17</span><span class="nav-label">Matrizes e Teclado 4×4 sem Biblioteca</span><span data-visited="17" class="visit-dot"></span></a><a class="nav-module" href="../aulas/18.html"><span class="nav-index">18</span><span class="nav-label">Barramentos I2C e Display OLED SSD1306</span><span data-visited="18" class="visit-dot"></span></a><a class="nav-module" href="../aulas/19.html"><span class="nav-index">19</span><span class="nav-label">Dicionários ( dict ), Busca e Buffer Circular</span><span data-visited="19" class="visit-dot"></span></a><a class="nav-module" href="../aulas/20.html"><span class="nav-index">20</span><span class="nav-label">Menu de Operação e Relatório Padronizado</span><span data-visited="20" class="visit-dot"></span></a><div class="sidebar-section-title"><a href="../parte-3.html">3. Controle e Conectividade</a></div><a class="nav-module" href="../aulas/21.html"><span class="nav-index">21</span><span class="nav-label">Temporização Não Bloqueante ( ticks_ms )</span><span data-visited="21" class="visit-dot"></span></a><a class="nav-module" href="../aulas/22.html"><span class="nav-index">22</span><span class="nav-label">Máquina de Estados Finitos (FSM)</span><span data-visited="22" class="visit-dot"></span></a><a class="nav-module" href="../aulas/23.html"><span class="nav-index">23</span><span class="nav-label">Interrupções de Hardware ( Pin.irq ) e Flags</span><span data-visited="23" class="visit-dot"></span></a><a class="nav-module" href="../aulas/24.html"><span class="nav-index">24</span><span class="nav-label">Atuadores: Servo Motor e Ponte H</span><span data-visited="24" class="visit-dot"></span></a><a class="nav-module" href="../aulas/25.html"><span class="nav-index">25</span><span class="nav-label">Controle em Malha Fechada (Proporcional P)</span><span data-visited="25" class="visit-dot"></span></a><a class="nav-module" href="../aulas/26.html"><span class="nav-index">26</span><span class="nav-label">Controle PI e PID Básico com Anti-Windup</span><span data-visited="26" class="visit-dot"></span></a><a class="nav-module" href="../aulas/27.html"><span class="nav-index">27</span><span class="nav-label">Persistência em JSON na Memória Flash</span><span data-visited="27" class="visit-dot"></span></a><a class="nav-module" href="../aulas/28.html"><span class="nav-index">28</span><span class="nav-label">Conectividade Wi-Fi e Servidor Web / API JSON</span><span data-visited="28" class="visit-dot"></span></a><a class="nav-module" href="../aulas/29.html"><span class="nav-index">29</span><span class="nav-label">Protocolo MQTT e Telemetria IoT</span><span data-visited="29" class="visit-dot"></span></a><a class="nav-module" href="../aulas/30.html"><span class="nav-index">30</span><span class="nav-label">Arquitetura Integrada: FSM, PID e Watchdog ( WDT )</span><span data-visited="30" class="visit-dot"></span></a><a class="nav-module" href="../avaliacao.html"><span class="nav-index">✓</span><span class="nav-label">Projetos e avaliação</span></a></nav><div class="sidebar-foot"><div class="progress-title">Seu percurso <span id="progress-count">0/30</span></div><div class="progress-bar"><span id="progress-line" style="width:0%"></span></div><p>Seu progresso fica salvo apenas neste navegador.</p></div></aside><div class="main-area"><header class="topbar"><div class="top-left"><button type="button" class="icon-button menu-toggle" id="menu-toggle" aria-label="Abrir menu" aria-controls="sidebar" aria-expanded="false"><svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><a href="../index.html" class="top-home">PSE <span class="top-sep">/</span> <span class="top-current">Filtro de Mediana e Rejeição de Outliers</span></a></div><div class="top-actions"><a class="icon-button portal-top" href="../../../index.html" aria-label="Voltar a todos os materiais" title="Todos os materiais"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg><span>Materiais</span></a><button type="button" class="search-open" id="search-open"><svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span>Buscar no material</span><kbd>Ctrl K</kbd></button><button type="button" class="icon-button theme-toggle" id="theme-toggle" aria-label="Alternar tema claro e escuro"><svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.1A8 8 0 0 1 9.9 3.5 8 8 0 1 0 20.5 14.1Z"/></svg></button></div></header><main id="conteudo"><div class="reading-layout"><article class="article"><div class="article-header"><div class="article-path">PSE · AULA 15</div><h1>Filtro de Mediana e Rejeição de Outliers</h1></div><div class="article-content pse-content"><p class="part-trail"><a href="../parte-2.html">Parte 2 · Sensores e Sinais</a> <span>Aula 15 de 30</span></p><section class="lesson-bridge"><h2 id="sec-01">A mediana não identifica a causa do pico</h2><p>Para uma janela ímpar, ordene uma cópia e escolha o elemento central. Ela resiste a poucos valores extremos, mas pode atrasar uma mudança verdadeira. Durante o preenchimento inicial, a janela pode ter tamanho par: os exemplos adotam a mediana superior para simplificar; a mediana estatística usual faz a média dos dois centrais.</p><p><strong>Experimente e explique:</strong> Com cinco valores, compare dois picos com três picos. Não trate toda mudança abrupta como defeito do sensor: um alarme real também pode começar com um degrau.</p></section><p class="subtitle">
+      Eliminando picos isolados de leitura (<em>outliers</em>) sem distorcer o sinal real, comparando diretamente o Filtro de Média Móvel com o Filtro de Mediana.
+    </p>
+
+    <div class="meta-grid">
+      <div class="meta-card">
+        <strong>Objetivo</strong>
+        Implementar filtro de mediana com <code>sorted()</code> e justificar quando escolher Média vs. Mediana.
+      </div>
+      <div class="meta-card">
+        <strong>Modo da Aula</strong>
+        Aula de conceito: <code>diagram.json</code> completo + <strong>Distribuição dos 6 projetos</strong>.
+      </div>
+      <div class="meta-card">
+        <strong>Hardware</strong>
+        ESP32 DevKitC (ESP32 clássico) + Potenciômetro (<code>GPIO 34</code>) + Botão Injetor de Pico (<code>GPIO 18</code>) + 2 LEDs (<code>GPIO 25, 26</code>).
+      </div>
+    </div>
+
+    <!-- PARTE 1 -->
+    <section>
+      <h2 id="sec-02">Parte 1 — Aquecimento no Terminal (REPL, sem fios)</h2>
+      <p>
+        A média móvel suaviza ruído contínuo, mas tem um ponto fraco sério: <strong>um único pico absurdo (<em>outlier</em>) puxa a média inteira para cima</strong>.
+        O <strong>Filtro de Mediana</strong> ordena a janela de amostras e escolhe exatamente o <strong>valor do meio</strong> — descartando picos isolados por completo.
+      </p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Janela de 5 amostras</th>
+            <th>Média Móvel</th>
+            <th>Janela Ordenada</th>
+            <th>Mediana (elemento central)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>[400, 400, 900, 400, 400]</code></td>
+            <td><strong>500.0</strong> (contaminada!)</td>
+            <td><code>[400, 400, <strong>400</strong>, 400, 900]</code></td>
+            <td><strong>400</strong> (pico ignorado!)</td>
+          </tr>
+          <tr>
+            <td><code>[400, 900, 900, 400, 400]</code></td>
+            <td><strong>600.0</strong> (contaminada!)</td>
+            <td><code>[400, 400, <strong>400</strong>, 900, 900]</code></td>
+            <td><strong>400</strong> (2 picos ignorados!)</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>Exemplo copiável — Comparando Média vs. Mediana no Terminal</h3>
+      <div class="code-group">
+
+        <div class="code-shell"><div class="code-head"><span>MicroPython · terminal</span><button type="button" class="copy-code" aria-label="Copiar MicroPython · terminal">Copiar</button></div><pre class="highlight"><code>def calcular_media(lista):
+    return sum(lista) / len(lista)
+
+def calcular_mediana(lista):
+    ordenada = sorted(lista)          # Cria copia ordenada sem alterar a original
+    meio = len(ordenada) // 2
+    return ordenada[meio]
+
+amostras = [400, 400, 900, 400, 400]
+
+print(&quot;Amostras originais:&quot;, amostras)
+print(&quot;Media:  &quot;, calcular_media(amostras))
+print(&quot;Mediana:&quot;, calcular_mediana(amostras))
+</code></pre></div>
+      </div>
+
+      <div class="callout">
+        <strong>Previsão antes de rodar:</strong> por que usamos <code>sorted(lista)</code> (que devolve uma cópia ordenada) em vez de <code>lista.sort()</code>? O que aconteceria com a ordem cronológica da janela deslizante se ordenássemos a lista original?
+      </div>
+
+      <h3>Bateria rápida no Terminal (3 microexercícios)</h3>
+      <ol>
+        <li><strong>Pico extremo:</strong> troque <code>900</code> por <code>4095</code> em <code>amostras</code> e compare o impacto na Média vs. na Mediana.</li>
+        <li><strong>Limite de rejeição:</strong> teste quantos picos de <code>4095</code> cabem em uma janela de 5 amostras antes da Mediana finalmente "cair" no pico (dica: teste com 2 e depois com 3 picos).</li>
+        <li><strong>Por que tamanho ímpar?</strong> em uma janela de tamanho ímpar (<code>3, 5, 7</code>), existe sempre um elemento central único (<code>len // 2</code>). Calcule o índice central para <code>N = 3</code>, <code>N = 5</code> e <code>N = 7</code>.</li>
+      </ol>
+    </section>
+
+    <!-- PARTE 2 -->
+    <section>
+      <h2 id="sec-03">Parte 2 — Demonstração Guiada (Injetor de Pico em Tempo Real)</h2>
+      <p>
+        Um potenciômetro (<code>GPIO 34</code>) fornece o sinal normal do sensor, enquanto um botão (<code>GPIO 18</code>, <code>Pin.PULL_UP</code>) simula um <strong>pulso de interferência eletromagnética</strong> (injetando uma leitura falsa de <code>4095</code> quando pressionado).
+        Vamos observar no console o comportamento simultâneo da <strong>Média</strong> e da <strong>Mediana</strong> sobre a mesma janela de <code>5</code> amostras.
+      </p>
+
+      <details>
+        <summary>Copiar circuito Wokwi (diagram.json) — Demonstração (Potenciômetro + Injetor de Pico)</summary>
+        <div class="code-group">
+
+          <div class="code-shell"><div class="code-head"><span>diagram.json · demonstração</span><button type="button" class="copy-code" aria-label="Copiar diagram.json · demonstração">Copiar</button></div><pre class="highlight"><code>{
+  &quot;version&quot;: 1,
+  &quot;author&quot;: &quot;Prof. Mateus Moura&quot;,
+  &quot;editor&quot;: &quot;wokwi&quot;,
+  &quot;parts&quot;: [
+    { &quot;type&quot;: &quot;board-esp32-devkit-c-v4&quot;, &quot;id&quot;: &quot;esp&quot;, &quot;top&quot;: 0, &quot;left&quot;: 0 },
+    { &quot;type&quot;: &quot;wokwi-potentiometer&quot;, &quot;id&quot;: &quot;pot1&quot;, &quot;top&quot;: -40, &quot;left&quot;: -170, &quot;attrs&quot;: {} },
+    { &quot;type&quot;: &quot;wokwi-pushbutton&quot;, &quot;id&quot;: &quot;btn_pico&quot;, &quot;top&quot;: 85, &quot;left&quot;: -160, &quot;attrs&quot;: { &quot;color&quot;: &quot;red&quot;, &quot;label&quot;: &quot;PICO&quot; } }
+  ],
+  &quot;connections&quot;: [
+    [ &quot;pot1:VCC&quot;, &quot;esp:3V3&quot;, &quot;red&quot;, [] ],
+    [ &quot;pot1:GND&quot;, &quot;esp:GND.1&quot;, &quot;black&quot;, [] ],
+    [ &quot;pot1:SIG&quot;, &quot;esp:34&quot;, &quot;green&quot;, [] ],
+    [ &quot;btn_pico:1.l&quot;, &quot;esp:18&quot;, &quot;red&quot;, [] ],
+    [ &quot;btn_pico:2.l&quot;, &quot;esp:GND.1&quot;, &quot;black&quot;, [] ]
+  ]
+}
+</code></pre></div>
+        </div>
+      </details>
+
+      <h3>Código da Demonstração (<code>main.py</code>)</h3>
+      <div class="code-group">
+
+        <div class="code-shell"><div class="code-head"><span>MicroPython · demonstracao</span><button type="button" class="copy-code" aria-label="Copiar MicroPython · demonstracao">Copiar</button></div><pre class="highlight"><code>from machine import Pin, ADC
+import time
+
+sensor = ADC(Pin(34))
+sensor.atten(ADC.ATTN_11DB)
+sensor.width(ADC.WIDTH_12BIT)
+btn_pico = Pin(18, Pin.IN, Pin.PULL_UP)
+
+TAMANHO = 5
+janela = []
+
+def ler_sensor_com_falha():
+    if btn_pico.value() == 0:    # Simula pico eletrico de 4095
+        return 4095
+    return sensor.read()
+
+def calcular_mediana(lista):
+    ordenada = sorted(lista)
+    return ordenada[len(ordenada) // 2]
+
+while True:
+    bruto = ler_sensor_com_falha()
+    janela.append(bruto)
+    if len(janela) &gt; TAMANHO:
+        janela.pop(0)
+
+    media = sum(janela) // len(janela)
+    mediana = calcular_mediana(janela)
+
+    print(f&quot;Bruto: {bruto:4d} | Media(5): {media:4d} | Mediana(5): {mediana:4d}&quot;)
+    time.sleep(0.25)
+</code></pre></div>
+      </div>
+    </section>
+
+    <!-- PARTE 3 -->
+    <section>
+      <h2 id="sec-04">Parte 3 — Exercício Prático (Proteção Contra Alarme Falso)</h2>
+      <p>
+        Um sensor de nível de vibração/distância (<code>GPIO 34</code>) dispara um alarme quando a leitura ultrapassa o limiar de <strong><code>2500</code></strong>.
+        Porém, o acionamento de um motor próximo gera picos isolados de <code>4095</code> (simulados pelo botão <code>PICO</code> no <code>GPIO 18</code>).
+      </p>
+      <ul>
+        <li><strong>LED Vermelho (<code>GPIO 26</code>):</strong> Alarme controlado pela <strong>Média Móvel</strong> (<code>N = 5</code>).</li>
+        <li><strong>LED Verde (<code>GPIO 25</code>):</strong> Alarme controlado pela <strong>Mediana</strong> (<code>N = 5</code>).</li>
+      </ul>
+
+      <details>
+        <summary>Copiar circuito Wokwi (diagram.json) — Exercício (Alarme Média vs. Mediana)</summary>
+        <div class="code-group">
+
+          <div class="code-shell"><div class="code-head"><span>diagram.json · exercício</span><button type="button" class="copy-code" aria-label="Copiar diagram.json · exercício">Copiar</button></div><pre class="highlight"><code>{
+  &quot;version&quot;: 1,
+  &quot;author&quot;: &quot;Prof. Mateus Moura&quot;,
+  &quot;editor&quot;: &quot;wokwi&quot;,
+  &quot;parts&quot;: [
+    { &quot;type&quot;: &quot;board-esp32-devkit-c-v4&quot;, &quot;id&quot;: &quot;esp&quot;, &quot;top&quot;: 0, &quot;left&quot;: 0 },
+    { &quot;type&quot;: &quot;wokwi-potentiometer&quot;, &quot;id&quot;: &quot;pot_s&quot;, &quot;top&quot;: -45, &quot;left&quot;: -170, &quot;attrs&quot;: {} },
+    { &quot;type&quot;: &quot;wokwi-pushbutton&quot;, &quot;id&quot;: &quot;btn_pico&quot;, &quot;top&quot;: 80, &quot;left&quot;: -160, &quot;attrs&quot;: { &quot;color&quot;: &quot;red&quot;, &quot;label&quot;: &quot;PICO&quot; } },
+    { &quot;type&quot;: &quot;wokwi-led&quot;, &quot;id&quot;: &quot;led_mediana&quot;, &quot;top&quot;: -35, &quot;left&quot;: 185, &quot;attrs&quot;: { &quot;color&quot;: &quot;green&quot; } },
+    { &quot;type&quot;: &quot;wokwi-led&quot;, &quot;id&quot;: &quot;led_media&quot;, &quot;top&quot;: 45, &quot;left&quot;: 185, &quot;attrs&quot;: { &quot;color&quot;: &quot;red&quot; } },
+    { &quot;type&quot;: &quot;wokwi-resistor&quot;, &quot;id&quot;: &quot;r1&quot;, &quot;top&quot;: 20, &quot;left&quot;: 115, &quot;attrs&quot;: { &quot;value&quot;: &quot;220&quot; } },
+    { &quot;type&quot;: &quot;wokwi-resistor&quot;, &quot;id&quot;: &quot;r2&quot;, &quot;top&quot;: 100, &quot;left&quot;: 115, &quot;attrs&quot;: { &quot;value&quot;: &quot;220&quot; } }
+  ],
+  &quot;connections&quot;: [
+    [ &quot;pot_s:VCC&quot;, &quot;esp:3V3&quot;, &quot;red&quot;, [] ],
+    [ &quot;pot_s:GND&quot;, &quot;esp:GND.1&quot;, &quot;black&quot;, [] ],
+    [ &quot;pot_s:SIG&quot;, &quot;esp:34&quot;, &quot;green&quot;, [] ],
+    [ &quot;btn_pico:1.l&quot;, &quot;esp:18&quot;, &quot;red&quot;, [] ],
+    [ &quot;btn_pico:2.l&quot;, &quot;esp:GND.1&quot;, &quot;black&quot;, [] ],
+    [ &quot;esp:25&quot;, &quot;r1:1&quot;, &quot;green&quot;, [] ],
+    [ &quot;r1:2&quot;, &quot;led_mediana:A&quot;, &quot;green&quot;, [] ],
+    [ &quot;led_mediana:C&quot;, &quot;esp:GND.2&quot;, &quot;black&quot;, [] ],
+    [ &quot;esp:26&quot;, &quot;r2:1&quot;, &quot;red&quot;, [] ],
+    [ &quot;r2:2&quot;, &quot;led_media:A&quot;, &quot;red&quot;, [] ],
+    [ &quot;led_media:C&quot;, &quot;esp:GND.2&quot;, &quot;black&quot;, [] ]
+  ]
+}
+</code></pre></div>
+        </div>
+      </details>
+
+      <h3>Regras de operação</h3>
+      <ol>
+        <li>Ajuste o potenciômetro para um valor seguro próximo de <code>2100</code> (abaixo do limiar de <code>2500</code>).</li>
+        <li>Mantenha uma janela deslizante de <code>5</code> amostras e calcule tanto a <code>media</code> quanto a <code>mediana</code> por meio de funções separadas.</li>
+        <li>Acenda o <strong>LED Vermelho</strong> se <code>media &gt;= 2500</code> e acenda o <strong>LED Verde</strong> se <code>mediana &gt;= 2500</code>.</li>
+        <li>Dê um <strong>clique rápido</strong> no botão <code>PICO</code> (injetando 1 amostra de <code>4095</code>) e observe qual LED dispara alarme falso.</li>
+        <li>Depois, gire o potenciômetro de verdade acima de <code>2500</code> e confirme que <strong>ambos</strong> os alarmes disparam diante de uma falha real sustentada.</li>
+      </ol>
+
+      <div class="callout ok">
+        <strong>Verificação obrigatória ao final da aula:</strong>
+        <ul class="checklist">
+          <li>Com o potenciômetro em ~<code>2100</code>, um clique rápido em <code>PICO</code> acende o LED Vermelho (Média), mas mantém o LED Verde (Mediana) apagado?</li>
+          <li>Ao girar o potenciômetro acima de <code>2500</code> de forma contínua, o LED Verde (Mediana) acende corretamente?</li>
+          <li>Você consegue explicar ao professor em que tipo de sensor (ex.: ultrassônico, IR Sharp) o filtro de mediana é indispensável?</li>
+        </ul>
+      </div>
+
+      <div class="callout warn">
+        <strong>Marco da Aula 15 — Distribuição dos 6 Projetos do Parte 2 (Raiz vs. Digital):</strong> ao final desta aula, cada equipe recebe seu par de sensores (<em>NTC vs. DS18B20, LDR vs. BH1750, Divisor vs. INA219, Potenciômetro vs. AS5600, IR Sharp vs. VL53L0X ou Piezo vs. MPU-6050</em>). A primeira conferência ocorre na <strong>Aula 17</strong>.
+      </div>
+    </section>
+
+    <!-- GABARITO RECOLHÍVEL -->
+    <section>
+      <h2 id="sec-05">Gabarito Comentado (Conferir somente após tentar)</h2>
+
+      <details>
+        <summary>Ver gabarito — Exercício Prático (Proteção Contra Alarme Falso)</summary>
+        <div class="code-group">
+
+          <div class="code-shell"><div class="code-head"><span>MicroPython · gabarito</span><button type="button" class="copy-code" aria-label="Copiar MicroPython · gabarito">Copiar</button></div><pre class="highlight"><code>from machine import Pin, ADC
+import time
+
+sensor = ADC(Pin(34))
+sensor.atten(ADC.ATTN_11DB)
+sensor.width(ADC.WIDTH_12BIT)
+
+btn_pico = Pin(18, Pin.IN, Pin.PULL_UP)
+led_mediana = Pin(25, Pin.OUT, value=0)
+led_media = Pin(26, Pin.OUT, value=0)
+
+TAMANHO = 5
+LIMIAR = 2500
+janela = []
+
+def ler_com_pico():
+    if btn_pico.value() == 0:
+        return 4095
+    return sensor.read()
+
+def calcular_media(lista):
+    return sum(lista) // len(lista)
+
+def calcular_mediana(lista):
+    ordenada = sorted(lista)
+    return ordenada[len(ordenada) // 2]
+
+while True:
+    bruto = ler_com_pico()
+    janela.append(bruto)
+    if len(janela) &gt; TAMANHO:
+        janela.pop(0)
+
+    media = calcular_media(janela)
+    mediana = calcular_mediana(janela)
+
+    alarme_media = 1 if media &gt;= LIMIAR else 0
+    alarme_mediana = 1 if mediana &gt;= LIMIAR else 0
+
+    led_media.value(alarme_media)
+    led_mediana.value(alarme_mediana)
+
+    print(f&quot;Bruto: {bruto:4d} | Media: {media:4d} (Alm={alarme_media}) | &quot;
+          f&quot;Mediana: {mediana:4d} (Alm={alarme_mediana})&quot;)
+    time.sleep(0.25)
+</code></pre></div>
+        </div>
+      </details>
+    </section><section class="practice-download"><h2 id="sec-06">Arquivos para praticar</h2><p>Baixe os códigos desta aula e o enunciado no próprio arquivo Python. No Wokwi, copie um programa por vez para <code>main.py</code> e o circuito correspondente para <code>diagram.json</code>. Gabaritos ficam separados.</p><a class="btn btn-primary" href="../downloads/aula-15.zip" download>Baixar aula 15 · ZIP</a> <a class="btn" href="../downloads/pse-completo.zip" download>Pacote completo · 30 aulas</a></section><div class="article-finish"><h2>Concluiu a prática?</h2><p>Confira os testes do enunciado e explique o resultado antes de marcar.</p><button class="complete-btn" data-complete="15"><span>Marcar como lido</span></button></div><nav class="pager" aria-label="Sequência de aulas"><a class="pager-link" href="14.html">← Aula 14</a><a class="pager-link" href="16.html">Aula 16 →</a></nav></div></article><aside class="page-toc"><div class="toc-title">NESTA PÁGINA</div><a class="toc-link" href="#sec-01">A mediana não identifica a causa do pico</a><a class="toc-link" href="#sec-02">Parte 1 — Aquecimento no Terminal (REPL, sem fios)</a><a class="toc-link" href="#sec-03">Parte 2 — Demonstração Guiada (Injetor de Pico em Tempo Real)</a><a class="toc-link" href="#sec-04">Parte 3 — Exercício Prático (Proteção Contra Alarme Falso)</a><a class="toc-link" href="#sec-05">Gabarito Comentado (Conferir somente após tentar)</a><a class="toc-link" href="#sec-06">Arquivos para praticar</a></aside></div></main><footer class="site-footer"><span>PSE · Programação de Sistemas Embarcados</span><span>ESP32 clássico · MicroPython · Mecatrônica</span></footer></div></div><div class="sidebar-scrim" id="sidebar-scrim"></div><div class="search-backdrop" id="search-backdrop" hidden><section class="search-dialog" role="dialog" aria-modal="true" aria-labelledby="search-title"><div class="search-dialog-head"><h2 id="search-title">Encontre um assunto</h2><button type="button" class="search-close" id="search-close" aria-label="Fechar busca">Esc ×</button></div><label class="search-input-wrap"><svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="search-input" type="search" autocomplete="off" placeholder="Ex.: ADC, histerese, PID…" aria-label="Buscar assuntos"></label><div class="search-results" id="search-results" aria-live="polite"></div><p class="search-tip">Pesquise por conceito, método ou palavra do texto. Funciona sem internet.</p></section></div><div id="toast" class="toast" role="status" aria-live="polite"></div><script src="../assets/search-index.js" defer></script><script src="../../shared/site.js" defer></script><script src="../../shared/navigation.js" defer></script><script src="../assets/pse.js" defer></script></body></html>

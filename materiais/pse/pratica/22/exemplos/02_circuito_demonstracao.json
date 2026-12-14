@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "author": "Prof. Mateus Moura",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 0 },
+    { "type": "wokwi-pushbutton", "id": "btn_carro", "top": 20, "left": -160, "attrs": { "color": "blue", "label": "CARRO" } },
+    { "type": "wokwi-led", "id": "led_fech", "top": -55, "left": 185, "attrs": { "color": "red" } },
+    { "type": "wokwi-led", "id": "led_mov", "top": 15, "left": 185, "attrs": { "color": "yellow" } },
+    { "type": "wokwi-led", "id": "led_ab", "top": 85, "left": 185, "attrs": { "color": "green" } },
+    { "type": "wokwi-resistor", "id": "r1", "top": 0, "left": 115, "attrs": { "value": "220" } },
+    { "type": "wokwi-resistor", "id": "r2", "top": 70, "left": 115, "attrs": { "value": "220" } },
+    { "type": "wokwi-resistor", "id": "r3", "top": 140, "left": 115, "attrs": { "value": "220" } }
+  ],
+  "connections": [
+    [ "btn_carro:1.l", "esp:18", "blue", [] ],
+    [ "btn_carro:2.l", "esp:GND.1", "black", [] ],
+    [ "esp:25", "r1:1", "red", [] ],
+    [ "r1:2", "led_fech:A", "red", [] ],
+    [ "led_fech:C", "esp:GND.2", "black", [] ],
+    [ "esp:26", "r2:1", "gold", [] ],
+    [ "r2:2", "led_mov:A", "gold", [] ],
+    [ "led_mov:C", "esp:GND.2", "black", [] ],
+    [ "esp:27", "r3:1", "green", [] ],
+    [ "r3:2", "led_ab:A", "green", [] ],
+    [ "led_ab:C", "esp:GND.2", "black", [] ]
+  ]
+}

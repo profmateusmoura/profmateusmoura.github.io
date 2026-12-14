@@ -1,0 +1,415 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><title>Persistência em JSON na Memória Flash · PSE</title><meta name="description" content="Programação de Sistemas Embarcados: ESP32, MicroPython, Wokwi e práticas de Mecatrônica."><script>try{document.documentElement.dataset.theme=localStorage.getItem('pi-theme')||'light'}catch(e){}</script><link rel="stylesheet" href="../../shared/style.css"><link rel="stylesheet" href="../../shared/pygments.css"><link rel="stylesheet" href="../../shared/navigation.css"><link rel="stylesheet" href="../assets/pse.css"></head><body data-course="pse" data-root="../" data-progress-key="pse_v1_progresso" data-page="Persistência em JSON na Memória Flash"><a class="skip-link" href="#conteudo">Pular para o conteúdo</a><div class="app-frame"><aside class="sidebar" id="sidebar"><a class="portal-return" href="../../../index.html" aria-label="Voltar ao portal de materiais"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg><span>Todos os materiais</span></a><a class="brand" href="../index.html"><span class="brand-mark"><svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg></span><span><strong>PSE</strong><small>Sistemas Embarcados</small></span></a><nav class="site-nav" aria-label="Aulas de PSE"><div class="sidebar-section-title"><a href="../parte-1.html">1. Base e Acionamentos</a></div><a class="nav-module" href="../aulas/01.html"><span class="nav-index">01</span><span class="nav-label">Primeiro Programa e Saídas Digitais</span><span data-visited="01" class="visit-dot"></span></a><a class="nav-module" href="../aulas/02.html"><span class="nav-index">02</span><span class="nav-label">Algoritmo, Pseudocódigo e Morse</span><span data-visited="02" class="visit-dot"></span></a><a class="nav-module" href="../aulas/03.html"><span class="nav-index">03</span><span class="nav-label">Entradas Digitais, Pull-down e Pin.PULL_UP</span><span data-visited="03" class="visit-dot"></span></a><a class="nav-module" href="../aulas/04.html"><span class="nav-index">04</span><span class="nav-label">Entrada Analógica (ADC1) e Console</span><span data-visited="04" class="visit-dot"></span></a><a class="nav-module" href="../aulas/05.html"><span class="nav-index">05</span><span class="nav-label">Operadores, Conversão de Escala e Limites</span><span data-visited="05" class="visit-dot"></span></a><a class="nav-module" href="../aulas/06.html"><span class="nav-index">06</span><span class="nav-label">Condicionais ( if/elif/else ) e Histerese</span><span data-visited="06" class="visit-dot"></span></a><a class="nav-module" href="../aulas/07.html"><span class="nav-index">07</span><span class="nav-label">Detecção de Borda e Debounce</span><span data-visited="07" class="visit-dot"></span></a><a class="nav-module" href="../aulas/08.html"><span class="nav-index">08</span><span class="nav-label">Seleção de Modos e Laço for</span><span data-visited="08" class="visit-dot"></span></a><a class="nav-module" href="../aulas/09.html"><span class="nav-index">09</span><span class="nav-label">Laço while e Saída PWM</span><span data-visited="09" class="visit-dot"></span></a><a class="nav-module" href="../aulas/10.html"><span class="nav-index">10</span><span class="nav-label">Intertravamento e Prioridade de Emergência</span><span data-visited="10" class="visit-dot"></span></a><div class="sidebar-section-title"><a href="../parte-2.html">2. Sensores e Sinais</a></div><a class="nav-module" href="../aulas/11.html"><span class="nav-index">11</span><span class="nav-label">Funções, Parâmetros, Retorno e Escopo</span><span data-visited="11" class="visit-dot"></span></a><a class="nav-module" href="../aulas/12.html"><span class="nav-index">12</span><span class="nav-label">Divisor de Tensão e adc.read_uv()</span><span data-visited="12" class="visit-dot"></span></a><a class="nav-module" href="../aulas/13.html"><span class="nav-index">13</span><span class="nav-label">Listas ( list ), Índices e Extremos</span><span data-visited="13" class="visit-dot"></span></a><a class="nav-module" href="../aulas/14.html"><span class="nav-index">14</span><span class="nav-label">Filtro de Média Móvel e Filtro RC</span><span data-visited="14" class="visit-dot"></span></a><a class="nav-module" href="../aulas/15.html"><span class="nav-index">15</span><span class="nav-label">Filtro de Mediana e Rejeição de Outliers</span><span data-visited="15" class="visit-dot"></span></a><a class="nav-module" href="../aulas/16.html"><span class="nav-index">16</span><span class="nav-label">Linearização de NTC 10k e Comparação de Medidas</span><span data-visited="16" class="visit-dot"></span></a><a class="nav-module" href="../aulas/17.html"><span class="nav-index">17</span><span class="nav-label">Matrizes e Teclado 4×4 sem Biblioteca</span><span data-visited="17" class="visit-dot"></span></a><a class="nav-module" href="../aulas/18.html"><span class="nav-index">18</span><span class="nav-label">Barramentos I2C e Display OLED SSD1306</span><span data-visited="18" class="visit-dot"></span></a><a class="nav-module" href="../aulas/19.html"><span class="nav-index">19</span><span class="nav-label">Dicionários ( dict ), Busca e Buffer Circular</span><span data-visited="19" class="visit-dot"></span></a><a class="nav-module" href="../aulas/20.html"><span class="nav-index">20</span><span class="nav-label">Menu de Operação e Relatório Padronizado</span><span data-visited="20" class="visit-dot"></span></a><div class="sidebar-section-title"><a href="../parte-3.html">3. Controle e Conectividade</a></div><a class="nav-module" href="../aulas/21.html"><span class="nav-index">21</span><span class="nav-label">Temporização Não Bloqueante ( ticks_ms )</span><span data-visited="21" class="visit-dot"></span></a><a class="nav-module" href="../aulas/22.html"><span class="nav-index">22</span><span class="nav-label">Máquina de Estados Finitos (FSM)</span><span data-visited="22" class="visit-dot"></span></a><a class="nav-module" href="../aulas/23.html"><span class="nav-index">23</span><span class="nav-label">Interrupções de Hardware ( Pin.irq ) e Flags</span><span data-visited="23" class="visit-dot"></span></a><a class="nav-module" href="../aulas/24.html"><span class="nav-index">24</span><span class="nav-label">Atuadores: Servo Motor e Ponte H</span><span data-visited="24" class="visit-dot"></span></a><a class="nav-module" href="../aulas/25.html"><span class="nav-index">25</span><span class="nav-label">Controle em Malha Fechada (Proporcional P)</span><span data-visited="25" class="visit-dot"></span></a><a class="nav-module" href="../aulas/26.html"><span class="nav-index">26</span><span class="nav-label">Controle PI e PID Básico com Anti-Windup</span><span data-visited="26" class="visit-dot"></span></a><a class="nav-module active" href="../aulas/27.html" aria-current="page"><span class="nav-index">27</span><span class="nav-label">Persistência em JSON na Memória Flash</span><span data-visited="27" class="visit-dot"></span></a><a class="nav-module" href="../aulas/28.html"><span class="nav-index">28</span><span class="nav-label">Conectividade Wi-Fi e Servidor Web / API JSON</span><span data-visited="28" class="visit-dot"></span></a><a class="nav-module" href="../aulas/29.html"><span class="nav-index">29</span><span class="nav-label">Protocolo MQTT e Telemetria IoT</span><span data-visited="29" class="visit-dot"></span></a><a class="nav-module" href="../aulas/30.html"><span class="nav-index">30</span><span class="nav-label">Arquitetura Integrada: FSM, PID e Watchdog ( WDT )</span><span data-visited="30" class="visit-dot"></span></a><a class="nav-module" href="../avaliacao.html"><span class="nav-index">✓</span><span class="nav-label">Projetos e avaliação</span></a></nav><div class="sidebar-foot"><div class="progress-title">Seu percurso <span id="progress-count">0/30</span></div><div class="progress-bar"><span id="progress-line" style="width:0%"></span></div><p>Seu progresso fica salvo apenas neste navegador.</p></div></aside><div class="main-area"><header class="topbar"><div class="top-left"><button type="button" class="icon-button menu-toggle" id="menu-toggle" aria-label="Abrir menu" aria-controls="sidebar" aria-expanded="false"><svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><a href="../index.html" class="top-home">PSE <span class="top-sep">/</span> <span class="top-current">Persistência em JSON na Memória Flash</span></a></div><div class="top-actions"><a class="icon-button portal-top" href="../../../index.html" aria-label="Voltar a todos os materiais" title="Todos os materiais"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg><span>Materiais</span></a><button type="button" class="search-open" id="search-open"><svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span>Buscar no material</span><kbd>Ctrl K</kbd></button><button type="button" class="icon-button theme-toggle" id="theme-toggle" aria-label="Alternar tema claro e escuro"><svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.1A8 8 0 0 1 9.9 3.5 8 8 0 1 0 20.5 14.1Z"/></svg></button></div></header><main id="conteudo"><div class="reading-layout"><article class="article"><div class="article-header"><div class="article-path">PSE · AULA 27</div><h1>Persistência em JSON na Memória Flash</h1></div><div class="article-content pse-content"><p class="part-trail"><a href="../parte-3.html">Parte 3 · Controle e Conectividade</a> <span>Aula 27 de 30</span></p><section class="lesson-bridge"><h2 id="sec-01">JSON válido não significa configuração válida</h2><p>Além de interpretar a sintaxe, confira campos, tipos e faixas antes de usar um arquivo. Os exemplos rejeitam listas no lugar de dicionários, valores não numéricos, NaN/infinito e históricos maiores que cinco registros, adotando os padrões em caso de falha.</p><p><strong>Experimente e explique:</strong> A gravação direta pode perder o arquivo se a energia cair durante a escrita. O fallback permite reiniciar com padrões; ele não garante recuperar a última versão. Evolua para arquivo temporário, duas cópias/versionamento e recuperação, verificando o sistema de arquivos. Contabilize gravações; uma leitura oscilando no limiar pode gerar muitas bordas e exige histerese ou intervalo mínimo.</p></section><p class="subtitle">
+      Salvando parâmetros de calibração, <em>setpoints</em> e logs de falhas no sistema de arquivos interno do ESP32 para que os dados sobrevivam a quedas de energia.
+    </p>
+
+    <div class="meta-grid">
+      <div class="meta-card">
+        <strong>Objetivo</strong>
+        Gravar e recuperar dicionários em arquivos <code>.json</code> com <code>json.dump()</code>/<code>json.load()</code> e fallback seguro contra arquivo ausente.
+      </div>
+      <div class="meta-card">
+        <strong>Modo da Aula</strong>
+        Aula de conceito: <code>diagram.json</code> completo + <strong>Conferência rápida 1 dos projetos</strong>.
+      </div>
+      <div class="meta-card">
+        <strong>Hardware</strong>
+        ESP32 DevKitC (ESP32 clássico) + Potenciômetro (<code>GPIO 34</code>) + 2 Botões (<code>GPIO 18, 19</code>) + 2 LEDs (<code>GPIO 25, 26</code>).
+      </div>
+    </div>
+
+    <!-- PARTE 1 -->
+    <section>
+      <h2 id="sec-02">Parte 1 — Aquecimento no Terminal (REPL, sem fios)</h2>
+      <p>
+        Todas as variáveis criadas no seu código vivem na memória <strong>RAM</strong> — basta desligar o cabo USB ou faltar energia para tudo voltar ao zero.
+        Para guardar configurações (como <code>SP</code>, <code>Kp</code>, <code>Ki</code> ou contagem de eventos), salvamos um dicionário em formato <strong>JSON</strong> na memória <strong>Flash</strong> interna do ESP32.
+      </p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Função</th>
+            <th>O que faz</th>
+            <th>Exemplo</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>json.dump(obj, arquivo)</code></td>
+            <td>Converte um <code>dict</code>/<code>list</code> para texto JSON e grava no arquivo.</td>
+            <td><code>with open("cfg.json", "w") as f: json.dump(cfg, f)</code></td>
+          </tr>
+          <tr>
+            <td><code>json.load(arquivo)</code></td>
+            <td>Lê o arquivo JSON da Flash e reconstrói o <code>dict</code>/<code>list</code>.</td>
+            <td><code>with open("cfg.json", "r") as f: cfg = json.load(f)</code></td>
+          </tr>
+          <tr>
+            <td><code>try / except (OSError, ValueError)</code></td>
+            <td>Trata o primeiro boot (arquivo ainda não existe) ou arquivo corrompido.</td>
+            <td>Retorna um dicionário padrão de fábrica.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>Exemplo copiável — Gravando e carregando <code>config.json</code> no Terminal</h3>
+      <div class="code-group">
+
+        <div class="code-shell"><div class="code-head"><span>MicroPython · terminal</span><button type="button" class="copy-code" aria-label="Copiar MicroPython · terminal">Copiar</button></div><pre class="highlight"><code>import json
+
+ARQUIVO = &quot;config.json&quot;
+PADRAO = {&quot;setpoint&quot;: 40.0, &quot;kp&quot;: 10.0, &quot;boots&quot;: 0}
+
+def validar_config(dados):
+    padrao = {&quot;setpoint&quot;: 40.0, &quot;kp&quot;: 10.0, &quot;boots&quot;: 0}
+    if not isinstance(dados, dict) or set(dados) != set(padrao):
+        raise ValueError(&quot;Campos de configuracao invalidos&quot;)
+    for chave, valor in dados.items():
+        if chave == &quot;logs&quot;:
+            if not isinstance(valor, list) or len(valor) &gt; 5:
+                raise ValueError(&quot;Historico invalido&quot;)
+            if any(type(v) not in (int, float) or not 0 &lt;= v &lt;= 100 for v in valor):
+                raise ValueError(&quot;Amostra invalida&quot;)
+        elif type(valor) not in (int, float) or not 0 &lt;= valor &lt;= (1000000000 if chave in (&quot;boots&quot;, &quot;gravacoes&quot;) else 100):
+            raise ValueError(&quot;Parametro fora da faixa&quot;)
+        elif chave in (&quot;boots&quot;, &quot;gravacoes&quot;) and type(valor) is not int:
+            raise ValueError(&quot;Contador deve ser inteiro&quot;)
+    return dados
+
+def carregar_config():
+    try:
+        with open(ARQUIVO, &quot;r&quot;) as f:
+            return validar_config(json.load(f))
+    except (OSError, ValueError):
+        print(&quot;Arquivo nao encontrado. Usando padrao de fabrica!&quot;)
+        return PADRAO.copy()
+
+def salvar_config(dados):
+    try:
+        with open(ARQUIVO, &quot;w&quot;) as f:
+            json.dump(validar_config(dados), f)
+        return True
+    except OSError as exc:
+        print(&quot;ERRO FLASH: alteracao em RAM, gravacao nao confirmada:&quot;, exc)
+        return False
+
+cfg = carregar_config()
+cfg[&quot;boots&quot;] += 1
+salvar_config(cfg)
+print(&quot;Configuracao atual salva na Flash:&quot;, cfg)
+</code></pre></div>
+      </div>
+
+      <div class="callout">
+        <strong>Previsão antes de rodar:</strong> o que aparece na primeira execução? E se você rodar o mesmo código uma segunda e uma terceira vez — qual será o valor de <code>cfg["boots"]</code>?
+      </div>
+
+      <div class="callout warn">
+        <strong>Regra de Ouro da Memória Flash (Desgaste / <em>Wear Leveling</em>):</strong> a memória Flash do ESP32 suporta ~100.000 ciclos de escrita por setor. <strong>NUNCA</strong> chame <code>salvar_config()</code> continuamente dentro do <code>while True:</code>! Salve apenas <strong>sob evento</strong> (quando o operador pressiona <code>SALVAR</code>, altera um parâmetro ou ocorre uma falha).
+      </div>
+
+      <h3>Bateria rápida no Terminal (3 microexercícios)</h3>
+      <ol>
+        <li><strong>Inspecionando o arquivo real:</strong> use <code>with open("config.json", "r") as f: print(f.read())</code> para ver o texto JSON puro gravado na Flash.</li>
+        <li><strong>Listando arquivos da Flash:</strong> importe <code>os</code> e execute <code>print(os.listdir())</code> para confirmar que <code>config.json</code> aparece ao lado de <code>main.py</code>.</li>
+        <li><strong>Reset de fábrica:</strong> use <code>os.remove("config.json")</code> (dentro de um <code>try/except OSError</code>) e chame <code>carregar_config()</code> novamente para verificar o retorno ao padrão.</li>
+      </ol>
+    </section>
+
+    <!-- PARTE 2 -->
+    <section>
+      <h2 id="sec-03">Parte 2 — Demonstração Guiada (Setpoint Persistente na Flash)</h2>
+      <p>
+        O potenciômetro no <code>GPIO 34</code> ajusta o <em>setpoint</em> desejado (<code>0 a 100%</code>).
+        O valor só é gravado na Flash (<code>config.json</code>) quando o operador pressiona o botão <code>SALVAR</code> (<code>GPIO 18</code>), acendendo o LED Verde (<code>GPIO 25</code>) por <code>300 ms</code> como confirmação.
+      </p>
+
+      <details>
+        <summary>Copiar circuito Wokwi (diagram.json) — Demonstração (Setpoint Persistente)</summary>
+        <div class="code-group">
+
+          <div class="code-shell"><div class="code-head"><span>diagram.json · demonstração</span><button type="button" class="copy-code" aria-label="Copiar diagram.json · demonstração">Copiar</button></div><pre class="highlight"><code>{
+  &quot;version&quot;: 1,
+  &quot;author&quot;: &quot;Prof. Mateus Moura&quot;,
+  &quot;editor&quot;: &quot;wokwi&quot;,
+  &quot;parts&quot;: [
+    { &quot;type&quot;: &quot;board-esp32-devkit-c-v4&quot;, &quot;id&quot;: &quot;esp&quot;, &quot;top&quot;: 0, &quot;left&quot;: 0 },
+    { &quot;type&quot;: &quot;wokwi-potentiometer&quot;, &quot;id&quot;: &quot;pot_sp&quot;, &quot;top&quot;: -45, &quot;left&quot;: -175, &quot;attrs&quot;: {} },
+    { &quot;type&quot;: &quot;wokwi-pushbutton&quot;, &quot;id&quot;: &quot;btn_save&quot;, &quot;top&quot;: 80, &quot;left&quot;: -165, &quot;attrs&quot;: { &quot;color&quot;: &quot;green&quot;, &quot;label&quot;: &quot;SALVAR&quot; } },
+    { &quot;type&quot;: &quot;wokwi-led&quot;, &quot;id&quot;: &quot;led_ok&quot;, &quot;top&quot;: 10, &quot;left&quot;: 185, &quot;attrs&quot;: { &quot;color&quot;: &quot;green&quot; } },
+    { &quot;type&quot;: &quot;wokwi-resistor&quot;, &quot;id&quot;: &quot;r1&quot;, &quot;top&quot;: 60, &quot;left&quot;: 115, &quot;attrs&quot;: { &quot;value&quot;: &quot;220&quot; } }
+  ],
+  &quot;connections&quot;: [
+    [ &quot;pot_sp:VCC&quot;, &quot;esp:3V3&quot;, &quot;red&quot;, [] ],
+    [ &quot;pot_sp:GND&quot;, &quot;esp:GND.1&quot;, &quot;black&quot;, [] ],
+    [ &quot;pot_sp:SIG&quot;, &quot;esp:34&quot;, &quot;green&quot;, [] ],
+    [ &quot;btn_save:1.l&quot;, &quot;esp:18&quot;, &quot;green&quot;, [] ],
+    [ &quot;btn_save:2.l&quot;, &quot;esp:GND.1&quot;, &quot;black&quot;, [] ],
+    [ &quot;esp:25&quot;, &quot;r1:1&quot;, &quot;green&quot;, [] ],
+    [ &quot;r1:2&quot;, &quot;led_ok:A&quot;, &quot;green&quot;, [] ],
+    [ &quot;led_ok:C&quot;, &quot;esp:GND.2&quot;, &quot;black&quot;, [] ]
+  ]
+}
+</code></pre></div>
+        </div>
+      </details>
+
+      <h3>Código da Demonstração (<code>main.py</code>)</h3>
+      <div class="code-group">
+
+        <div class="code-shell"><div class="code-head"><span>MicroPython · demonstracao</span><button type="button" class="copy-code" aria-label="Copiar MicroPython · demonstracao">Copiar</button></div><pre class="highlight"><code>from machine import Pin, ADC
+import time, json
+
+pot = ADC(Pin(34))
+pot.atten(ADC.ATTN_11DB)
+pot.width(ADC.WIDTH_12BIT)
+btn_salvar = Pin(18, Pin.IN, Pin.PULL_UP)
+led_ok = Pin(25, Pin.OUT, value=0)
+
+ARQUIVO = &quot;config.json&quot;
+
+def validar_config(dados):
+    padrao = {&quot;setpoint&quot;: 50, &quot;gravacoes&quot;: 0}
+    if not isinstance(dados, dict) or set(dados) != set(padrao):
+        raise ValueError(&quot;Campos de configuracao invalidos&quot;)
+    for chave, valor in dados.items():
+        if chave == &quot;logs&quot;:
+            if not isinstance(valor, list) or len(valor) &gt; 5:
+                raise ValueError(&quot;Historico invalido&quot;)
+            if any(type(v) not in (int, float) or not 0 &lt;= v &lt;= 100 for v in valor):
+                raise ValueError(&quot;Amostra invalida&quot;)
+        elif type(valor) not in (int, float) or not 0 &lt;= valor &lt;= (1000000000 if chave in (&quot;boots&quot;, &quot;gravacoes&quot;) else 100):
+            raise ValueError(&quot;Parametro fora da faixa&quot;)
+        elif chave in (&quot;boots&quot;, &quot;gravacoes&quot;) and type(valor) is not int:
+            raise ValueError(&quot;Contador deve ser inteiro&quot;)
+    return dados
+
+def carregar():
+    try:
+        with open(ARQUIVO, &quot;r&quot;) as f:
+            return validar_config(json.load(f))
+    except (OSError, ValueError):
+        return {&quot;setpoint&quot;: 50, &quot;gravacoes&quot;: 0}
+
+def salvar(dados):
+    try:
+        with open(ARQUIVO, &quot;w&quot;) as f:
+            json.dump(validar_config(dados), f)
+        return True
+    except OSError as exc:
+        print(&quot;ERRO FLASH: alteracao em RAM, gravacao nao confirmada:&quot;, exc)
+        return False
+
+cfg = carregar()
+print(&quot;Boot concluido! Configuracao recuperada da Flash:&quot;, cfg)
+
+ant_btn = 1
+t_log = time.ticks_ms()
+
+while True:
+    agora = time.ticks_ms()
+    ajuste_atual = (pot.read() * 100) // 4095
+
+    atual_btn = btn_salvar.value()
+    if atual_btn == 0 and ant_btn == 1:
+        cfg[&quot;setpoint&quot;] = ajuste_atual
+        cfg[&quot;gravacoes&quot;] += 1
+        if not salvar(cfg):
+            continue
+        print(f&quot;[FLASH] Salvo! Novo SP = {cfg[&#x27;setpoint&#x27;]}% (gravacao #{cfg[&#x27;gravacoes&#x27;]})&quot;)
+        led_ok.value(1)
+        time.sleep_ms(300)
+        led_ok.value(0)
+    ant_btn = atual_btn
+
+    if time.ticks_diff(agora, t_log) &gt;= 1000:
+        t_log = agora
+        print(f&quot;Potenciometro: {ajuste_atual:3d}% | SP salvo na Flash: {cfg[&#x27;setpoint&#x27;]:3d}%&quot;)
+</code></pre></div>
+      </div>
+    </section>
+
+    <!-- PARTE 3 -->
+    <section>
+      <h2 id="sec-04">Parte 3 — Exercício Prático (Registrador de Limiar e Logs Persistentes)</h2>
+      <p>
+        Crie um sistema de monitoramento industrial que guarda <strong>tanto a configuração do limiar quanto os últimos 5 eventos de alarme</strong> dentro de um arquivo <code>sistema.json</code>:
+      </p>
+      <ul>
+        <li><strong>Potenciômetro (<code>GPIO 34</code>):</strong> leitura do sensor (<code>0 a 100%</code>).</li>
+        <li><strong>Botão SALVAR LIMIAR (<code>GPIO 18</code>, <code>PULL_UP</code>):</strong> define o valor atual do potenciômetro como o novo <code>limiar_alarme</code> e grava na Flash.</li>
+        <li><strong>Botão RESET FÁBRICA (<code>GPIO 19</code>, <code>PULL_UP</code>):</strong> apaga o histórico de logs, restaura <code>limiar_alarme = 75</code> e grava na Flash.</li>
+        <li><strong>LED Verde (<code>GPIO 25</code>):</strong> operação normal (<code>leitura &lt; limiar_alarme</code>).</li>
+        <li><strong>LED Vermelho (<code>GPIO 26</code>):</strong> alarme ativo (<code>leitura &gt;= limiar_alarme</code>).</li>
+      </ul>
+
+      <details>
+        <summary>Copiar circuito Wokwi (diagram.json) — Exercício (Configuração + Logs em JSON)</summary>
+        <div class="code-group">
+
+          <div class="code-shell"><div class="code-head"><span>diagram.json · exercício</span><button type="button" class="copy-code" aria-label="Copiar diagram.json · exercício">Copiar</button></div><pre class="highlight"><code>{
+  &quot;version&quot;: 1,
+  &quot;author&quot;: &quot;Prof. Mateus Moura&quot;,
+  &quot;editor&quot;: &quot;wokwi&quot;,
+  &quot;parts&quot;: [
+    { &quot;type&quot;: &quot;board-esp32-devkit-c-v4&quot;, &quot;id&quot;: &quot;esp&quot;, &quot;top&quot;: 0, &quot;left&quot;: 0 },
+    { &quot;type&quot;: &quot;wokwi-potentiometer&quot;, &quot;id&quot;: &quot;pot_s&quot;, &quot;top&quot;: -70, &quot;left&quot;: -175, &quot;attrs&quot;: {} },
+    { &quot;type&quot;: &quot;wokwi-pushbutton&quot;, &quot;id&quot;: &quot;btn_cfg&quot;, &quot;top&quot;: 40, &quot;left&quot;: -165, &quot;attrs&quot;: { &quot;color&quot;: &quot;green&quot;, &quot;label&quot;: &quot;SALVAR&quot; } },
+    { &quot;type&quot;: &quot;wokwi-pushbutton&quot;, &quot;id&quot;: &quot;btn_rst&quot;, &quot;top&quot;: 120, &quot;left&quot;: -165, &quot;attrs&quot;: { &quot;color&quot;: &quot;blue&quot;, &quot;label&quot;: &quot;FABRICA&quot; } },
+    { &quot;type&quot;: &quot;wokwi-led&quot;, &quot;id&quot;: &quot;led_ok&quot;, &quot;top&quot;: -35, &quot;left&quot;: 185, &quot;attrs&quot;: { &quot;color&quot;: &quot;green&quot; } },
+    { &quot;type&quot;: &quot;wokwi-led&quot;, &quot;id&quot;: &quot;led_alm&quot;, &quot;top&quot;: 45, &quot;left&quot;: 185, &quot;attrs&quot;: { &quot;color&quot;: &quot;red&quot; } },
+    { &quot;type&quot;: &quot;wokwi-resistor&quot;, &quot;id&quot;: &quot;r1&quot;, &quot;top&quot;: 20, &quot;left&quot;: 115, &quot;attrs&quot;: { &quot;value&quot;: &quot;220&quot; } },
+    { &quot;type&quot;: &quot;wokwi-resistor&quot;, &quot;id&quot;: &quot;r2&quot;, &quot;top&quot;: 100, &quot;left&quot;: 115, &quot;attrs&quot;: { &quot;value&quot;: &quot;220&quot; } }
+  ],
+  &quot;connections&quot;: [
+    [ &quot;pot_s:VCC&quot;, &quot;esp:3V3&quot;, &quot;red&quot;, [] ],
+    [ &quot;pot_s:GND&quot;, &quot;esp:GND.1&quot;, &quot;black&quot;, [] ],
+    [ &quot;pot_s:SIG&quot;, &quot;esp:34&quot;, &quot;green&quot;, [] ],
+    [ &quot;btn_cfg:1.l&quot;, &quot;esp:18&quot;, &quot;green&quot;, [] ],
+    [ &quot;btn_cfg:2.l&quot;, &quot;esp:GND.1&quot;, &quot;black&quot;, [] ],
+    [ &quot;btn_rst:1.l&quot;, &quot;esp:19&quot;, &quot;blue&quot;, [] ],
+    [ &quot;btn_rst:2.l&quot;, &quot;esp:GND.1&quot;, &quot;black&quot;, [] ],
+    [ &quot;esp:25&quot;, &quot;r1:1&quot;, &quot;green&quot;, [] ],
+    [ &quot;r1:2&quot;, &quot;led_ok:A&quot;, &quot;green&quot;, [] ],
+    [ &quot;led_ok:C&quot;, &quot;esp:GND.2&quot;, &quot;black&quot;, [] ],
+    [ &quot;esp:26&quot;, &quot;r2:1&quot;, &quot;red&quot;, [] ],
+    [ &quot;r2:2&quot;, &quot;led_alm:A&quot;, &quot;red&quot;, [] ],
+    [ &quot;led_alm:C&quot;, &quot;esp:GND.2&quot;, &quot;black&quot;, [] ]
+  ]
+}
+</code></pre></div>
+        </div>
+      </details>
+
+      <h3>Regras de operação</h3>
+      <ol>
+        <li>Estrutura padrão de <code>sistema.json</code>: <code>{"limiar": 75, "logs": []}</code>.</li>
+        <li><strong>Detecção de borda de alarme:</strong> quando a leitura cruzar de <em>normal</em> para <em>alarme</em> (<code>&gt;= limiar</code>), adicione o valor à lista <code>dados["logs"]</code> (mantendo no máximo os <strong>5 últimos registros</strong> com <code>pop(0)</code>) e salve na próxima verificação do programa na Flash — <strong>somente na transição</strong>, nunca repetidamente enquanto permanecer em alarme!</li>
+        <li>Ao pressionar <code>SALVAR</code>, atualize <code>dados["limiar"]</code> com a leitura atual e grave na Flash.</li>
+        <li>Ao pressionar <code>FABRICA</code>, restaure <code>{"limiar": 75, "logs": []}</code> e grave na Flash.</li>
+        <li>Imprima o status no console a cada <code>1000 ms</code> usando <code>time.ticks_ms()</code>.</li>
+      </ol>
+
+      <div class="callout ok">
+        <strong>Verificação obrigatória ao final da aula:</strong>
+        <ul class="checklist">
+          <li>Ajuste o potenciômetro para <code>60%</code> e clique em <code>SALVAR</code> — o limiar muda para <code>60%</code>?</li>
+          <li>Cruze acima de <code>60%</code> duas vezes (descendo abaixo de <code>60%</code> entre elas) e confirme que <code>logs</code> registrou exatamente 2 eventos (sem gravar em loop).</li>
+          <li>Clique em <code>FABRICA</code> e confirme que <code>limiar</code> volta para <code>75%</code> e <code>logs</code> fica vazio (<code>[]</code>).</li>
+        </ul>
+      </div>
+
+      <div class="callout warn">
+        <strong>Marco da Aula 27 — Conferência Rápida 1 dos Projetos do Parte 3:</strong> reserve os últimos 15 minutos da aula para mostrar ao professor a FSM básica e a malha de controle/temporização não bloqueante da sua equipe operando no Wokwi.
+      </div>
+    </section>
+
+    <!-- GABARITO RECOLHÍVEL -->
+    <section>
+      <h2 id="sec-05">Gabarito Comentado (Conferir somente após tentar)</h2>
+
+      <details>
+        <summary>Ver gabarito — Exercício Prático (Configuração + Logs Persistentes em JSON)</summary>
+        <div class="code-group">
+
+          <div class="code-shell"><div class="code-head"><span>MicroPython · gabarito</span><button type="button" class="copy-code" aria-label="Copiar MicroPython · gabarito">Copiar</button></div><pre class="highlight"><code>from machine import Pin, ADC
+import time, json
+
+pot = ADC(Pin(34))
+pot.atten(ADC.ATTN_11DB)
+pot.width(ADC.WIDTH_12BIT)
+
+btn_cfg = Pin(18, Pin.IN, Pin.PULL_UP)
+btn_rst = Pin(19, Pin.IN, Pin.PULL_UP)
+led_ok  = Pin(25, Pin.OUT, value=0)
+led_alm = Pin(26, Pin.OUT, value=0)
+
+ARQUIVO = &quot;sistema.json&quot;
+
+def validar_config(dados):
+    padrao = {&quot;limiar&quot;: 75, &quot;logs&quot;: []}
+    if not isinstance(dados, dict) or set(dados) != set(padrao):
+        raise ValueError(&quot;Campos de configuracao invalidos&quot;)
+    for chave, valor in dados.items():
+        if chave == &quot;logs&quot;:
+            if not isinstance(valor, list) or len(valor) &gt; 5:
+                raise ValueError(&quot;Historico invalido&quot;)
+            if any(type(v) not in (int, float) or not 0 &lt;= v &lt;= 100 for v in valor):
+                raise ValueError(&quot;Amostra invalida&quot;)
+        elif type(valor) not in (int, float) or not 0 &lt;= valor &lt;= (1000000000 if chave in (&quot;boots&quot;, &quot;gravacoes&quot;) else 100):
+            raise ValueError(&quot;Parametro fora da faixa&quot;)
+        elif chave in (&quot;boots&quot;, &quot;gravacoes&quot;) and type(valor) is not int:
+            raise ValueError(&quot;Contador deve ser inteiro&quot;)
+    return dados
+
+def carregar():
+    try:
+        with open(ARQUIVO, &quot;r&quot;) as f:
+            return validar_config(json.load(f))
+    except (OSError, ValueError):
+        return {&quot;limiar&quot;: 75, &quot;logs&quot;: []}
+
+def salvar(dados):
+    try:
+        with open(ARQUIVO, &quot;w&quot;) as f:
+            json.dump(validar_config(dados), f)
+        return True
+    except OSError as exc:
+        print(&quot;ERRO FLASH: alteracao em RAM, gravacao nao confirmada:&quot;, exc)
+        return False
+
+dados = carregar()
+print(&quot;Sistema iniciado. Estado recuperado da Flash:&quot;, dados)
+
+ant_cfg = 1
+ant_rst = 1
+em_alarme = False
+t_print = time.ticks_ms()
+
+while True:
+    agora = time.ticks_ms()
+    leitura = (pot.read() * 100) // 4095
+
+    # 1. Monitoramento de alarme (grava na Flash apenas na borda de entrada!)
+    if leitura &gt;= dados[&quot;limiar&quot;]:
+        led_ok.value(0)
+        led_alm.value(1)
+        if not em_alarme:
+            em_alarme = True
+            dados[&quot;logs&quot;].append(leitura)
+            if len(dados[&quot;logs&quot;]) &gt; 5:
+                dados[&quot;logs&quot;].pop(0)
+            if not salvar(dados):
+                continue
+            print(f&quot;[FLASH] Alarme registrado ({leitura}%)! Logs: {dados[&#x27;logs&#x27;]}&quot;)
+    else:
+        led_ok.value(1)
+        led_alm.value(0)
+        em_alarme = False
+
+    # 2. Botao SALVAR novo limiar
+    ac = btn_cfg.value()
+    if ac == 0 and ant_cfg == 1:
+        dados[&quot;limiar&quot;] = leitura
+        salvar(dados)
+        print(f&quot;[FLASH] Novo limiar salvo: {dados[&#x27;limiar&#x27;]}%&quot;)
+        time.sleep_ms(50)
+    ant_cfg = ac
+
+    # 3. Botao RESET DE FABRICA
+    ar = btn_rst.value()
+    if ar == 0 and ant_rst == 1:
+        dados = {&quot;limiar&quot;: 75, &quot;logs&quot;: []}
+        salvar(dados)
+        print(&quot;[FLASH] Reset de fabrica concluido!&quot;, dados)
+        time.sleep_ms(50)
+    ant_rst = ar
+
+    # 4. Telemetria periodica nao bloqueante
+    if time.ticks_diff(agora, t_print) &gt;= 1000:
+        t_print = agora
+        print(f&quot;Leitura: {leitura:3d}% | Limiar: {dados[&#x27;limiar&#x27;]:3d}% | Logs: {dados[&#x27;logs&#x27;]}&quot;)
+</code></pre></div>
+        </div>
+      </details>
+    </section><section class="practice-download"><h2 id="sec-06">Arquivos para praticar</h2><p>Baixe os códigos desta aula e o enunciado no próprio arquivo Python. No Wokwi, copie um programa por vez para <code>main.py</code> e o circuito correspondente para <code>diagram.json</code>. Gabaritos ficam separados.</p><a class="btn btn-primary" href="../downloads/aula-27.zip" download>Baixar aula 27 · ZIP</a> <a class="btn" href="../downloads/pse-completo.zip" download>Pacote completo · 30 aulas</a></section><div class="article-finish"><h2>Concluiu a prática?</h2><p>Confira os testes do enunciado e explique o resultado antes de marcar.</p><button class="complete-btn" data-complete="27"><span>Marcar como lido</span></button></div><nav class="pager" aria-label="Sequência de aulas"><a class="pager-link" href="26.html">← Aula 26</a><a class="pager-link" href="28.html">Aula 28 →</a></nav></div></article><aside class="page-toc"><div class="toc-title">NESTA PÁGINA</div><a class="toc-link" href="#sec-01">JSON válido não significa configuração válida</a><a class="toc-link" href="#sec-02">Parte 1 — Aquecimento no Terminal (REPL, sem fios)</a><a class="toc-link" href="#sec-03">Parte 2 — Demonstração Guiada (Setpoint Persistente na Flash)</a><a class="toc-link" href="#sec-04">Parte 3 — Exercício Prático (Registrador de Limiar e Logs Persistentes)</a><a class="toc-link" href="#sec-05">Gabarito Comentado (Conferir somente após tentar)</a><a class="toc-link" href="#sec-06">Arquivos para praticar</a></aside></div></main><footer class="site-footer"><span>PSE · Programação de Sistemas Embarcados</span><span>ESP32 clássico · MicroPython · Mecatrônica</span></footer></div></div><div class="sidebar-scrim" id="sidebar-scrim"></div><div class="search-backdrop" id="search-backdrop" hidden><section class="search-dialog" role="dialog" aria-modal="true" aria-labelledby="search-title"><div class="search-dialog-head"><h2 id="search-title">Encontre um assunto</h2><button type="button" class="search-close" id="search-close" aria-label="Fechar busca">Esc ×</button></div><label class="search-input-wrap"><svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="search-input" type="search" autocomplete="off" placeholder="Ex.: ADC, histerese, PID…" aria-label="Buscar assuntos"></label><div class="search-results" id="search-results" aria-live="polite"></div><p class="search-tip">Pesquise por conceito, método ou palavra do texto. Funciona sem internet.</p></section></div><div id="toast" class="toast" role="status" aria-live="polite"></div><script src="../assets/search-index.js" defer></script><script src="../../shared/site.js" defer></script><script src="../../shared/navigation.js" defer></script><script src="../assets/pse.js" defer></script></body></html>

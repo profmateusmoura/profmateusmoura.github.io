@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "author": "Prof. Mateus Moura",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 0 },
+    { "type": "wokwi-potentiometer", "id": "pot_sp", "top": -75, "left": -180, "attrs": {} },
+    { "type": "wokwi-potentiometer", "id": "pot_pv", "top": 35, "left": -180, "attrs": {} },
+    { "type": "wokwi-pushbutton", "id": "btn_rst", "top": 150, "left": -165, "attrs": { "color": "blue", "label": "RST_I" } },
+    { "type": "wokwi-led", "id": "led_pwm", "top": 5, "left": 190, "attrs": { "color": "blue" } },
+    { "type": "wokwi-resistor", "id": "r1", "top": 55, "left": 120, "attrs": { "value": "220" } }
+  ],
+  "connections": [
+    [ "pot_sp:VCC", "esp:3V3", "red", [] ],
+    [ "pot_sp:GND", "esp:GND.1", "black", [] ],
+    [ "pot_sp:SIG", "esp:34", "green", [] ],
+    [ "pot_pv:VCC", "esp:3V3", "red", [] ],
+    [ "pot_pv:GND", "esp:GND.1", "black", [] ],
+    [ "pot_pv:SIG", "esp:35", "cyan", [] ],
+    [ "btn_rst:1.l", "esp:18", "blue", [] ],
+    [ "btn_rst:2.l", "esp:GND.1", "black", [] ],
+    [ "esp:25", "r1:1", "blue", [] ],
+    [ "r1:2", "led_pwm:A", "blue", [] ],
+    [ "led_pwm:C", "esp:GND.2", "black", [] ]
+  ]
+}

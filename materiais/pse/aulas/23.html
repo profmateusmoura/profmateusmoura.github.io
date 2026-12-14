@@ -1,0 +1,323 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><title>Interrupções de Hardware ( Pin.irq ) e Flags · PSE</title><meta name="description" content="Programação de Sistemas Embarcados: ESP32, MicroPython, Wokwi e práticas de Mecatrônica."><script>try{document.documentElement.dataset.theme=localStorage.getItem('pi-theme')||'light'}catch(e){}</script><link rel="stylesheet" href="../../shared/style.css"><link rel="stylesheet" href="../../shared/pygments.css"><link rel="stylesheet" href="../../shared/navigation.css"><link rel="stylesheet" href="../assets/pse.css"></head><body data-course="pse" data-root="../" data-progress-key="pse_v1_progresso" data-page="Interrupções de Hardware ( Pin.irq ) e Flags"><a class="skip-link" href="#conteudo">Pular para o conteúdo</a><div class="app-frame"><aside class="sidebar" id="sidebar"><a class="portal-return" href="../../../index.html" aria-label="Voltar ao portal de materiais"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg><span>Todos os materiais</span></a><a class="brand" href="../index.html"><span class="brand-mark"><svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg></span><span><strong>PSE</strong><small>Sistemas Embarcados</small></span></a><nav class="site-nav" aria-label="Aulas de PSE"><div class="sidebar-section-title"><a href="../parte-1.html">1. Base e Acionamentos</a></div><a class="nav-module" href="../aulas/01.html"><span class="nav-index">01</span><span class="nav-label">Primeiro Programa e Saídas Digitais</span><span data-visited="01" class="visit-dot"></span></a><a class="nav-module" href="../aulas/02.html"><span class="nav-index">02</span><span class="nav-label">Algoritmo, Pseudocódigo e Morse</span><span data-visited="02" class="visit-dot"></span></a><a class="nav-module" href="../aulas/03.html"><span class="nav-index">03</span><span class="nav-label">Entradas Digitais, Pull-down e Pin.PULL_UP</span><span data-visited="03" class="visit-dot"></span></a><a class="nav-module" href="../aulas/04.html"><span class="nav-index">04</span><span class="nav-label">Entrada Analógica (ADC1) e Console</span><span data-visited="04" class="visit-dot"></span></a><a class="nav-module" href="../aulas/05.html"><span class="nav-index">05</span><span class="nav-label">Operadores, Conversão de Escala e Limites</span><span data-visited="05" class="visit-dot"></span></a><a class="nav-module" href="../aulas/06.html"><span class="nav-index">06</span><span class="nav-label">Condicionais ( if/elif/else ) e Histerese</span><span data-visited="06" class="visit-dot"></span></a><a class="nav-module" href="../aulas/07.html"><span class="nav-index">07</span><span class="nav-label">Detecção de Borda e Debounce</span><span data-visited="07" class="visit-dot"></span></a><a class="nav-module" href="../aulas/08.html"><span class="nav-index">08</span><span class="nav-label">Seleção de Modos e Laço for</span><span data-visited="08" class="visit-dot"></span></a><a class="nav-module" href="../aulas/09.html"><span class="nav-index">09</span><span class="nav-label">Laço while e Saída PWM</span><span data-visited="09" class="visit-dot"></span></a><a class="nav-module" href="../aulas/10.html"><span class="nav-index">10</span><span class="nav-label">Intertravamento e Prioridade de Emergência</span><span data-visited="10" class="visit-dot"></span></a><div class="sidebar-section-title"><a href="../parte-2.html">2. Sensores e Sinais</a></div><a class="nav-module" href="../aulas/11.html"><span class="nav-index">11</span><span class="nav-label">Funções, Parâmetros, Retorno e Escopo</span><span data-visited="11" class="visit-dot"></span></a><a class="nav-module" href="../aulas/12.html"><span class="nav-index">12</span><span class="nav-label">Divisor de Tensão e adc.read_uv()</span><span data-visited="12" class="visit-dot"></span></a><a class="nav-module" href="../aulas/13.html"><span class="nav-index">13</span><span class="nav-label">Listas ( list ), Índices e Extremos</span><span data-visited="13" class="visit-dot"></span></a><a class="nav-module" href="../aulas/14.html"><span class="nav-index">14</span><span class="nav-label">Filtro de Média Móvel e Filtro RC</span><span data-visited="14" class="visit-dot"></span></a><a class="nav-module" href="../aulas/15.html"><span class="nav-index">15</span><span class="nav-label">Filtro de Mediana e Rejeição de Outliers</span><span data-visited="15" class="visit-dot"></span></a><a class="nav-module" href="../aulas/16.html"><span class="nav-index">16</span><span class="nav-label">Linearização de NTC 10k e Comparação de Medidas</span><span data-visited="16" class="visit-dot"></span></a><a class="nav-module" href="../aulas/17.html"><span class="nav-index">17</span><span class="nav-label">Matrizes e Teclado 4×4 sem Biblioteca</span><span data-visited="17" class="visit-dot"></span></a><a class="nav-module" href="../aulas/18.html"><span class="nav-index">18</span><span class="nav-label">Barramentos I2C e Display OLED SSD1306</span><span data-visited="18" class="visit-dot"></span></a><a class="nav-module" href="../aulas/19.html"><span class="nav-index">19</span><span class="nav-label">Dicionários ( dict ), Busca e Buffer Circular</span><span data-visited="19" class="visit-dot"></span></a><a class="nav-module" href="../aulas/20.html"><span class="nav-index">20</span><span class="nav-label">Menu de Operação e Relatório Padronizado</span><span data-visited="20" class="visit-dot"></span></a><div class="sidebar-section-title"><a href="../parte-3.html">3. Controle e Conectividade</a></div><a class="nav-module" href="../aulas/21.html"><span class="nav-index">21</span><span class="nav-label">Temporização Não Bloqueante ( ticks_ms )</span><span data-visited="21" class="visit-dot"></span></a><a class="nav-module" href="../aulas/22.html"><span class="nav-index">22</span><span class="nav-label">Máquina de Estados Finitos (FSM)</span><span data-visited="22" class="visit-dot"></span></a><a class="nav-module active" href="../aulas/23.html" aria-current="page"><span class="nav-index">23</span><span class="nav-label">Interrupções de Hardware ( Pin.irq ) e Flags</span><span data-visited="23" class="visit-dot"></span></a><a class="nav-module" href="../aulas/24.html"><span class="nav-index">24</span><span class="nav-label">Atuadores: Servo Motor e Ponte H</span><span data-visited="24" class="visit-dot"></span></a><a class="nav-module" href="../aulas/25.html"><span class="nav-index">25</span><span class="nav-label">Controle em Malha Fechada (Proporcional P)</span><span data-visited="25" class="visit-dot"></span></a><a class="nav-module" href="../aulas/26.html"><span class="nav-index">26</span><span class="nav-label">Controle PI e PID Básico com Anti-Windup</span><span data-visited="26" class="visit-dot"></span></a><a class="nav-module" href="../aulas/27.html"><span class="nav-index">27</span><span class="nav-label">Persistência em JSON na Memória Flash</span><span data-visited="27" class="visit-dot"></span></a><a class="nav-module" href="../aulas/28.html"><span class="nav-index">28</span><span class="nav-label">Conectividade Wi-Fi e Servidor Web / API JSON</span><span data-visited="28" class="visit-dot"></span></a><a class="nav-module" href="../aulas/29.html"><span class="nav-index">29</span><span class="nav-label">Protocolo MQTT e Telemetria IoT</span><span data-visited="29" class="visit-dot"></span></a><a class="nav-module" href="../aulas/30.html"><span class="nav-index">30</span><span class="nav-label">Arquitetura Integrada: FSM, PID e Watchdog ( WDT )</span><span data-visited="30" class="visit-dot"></span></a><a class="nav-module" href="../avaliacao.html"><span class="nav-index">✓</span><span class="nav-label">Projetos e avaliação</span></a></nav><div class="sidebar-foot"><div class="progress-title">Seu percurso <span id="progress-count">0/30</span></div><div class="progress-bar"><span id="progress-line" style="width:0%"></span></div><p>Seu progresso fica salvo apenas neste navegador.</p></div></aside><div class="main-area"><header class="topbar"><div class="top-left"><button type="button" class="icon-button menu-toggle" id="menu-toggle" aria-label="Abrir menu" aria-controls="sidebar" aria-expanded="false"><svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><a href="../index.html" class="top-home">PSE <span class="top-sep">/</span> <span class="top-current">Interrupções de Hardware ( Pin.irq ) e Flags</span></a></div><div class="top-actions"><a class="icon-button portal-top" href="../../../index.html" aria-label="Voltar a todos os materiais" title="Todos os materiais"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg><span>Materiais</span></a><button type="button" class="search-open" id="search-open"><svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span>Buscar no material</span><kbd>Ctrl K</kbd></button><button type="button" class="icon-button theme-toggle" id="theme-toggle" aria-label="Alternar tema claro e escuro"><svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.1A8 8 0 0 1 9.9 3.5 8 8 0 1 0 20.5 14.1Z"/></svg></button></div></header><main id="conteudo"><div class="reading-layout"><article class="article"><div class="article-header"><div class="article-path">PSE · AULA 23</div><h1>Interrupções de Hardware ( Pin.irq ) e Flags</h1></div><div class="article-content pse-content"><p class="part-trail"><a href="../parte-3.html">Parte 3 · Controle e Conectividade</a> <span>Aula 23 de 30</span></p><section class="lesson-bridge"><h2 id="sec-01">A interrupção avisa; o laço decide</h2><p>A ISR deve ser curta. Reserve o buffer de exceção, evite impressão/alocação na ISR e copie contadores compartilhados em uma seção crítica curta. Ler e depois zerar sem proteger pode perder um pulso entre as duas instruções.</p><p><strong>Experimente e explique:</strong> O RPM usa a duração real da janela. O bloqueio de 40 ms foi escolhido para o botão: limita a cerca de 25 eventos/s, aproximadamente 375 RPM com quatro pulsos por volta. Remova ou redimensione esse filtro para um encoder real. O total do exemplo é limitado e volta a zero após um bilhão de pulsos.</p></section><p class="subtitle">
+      Capturando eventos rápidos (pulsos de encoder, sensores ópticos e botões de emergência) diretamente pelo hardware do ESP32, sem depender da velocidade do loop principal.
+    </p>
+
+    <div class="meta-grid">
+      <div class="meta-card">
+        <strong>Objetivo</strong>
+        Configurar <code>Pin.irq()</code> em borda de descida, escrever ISRs minimalistas com flags e calcular frequência/RPM de pulsos.
+      </div>
+      <div class="meta-card">
+        <strong>Modo da Aula</strong>
+        Aula de conceito: <code>diagram.json</code> completo para colar no Wokwi.
+      </div>
+      <div class="meta-card">
+        <strong>Hardware</strong>
+        ESP32 DevKitC (ESP32 clássico) + 2 Botões (<code>GPIO 18, 19</code>) + 2 LEDs (<code>GPIO 25, 26</code>).
+      </div>
+    </div>
+
+    <!-- PARTE 1 -->
+    <section>
+      <h2 id="sec-02">Parte 1 — Aquecimento no Terminal (REPL, sem fios)</h2>
+      <p>
+        Até agora, lemos botões usando <strong><em>polling</em></strong> (o <code>while True:</code> pergunta repetidamente <code>botao.value()</code>).
+        Se um pulso de encoder durar 2 milissegundos enquanto o ESP32 está desenhando no OLED ou enviando dados, o <em>polling</em> perde o pulso.
+        Com uma <strong>Interrupção de Hardware (IRQ)</strong>, o próprio circuito elétrico do pino pausa o programa principal no instante exato da borda e executa uma função ultrarrápida chamada <strong>ISR (<em>Interrupt Service Routine</em>)</strong>.
+      </p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Regra de Ouro da ISR</th>
+            <th>O que FAZER dentro da ISR</th>
+            <th>O que NUNCA fazer dentro da ISR</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Ser na próxima verificação</strong></td>
+            <td>Somar <code>+1</code> em um contador ou marcar <code>flag = True</code>.</td>
+            <td>Chamar <code>time.sleep()</code>, loops <code>while</code> ou leituras lentas (I2C/DHT).</td>
+          </tr>
+          <tr>
+            <td><strong>Não alocar memória</strong></td>
+            <td>Usar variáveis inteiras/booleanas já existentes.</td>
+            <td>Usar <code>print()</code>, concatenar strings ou dar <code>.append()</code> em listas.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>Exemplo copiável — Padrão Produtor (ISR) vs. Consumidor (Loop)</h3>
+      <div class="code-group">
+
+        <div class="code-shell"><div class="code-head"><span>MicroPython · terminal</span><button type="button" class="copy-code" aria-label="Copiar MicroPython · terminal">Copiar</button></div><pre class="highlight"><code># Simulando uma ISR que apenas levanta uma flag e soma pulsos
+flag_evento = False
+pulsos = 0
+
+def isr_simulada():
+    global flag_evento, pulsos
+    pulsos += 1
+    flag_evento = True
+
+# O loop principal consome a flag e faz o trabalho pesado (print, calculo, OLED)
+for ciclo in range(1, 5):
+    if ciclo in (2, 4):
+        isr_simulada()
+
+    if flag_evento:
+        flag_evento = False   # Limpa a flag logo apos consumir!
+        print(f&quot;Ciclo {ciclo}: Evento tratado no loop! Total de pulsos = {pulsos}&quot;)
+    else:
+        print(f&quot;Ciclo {ciclo}: Nenhum evento pendente.&quot;)
+</code></pre></div>
+      </div>
+
+      <div class="callout">
+        <strong>Previsão antes de rodar:</strong> o que aconteceria no ciclo 3 se você esquecesse a linha <code>flag_evento = False</code>?
+      </div>
+
+      <h3>Bateria rápida no Terminal (3 microexercícios)</h3>
+      <ol>
+        <li><strong>Cálculo de RPM:</strong> se um disco de encoder tem <code>20</code> furos por volta e contou <code>10</code> pulsos em <code>1 segundo</code>, quantas voltas por minuto (<code>RPM = (pulsos_por_seg / furos) * 60</code>) o eixo está girando?</li>
+        <li><strong>Função de conversão:</strong> crie <code>def pulsos_para_rpm(pulsos_1s, furos_por_volta=4):</code> e teste para <code>0</code>, <code>2</code> e <code>8</code> pulsos por segundo.</li>
+        <li><strong>Debounce por tempo:</strong> dada <code>agora = 1500</code> e <code>ultimo = 1485</code>, verifique com <code>agora - ultimo &gt;= 50</code> se o pulso deve ser aceito ou ignorado como repique mecânico.</li>
+      </ol>
+    </section>
+
+    <!-- PARTE 2 -->
+    <section>
+      <h2 id="sec-03">Parte 2 — Demonstração Guiada (Emergência por Interrupção + Flag)</h2>
+      <p>
+        Nesta demonstração, o loop principal executa uma tarefa demorada (piscar o LED Azul no <code>GPIO 25</code>).
+        O botão de emergência (<code>GPIO 18</code>) está configurado com <strong><code>Pin.irq(trigger=Pin.IRQ_FALLING, handler=isr_emergencia)</code></strong>: mesmo que o clique seja muito rápido, o hardware registra a flag na próxima verificação do programa.
+      </p>
+
+      <details>
+        <summary>Copiar circuito Wokwi (diagram.json) — Demonstração (IRQ de Emergência)</summary>
+        <div class="code-group">
+
+          <div class="code-shell"><div class="code-head"><span>diagram.json · demonstração</span><button type="button" class="copy-code" aria-label="Copiar diagram.json · demonstração">Copiar</button></div><pre class="highlight"><code>{
+  &quot;version&quot;: 1,
+  &quot;author&quot;: &quot;Prof. Mateus Moura&quot;,
+  &quot;editor&quot;: &quot;wokwi&quot;,
+  &quot;parts&quot;: [
+    { &quot;type&quot;: &quot;board-esp32-devkit-c-v4&quot;, &quot;id&quot;: &quot;esp&quot;, &quot;top&quot;: 0, &quot;left&quot;: 0 },
+    { &quot;type&quot;: &quot;wokwi-pushbutton&quot;, &quot;id&quot;: &quot;btn_emg&quot;, &quot;top&quot;: 20, &quot;left&quot;: -160, &quot;attrs&quot;: { &quot;color&quot;: &quot;red&quot;, &quot;label&quot;: &quot;EMERG&quot; } },
+    { &quot;type&quot;: &quot;wokwi-led&quot;, &quot;id&quot;: &quot;led_proc&quot;, &quot;top&quot;: -35, &quot;left&quot;: 185, &quot;attrs&quot;: { &quot;color&quot;: &quot;blue&quot; } },
+    { &quot;type&quot;: &quot;wokwi-led&quot;, &quot;id&quot;: &quot;led_emg&quot;, &quot;top&quot;: 45, &quot;left&quot;: 185, &quot;attrs&quot;: { &quot;color&quot;: &quot;red&quot; } },
+    { &quot;type&quot;: &quot;wokwi-resistor&quot;, &quot;id&quot;: &quot;r1&quot;, &quot;top&quot;: 20, &quot;left&quot;: 115, &quot;attrs&quot;: { &quot;value&quot;: &quot;220&quot; } },
+    { &quot;type&quot;: &quot;wokwi-resistor&quot;, &quot;id&quot;: &quot;r2&quot;, &quot;top&quot;: 100, &quot;left&quot;: 115, &quot;attrs&quot;: { &quot;value&quot;: &quot;220&quot; } }
+  ],
+  &quot;connections&quot;: [
+    [ &quot;btn_emg:1.l&quot;, &quot;esp:18&quot;, &quot;red&quot;, [] ],
+    [ &quot;btn_emg:2.l&quot;, &quot;esp:GND.1&quot;, &quot;black&quot;, [] ],
+    [ &quot;esp:25&quot;, &quot;r1:1&quot;, &quot;blue&quot;, [] ],
+    [ &quot;r1:2&quot;, &quot;led_proc:A&quot;, &quot;blue&quot;, [] ],
+    [ &quot;led_proc:C&quot;, &quot;esp:GND.2&quot;, &quot;black&quot;, [] ],
+    [ &quot;esp:26&quot;, &quot;r2:1&quot;, &quot;red&quot;, [] ],
+    [ &quot;r2:2&quot;, &quot;led_emg:A&quot;, &quot;red&quot;, [] ],
+    [ &quot;led_emg:C&quot;, &quot;esp:GND.2&quot;, &quot;black&quot;, [] ]
+  ]
+}
+</code></pre></div>
+        </div>
+      </details>
+
+      <h3>Código da Demonstração (<code>main.py</code>)</h3>
+      <div class="code-group">
+
+        <div class="code-shell"><div class="code-head"><span>MicroPython · demonstracao</span><button type="button" class="copy-code" aria-label="Copiar MicroPython · demonstracao">Copiar</button></div><pre class="highlight"><code>from machine import Pin, disable_irq, enable_irq
+import micropython
+micropython.alloc_emergency_exception_buf(100)
+import time
+
+btn_emg  = Pin(18, Pin.IN, Pin.PULL_UP)
+led_proc = Pin(25, Pin.OUT, value=0)
+led_emg  = Pin(26, Pin.OUT, value=0)
+
+flag_emergencia = False
+
+# Rotina de Interrupcao (ISR): recebe o objeto &#x27;pino&#x27; automaticamente!
+def isr_emergencia(pino):
+    global flag_emergencia
+    flag_emergencia = True
+
+# Associa a borda de descida (1 -&gt; 0) a funcao ISR
+btn_emg.irq(trigger=Pin.IRQ_FALLING, handler=isr_emergencia)
+
+t_pisca = time.ticks_ms()
+estado_proc = 0
+
+print(&quot;Sistema rodando. Clique em EMERG para disparar a IRQ!&quot;)
+
+while True:
+    if flag_emergencia or btn_emg.value() == 0:
+        flag_emergencia = False
+        led_proc.value(0)
+        led_emg.value(1)
+        print(&quot;[IRQ] EMERGENCIA CAPTURADA PELO HARDWARE!&quot;)
+        break   # Encerra operacao em estado seguro
+
+    agora = time.ticks_ms()
+    if time.ticks_diff(agora, t_pisca) &gt;= 500:
+        t_pisca = agora
+        estado_proc = 1 - estado_proc
+        led_proc.value(estado_proc)
+</code></pre></div>
+      </div>
+    </section>
+
+    <!-- PARTE 3 -->
+    <section>
+      <h2 id="sec-04">Parte 3 — Exercício Prático (Tacômetro / Contador de Pulsos por IRQ)</h2>
+      <p>
+        Um eixo de esteira possui um disco com <strong>4 furos por volta</strong> lido por um sensor óptico (simulado pelo botão <code>PULSO</code> no <code>GPIO 18</code>).
+        Um segundo botão <code>RESET</code> (<code>GPIO 19</code>) zera o total acumulado.
+      </p>
+      <ul>
+        <li><strong>Botão PULSO (<code>GPIO 18</code>, <code>PULL_UP</code>):</strong> configurado com <strong><code>Pin.irq(trigger=Pin.IRQ_FALLING)</code></strong>.</li>
+        <li><strong>Botão RESET (<code>GPIO 19</code>, <code>PULL_UP</code>):</strong> zera o total acumulado de pulsos.</li>
+        <li><strong>LED Verde (<code>GPIO 25</code>):</strong> indica velocidade normal (<code>&lt; 60 RPM</code>).</li>
+        <li><strong>LED Vermelho (<code>GPIO 26</code>):</strong> alerta de <strong>sobrevelocidade</strong> (<code>&gt;= 60 RPM</code>, ou seja, 4 ou mais pulsos em 1 segundo).</li>
+      </ul>
+
+      <div class="callout warn">
+        <strong>Debounce dentro da ISR:</strong> como botões mecânicos vibram, compare <code>time.ticks_diff(agora, ultimo_pulso) &gt;= 40</code> dentro da ISR antes de somar <code>+1</code>. Assim você elimina repiques sem usar <code>time.sleep()</code>!
+      </div>
+
+      <details>
+        <summary>Copiar circuito Wokwi (diagram.json) — Exercício (Tacômetro por IRQ)</summary>
+        <div class="code-group">
+
+          <div class="code-shell"><div class="code-head"><span>diagram.json · exercício</span><button type="button" class="copy-code" aria-label="Copiar diagram.json · exercício">Copiar</button></div><pre class="highlight"><code>{
+  &quot;version&quot;: 1,
+  &quot;author&quot;: &quot;Prof. Mateus Moura&quot;,
+  &quot;editor&quot;: &quot;wokwi&quot;,
+  &quot;parts&quot;: [
+    { &quot;type&quot;: &quot;board-esp32-devkit-c-v4&quot;, &quot;id&quot;: &quot;esp&quot;, &quot;top&quot;: 0, &quot;left&quot;: 0 },
+    { &quot;type&quot;: &quot;wokwi-pushbutton&quot;, &quot;id&quot;: &quot;btn_pulso&quot;, &quot;top&quot;: -45, &quot;left&quot;: -165, &quot;attrs&quot;: { &quot;color&quot;: &quot;green&quot;, &quot;label&quot;: &quot;PULSO&quot; } },
+    { &quot;type&quot;: &quot;wokwi-pushbutton&quot;, &quot;id&quot;: &quot;btn_rst&quot;, &quot;top&quot;: 65, &quot;left&quot;: -165, &quot;attrs&quot;: { &quot;color&quot;: &quot;blue&quot;, &quot;label&quot;: &quot;RESET&quot; } },
+    { &quot;type&quot;: &quot;wokwi-led&quot;, &quot;id&quot;: &quot;led_ok&quot;, &quot;top&quot;: -35, &quot;left&quot;: 185, &quot;attrs&quot;: { &quot;color&quot;: &quot;green&quot; } },
+    { &quot;type&quot;: &quot;wokwi-led&quot;, &quot;id&quot;: &quot;led_fast&quot;, &quot;top&quot;: 45, &quot;left&quot;: 185, &quot;attrs&quot;: { &quot;color&quot;: &quot;red&quot; } },
+    { &quot;type&quot;: &quot;wokwi-resistor&quot;, &quot;id&quot;: &quot;r1&quot;, &quot;top&quot;: 20, &quot;left&quot;: 115, &quot;attrs&quot;: { &quot;value&quot;: &quot;220&quot; } },
+    { &quot;type&quot;: &quot;wokwi-resistor&quot;, &quot;id&quot;: &quot;r2&quot;, &quot;top&quot;: 100, &quot;left&quot;: 115, &quot;attrs&quot;: { &quot;value&quot;: &quot;220&quot; } }
+  ],
+  &quot;connections&quot;: [
+    [ &quot;btn_pulso:1.l&quot;, &quot;esp:18&quot;, &quot;green&quot;, [] ],
+    [ &quot;btn_pulso:2.l&quot;, &quot;esp:GND.1&quot;, &quot;black&quot;, [] ],
+    [ &quot;btn_rst:1.l&quot;, &quot;esp:19&quot;, &quot;blue&quot;, [] ],
+    [ &quot;btn_rst:2.l&quot;, &quot;esp:GND.1&quot;, &quot;black&quot;, [] ],
+    [ &quot;esp:25&quot;, &quot;r1:1&quot;, &quot;green&quot;, [] ],
+    [ &quot;r1:2&quot;, &quot;led_ok:A&quot;, &quot;green&quot;, [] ],
+    [ &quot;led_ok:C&quot;, &quot;esp:GND.2&quot;, &quot;black&quot;, [] ],
+    [ &quot;esp:26&quot;, &quot;r2:1&quot;, &quot;red&quot;, [] ],
+    [ &quot;r2:2&quot;, &quot;led_fast:A&quot;, &quot;red&quot;, [] ],
+    [ &quot;led_fast:C&quot;, &quot;esp:GND.2&quot;, &quot;black&quot;, [] ]
+  ]
+}
+</code></pre></div>
+        </div>
+      </details>
+
+      <h3>Regras de operação</h3>
+      <ol>
+        <li>Na ISR do botão <code>PULSO</code>, incremente <code>pulsos_janela += 1</code> e <code>pulsos_total += 1</code> (com debounce de <code>40 ms</code> via <code>ticks_ms()</code>).</li>
+        <li>No loop principal, a cada <strong>1000 ms</strong> (usando <code>ticks_ms()</code>, sem <code>sleep</code>):
+          <ul>
+            <li>Copie <code>pulsos_janela</code> para uma variável local e zere <code>pulsos_janela = 0</code>.</li>
+            <li>Calcule <code>rpm = (pulsos_1s / 4) * 60</code>.</li>
+            <li>Acenda o LED Vermelho se <code>rpm &gt;= 60</code>; caso contrário, mantenha o LED Verde aceso.</li>
+            <li>Imprima: <code>Pulsos/s: X | Velocidade: Y RPM | Total: Z</code>.</li>
+          </ul>
+        </li>
+        <li>Ao pressionar <code>RESET</code>, zere <code>pulsos_total</code> e imprima <code>"Contador total zerado."</code>.</li>
+      </ol>
+
+      <div class="callout ok">
+        <strong>Verificação obrigatória ao final da aula:</strong>
+        <ul class="checklist">
+          <li>Sem clicar em <code>PULSO</code>, a velocidade cai para <code>0 RPM</code> no segundo seguinte e o LED Verde fica aceso?</li>
+          <li>Clique rapidamente 4 ou mais vezes em 1 segundo: a velocidade passa de <code>60 RPM</code> e o LED Vermelho acende?</li>
+          <li>Confirme que não há nenhum <code>print()</code> nem <code>time.sleep()</code> dentro da função ISR.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- GABARITO RECOLHÍVEL -->
+    <section>
+      <h2 id="sec-05">Gabarito Comentado (Conferir somente após tentar)</h2>
+
+      <details>
+        <summary>Ver gabarito — Exercício Prático (Tacômetro por IRQ)</summary>
+        <div class="code-group">
+
+          <div class="code-shell"><div class="code-head"><span>MicroPython · gabarito</span><button type="button" class="copy-code" aria-label="Copiar MicroPython · gabarito">Copiar</button></div><pre class="highlight"><code>from machine import Pin, disable_irq, enable_irq
+import micropython
+micropython.alloc_emergency_exception_buf(100)
+import time
+
+btn_pulso = Pin(18, Pin.IN, Pin.PULL_UP)
+btn_rst   = Pin(19, Pin.IN, Pin.PULL_UP)
+led_ok    = Pin(25, Pin.OUT, value=0)
+led_fast  = Pin(26, Pin.OUT, value=0)
+
+FUROS_POR_VOLTA = 4
+pulsos_janela = 0
+pulsos_total  = 0
+ultimo_pulso  = 0
+
+def isr_pulso(pino):
+    global pulsos_janela, pulsos_total, ultimo_pulso
+    agora = time.ticks_ms()
+    if time.ticks_diff(agora, ultimo_pulso) &gt;= 40:   # Debounce sem sleep
+        ultimo_pulso = agora
+        pulsos_janela += 1
+        pulsos_total = (pulsos_total + 1) % 1000000000  # Contador limitado
+
+btn_pulso.irq(trigger=Pin.IRQ_FALLING, handler=isr_pulso)
+
+t_janela = time.ticks_ms()
+ant_rst = 1
+led_ok.value(1)
+
+print(&quot;Tacometro por IRQ iniciado (4 furos/volta)...&quot;)
+
+while True:
+    agora = time.ticks_ms()
+
+    # Calculo de velocidade a cada 1000 ms (nao bloqueante)
+    if time.ticks_diff(agora, t_janela) &gt;= 1000:
+        dt_ms = time.ticks_diff(agora, t_janela)
+        t_janela = agora
+        estado_irq = disable_irq()
+        p_1s = pulsos_janela
+        pulsos_janela = 0
+        total = pulsos_total
+        enable_irq(estado_irq)
+
+        rpm = p_1s * 60000 / (FUROS_POR_VOLTA * dt_ms)
+
+        if rpm &gt;= 60:
+            led_ok.value(0)
+            led_fast.value(1)
+            alerta = &quot; [SOBREVELOCIDADE]&quot;
+        else:
+            led_ok.value(1)
+            led_fast.value(0)
+            alerta = &quot;&quot;
+
+        print(f&quot;Pulsos/s: {p_1s:2d} | Velocidade: {rpm:5.1f} RPM | Total: {total}{alerta}&quot;)
+
+    # Reset do acumulador total
+    atual_rst = btn_rst.value()
+    if atual_rst == 0 and ant_rst == 1:
+        estado_irq = disable_irq()
+        pulsos_total = 0
+        enable_irq(estado_irq)
+        print(&quot;Contador total zerado.&quot;)
+    ant_rst = atual_rst
+</code></pre></div>
+        </div>
+      </details>
+    </section><section class="practice-download"><h2 id="sec-06">Arquivos para praticar</h2><p>Baixe os códigos desta aula e o enunciado no próprio arquivo Python. No Wokwi, copie um programa por vez para <code>main.py</code> e o circuito correspondente para <code>diagram.json</code>. Gabaritos ficam separados.</p><a class="btn btn-primary" href="../downloads/aula-23.zip" download>Baixar aula 23 · ZIP</a> <a class="btn" href="../downloads/pse-completo.zip" download>Pacote completo · 30 aulas</a></section><div class="article-finish"><h2>Concluiu a prática?</h2><p>Confira os testes do enunciado e explique o resultado antes de marcar.</p><button class="complete-btn" data-complete="23"><span>Marcar como lido</span></button></div><nav class="pager" aria-label="Sequência de aulas"><a class="pager-link" href="22.html">← Aula 22</a><a class="pager-link" href="24.html">Aula 24 →</a></nav></div></article><aside class="page-toc"><div class="toc-title">NESTA PÁGINA</div><a class="toc-link" href="#sec-01">A interrupção avisa; o laço decide</a><a class="toc-link" href="#sec-02">Parte 1 — Aquecimento no Terminal (REPL, sem fios)</a><a class="toc-link" href="#sec-03">Parte 2 — Demonstração Guiada (Emergência por Interrupção + Flag)</a><a class="toc-link" href="#sec-04">Parte 3 — Exercício Prático (Tacômetro / Contador de Pulsos por IRQ)</a><a class="toc-link" href="#sec-05">Gabarito Comentado (Conferir somente após tentar)</a><a class="toc-link" href="#sec-06">Arquivos para praticar</a></aside></div></main><footer class="site-footer"><span>PSE · Programação de Sistemas Embarcados</span><span>ESP32 clássico · MicroPython · Mecatrônica</span></footer></div></div><div class="sidebar-scrim" id="sidebar-scrim"></div><div class="search-backdrop" id="search-backdrop" hidden><section class="search-dialog" role="dialog" aria-modal="true" aria-labelledby="search-title"><div class="search-dialog-head"><h2 id="search-title">Encontre um assunto</h2><button type="button" class="search-close" id="search-close" aria-label="Fechar busca">Esc ×</button></div><label class="search-input-wrap"><svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="search-input" type="search" autocomplete="off" placeholder="Ex.: ADC, histerese, PID…" aria-label="Buscar assuntos"></label><div class="search-results" id="search-results" aria-live="polite"></div><p class="search-tip">Pesquise por conceito, método ou palavra do texto. Funciona sem internet.</p></section></div><div id="toast" class="toast" role="status" aria-live="polite"></div><script src="../assets/search-index.js" defer></script><script src="../../shared/site.js" defer></script><script src="../../shared/navigation.js" defer></script><script src="../assets/pse.js" defer></script></body></html>

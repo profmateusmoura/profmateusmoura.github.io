@@ -1,0 +1,127 @@
+{
+  "version": 1,
+  "author": "Prof. Mateus Moura",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-devkit-c-v4",
+      "id": "esp",
+      "top": 0,
+      "left": 0
+    },
+    {
+      "type": "wokwi-ntc-temperature-sensor",
+      "id": "ntc1",
+      "top": -85,
+      "left": -220,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn_ini",
+      "top": 20,
+      "left": -185,
+      "attrs": {
+        "color": "green",
+        "label": "INICIAR"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn_rst",
+      "top": 95,
+      "left": -185,
+      "attrs": {
+        "color": "blue",
+        "label": "RESET"
+      }
+    },
+    {
+      "type": "wokwi-slide-switch",
+      "id": "sw_emg",
+      "top": 175,
+      "left": -175,
+      "attrs": {}
+    },
+    {
+      "type": "board-ssd1306",
+      "id": "oled1",
+      "top": -85,
+      "left": 185,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_ent",
+      "top": 35,
+      "left": 195,
+      "attrs": {
+        "color": "blue"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_mot",
+      "top": 90,
+      "left": 195,
+      "attrs": {
+        "color": "green"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_sai",
+      "top": 145,
+      "left": 195,
+      "attrs": {
+        "color": "yellow"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_alm",
+      "top": 200,
+      "left": 195,
+      "attrs": {
+        "color": "red"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 55,
+      "left": 120,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r2",
+      "top": 110,
+      "left": 120,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r3",
+      "top": 165,
+      "left": 120,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r4",
+      "top": 220,
+      "left": 120,
+      "attrs": {
+        "value": "220"
+      }
+    }
+  ],
+  "connections": []
+}

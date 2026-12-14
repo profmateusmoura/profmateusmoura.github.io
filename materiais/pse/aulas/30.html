@@ -1,0 +1,408 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><title>Arquitetura Integrada: FSM, PID e Watchdog ( WDT ) · PSE</title><meta name="description" content="Programação de Sistemas Embarcados: ESP32, MicroPython, Wokwi e práticas de Mecatrônica."><script>try{document.documentElement.dataset.theme=localStorage.getItem('pi-theme')||'light'}catch(e){}</script><link rel="stylesheet" href="../../shared/style.css"><link rel="stylesheet" href="../../shared/pygments.css"><link rel="stylesheet" href="../../shared/navigation.css"><link rel="stylesheet" href="../assets/pse.css"></head><body data-course="pse" data-root="../" data-progress-key="pse_v1_progresso" data-page="Arquitetura Integrada: FSM, PID e Watchdog ( WDT )"><a class="skip-link" href="#conteudo">Pular para o conteúdo</a><div class="app-frame"><aside class="sidebar" id="sidebar"><a class="portal-return" href="../../../index.html" aria-label="Voltar ao portal de materiais"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg><span>Todos os materiais</span></a><a class="brand" href="../index.html"><span class="brand-mark"><svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg></span><span><strong>PSE</strong><small>Sistemas Embarcados</small></span></a><nav class="site-nav" aria-label="Aulas de PSE"><div class="sidebar-section-title"><a href="../parte-1.html">1. Base e Acionamentos</a></div><a class="nav-module" href="../aulas/01.html"><span class="nav-index">01</span><span class="nav-label">Primeiro Programa e Saídas Digitais</span><span data-visited="01" class="visit-dot"></span></a><a class="nav-module" href="../aulas/02.html"><span class="nav-index">02</span><span class="nav-label">Algoritmo, Pseudocódigo e Morse</span><span data-visited="02" class="visit-dot"></span></a><a class="nav-module" href="../aulas/03.html"><span class="nav-index">03</span><span class="nav-label">Entradas Digitais, Pull-down e Pin.PULL_UP</span><span data-visited="03" class="visit-dot"></span></a><a class="nav-module" href="../aulas/04.html"><span class="nav-index">04</span><span class="nav-label">Entrada Analógica (ADC1) e Console</span><span data-visited="04" class="visit-dot"></span></a><a class="nav-module" href="../aulas/05.html"><span class="nav-index">05</span><span class="nav-label">Operadores, Conversão de Escala e Limites</span><span data-visited="05" class="visit-dot"></span></a><a class="nav-module" href="../aulas/06.html"><span class="nav-index">06</span><span class="nav-label">Condicionais ( if/elif/else ) e Histerese</span><span data-visited="06" class="visit-dot"></span></a><a class="nav-module" href="../aulas/07.html"><span class="nav-index">07</span><span class="nav-label">Detecção de Borda e Debounce</span><span data-visited="07" class="visit-dot"></span></a><a class="nav-module" href="../aulas/08.html"><span class="nav-index">08</span><span class="nav-label">Seleção de Modos e Laço for</span><span data-visited="08" class="visit-dot"></span></a><a class="nav-module" href="../aulas/09.html"><span class="nav-index">09</span><span class="nav-label">Laço while e Saída PWM</span><span data-visited="09" class="visit-dot"></span></a><a class="nav-module" href="../aulas/10.html"><span class="nav-index">10</span><span class="nav-label">Intertravamento e Prioridade de Emergência</span><span data-visited="10" class="visit-dot"></span></a><div class="sidebar-section-title"><a href="../parte-2.html">2. Sensores e Sinais</a></div><a class="nav-module" href="../aulas/11.html"><span class="nav-index">11</span><span class="nav-label">Funções, Parâmetros, Retorno e Escopo</span><span data-visited="11" class="visit-dot"></span></a><a class="nav-module" href="../aulas/12.html"><span class="nav-index">12</span><span class="nav-label">Divisor de Tensão e adc.read_uv()</span><span data-visited="12" class="visit-dot"></span></a><a class="nav-module" href="../aulas/13.html"><span class="nav-index">13</span><span class="nav-label">Listas ( list ), Índices e Extremos</span><span data-visited="13" class="visit-dot"></span></a><a class="nav-module" href="../aulas/14.html"><span class="nav-index">14</span><span class="nav-label">Filtro de Média Móvel e Filtro RC</span><span data-visited="14" class="visit-dot"></span></a><a class="nav-module" href="../aulas/15.html"><span class="nav-index">15</span><span class="nav-label">Filtro de Mediana e Rejeição de Outliers</span><span data-visited="15" class="visit-dot"></span></a><a class="nav-module" href="../aulas/16.html"><span class="nav-index">16</span><span class="nav-label">Linearização de NTC 10k e Comparação de Medidas</span><span data-visited="16" class="visit-dot"></span></a><a class="nav-module" href="../aulas/17.html"><span class="nav-index">17</span><span class="nav-label">Matrizes e Teclado 4×4 sem Biblioteca</span><span data-visited="17" class="visit-dot"></span></a><a class="nav-module" href="../aulas/18.html"><span class="nav-index">18</span><span class="nav-label">Barramentos I2C e Display OLED SSD1306</span><span data-visited="18" class="visit-dot"></span></a><a class="nav-module" href="../aulas/19.html"><span class="nav-index">19</span><span class="nav-label">Dicionários ( dict ), Busca e Buffer Circular</span><span data-visited="19" class="visit-dot"></span></a><a class="nav-module" href="../aulas/20.html"><span class="nav-index">20</span><span class="nav-label">Menu de Operação e Relatório Padronizado</span><span data-visited="20" class="visit-dot"></span></a><div class="sidebar-section-title"><a href="../parte-3.html">3. Controle e Conectividade</a></div><a class="nav-module" href="../aulas/21.html"><span class="nav-index">21</span><span class="nav-label">Temporização Não Bloqueante ( ticks_ms )</span><span data-visited="21" class="visit-dot"></span></a><a class="nav-module" href="../aulas/22.html"><span class="nav-index">22</span><span class="nav-label">Máquina de Estados Finitos (FSM)</span><span data-visited="22" class="visit-dot"></span></a><a class="nav-module" href="../aulas/23.html"><span class="nav-index">23</span><span class="nav-label">Interrupções de Hardware ( Pin.irq ) e Flags</span><span data-visited="23" class="visit-dot"></span></a><a class="nav-module" href="../aulas/24.html"><span class="nav-index">24</span><span class="nav-label">Atuadores: Servo Motor e Ponte H</span><span data-visited="24" class="visit-dot"></span></a><a class="nav-module" href="../aulas/25.html"><span class="nav-index">25</span><span class="nav-label">Controle em Malha Fechada (Proporcional P)</span><span data-visited="25" class="visit-dot"></span></a><a class="nav-module" href="../aulas/26.html"><span class="nav-index">26</span><span class="nav-label">Controle PI e PID Básico com Anti-Windup</span><span data-visited="26" class="visit-dot"></span></a><a class="nav-module" href="../aulas/27.html"><span class="nav-index">27</span><span class="nav-label">Persistência em JSON na Memória Flash</span><span data-visited="27" class="visit-dot"></span></a><a class="nav-module" href="../aulas/28.html"><span class="nav-index">28</span><span class="nav-label">Conectividade Wi-Fi e Servidor Web / API JSON</span><span data-visited="28" class="visit-dot"></span></a><a class="nav-module" href="../aulas/29.html"><span class="nav-index">29</span><span class="nav-label">Protocolo MQTT e Telemetria IoT</span><span data-visited="29" class="visit-dot"></span></a><a class="nav-module active" href="../aulas/30.html" aria-current="page"><span class="nav-index">30</span><span class="nav-label">Arquitetura Integrada: FSM, PID e Watchdog ( WDT )</span><span data-visited="30" class="visit-dot"></span></a><a class="nav-module" href="../avaliacao.html"><span class="nav-index">✓</span><span class="nav-label">Projetos e avaliação</span></a></nav><div class="sidebar-foot"><div class="progress-title">Seu percurso <span id="progress-count">0/30</span></div><div class="progress-bar"><span id="progress-line" style="width:0%"></span></div><p>Seu progresso fica salvo apenas neste navegador.</p></div></aside><div class="main-area"><header class="topbar"><div class="top-left"><button type="button" class="icon-button menu-toggle" id="menu-toggle" aria-label="Abrir menu" aria-controls="sidebar" aria-expanded="false"><svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><a href="../index.html" class="top-home">PSE <span class="top-sep">/</span> <span class="top-current">Arquitetura Integrada: FSM, PID e Watchdog ( WDT )</span></a></div><div class="top-actions"><a class="icon-button portal-top" href="../../../index.html" aria-label="Voltar a todos os materiais" title="Todos os materiais"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg><span>Materiais</span></a><button type="button" class="search-open" id="search-open"><svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span>Buscar no material</span><kbd>Ctrl K</kbd></button><button type="button" class="icon-button theme-toggle" id="theme-toggle" aria-label="Alternar tema claro e escuro"><svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.1A8 8 0 0 1 9.9 3.5 8 8 0 1 0 20.5 14.1Z"/></svg></button></div></header><main id="conteudo"><div class="reading-layout"><article class="article"><div class="article-header"><div class="article-path">PSE · AULA 30</div><h1>Arquitetura Integrada: FSM, PID e Watchdog ( WDT )</h1></div><div class="article-content pse-content"><p class="part-trail"><a href="../parte-3.html">Parte 3 · Controle e Conectividade</a> <span>Aula 30 de 30</span></p><section class="lesson-bridge"><h2 id="sec-01">O watchdog recupera travamento, não corrige projeto</h2><p>Inicialize a saída PWM em zero antes de abrir o OLED e antes de armar o WDT. A alimentação do watchdog fica após as tarefas; ele detecta falta de progresso, mas não verifica se o resultado do cálculo está correto. Após reset, pinos podem flutuar antes do firmware: a saída física precisa de estado inativo imposto pelo circuito.</p><p><strong>Experimente e explique:</strong> A emergência é lida a cada passagem; a falha NTC é percebida na próxima amostragem. Teste sensor inválido, partida com emergência ativa e reset por WDT. O programa demonstra integração em bancada; medir latência e instalar proteção independente são etapas necessárias de um equipamento real.</p></section><p class="subtitle">
+      Unindo conceitos de um firmware didático integrado no ESP32: multitarefa não bloqueante, Máquina de Estados, controle PID, telemetria JSON e autorrecuperação via Watchdog Timer.
+    </p>
+
+    <div class="meta-grid">
+      <div class="meta-card">
+        <strong>Objetivo</strong>
+        Configurar <code>machine.WDT</code> para autorrecuperação contra travamentos e integrar FSM + PID + OLED + JSON no mesmo loop.
+      </div>
+      <div class="meta-card">
+        <strong>Modo da Aula</strong>
+        Última aula de conceito: <code>diagram.json</code> completo para colar no Wokwi.
+      </div>
+      <div class="meta-card">
+        <strong>Hardware</strong>
+        ESP32 DevKitC (ESP32 clássico) + Potenciômetro (<code>GPIO 34</code>) + NTC 10 kΩ (<code>GPIO 35</code>) + Chave Emergência (<code>GPIO 18</code>) + Botão (<code>GPIO 19</code>) + 2 LEDs + OLED I2C.
+      </div>
+    </div>
+
+    <!-- PARTE 1 -->
+    <section>
+      <h2 id="sec-02">Parte 1 — Aquecimento no Terminal (REPL, sem fios)</h2>
+      <p>
+        Um equipamento industrial instalado em campo pode ficar meses ligado sem ninguém por perto para apertar o botão físico <code>RESET</code>.
+        Se uma falha de rede, ruído elétrico ou bug travar o código em um loop infinito, o <strong>Watchdog Timer (<code>WDT</code> — "Cão de Guarda")</strong> entra em ação: é um cronômetro em hardware que <strong>reinicia o ESP32 automaticamente</strong> caso o programa deixe de alimentá-lo (<code>wdt.feed()</code>) dentro do prazo configurado.
+      </p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Pilar da Arquitetura</th>
+            <th>Responsabilidade no Firmware</th>
+            <th>Período Típico</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>FSM + Emergência</strong></td>
+            <td>Garante estados válidos (<code>REPOUSO</code>, <code>CONTROLE</code>, <code>EMERGENCIA</code>) e corte imediato.</td>
+            <td>Contínuo (todo ciclo)</td>
+          </tr>
+          <tr>
+            <td><strong>Malha PID</strong></td>
+            <td>Calcula <code>P + I + D</code> com <em>anti-windup</em> e saturação de 0 a 100%.</td>
+            <td><code>250 ms</code></td>
+          </tr>
+          <tr>
+            <td><strong>IHM (OLED) + Telemetria JSON</strong></td>
+            <td>Atualiza o operador local e publica o pacote JSON padronizado.</td>
+            <td><code>500 ms</code> / <code>1000 ms</code></td>
+          </tr>
+          <tr>
+            <td><strong>Watchdog Timer (<code>WDT</code>)</strong></td>
+            <td>Recebe <code>wdt.feed()</code> a cada ciclo saudável; reinicia a placa se travar.</td>
+            <td>Timeout <code>8000 ms</code></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="callout warn">
+        <strong>Cuidado na bancada física com <code>WDT</code>:</strong> nunca configure um <em>timeout</em> curto demais (ex.: 1 segundo) logo na linha 1 do <code>main.py</code>, pois se o código travar, você pode ter dificuldade para interromper pelo Thonny. Use sempre <strong><code>timeout &gt;= 5000 ms</code></strong> (ou <code>8000 ms</code>) e deixe um pequeno atraso inicial de <code>2 s</code> antes de ativar o WDT durante os testes de desenvolvimento.
+      </div>
+
+      <h3>Exemplo copiável — Empacotando o Contrato de Telemetria JSON do Parte 3</h3>
+      <div class="code-group">
+
+        <div class="code-shell"><div class="code-head"><span>MicroPython · terminal</span><button type="button" class="copy-code" aria-label="Copiar MicroPython · terminal">Copiar</button></div><pre class="highlight"><code>import json
+
+def montar_telemetria(estado, sp, pv, pwm_pct, wdt_ok=True):
+    pacote = {
+        &quot;estado&quot;: estado,
+        &quot;sp&quot;: round(sp, 1),
+        &quot;pv&quot;: round(pv, 1) if pv is not None else None,
+        &quot;pwm_pct&quot;: round(pwm_pct, 1),
+        &quot;wdt&quot;: &quot;OK&quot; if wdt_ok else &quot;FAIL&quot;
+    }
+    return json.dumps(pacote)
+
+print(montar_telemetria(&quot;CONTROLE_PID&quot;, 42.0, 39.4, 38.5))
+print(montar_telemetria(&quot;EMERGENCIA&quot;, 42.0, 39.4, 0.0))
+</code></pre></div>
+      </div>
+
+      <div class="callout">
+        <strong>Previsão antes de rodar:</strong> por que o campo <code>pv</code> verifica <code>if pv is not None</code> antes de chamar <code>round(pv, 1)</code>? O que aconteceria em Python se tentássemos executar <code>round(None, 1)</code> durante uma falha de sensor?
+      </div>
+
+      <h3>Bateria rápida no Terminal (3 microexercícios)</h3>
+      <ol>
+        <li><strong>Causa do último boot:</strong> importe <code>machine</code> e imprima <code>machine.reset_cause()</code>. Compare o valor retornado com <code>machine.WDT_RESET</code> (reinício causado pelo Watchdog) e <code>machine.PWRON_RESET</code> (energia ligada).</li>
+        <li><strong>Verificação de <em>timeout</em>:</strong> se a tarefa mais lenta do seu loop leva <code>400 ms</code>, por que um WDT de <code>8000 ms</code> é seguro enquanto um WDT de <code>300 ms</code> causaria reinícios infinitos?</li>
+        <li><strong>Contrato de campos:</strong> adicione o campo <code>"erro": round(sp - pv, 2)</code> dentro da função <code>montar_telemetria()</code> acima (protegido contra <code>pv is None</code>).</li>
+      </ol>
+    </section>
+
+    <!-- PARTE 2 -->
+    <section>
+      <h2 id="sec-03">Parte 2 — Demonstração Guiada (Watchdog Timer em Ação)</h2>
+      <p>
+        O LED Azul (<code>GPIO 25</code>) pisca normalmente a cada <code>500 ms</code> enquanto o loop alimenta o <strong>Watchdog Timer (<code>timeout = 5000 ms</code>)</strong>.
+        Ao pressionar o botão <code>TRAVAR</code> (<code>GPIO 18</code>), o código entra propositalmente em um <strong>loop infinito de travamento</strong>: observe no console que, após exatamente 5 segundos sem <code>wdt.feed()</code>, o hardware do ESP32 reinicia a placa sozinho!
+      </p>
+
+      <details>
+        <summary>Copiar circuito Wokwi (diagram.json) — Demonstração (Watchdog + Botão Travar)</summary>
+        <div class="code-group">
+
+          <div class="code-shell"><div class="code-head"><span>diagram.json · demonstração</span><button type="button" class="copy-code" aria-label="Copiar diagram.json · demonstração">Copiar</button></div><pre class="highlight"><code>{
+  &quot;version&quot;: 1,
+  &quot;author&quot;: &quot;Prof. Mateus Moura&quot;,
+  &quot;editor&quot;: &quot;wokwi&quot;,
+  &quot;parts&quot;: [
+    { &quot;type&quot;: &quot;board-esp32-devkit-c-v4&quot;, &quot;id&quot;: &quot;esp&quot;, &quot;top&quot;: 0, &quot;left&quot;: 0 },
+    { &quot;type&quot;: &quot;wokwi-pushbutton&quot;, &quot;id&quot;: &quot;btn_hang&quot;, &quot;top&quot;: 20, &quot;left&quot;: -165, &quot;attrs&quot;: { &quot;color&quot;: &quot;red&quot;, &quot;label&quot;: &quot;TRAVAR&quot; } },
+    { &quot;type&quot;: &quot;wokwi-led&quot;, &quot;id&quot;: &quot;led_hb&quot;, &quot;top&quot;: 10, &quot;left&quot;: 185, &quot;attrs&quot;: { &quot;color&quot;: &quot;blue&quot; } },
+    { &quot;type&quot;: &quot;wokwi-resistor&quot;, &quot;id&quot;: &quot;r1&quot;, &quot;top&quot;: 60, &quot;left&quot;: 115, &quot;attrs&quot;: { &quot;value&quot;: &quot;220&quot; } }
+  ],
+  &quot;connections&quot;: [
+    [ &quot;btn_hang:1.l&quot;, &quot;esp:18&quot;, &quot;red&quot;, [] ],
+    [ &quot;btn_hang:2.l&quot;, &quot;esp:GND.1&quot;, &quot;black&quot;, [] ],
+    [ &quot;esp:25&quot;, &quot;r1:1&quot;, &quot;blue&quot;, [] ],
+    [ &quot;r1:2&quot;, &quot;led_hb:A&quot;, &quot;blue&quot;, [] ],
+    [ &quot;led_hb:C&quot;, &quot;esp:GND.2&quot;, &quot;black&quot;, [] ]
+  ]
+}
+</code></pre></div>
+        </div>
+      </details>
+
+      <h3>Código da Demonstração (<code>main.py</code>)</h3>
+      <div class="code-group">
+
+        <div class="code-shell"><div class="code-head"><span>MicroPython · demonstracao</span><button type="button" class="copy-code" aria-label="Copiar MicroPython · demonstracao">Copiar</button></div><pre class="highlight"><code>from machine import Pin, WDT
+import machine, time
+
+btn_travar = Pin(18, Pin.IN, Pin.PULL_UP)
+led_hb     = Pin(25, Pin.OUT, value=0)
+
+if machine.reset_cause() == machine.WDT_RESET:
+    print(&quot;&gt;&gt;&gt; RECUPERADO DE TRAVAMENTO PELO WATCHDOG (WDT_RESET)! &lt;&lt;&lt;&quot;)
+else:
+    print(&quot;&gt;&gt;&gt; Boot normal iniciado. &lt;&lt;&lt;&quot;)
+
+time.sleep(2)                     # Margem de seguranca antes de armar o WDT
+wdt = WDT(timeout=5000)           # 5 segundos para alimentar ou reinicia!
+print(&quot;Watchdog armado (5000 ms). Clique em TRAVAR para simular um bug.&quot;)
+
+t_pisca = time.ticks_ms()
+estado_led = 0
+
+while True:
+    wdt.feed()                    # Alimenta o Watchdog a cada ciclo saudavel
+
+    if btn_travar.value() == 0:
+        print(&quot;SIMULANDO TRAVAMENTO DE CPU! Aguarde 5s para o WDT agir...&quot;)
+        while True:
+            pass                  # Loop infinito sem wdt.feed()!
+
+    agora = time.ticks_ms()
+    if time.ticks_diff(agora, t_pisca) &gt;= 500:
+        t_pisca = agora
+        estado_led = 1 - estado_led
+        led_hb.value(estado_led)
+
+    wdt.feed()  # Apos concluir as tarefas; nao certifica a seguranca da planta
+</code></pre></div>
+      </div>
+    </section>
+
+    <!-- PARTE 3 -->
+    <section>
+      <h2 id="sec-04">Parte 3 — Exercício Prático (Planta Integrada: FSM + PID + WDT + OLED + JSON)</h2>
+      <p>
+        Este exercício é o <strong>modelo de arquitetura oficial</strong> para os projetos das oficinas complementares. Ele reúne em um único firmware não bloqueante:
+      </p>
+      <ul>
+        <li><strong>Potenciômetro (<code>GPIO 34</code>):</strong> Setpoint <code>SP</code> (20 °C a 60 °C).</li>
+        <li><strong>NTC 10 kΩ (<code>GPIO 35</code>):</strong> Temperatura real <code>PV</code> via <code>read_uv()</code> e Equação Beta.</li>
+        <li><strong>Chave Emergência (<code>GPIO 18</code>, <code>PULL_UP</code>):</strong> ativa em <code>0</code>; leva a FSM na próxima verificação do programa para <code>EMERGENCIA</code>.</li>
+        <li><strong>Botão Iniciar / Reset (<code>GPIO 19</code>, <code>PULL_UP</code>):</strong> inicia o controle (em <code>REPOUSO</code>) ou rearma o sistema (em <code>EMERGENCIA</code>, se a chave já estiver solta).</li>
+        <li><strong>Aquecedor PWM (LED Amarelo, <code>GPIO 25</code>)</strong> + <strong>LED Alarme (Vermelho, <code>GPIO 26</code>)</strong> + <strong>OLED SSD1306 (<code>GPIO 21/22</code>)</strong>.</li>
+      </ul>
+
+      <div class="callout warn">
+        <strong>Lembrete do OLED:</strong> mantenha o arquivo <code>ssd1306.py</code> (do Parte 2, Aula 28) salvo junto com o <code>main.py</code> no Wokwi/ESP32.
+      </div>
+
+      <details>
+        <summary>Copiar circuito Wokwi (diagram.json) — Exercício (Planta Industrial Integrada)</summary>
+        <div class="code-group">
+
+          <div class="code-shell"><div class="code-head"><span>diagram.json · exercício</span><button type="button" class="copy-code" aria-label="Copiar diagram.json · exercício">Copiar</button></div><pre class="highlight"><code>{
+  &quot;version&quot;: 1,
+  &quot;author&quot;: &quot;Prof. Mateus Moura&quot;,
+  &quot;editor&quot;: &quot;wokwi&quot;,
+  &quot;parts&quot;: [
+    { &quot;type&quot;: &quot;board-esp32-devkit-c-v4&quot;, &quot;id&quot;: &quot;esp&quot;, &quot;top&quot;: 0, &quot;left&quot;: 0 },
+    { &quot;type&quot;: &quot;wokwi-potentiometer&quot;, &quot;id&quot;: &quot;pot_sp&quot;, &quot;top&quot;: -90, &quot;left&quot;: -185, &quot;attrs&quot;: {} },
+    { &quot;type&quot;: &quot;wokwi-ntc-temperature-sensor&quot;, &quot;id&quot;: &quot;ntc1&quot;, &quot;top&quot;: 10, &quot;left&quot;: -220, &quot;attrs&quot;: {} },
+    { &quot;type&quot;: &quot;wokwi-slide-switch&quot;, &quot;id&quot;: &quot;sw_emg&quot;, &quot;top&quot;: 105, &quot;left&quot;: -170, &quot;attrs&quot;: {} },
+    { &quot;type&quot;: &quot;wokwi-pushbutton&quot;, &quot;id&quot;: &quot;btn_cmd&quot;, &quot;top&quot;: 175, &quot;left&quot;: -170, &quot;attrs&quot;: { &quot;color&quot;: &quot;green&quot;, &quot;label&quot;: &quot;INI/RST&quot; } },
+    { &quot;type&quot;: &quot;board-ssd1306&quot;, &quot;id&quot;: &quot;oled1&quot;, &quot;top&quot;: -65, &quot;left&quot;: 185, &quot;attrs&quot;: {} },
+    { &quot;type&quot;: &quot;wokwi-led&quot;, &quot;id&quot;: &quot;led_aq&quot;, &quot;top&quot;: 70, &quot;left&quot;: 195, &quot;attrs&quot;: { &quot;color&quot;: &quot;yellow&quot; } },
+    { &quot;type&quot;: &quot;wokwi-led&quot;, &quot;id&quot;: &quot;led_alm&quot;, &quot;top&quot;: 140, &quot;left&quot;: 195, &quot;attrs&quot;: { &quot;color&quot;: &quot;red&quot; } },
+    { &quot;type&quot;: &quot;wokwi-resistor&quot;, &quot;id&quot;: &quot;r1&quot;, &quot;top&quot;: 95, &quot;left&quot;: 120, &quot;attrs&quot;: { &quot;value&quot;: &quot;220&quot; } },
+    { &quot;type&quot;: &quot;wokwi-resistor&quot;, &quot;id&quot;: &quot;r2&quot;, &quot;top&quot;: 165, &quot;left&quot;: 120, &quot;attrs&quot;: { &quot;value&quot;: &quot;220&quot; } }
+  ],
+  &quot;connections&quot;: [
+    [ &quot;pot_sp:VCC&quot;, &quot;esp:3V3&quot;, &quot;red&quot;, [] ],
+    [ &quot;pot_sp:GND&quot;, &quot;esp:GND.1&quot;, &quot;black&quot;, [] ],
+    [ &quot;pot_sp:SIG&quot;, &quot;esp:34&quot;, &quot;blue&quot;, [] ],
+    [ &quot;ntc1:VCC&quot;, &quot;esp:3V3&quot;, &quot;red&quot;, [] ],
+    [ &quot;ntc1:GND&quot;, &quot;esp:GND.1&quot;, &quot;black&quot;, [] ],
+    [ &quot;ntc1:OUT&quot;, &quot;esp:35&quot;, &quot;green&quot;, [] ],
+    [ &quot;sw_emg:2&quot;, &quot;esp:18&quot;, &quot;red&quot;, [] ],
+    [ &quot;sw_emg:3&quot;, &quot;esp:GND.1&quot;, &quot;black&quot;, [] ],
+    [ &quot;btn_cmd:1.l&quot;, &quot;esp:19&quot;, &quot;green&quot;, [] ],
+    [ &quot;btn_cmd:2.l&quot;, &quot;esp:GND.1&quot;, &quot;black&quot;, [] ],
+    [ &quot;oled1:VCC&quot;, &quot;esp:3V3&quot;, &quot;red&quot;, [] ],
+    [ &quot;oled1:GND&quot;, &quot;esp:GND.2&quot;, &quot;black&quot;, [] ],
+    [ &quot;oled1:SDA&quot;, &quot;esp:21&quot;, &quot;blue&quot;, [] ],
+    [ &quot;oled1:SCL&quot;, &quot;esp:22&quot;, &quot;yellow&quot;, [] ],
+    [ &quot;esp:25&quot;, &quot;r1:1&quot;, &quot;gold&quot;, [] ],
+    [ &quot;r1:2&quot;, &quot;led_aq:A&quot;, &quot;gold&quot;, [] ],
+    [ &quot;led_aq:C&quot;, &quot;esp:GND.2&quot;, &quot;black&quot;, [] ],
+    [ &quot;esp:26&quot;, &quot;r2:1&quot;, &quot;red&quot;, [] ],
+    [ &quot;r2:2&quot;, &quot;led_alm:A&quot;, &quot;red&quot;, [] ],
+    [ &quot;led_alm:C&quot;, &quot;esp:GND.2&quot;, &quot;black&quot;, [] ]
+  ]
+}
+</code></pre></div>
+        </div>
+      </details>
+
+      <h3>Regras de operação</h3>
+      <ol>
+        <li><strong>FSM com 3 estados:</strong> <code>REPOUSO</code> (tudo desligado), <code>CONTROLE_PID</code> (PID ativo a cada <code>250 ms</code> com <em>anti-windup</em>) e <code>EMERGENCIA</code> (aquecedor em 0%, LED Vermelho aceso, integral zerada).</li>
+        <li><strong>Segurança:</strong> acionar a chave de emergência ou detectar falha no NTC (<code>None</code>) leva na próxima verificação do programa para <code>EMERGENCIA</code>. O rearme só ocorre ao pressionar <code>INI/RST</code> com a chave desativada.</li>
+        <li><strong>Multitarefa com <code>ticks_ms()</code>:</strong> PID a cada <code>250 ms</code>, atualização do OLED a cada <code>500 ms</code> e emissão de telemetria JSON no console a cada <code>1000 ms</code>.</li>
+        <li><strong>Watchdog:</strong> arme <code>WDT(timeout=8000)</code> após 2 segundos de boot e chame <code>wdt.feed()</code> após as tarefas de cada ciclo do <code>while True:</code>.</li>
+      </ol>
+
+      <div class="callout ok">
+        <strong>Verificação obrigatória ao final da aula:</strong>
+        <ul class="checklist">
+          <li>Inicie o controle com <code>INI/RST</code> e confirme no OLED o estado <code>CONTROLE_PID</code>, <code>SP</code>, <code>PV</code> e <code>PWM %</code> atualizando sem piscar.</li>
+          <li>Acione a chave de emergência: o PWM vai na próxima verificação do programa a <code>0%</code>, a integral zera e o JSON impresso muda para <code>"estado": "EMERGENCIA"</code>?</li>
+          <li>Confirme que não existe nenhum <code>time.sleep()</code> bloqueante dentro do loop principal e que o WDT é alimentado continuamente.</li>
+        </ul>
+      </div>
+
+      <div class="callout warn">
+        <strong>Próxima etapa: oficinas complementares de integração, revisão e bancas, com datas combinadas pelo professor. As 30 aulas desta trilha mantêm numeração única.</div>
+    </section>
+
+    <!-- GABARITO RECOLHÍVEL -->
+    <section>
+      <h2 id="sec-05">Gabarito Comentado (Conferir somente após tentar)</h2>
+
+      <details>
+        <summary>Ver gabarito — Exercício Prático (Planta Integrada: FSM + PID + WDT + OLED + JSON)</summary>
+        <div class="code-group">
+
+          <div class="code-shell"><div class="code-head"><span>MicroPython · gabarito</span><button type="button" class="copy-code" aria-label="Copiar MicroPython · gabarito">Copiar</button></div><pre class="highlight"><code>from machine import Pin, ADC, PWM, I2C, WDT
+import ssd1306
+import time, math, json
+
+# Entradas
+adc_sp  = ADC(Pin(34))
+adc_ntc = ADC(Pin(35))
+adc_sp.atten(ADC.ATTN_11DB)
+adc_sp.width(ADC.WIDTH_12BIT)
+adc_ntc.atten(ADC.ATTN_11DB)
+adc_ntc.width(ADC.WIDTH_12BIT)
+
+sw_emg  = Pin(18, Pin.IN, Pin.PULL_UP)
+btn_cmd = Pin(19, Pin.IN, Pin.PULL_UP)
+
+# Saidas e IHM
+aquecedor = PWM(Pin(25), freq=1000, duty_u16=0)
+led_alm   = Pin(26, Pin.OUT, value=0)
+i2c  = I2C(0, scl=Pin(22), sda=Pin(21), freq=400000)
+if 0x3C not in i2c.scan():
+    raise OSError(&quot;OLED 0x3C ausente: confira SDA, SCL e alimentacao&quot;)
+oled = ssd1306.SSD1306_I2C(128, 64, i2c)
+
+# Estados FSM
+REPOUSO      = &quot;REPOUSO&quot;
+CONTROLE_PID = &quot;CONTROLE_PID&quot;
+EMERGENCIA   = &quot;EMERGENCIA&quot;
+estado = REPOUSO
+
+# PID
+KP, KI, KD = 10.0, 1.5, 2.0
+DT = 0.25
+I_MAX = 50.0
+termo_i = 0.0
+erro_ant = 0.0
+u_pct = 0.0
+
+def ler_ntc_c():
+    vout = adc_ntc.read_uv() / 1_000_000
+    if vout &lt;= 0.01 or vout &gt;= 3.29:
+        return None
+    r_ntc = 10000.0 * (vout / (3.3 - vout))
+    inv_t = (1.0 / 298.15) + (math.log(r_ntc / 10000.0) / 3950)
+    return (1.0 / inv_t) - 273.15
+
+def ler_sp_c():
+    return 20.0 + (adc_sp.read() * 40.0) / 4095
+
+def ir_para(novo):
+    global estado, termo_i, erro_ant, u_pct
+    if novo != estado:
+        print(f&quot;[FSM] {estado} -&gt; {novo}&quot;)
+        estado = novo
+        if estado != CONTROLE_PID:
+            termo_i = 0.0
+            erro_ant = 0.0
+            u_pct = 0.0
+            aquecedor.duty_u16(0)
+
+def atualizar_oled(sp, pv, pwm):
+    oled.fill(0)
+    oled.text(estado[:16], 0, 0)
+    oled.text(f&quot;SP:  {sp:5.1f} C&quot;, 0, 16)
+    pv_txt = f&quot;{pv:5.1f} C&quot; if pv is not None else &quot;FALHA&quot;
+    oled.text(f&quot;PV:  {pv_txt}&quot;, 0, 32)
+    oled.text(f&quot;PWM: {pwm:5.1f} %&quot;, 0, 48)
+    oled.show()
+
+# Arma o Watchdog apos 2s de seguranca
+time.sleep(2)
+wdt = WDT(timeout=8000)
+
+t_pid  = time.ticks_ms()
+t_oled = time.ticks_ms()
+t_json = time.ticks_ms()
+ant_cmd = 1
+sp_atual = ler_sp_c()
+pv_atual = ler_ntc_c()
+
+print(&quot;Planta integrada iniciada com WDT (8000 ms).&quot;)
+
+while True:
+    agora = time.ticks_ms()
+
+    emerg = (sw_emg.value() == 0)
+    cmd_val = btn_cmd.value()
+    clique_cmd = (cmd_val == 0 and ant_cmd == 1)
+    ant_cmd = cmd_val
+
+    # Prioridade de seguranca
+    if emerg and estado != EMERGENCIA:
+        ir_para(EMERGENCIA)
+
+    # Transicoes de estado
+    if estado == EMERGENCIA:
+        led_alm.value(1)
+        if not emerg and clique_cmd:
+            ir_para(REPOUSO)
+    elif estado == REPOUSO:
+        led_alm.value(0)
+        if clique_cmd:
+            ir_para(CONTROLE_PID)
+    elif estado == CONTROLE_PID:
+        led_alm.value(0)
+
+    # Tarefa 1: Malha PID a cada 250 ms
+    if time.ticks_diff(agora, t_pid) &gt;= 250:
+        dt_s = time.ticks_diff(agora, t_pid) / 1000.0
+        t_pid = agora
+        sp_atual = ler_sp_c()
+        pv_atual = ler_ntc_c()
+
+        if estado == CONTROLE_PID:
+            if pv_atual is None:
+                ir_para(EMERGENCIA)
+            else:
+                erro = sp_atual - pv_atual
+                p = KP * erro
+                termo_i = max(-I_MAX, min(I_MAX, termo_i + KI * erro * dt_s))
+                d = KD * ((erro - erro_ant) / dt_s)
+                erro_ant = erro
+                u_pct = max(0.0, min(100.0, p + termo_i + d))
+                aquecedor.duty_u16(int((u_pct / 100.0) * 65535))
+
+    # Tarefa 2: IHM OLED a cada 500 ms
+    if time.ticks_diff(agora, t_oled) &gt;= 500:
+        t_oled = agora
+        atualizar_oled(sp_atual, pv_atual, u_pct)
+
+    # Tarefa 3: Telemetria JSON a cada 1000 ms
+    if time.ticks_diff(agora, t_json) &gt;= 1000:
+        t_json = agora
+        pacote = {
+            &quot;estado&quot;: estado,
+            &quot;sp&quot;: round(sp_atual, 1),
+            &quot;pv&quot;: round(pv_atual, 1) if pv_atual is not None else None,
+            &quot;pwm_pct&quot;: round(u_pct, 1)
+        }
+        print(json.dumps(pacote))
+
+    wdt.feed()  # Apos concluir as tarefas; nao certifica a seguranca da planta
+</code></pre></div>
+        </div>
+      </details>
+    </section><section class="practice-download"><h2 id="sec-06">Arquivos para praticar</h2><p>Baixe os códigos desta aula e o enunciado no próprio arquivo Python. No Wokwi, copie um programa por vez para <code>main.py</code> e o circuito correspondente para <code>diagram.json</code>. Gabaritos ficam separados.</p><a class="btn btn-primary" href="../downloads/aula-30.zip" download>Baixar aula 30 · ZIP</a> <a class="btn" href="../downloads/pse-completo.zip" download>Pacote completo · 30 aulas</a></section><div class="article-finish"><h2>Concluiu a prática?</h2><p>Confira os testes do enunciado e explique o resultado antes de marcar.</p><button class="complete-btn" data-complete="30"><span>Marcar como lido</span></button></div><nav class="pager" aria-label="Sequência de aulas"><a class="pager-link" href="29.html">← Aula 29</a><a class="pager-link" href="../avaliacao.html">Projetos e avaliação →</a></nav></div></article><aside class="page-toc"><div class="toc-title">NESTA PÁGINA</div><a class="toc-link" href="#sec-01">O watchdog recupera travamento, não corrige projeto</a><a class="toc-link" href="#sec-02">Parte 1 — Aquecimento no Terminal (REPL, sem fios)</a><a class="toc-link" href="#sec-03">Parte 2 — Demonstração Guiada (Watchdog Timer em Ação)</a><a class="toc-link" href="#sec-04">Parte 3 — Exercício Prático (Planta Integrada: FSM + PID + WDT + OLED + JSON)</a><a class="toc-link" href="#sec-05">Gabarito Comentado (Conferir somente após tentar)</a><a class="toc-link" href="#sec-06">Arquivos para praticar</a></aside></div></main><footer class="site-footer"><span>PSE · Programação de Sistemas Embarcados</span><span>ESP32 clássico · MicroPython · Mecatrônica</span></footer></div></div><div class="sidebar-scrim" id="sidebar-scrim"></div><div class="search-backdrop" id="search-backdrop" hidden><section class="search-dialog" role="dialog" aria-modal="true" aria-labelledby="search-title"><div class="search-dialog-head"><h2 id="search-title">Encontre um assunto</h2><button type="button" class="search-close" id="search-close" aria-label="Fechar busca">Esc ×</button></div><label class="search-input-wrap"><svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="search-input" type="search" autocomplete="off" placeholder="Ex.: ADC, histerese, PID…" aria-label="Buscar assuntos"></label><div class="search-results" id="search-results" aria-live="polite"></div><p class="search-tip">Pesquise por conceito, método ou palavra do texto. Funciona sem internet.</p></section></div><div id="toast" class="toast" role="status" aria-live="polite"></div><script src="../assets/search-index.js" defer></script><script src="../../shared/site.js" defer></script><script src="../../shared/navigation.js" defer></script><script src="../assets/pse.js" defer></script></body></html>

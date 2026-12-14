@@ -1,0 +1,370 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><title>Parte 3 · Controle e Conectividade · PSE</title><meta name="description" content="Programação de Sistemas Embarcados: ESP32, MicroPython, Wokwi e práticas de Mecatrônica."><script>try{document.documentElement.dataset.theme=localStorage.getItem('pi-theme')||'light'}catch(e){}</script><link rel="stylesheet" href="../shared/style.css"><link rel="stylesheet" href="../shared/pygments.css"><link rel="stylesheet" href="../shared/navigation.css"><link rel="stylesheet" href="./assets/pse.css"></head><body data-course="pse" data-root="./" data-progress-key="pse_v1_progresso" data-page="Parte 3 · Controle e Conectividade"><a class="skip-link" href="#conteudo">Pular para o conteúdo</a><div class="app-frame"><aside class="sidebar" id="sidebar"><a class="portal-return" href="../../index.html" aria-label="Voltar ao portal de materiais"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg><span>Todos os materiais</span></a><a class="brand" href="./index.html"><span class="brand-mark"><svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg></span><span><strong>PSE</strong><small>Sistemas Embarcados</small></span></a><nav class="site-nav" aria-label="Aulas de PSE"><div class="sidebar-section-title"><a href="./parte-1.html">1. Base e Acionamentos</a></div><a class="nav-module" href="./aulas/01.html"><span class="nav-index">01</span><span class="nav-label">Primeiro Programa e Saídas Digitais</span><span data-visited="01" class="visit-dot"></span></a><a class="nav-module" href="./aulas/02.html"><span class="nav-index">02</span><span class="nav-label">Algoritmo, Pseudocódigo e Morse</span><span data-visited="02" class="visit-dot"></span></a><a class="nav-module" href="./aulas/03.html"><span class="nav-index">03</span><span class="nav-label">Entradas Digitais, Pull-down e Pin.PULL_UP</span><span data-visited="03" class="visit-dot"></span></a><a class="nav-module" href="./aulas/04.html"><span class="nav-index">04</span><span class="nav-label">Entrada Analógica (ADC1) e Console</span><span data-visited="04" class="visit-dot"></span></a><a class="nav-module" href="./aulas/05.html"><span class="nav-index">05</span><span class="nav-label">Operadores, Conversão de Escala e Limites</span><span data-visited="05" class="visit-dot"></span></a><a class="nav-module" href="./aulas/06.html"><span class="nav-index">06</span><span class="nav-label">Condicionais ( if/elif/else ) e Histerese</span><span data-visited="06" class="visit-dot"></span></a><a class="nav-module" href="./aulas/07.html"><span class="nav-index">07</span><span class="nav-label">Detecção de Borda e Debounce</span><span data-visited="07" class="visit-dot"></span></a><a class="nav-module" href="./aulas/08.html"><span class="nav-index">08</span><span class="nav-label">Seleção de Modos e Laço for</span><span data-visited="08" class="visit-dot"></span></a><a class="nav-module" href="./aulas/09.html"><span class="nav-index">09</span><span class="nav-label">Laço while e Saída PWM</span><span data-visited="09" class="visit-dot"></span></a><a class="nav-module" href="./aulas/10.html"><span class="nav-index">10</span><span class="nav-label">Intertravamento e Prioridade de Emergência</span><span data-visited="10" class="visit-dot"></span></a><div class="sidebar-section-title"><a href="./parte-2.html">2. Sensores e Sinais</a></div><a class="nav-module" href="./aulas/11.html"><span class="nav-index">11</span><span class="nav-label">Funções, Parâmetros, Retorno e Escopo</span><span data-visited="11" class="visit-dot"></span></a><a class="nav-module" href="./aulas/12.html"><span class="nav-index">12</span><span class="nav-label">Divisor de Tensão e adc.read_uv()</span><span data-visited="12" class="visit-dot"></span></a><a class="nav-module" href="./aulas/13.html"><span class="nav-index">13</span><span class="nav-label">Listas ( list ), Índices e Extremos</span><span data-visited="13" class="visit-dot"></span></a><a class="nav-module" href="./aulas/14.html"><span class="nav-index">14</span><span class="nav-label">Filtro de Média Móvel e Filtro RC</span><span data-visited="14" class="visit-dot"></span></a><a class="nav-module" href="./aulas/15.html"><span class="nav-index">15</span><span class="nav-label">Filtro de Mediana e Rejeição de Outliers</span><span data-visited="15" class="visit-dot"></span></a><a class="nav-module" href="./aulas/16.html"><span class="nav-index">16</span><span class="nav-label">Linearização de NTC 10k e Comparação de Medidas</span><span data-visited="16" class="visit-dot"></span></a><a class="nav-module" href="./aulas/17.html"><span class="nav-index">17</span><span class="nav-label">Matrizes e Teclado 4×4 sem Biblioteca</span><span data-visited="17" class="visit-dot"></span></a><a class="nav-module" href="./aulas/18.html"><span class="nav-index">18</span><span class="nav-label">Barramentos I2C e Display OLED SSD1306</span><span data-visited="18" class="visit-dot"></span></a><a class="nav-module" href="./aulas/19.html"><span class="nav-index">19</span><span class="nav-label">Dicionários ( dict ), Busca e Buffer Circular</span><span data-visited="19" class="visit-dot"></span></a><a class="nav-module" href="./aulas/20.html"><span class="nav-index">20</span><span class="nav-label">Menu de Operação e Relatório Padronizado</span><span data-visited="20" class="visit-dot"></span></a><div class="sidebar-section-title"><a href="./parte-3.html">3. Controle e Conectividade</a></div><a class="nav-module" href="./aulas/21.html"><span class="nav-index">21</span><span class="nav-label">Temporização Não Bloqueante ( ticks_ms )</span><span data-visited="21" class="visit-dot"></span></a><a class="nav-module" href="./aulas/22.html"><span class="nav-index">22</span><span class="nav-label">Máquina de Estados Finitos (FSM)</span><span data-visited="22" class="visit-dot"></span></a><a class="nav-module" href="./aulas/23.html"><span class="nav-index">23</span><span class="nav-label">Interrupções de Hardware ( Pin.irq ) e Flags</span><span data-visited="23" class="visit-dot"></span></a><a class="nav-module" href="./aulas/24.html"><span class="nav-index">24</span><span class="nav-label">Atuadores: Servo Motor e Ponte H</span><span data-visited="24" class="visit-dot"></span></a><a class="nav-module" href="./aulas/25.html"><span class="nav-index">25</span><span class="nav-label">Controle em Malha Fechada (Proporcional P)</span><span data-visited="25" class="visit-dot"></span></a><a class="nav-module" href="./aulas/26.html"><span class="nav-index">26</span><span class="nav-label">Controle PI e PID Básico com Anti-Windup</span><span data-visited="26" class="visit-dot"></span></a><a class="nav-module" href="./aulas/27.html"><span class="nav-index">27</span><span class="nav-label">Persistência em JSON na Memória Flash</span><span data-visited="27" class="visit-dot"></span></a><a class="nav-module" href="./aulas/28.html"><span class="nav-index">28</span><span class="nav-label">Conectividade Wi-Fi e Servidor Web / API JSON</span><span data-visited="28" class="visit-dot"></span></a><a class="nav-module" href="./aulas/29.html"><span class="nav-index">29</span><span class="nav-label">Protocolo MQTT e Telemetria IoT</span><span data-visited="29" class="visit-dot"></span></a><a class="nav-module" href="./aulas/30.html"><span class="nav-index">30</span><span class="nav-label">Arquitetura Integrada: FSM, PID e Watchdog ( WDT )</span><span data-visited="30" class="visit-dot"></span></a><a class="nav-module" href="./avaliacao.html"><span class="nav-index">✓</span><span class="nav-label">Projetos e avaliação</span></a></nav><div class="sidebar-foot"><div class="progress-title">Seu percurso <span id="progress-count">0/30</span></div><div class="progress-bar"><span id="progress-line" style="width:0%"></span></div><p>Seu progresso fica salvo apenas neste navegador.</p></div></aside><div class="main-area"><header class="topbar"><div class="top-left"><button type="button" class="icon-button menu-toggle" id="menu-toggle" aria-label="Abrir menu" aria-controls="sidebar" aria-expanded="false"><svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><a href="./index.html" class="top-home">PSE <span class="top-sep">/</span> <span class="top-current">Parte 3 · Controle e Conectividade</span></a></div><div class="top-actions"><a class="icon-button portal-top" href="../../index.html" aria-label="Voltar a todos os materiais" title="Todos os materiais"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg><span>Materiais</span></a><button type="button" class="search-open" id="search-open"><svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span>Buscar no material</span><kbd>Ctrl K</kbd></button><button type="button" class="icon-button theme-toggle" id="theme-toggle" aria-label="Alternar tema claro e escuro"><svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.1A8 8 0 0 1 9.9 3.5 8 8 0 1 0 20.5 14.1Z"/></svg></button></div></header><main id="conteudo"><div class="reading-layout"><article class="article"><div class="article-header"><div class="article-path">PSE · MECATRÔNICA</div><h1>Parte 3 · Controle e Conectividade</h1></div><div class="article-content pse-content"><p class="article-subtitle">Parte 3 · aulas 21 a 30. Estude na ordem e retome os testes da aula anterior.</p><h2 id="sec-01">As dez aulas desta parte</h2><div class="pse-card-grid"><a class="pse-card" href="aulas/21.html"><span class="pse-kicker">AULA 21</span><h3>Temporização Não Bloqueante ( ticks_ms )</h3><p>Guarde a marca anterior e teste ticks_diff(agora, anterior) contra o período.</p><span class="text-link">Estudar e praticar →</span></a><a class="pse-card" href="aulas/22.html"><span class="pse-kicker">AULA 22</span><h3>Máquina de Estados Finitos (FSM)</h3><p>Defina o que cada estado permite, quais eventos provocam transição e quais saídas devem ser desativadas ao sair.</p><span class="text-link">Estudar e praticar →</span></a><a class="pse-card" href="aulas/23.html"><span class="pse-kicker">AULA 23</span><h3>Interrupções de Hardware ( Pin.irq ) e Flags</h3><p>A ISR deve ser curta.</p><span class="text-link">Estudar e praticar →</span></a><a class="pse-card" href="aulas/24.html"><span class="pse-kicker">AULA 24</span><h3>Atuadores: Servo Motor e Ponte H</h3><p>O pulso PWM pede um ângulo ao servo; a variável impressa indica o ângulo comandado, não o ângulo efetivamente medido.</p><span class="text-link">Estudar e praticar →</span></a><a class="pse-card" href="aulas/25.html"><span class="pse-kicker">AULA 25</span><h3>Controle em Malha Fechada (Proporcional P)</h3><p>SP é o alvo, PV a variável medida e erro = SP − PV.</p><span class="text-link">Estudar e praticar →</span></a><a class="pse-card" href="aulas/26.html"><span class="pse-kicker">AULA 26</span><h3>Controle PI e PID Básico com Anti-Windup</h3><p>Os exemplos usam limitação do acumulador/termo I, uma forma simples de anti-windup por clamping.</p><span class="text-link">Estudar e praticar →</span></a><a class="pse-card" href="aulas/27.html"><span class="pse-kicker">AULA 27</span><h3>Persistência em JSON na Memória Flash</h3><p>Além de interpretar a sintaxe, confira campos, tipos e faixas antes de usar um arquivo.</p><span class="text-link">Estudar e praticar →</span></a><a class="pse-card" href="aulas/28.html"><span class="pse-kicker">AULA 28</span><h3>Conectividade Wi-Fi e Servidor Web / API JSON</h3><p>GET consulta; POST altera o LED.</p><span class="text-link">Estudar e praticar →</span></a><a class="pse-card" href="aulas/29.html"><span class="pse-kicker">AULA 29</span><h3>Protocolo MQTT e Telemetria IoT</h3><p>Cada turma/equipe deve escolher um prefixo exclusivo de tópico e cada placa um client_id próprio.</p><span class="text-link">Estudar e praticar →</span></a><a class="pse-card" href="aulas/30.html"><span class="pse-kicker">AULA 30</span><h3>Arquitetura Integrada: FSM, PID e Watchdog ( WDT )</h3><p>Inicialize a saída PWM em zero antes de abrir o OLED e antes de armar o WDT.</p><span class="text-link">Estudar e praticar →</span></a></div><p><a class="btn" href="downloads/parte-3.zip" download>Baixar prática da parte 3</a></p><h2 id="sec-02">Oficinas e projeto integrador</h2><p>Após os conceitos, reserve encontros complementares para integração, testes e apresentação. Escolha uma das seis propostas abaixo. Datas de oficina e banca são definidas pelo professor e não alteram a numeração das aulas.</p><aside class="callout"><strong>Do modelo à bancada:</strong> projetos com prensa, motor, aquecimento ou reservatório começam com LEDs e sinais simulados. A demonstração de prioridade de software não substitui proteções físicas. Se a saída não modifica a grandeza medida no simulador, registre que a PV é manual; não apresente isso como validação de estabilidade em malha fechada.</aside><p class="subtitle">
+      Fichas técnicas oficiais das 6 plantas integradoras de conclusão do curso. Cada equipe entrega um firmware industrial completo com <strong>FSM, controle em malha fechada, persistência em JSON, Watchdog Timer e telemetria IoT</strong>.
+    </p>
+
+    <div class="callout warn">
+      <strong>Requisitos Arquiteturais Obrigatórios (Todas as 6 Equipes):</strong>
+      <br>• <strong>100% Não Bloqueante:</strong> proibido <code>time.sleep()</code> dentro do <code>while True:</code> principal — use <code>time.ticks_ms()</code> e <code>time.ticks_diff()</code>.
+      <br>• <strong>FSM + Segurança <em>Latched</em>:</strong> estados nomeados com prioridade global para <code>EMERGENCIA</code> (corte imediato de atuadores e rearme apenas por botão <code>RESET</code> com a chave solta).
+      <br>• <strong>Persistência + Autorrecuperação:</strong> salvar parâmetros (<code>SP</code>, ganhos ou limiares) em <code>config.json</code> sob evento (nunca em loop) e operar com <code>WDT(timeout=8000)</code>.
+      <br>• <strong>Conectividade + IHM Local:</strong> publicar/servir telemetria JSON via <strong>MQTT ou Servidor Web HTTP</strong> e exibir estado/variáveis no <strong>OLED SSD1306</strong>.
+      <br>• <strong>Regra de Hardware Wi-Fi:</strong> todo sensor analógico obrigatoriamente no <strong>ADC1 (<code>GPIO 32–39</code>)</strong>.
+    </div>
+
+    <nav class="nav-pills" aria-label="Navegação rápida das equipes">
+      <a href="#eq1">Eq. 1 — Estufa PID + MQTT</a>
+      <a href="#eq2">Eq. 2 — Esteira de Triagem</a>
+      <a href="#eq3">Eq. 3 — Controle de Nível</a>
+      <a href="#eq4">Eq. 4 — Iluminação PI + IoT</a>
+      <a href="#eq5">Eq. 5 — Seguidor Solar</a>
+      <a href="#eq6">Eq. 6 — Misturador IoT</a>
+    </nav>
+
+    <!-- EQUIPE 1 -->
+    <section id="eq1">
+      <h2 id="sec-03">
+        Equipe 1 — Estufa Térmica Inteligente (PID + MQTT)
+        <span class="badge">Banca · Bloco A · data a combinar</span>
+      </h2>
+      <h3>Lista de Componentes</h3>
+      <ul>
+        <li>1x ESP32 DevKitC (ESP32 clássico) + 1x Display OLED SSD1306 (I2C)</li>
+        <li><strong>Sensores:</strong> 1x NTC 10 kΩ (ADC1) + 1x Potenciômetro para ajuste local de <code>SP</code> (ADC1)</li>
+        <li><strong>Controles:</strong> 1x Chave <code>EMERG</code> + 1x Botão <code>INI/RST</code> + 1x Botão <code>SALVAR</code></li>
+        <li><strong>Atuadores:</strong> 1x Aquecedor PWM (LED Amarelo / MOSFET na bancada) + 1x LED Alarme Vermelho</li>
+      </ul>
+
+      <h3>Regras de Operação</h3>
+      <ol>
+        <li>Operar com FSM (<code>REPOUSO</code>, <code>CONTROLE_PID</code>, <code>EMERGENCIA</code>) e malha PID a cada <code>250 ms</code> com <em>anti-windup</em> e saturação <code>0–100%</code>.</li>
+        <li>Salvar o <code>SP</code> (20 °C a 60 °C) em <code>config.json</code> ao pressionar <code>SALVAR</code> ou ao receber comando remoto via MQTT (<code>{"sp": 42.0}</code>).</li>
+        <li>Publicar telemetria JSON a cada <code>3000 ms</code> (<code>estado, sp, pv, pwm_pct</code>) e atualizar o OLED a cada <code>500 ms</code> sob proteção de <code>WDT</code>.</li>
+      </ol>
+
+      <div class="callout ok">
+        <strong>Testes de Contorno Obrigatórios na Banca:</strong>
+        <ul class="checklist">
+          <li>Alterar o <code>SP</code> remotamente via MQTT e confirmar a atualização imediata no OLED e no arquivo <code>config.json</code>.</li>
+          <li>Simular falha do NTC (fio desconectado): a FSM entra em <code>EMERGENCIA</code>, zera o PWM e zera a integral?</li>
+          <li>Desativar a chave de emergência sem apertar <code>INI/RST</code>: o aquecedor permanece desligado até o rearme manual?</li>
+        </ul>
+      </div>
+
+      <details>
+        <summary>Copiar diagram.json (Peças Soltas — Sem Fios) para Oficina no Wokwi</summary>
+        <div class="code-group">
+
+          <div class="code-shell"><div class="code-head"><span>diagram.json · componentes sem fios</span><button class="copy-code" type="button">Copiar</button></div><pre class="highlight"><code>{
+  &quot;version&quot;: 1,
+  &quot;author&quot;: &quot;Prof. Mateus Moura&quot;,
+  &quot;editor&quot;: &quot;wokwi&quot;,
+  &quot;parts&quot;: [
+    { &quot;type&quot;: &quot;board-esp32-devkit-c-v4&quot;, &quot;id&quot;: &quot;esp&quot;, &quot;top&quot;: 0, &quot;left&quot;: 0 },
+    { &quot;type&quot;: &quot;wokwi-ntc-temperature-sensor&quot;, &quot;id&quot;: &quot;ntc1&quot;, &quot;top&quot;: -80, &quot;left&quot;: -220, &quot;attrs&quot;: {} },
+    { &quot;type&quot;: &quot;wokwi-potentiometer&quot;, &quot;id&quot;: &quot;pot_sp&quot;, &quot;top&quot;: 15, &quot;left&quot;: -185, &quot;attrs&quot;: {} },
+    { &quot;type&quot;: &quot;wokwi-slide-switch&quot;, &quot;id&quot;: &quot;sw_emg&quot;, &quot;top&quot;: 115, &quot;left&quot;: -175, &quot;attrs&quot;: {} },
+    { &quot;type&quot;: &quot;wokwi-pushbutton&quot;, &quot;id&quot;: &quot;btn_cmd&quot;, &quot;top&quot;: 180, &quot;left&quot;: -215, &quot;attrs&quot;: { &quot;color&quot;: &quot;green&quot;, &quot;label&quot;: &quot;INI/RST&quot; } },
+    { &quot;type&quot;: &quot;wokwi-pushbutton&quot;, &quot;id&quot;: &quot;btn_save&quot;, &quot;top&quot;: 180, &quot;left&quot;: -125, &quot;attrs&quot;: { &quot;color&quot;: &quot;blue&quot;, &quot;label&quot;: &quot;SALVAR&quot; } },
+    { &quot;type&quot;: &quot;board-ssd1306&quot;, &quot;id&quot;: &quot;oled1&quot;, &quot;top&quot;: -65, &quot;left&quot;: 185, &quot;attrs&quot;: {} },
+    { &quot;type&quot;: &quot;wokwi-led&quot;, &quot;id&quot;: &quot;led_aq&quot;, &quot;top&quot;: 70, &quot;left&quot;: 195, &quot;attrs&quot;: { &quot;color&quot;: &quot;yellow&quot; } },
+    { &quot;type&quot;: &quot;wokwi-led&quot;, &quot;id&quot;: &quot;led_alm&quot;, &quot;top&quot;: 140, &quot;left&quot;: 195, &quot;attrs&quot;: { &quot;color&quot;: &quot;red&quot; } },
+    { &quot;type&quot;: &quot;wokwi-resistor&quot;, &quot;id&quot;: &quot;r1&quot;, &quot;top&quot;: 95, &quot;left&quot;: 120, &quot;attrs&quot;: { &quot;value&quot;: &quot;220&quot; } },
+    { &quot;type&quot;: &quot;wokwi-resistor&quot;, &quot;id&quot;: &quot;r2&quot;, &quot;top&quot;: 165, &quot;left&quot;: 120, &quot;attrs&quot;: { &quot;value&quot;: &quot;220&quot; } }
+  ],
+  &quot;connections&quot;: []
+}
+</code></pre></div>
+        </div>
+      </details>
+    </section>
+
+    <!-- EQUIPE 2 -->
+    <section id="eq2">
+      <h2 id="sec-04">
+        Equipe 2 — Esteira Industrial de Triagem (FSM + IRQ + Servo + Ponte H)
+        <span class="badge">Banca · Bloco A · data a combinar</span>
+      </h2>
+      <h3>Lista de Componentes</h3>
+      <ul>
+        <li>1x ESP32 DevKitC (ESP32 clássico) + 1x Display OLED SSD1306 (I2C)</li>
+        <li><strong>Sensores:</strong> 1x Botão/Sensor Óptico de Pulsos (<code>IRQ</code> para RPM) + 1x Potenciômetro de Velocidade (ADC1)</li>
+        <li><strong>Controles:</strong> 1x Chave <code>EMERG</code> + 1x Botão <code>INICIAR/RST</code> + 1x Botão <code>DESVIO</code></li>
+        <li><strong>Atuadores:</strong> 1x Servo Motor (Comporta 30°–150°) + Sinais de Ponte H (<code>IN1, IN2, ENA PWM</code>)</li>
+      </ul>
+
+      <h3>Regras de Operação</h3>
+      <ol>
+        <li>Contar pulsos do eixo via <code>Pin.irq(IRQ_FALLING)</code> com debounce por <code>ticks_ms()</code> e calcular RPM a cada 1 segundo.</li>
+        <li>Controlar a esteira (Ponte H com intertravamento) e a comporta desviadora (Servo 50 Hz limitado entre 30° e 150°) via FSM (<code>PARADA</code>, <code>OPERANDO</code>, <code>DESVIANDO</code>, <code>EMERGENCIA</code>).</li>
+        <li>Salvar o contador total de peças em <code>config.json</code> sob evento e expor o status JSON via Servidor Web ou MQTT.</li>
+      </ol>
+
+      <div class="callout ok">
+        <strong>Testes de Contorno Obrigatórios na Banca:</strong>
+        <ul class="checklist">
+          <li>Simular sobrevelocidade (<code>&gt;= 60 RPM</code>) via pulsos rápidos na IRQ: a esteira entra em alerta/freio automático?</li>
+          <li>Acionar o desvio: o servo move para a posição de desvio e retorna suavemente após o tempo configurado sem travar o cálculo de RPM?</li>
+          <li>Acionar <code>EMERG</code> em pleno movimento: <code>IN1, IN2, ENA</code> vão a zero instantaneamente?</li>
+        </ul>
+      </div>
+
+      <details>
+        <summary>Copiar diagram.json (Peças Soltas — Sem Fios) para Oficina no Wokwi</summary>
+        <div class="code-group">
+
+          <div class="code-shell"><div class="code-head"><span>diagram.json · componentes sem fios</span><button class="copy-code" type="button">Copiar</button></div><pre class="highlight"><code>{
+  &quot;version&quot;: 1,
+  &quot;author&quot;: &quot;Prof. Mateus Moura&quot;,
+  &quot;editor&quot;: &quot;wokwi&quot;,
+  &quot;parts&quot;: [
+    { &quot;type&quot;: &quot;board-esp32-devkit-c-v4&quot;, &quot;id&quot;: &quot;esp&quot;, &quot;top&quot;: 0, &quot;left&quot;: 0 },
+    { &quot;type&quot;: &quot;wokwi-potentiometer&quot;, &quot;id&quot;: &quot;pot_vel&quot;, &quot;top&quot;: -80, &quot;left&quot;: -185, &quot;attrs&quot;: {} },
+    { &quot;type&quot;: &quot;wokwi-pushbutton&quot;, &quot;id&quot;: &quot;btn_irq&quot;, &quot;top&quot;: 25, &quot;left&quot;: -185, &quot;attrs&quot;: { &quot;color&quot;: &quot;green&quot;, &quot;label&quot;: &quot;PULSO&quot; } },
+    { &quot;type&quot;: &quot;wokwi-pushbutton&quot;, &quot;id&quot;: &quot;btn_desv&quot;, &quot;top&quot;: 100, &quot;left&quot;: -185, &quot;attrs&quot;: { &quot;color&quot;: &quot;blue&quot;, &quot;label&quot;: &quot;DESVIO&quot; } },
+    { &quot;type&quot;: &quot;wokwi-slide-switch&quot;, &quot;id&quot;: &quot;sw_emg&quot;, &quot;top&quot;: 175, &quot;left&quot;: -175, &quot;attrs&quot;: {} },
+    { &quot;type&quot;: &quot;board-ssd1306&quot;, &quot;id&quot;: &quot;oled1&quot;, &quot;top&quot;: -90, &quot;left&quot;: 185, &quot;attrs&quot;: {} },
+    { &quot;type&quot;: &quot;wokwi-servo&quot;, &quot;id&quot;: &quot;servo1&quot;, &quot;top&quot;: 25, &quot;left&quot;: 185, &quot;attrs&quot;: {} },
+    { &quot;type&quot;: &quot;wokwi-led&quot;, &quot;id&quot;: &quot;led_in1&quot;, &quot;top&quot;: 135, &quot;left&quot;: 185, &quot;attrs&quot;: { &quot;color&quot;: &quot;green&quot; } },
+    { &quot;type&quot;: &quot;wokwi-led&quot;, &quot;id&quot;: &quot;led_ena&quot;, &quot;top&quot;: 195, &quot;left&quot;: 185, &quot;attrs&quot;: { &quot;color&quot;: &quot;blue&quot; } },
+    { &quot;type&quot;: &quot;wokwi-resistor&quot;, &quot;id&quot;: &quot;r1&quot;, &quot;top&quot;: 155, &quot;left&quot;: 120, &quot;attrs&quot;: { &quot;value&quot;: &quot;220&quot; } },
+    { &quot;type&quot;: &quot;wokwi-resistor&quot;, &quot;id&quot;: &quot;r2&quot;, &quot;top&quot;: 215, &quot;left&quot;: 120, &quot;attrs&quot;: { &quot;value&quot;: &quot;220&quot; } }
+  ],
+  &quot;connections&quot;: []
+}
+</code></pre></div>
+        </div>
+      </details>
+    </section>
+
+    <!-- EQUIPE 3 -->
+    <section id="eq3">
+      <h2 id="sec-05">
+        Equipe 3 — Controle de Nível de Reservatório (Malha Fechada + API Web)
+        <span class="badge">Banca · Bloco A · data a combinar</span>
+      </h2>
+      <h3>Lista de Componentes</h3>
+      <ul>
+        <li>1x ESP32 DevKitC (ESP32 clássico) + 1x Display OLED SSD1306 (I2C)</li>
+        <li><strong>Sensores:</strong> 1x Ultrassônico <code>HC-SR04</code> (altura da água) + 1x Potenciômetro de <code>SP</code> de nível (ADC1)</li>
+        <li><strong>Controles:</strong> 1x Chave <code>EMERG</code> + 1x Botão <code>INI/RST</code></li>
+        <li><strong>Atuadores:</strong> 1x Bomba PWM (LED Azul) + 1x Válvula Dreno (LED Amarelo) + 1x Alarme Transbordo (LED Vermelho)</li>
+      </ul>
+
+      <h3>Regras de Operação</h3>
+      <ol>
+        <li>Converter a distância lida no <code>HC-SR04</code> (com filtro de mediana de 5 amostras) em nível percentual (<code>0% a 100%</code>).</li>
+        <li>Controlar a vazão da bomba via <strong>Controlador PI</strong> com <em>anti-windup</em> para manter o nível no <code>SP</code> desejado.</li>
+        <li>Servir uma <strong>API HTTP JSON</strong> (<code>/</code>, <code>/api/status</code>, <code>/dreno/on</code>, <code>/dreno/off</code>) com <code>settimeout(0.2)</code> sem travar a malha de controle.</li>
+      </ol>
+
+      <div class="callout ok">
+        <strong>Testes de Contorno Obrigatórios na Banca:</strong>
+        <ul class="checklist">
+          <li>Simular nível crítico acima de <code>95%</code> (transbordo): a bomba corta na próxima verificação do programa (<code>0%</code>), o alarme acende e a FSM entra em <code>EMERGENCIA</code>?</li>
+          <li>Acessar <code>/api/status</code> pelo navegador durante a operação e conferir o JSON refletindo o nível real em tempo real.</li>
+          <li>Simular leitura inválida do ultrassônico (timeout): o sistema trata sem travar e aciona o WDT corretamente?</li>
+        </ul>
+      </div>
+
+      <details>
+        <summary>Copiar diagram.json (Peças Soltas — Sem Fios) para Oficina no Wokwi</summary>
+        <div class="code-group">
+
+          <div class="code-shell"><div class="code-head"><span>diagram.json · componentes sem fios</span><button class="copy-code" type="button">Copiar</button></div><pre class="highlight"><code>{
+  &quot;version&quot;: 1,
+  &quot;author&quot;: &quot;Prof. Mateus Moura&quot;,
+  &quot;editor&quot;: &quot;wokwi&quot;,
+  &quot;parts&quot;: [
+    { &quot;type&quot;: &quot;board-esp32-devkit-c-v4&quot;, &quot;id&quot;: &quot;esp&quot;, &quot;top&quot;: 0, &quot;left&quot;: 0 },
+    { &quot;type&quot;: &quot;wokwi-hc-sr04&quot;, &quot;id&quot;: &quot;us1&quot;, &quot;top&quot;: -85, &quot;left&quot;: -220, &quot;attrs&quot;: {} },
+    { &quot;type&quot;: &quot;wokwi-potentiometer&quot;, &quot;id&quot;: &quot;pot_sp&quot;, &quot;top&quot;: 35, &quot;left&quot;: -185, &quot;attrs&quot;: {} },
+    { &quot;type&quot;: &quot;wokwi-slide-switch&quot;, &quot;id&quot;: &quot;sw_emg&quot;, &quot;top&quot;: 135, &quot;left&quot;: -175, &quot;attrs&quot;: {} },
+    { &quot;type&quot;: &quot;wokwi-pushbutton&quot;, &quot;id&quot;: &quot;btn_rst&quot;, &quot;top&quot;: 195, &quot;left&quot;: -175, &quot;attrs&quot;: { &quot;color&quot;: &quot;green&quot;, &quot;label&quot;: &quot;INI/RST&quot; } },
+    { &quot;type&quot;: &quot;board-ssd1306&quot;, &quot;id&quot;: &quot;oled1&quot;, &quot;top&quot;: -75, &quot;left&quot;: 185, &quot;attrs&quot;: {} },
+    { &quot;type&quot;: &quot;wokwi-led&quot;, &quot;id&quot;: &quot;led_bomba&quot;, &quot;top&quot;: 55, &quot;left&quot;: 195, &quot;attrs&quot;: { &quot;color&quot;: &quot;blue&quot; } },
+    { &quot;type&quot;: &quot;wokwi-led&quot;, &quot;id&quot;: &quot;led_dreno&quot;, &quot;top&quot;: 115, &quot;left&quot;: 195, &quot;attrs&quot;: { &quot;color&quot;: &quot;yellow&quot; } },
+    { &quot;type&quot;: &quot;wokwi-led&quot;, &quot;id&quot;: &quot;led_alm&quot;, &quot;top&quot;: 175, &quot;left&quot;: 195, &quot;attrs&quot;: { &quot;color&quot;: &quot;red&quot; } },
+    { &quot;type&quot;: &quot;wokwi-resistor&quot;, &quot;id&quot;: &quot;r1&quot;, &quot;top&quot;: 75, &quot;left&quot;: 120, &quot;attrs&quot;: { &quot;value&quot;: &quot;220&quot; } },
+    { &quot;type&quot;: &quot;wokwi-resistor&quot;, &quot;id&quot;: &quot;r2&quot;, &quot;top&quot;: 135, &quot;left&quot;: 120, &quot;attrs&quot;: { &quot;value&quot;: &quot;220&quot; } },
+    { &quot;type&quot;: &quot;wokwi-resistor&quot;, &quot;id&quot;: &quot;r3&quot;, &quot;top&quot;: 195, &quot;left&quot;: 120, &quot;attrs&quot;: { &quot;value&quot;: &quot;220&quot; } }
+  ],
+  &quot;connections&quot;: []
+}
+</code></pre></div>
+        </div>
+      </details>
+    </section>
+
+    <!-- EQUIPE 4 -->
+    <section id="eq4">
+      <h2 id="sec-06">
+        Equipe 4 — Iluminação Automática Constante (PI + LDR + MQTT)
+        <span class="badge">Banca · Bloco B · data a combinar</span>
+      </h2>
+      <h3>Lista de Componentes</h3>
+      <ul>
+        <li>1x ESP32 DevKitC (ESP32 clássico) + 1x Display OLED SSD1306 (I2C)</li>
+        <li><strong>Sensores:</strong> 1x Módulo LDR (ADC1) + 1x Potenciômetro de <code>SP</code> de luminosidade (ADC1)</li>
+        <li><strong>Controles:</strong> 1x Chave <code>EMERG</code> + 1x Botão <code>MODO</code> (Auto PI / Manual)</li>
+        <li><strong>Atuadores:</strong> 1x Luminária Dimmer PWM (LED Branco/Amarelo) + 1x LED Status Rede (Azul)</li>
+      </ul>
+
+      <h3>Regras de Operação</h3>
+      <ol>
+        <li>Manter a luminosidade ambiente constante ajustando automaticamente o PWM da luminária via <strong>Controlador PI</strong> (compensando luz natural que entra pela janela).</li>
+        <li>Permitir alternar entre <code>AUTO_PI</code>, <code>MANUAL</code> e <code>EMERGENCIA</code> tanto pelo botão local quanto por comando JSON via MQTT.</li>
+        <li>Salvar o modo preferencial e o <code>SP</code> em <code>config.json</code> e publicar telemetria JSON a cada <code>3000 ms</code>.</li>
+      </ol>
+
+      <div class="callout ok">
+        <strong>Testes de Contorno Obrigatórios na Banca:</strong>
+        <ul class="checklist">
+          <li>Cobrir o LDR (simular nuvem/noite): o PWM sobe suavemente até estabilizar a luz no <code>SP</code>?</li>
+          <li>Iluminar o LDR com lanterna: o PWM reduz a <code>0%</code> sem acumular <em>windup</em> negativo?</li>
+          <li>Enviar comando MQTT para alternar para <code>MANUAL</code> e definir brilho fixo: o sistema obedece sem conflitar com o PI?</li>
+        </ul>
+      </div>
+
+      <details>
+        <summary>Copiar diagram.json (Peças Soltas — Sem Fios) para Oficina no Wokwi</summary>
+        <div class="code-group">
+
+          <div class="code-shell"><div class="code-head"><span>diagram.json · componentes sem fios</span><button class="copy-code" type="button">Copiar</button></div><pre class="highlight"><code>{
+  &quot;version&quot;: 1,
+  &quot;author&quot;: &quot;Prof. Mateus Moura&quot;,
+  &quot;editor&quot;: &quot;wokwi&quot;,
+  &quot;parts&quot;: [
+    { &quot;type&quot;: &quot;board-esp32-devkit-c-v4&quot;, &quot;id&quot;: &quot;esp&quot;, &quot;top&quot;: 0, &quot;left&quot;: 0 },
+    { &quot;type&quot;: &quot;wokwi-photoresistor-sensor&quot;, &quot;id&quot;: &quot;ldr1&quot;, &quot;top&quot;: -80, &quot;left&quot;: -230, &quot;attrs&quot;: {} },
+    { &quot;type&quot;: &quot;wokwi-potentiometer&quot;, &quot;id&quot;: &quot;pot_sp&quot;, &quot;top&quot;: 25, &quot;left&quot;: -185, &quot;attrs&quot;: {} },
+    { &quot;type&quot;: &quot;wokwi-pushbutton&quot;, &quot;id&quot;: &quot;btn_modo&quot;, &quot;top&quot;: 125, &quot;left&quot;: -185, &quot;attrs&quot;: { &quot;color&quot;: &quot;blue&quot;, &quot;label&quot;: &quot;MODO&quot; } },
+    { &quot;type&quot;: &quot;wokwi-slide-switch&quot;, &quot;id&quot;: &quot;sw_emg&quot;, &quot;top&quot;: 195, &quot;left&quot;: -175, &quot;attrs&quot;: {} },
+    { &quot;type&quot;: &quot;board-ssd1306&quot;, &quot;id&quot;: &quot;oled1&quot;, &quot;top&quot;: -65, &quot;left&quot;: 185, &quot;attrs&quot;: {} },
+    { &quot;type&quot;: &quot;wokwi-led&quot;, &quot;id&quot;: &quot;led_dim&quot;, &quot;top&quot;: 70, &quot;left&quot;: 195, &quot;attrs&quot;: { &quot;color&quot;: &quot;yellow&quot; } },
+    { &quot;type&quot;: &quot;wokwi-led&quot;, &quot;id&quot;: &quot;led_net&quot;, &quot;top&quot;: 140, &quot;left&quot;: 195, &quot;attrs&quot;: { &quot;color&quot;: &quot;blue&quot; } },
+    { &quot;type&quot;: &quot;wokwi-resistor&quot;, &quot;id&quot;: &quot;r1&quot;, &quot;top&quot;: 95, &quot;left&quot;: 120, &quot;attrs&quot;: { &quot;value&quot;: &quot;220&quot; } },
+    { &quot;type&quot;: &quot;wokwi-resistor&quot;, &quot;id&quot;: &quot;r2&quot;, &quot;top&quot;: 165, &quot;left&quot;: 120, &quot;attrs&quot;: { &quot;value&quot;: &quot;220&quot; } }
+  ],
+  &quot;connections&quot;: []
+}
+</code></pre></div>
+        </div>
+      </details>
+    </section>
+
+    <!-- EQUIPE 5 -->
+    <section id="eq5">
+      <h2 id="sec-07">
+        Equipe 5 — Seguidor Solar / Posicionador Angular (Malha Fechada + Servo)
+        <span class="badge">Banca · Bloco B · data a combinar</span>
+      </h2>
+      <h3>Lista de Componentes</h3>
+      <ul>
+        <li>1x ESP32 DevKitC (ESP32 clássico) + 1x Display OLED SSD1306 (I2C)</li>
+        <li><strong>Sensores:</strong> 2x Módulos LDR (Leste e Oeste no ADC1) para erro diferencial de luz</li>
+        <li><strong>Controles:</strong> 1x Chave <code>EMERG</code> + 1x Botão <code>HOME</code> (retorna a 90°)</li>
+        <li><strong>Atuadores:</strong> 1x Servo Motor (50 Hz, faixa mecânica 15°–165°) + 1x LED Alarme (Vermelho)</li>
+      </ul>
+
+      <h3>Regras de Operação</h3>
+      <ol>
+        <li>Calcular o erro diferencial <code>erro = ldr_leste - ldr_oeste</code> com zona morta (<em>deadband</em>) para evitar trepidação contínua do servo.</li>
+        <li>Atualizar o ângulo do servo proporcionalmente ao erro a cada <code>100 ms</code> (<code>ticks_ms()</code>), sempre respeitando os batentes seguros <code>15° a 165°</code>.</li>
+        <li>Salvar a última posição e a zona morta em <code>config.json</code> sob evento e enviar telemetria JSON (ângulo, luz L/O, estado) via MQTT ou API HTTP.</li>
+      </ol>
+
+      <div class="callout ok">
+        <strong>Testes de Contorno Obrigatórios na Banca:</strong>
+        <ul class="checklist">
+          <li>Equilibrar a luz nos dois LDRs: o servo para de trepidar dentro da zona morta?</li>
+          <li>Forçar luz máxima em apenas um lado: o servo gira até o batente seguro (<code>15°</code> ou <code>165°</code>) sem forçar a engrenagem?</li>
+          <li>Acionar <code>EMERG</code> e depois rearmar com <code>HOME</code>: o painel retorna com segurança para <code>90°</code>?</li>
+        </ul>
+      </div>
+
+      <details>
+        <summary>Copiar diagram.json (Peças Soltas — Sem Fios) para Oficina no Wokwi</summary>
+        <div class="code-group">
+
+          <div class="code-shell"><div class="code-head"><span>diagram.json · componentes sem fios</span><button class="copy-code" type="button">Copiar</button></div><pre class="highlight"><code>{
+  &quot;version&quot;: 1,
+  &quot;author&quot;: &quot;Prof. Mateus Moura&quot;,
+  &quot;editor&quot;: &quot;wokwi&quot;,
+  &quot;parts&quot;: [
+    { &quot;type&quot;: &quot;board-esp32-devkit-c-v4&quot;, &quot;id&quot;: &quot;esp&quot;, &quot;top&quot;: 0, &quot;left&quot;: 0 },
+    { &quot;type&quot;: &quot;wokwi-photoresistor-sensor&quot;, &quot;id&quot;: &quot;ldr_l&quot;, &quot;top&quot;: -80, &quot;left&quot;: -230, &quot;attrs&quot;: {} },
+    { &quot;type&quot;: &quot;wokwi-photoresistor-sensor&quot;, &quot;id&quot;: &quot;ldr_o&quot;, &quot;top&quot;: 15, &quot;left&quot;: -230, &quot;attrs&quot;: {} },
+    { &quot;type&quot;: &quot;wokwi-pushbutton&quot;, &quot;id&quot;: &quot;btn_home&quot;, &quot;top&quot;: 115, &quot;left&quot;: -185, &quot;attrs&quot;: { &quot;color&quot;: &quot;blue&quot;, &quot;label&quot;: &quot;HOME&quot; } },
+    { &quot;type&quot;: &quot;wokwi-slide-switch&quot;, &quot;id&quot;: &quot;sw_emg&quot;, &quot;top&quot;: 185, &quot;left&quot;: -175, &quot;attrs&quot;: {} },
+    { &quot;type&quot;: &quot;board-ssd1306&quot;, &quot;id&quot;: &quot;oled1&quot;, &quot;top&quot;: -75, &quot;left&quot;: 185, &quot;attrs&quot;: {} },
+    { &quot;type&quot;: &quot;wokwi-servo&quot;, &quot;id&quot;: &quot;servo1&quot;, &quot;top&quot;: 45, &quot;left&quot;: 185, &quot;attrs&quot;: {} },
+    { &quot;type&quot;: &quot;wokwi-led&quot;, &quot;id&quot;: &quot;led_alm&quot;, &quot;top&quot;: 160, &quot;left&quot;: 195, &quot;attrs&quot;: { &quot;color&quot;: &quot;red&quot; } },
+    { &quot;type&quot;: &quot;wokwi-resistor&quot;, &quot;id&quot;: &quot;r1&quot;, &quot;top&quot;: 180, &quot;left&quot;: 120, &quot;attrs&quot;: { &quot;value&quot;: &quot;220&quot; } }
+  ],
+  &quot;connections&quot;: []
+}
+</code></pre></div>
+        </div>
+      </details>
+    </section>
+
+    <!-- EQUIPE 6 -->
+    <section id="eq6">
+      <h2 id="sec-08">
+        Equipe 6 — Misturador Químico de Batelada com Supervisório IoT
+        <span class="badge">Banca · Bloco B · data a combinar</span>
+      </h2>
+      <h3>Lista de Componentes</h3>
+      <ul>
+        <li>1x ESP32 DevKitC (ESP32 clássico) + 1x Display OLED SSD1306 (I2C)</li>
+        <li><strong>Sensores:</strong> 1x NTC 10 kΩ (temperatura do tanque no ADC1)</li>
+        <li><strong>Controles:</strong> 1x Botão <code>INICIAR</code> + 1x Botão <code>RESET</code> + 1x Chave <code>EMERG</code></li>
+        <li><strong>Atuadores:</strong> 1x Válvula Entrada (LED Azul) + 1x Motor Misturador PWM (LED Verde) + 1x Válvula Saída (LED Amarelo) + 1x Alarme (LED Vermelho)</li>
+      </ul>
+
+      <h3>Regras de Operação</h3>
+      <ol>
+        <li>Executar a FSM de batelada (<code>REPOUSO → ENCHENDO → MISTURANDO → DRENANDO → REPOUSO</code>) com tempos configuráveis salvos em <code>config.json</code>.</li>
+        <li>Durante <code>MISTURANDO</code>, monitorar continuamente o NTC: se a temperatura ultrapassar <code>50 °C</code>, disparar <code>EMERGENCIA</code> automática por superaquecimento.</li>
+        <li>Publicar cada transição de estado e a temperatura em tempo real via <strong>MQTT</strong>, permitindo também iniciar uma batelada remotamente (<code>{"cmd": "INICIAR"}</code>) sob proteção de <code>WDT</code>.</li>
+      </ol>
+
+      <div class="callout ok">
+        <strong>Testes de Contorno Obrigatórios na Banca:</strong>
+        <ul class="checklist">
+          <li>Iniciar uma batelada remotamente via MQTT e acompanhar todas as 4 etapas no OLED e no cliente MQTT.</li>
+          <li>Elevar o NTC acima de <code>50 °C</code> no meio da mistura: o motor desliga na hora e o alarme dispara?</li>
+          <li>Reiniciar o ESP32 e comprovar que o contador de bateladas concluídas foi preservado na memória Flash.</li>
+        </ul>
+      </div>
+
+      <details>
+        <summary>Copiar diagram.json (Peças Soltas — Sem Fios) para Oficina no Wokwi</summary>
+        <div class="code-group">
+
+          <div class="code-shell"><div class="code-head"><span>diagram.json · componentes sem fios</span><button class="copy-code" type="button">Copiar</button></div><pre class="highlight"><code>{
+  &quot;version&quot;: 1,
+  &quot;author&quot;: &quot;Prof. Mateus Moura&quot;,
+  &quot;editor&quot;: &quot;wokwi&quot;,
+  &quot;parts&quot;: [
+    { &quot;type&quot;: &quot;board-esp32-devkit-c-v4&quot;, &quot;id&quot;: &quot;esp&quot;, &quot;top&quot;: 0, &quot;left&quot;: 0 },
+    { &quot;type&quot;: &quot;wokwi-ntc-temperature-sensor&quot;, &quot;id&quot;: &quot;ntc1&quot;, &quot;top&quot;: -85, &quot;left&quot;: -220, &quot;attrs&quot;: {} },
+    { &quot;type&quot;: &quot;wokwi-pushbutton&quot;, &quot;id&quot;: &quot;btn_ini&quot;, &quot;top&quot;: 20, &quot;left&quot;: -185, &quot;attrs&quot;: { &quot;color&quot;: &quot;green&quot;, &quot;label&quot;: &quot;INICIAR&quot; } },
+    { &quot;type&quot;: &quot;wokwi-pushbutton&quot;, &quot;id&quot;: &quot;btn_rst&quot;, &quot;top&quot;: 95, &quot;left&quot;: -185, &quot;attrs&quot;: { &quot;color&quot;: &quot;blue&quot;, &quot;label&quot;: &quot;RESET&quot; } },
+    { &quot;type&quot;: &quot;wokwi-slide-switch&quot;, &quot;id&quot;: &quot;sw_emg&quot;, &quot;top&quot;: 175, &quot;left&quot;: -175, &quot;attrs&quot;: {} },
+    { &quot;type&quot;: &quot;board-ssd1306&quot;, &quot;id&quot;: &quot;oled1&quot;, &quot;top&quot;: -85, &quot;left&quot;: 185, &quot;attrs&quot;: {} },
+    { &quot;type&quot;: &quot;wokwi-led&quot;, &quot;id&quot;: &quot;led_ent&quot;, &quot;top&quot;: 35, &quot;left&quot;: 195, &quot;attrs&quot;: { &quot;color&quot;: &quot;blue&quot; } },
+    { &quot;type&quot;: &quot;wokwi-led&quot;, &quot;id&quot;: &quot;led_mot&quot;, &quot;top&quot;: 90, &quot;left&quot;: 195, &quot;attrs&quot;: { &quot;color&quot;: &quot;green&quot; } },
+    { &quot;type&quot;: &quot;wokwi-led&quot;, &quot;id&quot;: &quot;led_sai&quot;, &quot;top&quot;: 145, &quot;left&quot;: 195, &quot;attrs&quot;: { &quot;color&quot;: &quot;yellow&quot; } },
+    { &quot;type&quot;: &quot;wokwi-led&quot;, &quot;id&quot;: &quot;led_alm&quot;, &quot;top&quot;: 200, &quot;left&quot;: 195, &quot;attrs&quot;: { &quot;color&quot;: &quot;red&quot; } },
+    { &quot;type&quot;: &quot;wokwi-resistor&quot;, &quot;id&quot;: &quot;r1&quot;, &quot;top&quot;: 55, &quot;left&quot;: 120, &quot;attrs&quot;: { &quot;value&quot;: &quot;220&quot; } },
+    { &quot;type&quot;: &quot;wokwi-resistor&quot;, &quot;id&quot;: &quot;r2&quot;, &quot;top&quot;: 110, &quot;left&quot;: 120, &quot;attrs&quot;: { &quot;value&quot;: &quot;220&quot; } },
+    { &quot;type&quot;: &quot;wokwi-resistor&quot;, &quot;id&quot;: &quot;r3&quot;, &quot;top&quot;: 165, &quot;left&quot;: 120, &quot;attrs&quot;: { &quot;value&quot;: &quot;220&quot; } },
+    { &quot;type&quot;: &quot;wokwi-resistor&quot;, &quot;id&quot;: &quot;r4&quot;, &quot;top&quot;: 220, &quot;left&quot;: 120, &quot;attrs&quot;: { &quot;value&quot;: &quot;220&quot; } }
+  ],
+  &quot;connections&quot;: []
+}
+</code></pre></div>
+        </div>
+      </details>
+    </section><nav class="pager" aria-label="Sequência de aulas"><a class="pager-link" href="index.html">← Índice geral</a><a class="pager-link" href="avaliacao.html">Avaliação →</a></nav></div></article><aside class="page-toc"><div class="toc-title">NESTA PÁGINA</div><a class="toc-link" href="#sec-01">As dez aulas desta parte</a><a class="toc-link" href="#sec-02">Oficinas e projeto integrador</a><a class="toc-link" href="#sec-03">Equipe 1 — Estufa Térmica Inteligente (PID + MQTT) Banca · Bloco A · data a combinar</a><a class="toc-link" href="#sec-04">Equipe 2 — Esteira Industrial de Triagem (FSM + IRQ + Servo + Ponte H) Banca · Bloco A · data a combinar</a><a class="toc-link" href="#sec-05">Equipe 3 — Controle de Nível de Reservatório (Malha Fechada + API Web) Banca · Bloco A · data a combinar</a><a class="toc-link" href="#sec-06">Equipe 4 — Iluminação Automática Constante (PI + LDR + MQTT) Banca · Bloco B · data a combinar</a><a class="toc-link" href="#sec-07">Equipe 5 — Seguidor Solar / Posicionador Angular (Malha Fechada + Servo) Banca · Bloco B · data a combinar</a><a class="toc-link" href="#sec-08">Equipe 6 — Misturador Químico de Batelada com Supervisório IoT Banca · Bloco B · data a combinar</a></aside></div></main><footer class="site-footer"><span>PSE · Programação de Sistemas Embarcados</span><span>ESP32 clássico · MicroPython · Mecatrônica</span></footer></div></div><div class="sidebar-scrim" id="sidebar-scrim"></div><div class="search-backdrop" id="search-backdrop" hidden><section class="search-dialog" role="dialog" aria-modal="true" aria-labelledby="search-title"><div class="search-dialog-head"><h2 id="search-title">Encontre um assunto</h2><button type="button" class="search-close" id="search-close" aria-label="Fechar busca">Esc ×</button></div><label class="search-input-wrap"><svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="search-input" type="search" autocomplete="off" placeholder="Ex.: ADC, histerese, PID…" aria-label="Buscar assuntos"></label><div class="search-results" id="search-results" aria-live="polite"></div><p class="search-tip">Pesquise por conceito, método ou palavra do texto. Funciona sem internet.</p></section></div><div id="toast" class="toast" role="status" aria-live="polite"></div><script src="./assets/search-index.js" defer></script><script src="../shared/site.js" defer></script><script src="../shared/navigation.js" defer></script><script src="./assets/pse.js" defer></script></body></html>

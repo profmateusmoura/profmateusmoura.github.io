@@ -1,0 +1,6 @@
+INICIO
+  Configurar LED (GPIO 25) e Buzzer (GPIO 27) como saida
+  REPETIR PARA SEMPRE:
+    Ligar saidas -> esperar PONTO -> Desligar saidas -> esperar PAUSA_PULSO
+    Ligar saidas -> esperar TRACO -> Desligar saidas -> esperar PAUSA_LETRA
+FIM

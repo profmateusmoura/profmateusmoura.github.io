@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "author": "Prof. Mateus Moura",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 0 },
+    { "type": "wokwi-membrane-keypad", "id": "keypad1", "top": -60, "left": -320, "attrs": {} },
+    { "type": "wokwi-led", "id": "led_ok", "top": -35, "left": 185, "attrs": { "color": "green" } },
+    { "type": "wokwi-led", "id": "led_err", "top": 45, "left": 185, "attrs": { "color": "red" } },
+    { "type": "wokwi-resistor", "id": "r1", "top": 20, "left": 115, "attrs": { "value": "220" } },
+    { "type": "wokwi-resistor", "id": "r2", "top": 100, "left": 115, "attrs": { "value": "220" } }
+  ],
+  "connections": [
+    [ "keypad1:R1", "esp:13", "red", [] ],
+    [ "keypad1:R2", "esp:14", "orange", [] ],
+    [ "keypad1:R3", "esp:27", "yellow", [] ],
+    [ "keypad1:R4", "esp:26", "green", [] ],
+    [ "keypad1:C1", "esp:25", "blue", [] ],
+    [ "keypad1:C2", "esp:33", "purple", [] ],
+    [ "keypad1:C3", "esp:32", "cyan", [] ],
+    [ "keypad1:C4", "esp:18", "gray", [] ],
+    [ "esp:19", "r1:1", "green", [] ],
+    [ "r1:2", "led_ok:A", "green", [] ],
+    [ "led_ok:C", "esp:GND.2", "black", [] ],
+    [ "esp:21", "r2:1", "red", [] ],
+    [ "r2:2", "led_err:A", "red", [] ],
+    [ "led_err:C", "esp:GND.2", "black", [] ]
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "author": "Prof. Mateus Moura",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 0 },
+    { "type": "wokwi-pushbutton", "id": "btn_av", "top": -70, "left": -155, "attrs": { "color": "green", "label": "AVANCA" } },
+    { "type": "wokwi-pushbutton", "id": "btn_rec", "top": 10, "left": -155, "attrs": { "color": "yellow", "label": "RECUA" } },
+    { "type": "wokwi-slide-switch", "id": "sw_emg", "top": 100, "left": -150, "attrs": {} },
+    { "type": "wokwi-led", "id": "led_av", "top": -55, "left": 185, "attrs": { "color": "green" } },
+    { "type": "wokwi-led", "id": "led_rec", "top": 15, "left": 185, "attrs": { "color": "yellow" } },
+    { "type": "wokwi-led", "id": "led_alm", "top": 85, "left": 185, "attrs": { "color": "red" } },
+    { "type": "wokwi-resistor", "id": "r1", "top": 0, "left": 115, "attrs": { "value": "220" } },
+    { "type": "wokwi-resistor", "id": "r2", "top": 70, "left": 115, "attrs": { "value": "220" } },
+    { "type": "wokwi-resistor", "id": "r3", "top": 140, "left": 115, "attrs": { "value": "220" } }
+  ],
+  "connections": [
+    [ "btn_av:1.l", "esp:18", "green", [] ],
+    [ "btn_av:2.l", "esp:GND.1", "black", [] ],
+    [ "btn_rec:1.l", "esp:19", "gold", [] ],
+    [ "btn_rec:2.l", "esp:GND.1", "black", [] ],
+    [ "sw_emg:2", "esp:21", "red", [] ],
+    [ "sw_emg:3", "esp:GND.1", "black", [] ],
+    [ "esp:25", "r1:1", "green", [] ],
+    [ "r1:2", "led_av:A", "green", [] ],
+    [ "led_av:C", "esp:GND.2", "black", [] ],
+    [ "esp:26", "r2:1", "gold", [] ],
+    [ "r2:2", "led_rec:A", "gold", [] ],
+    [ "led_rec:C", "esp:GND.2", "black", [] ],
+    [ "esp:27", "r3:1", "red", [] ],
+    [ "r3:2", "led_alm:A", "red", [] ],
+    [ "led_alm:C", "esp:GND.2", "black", [] ]
+  ]
+}
