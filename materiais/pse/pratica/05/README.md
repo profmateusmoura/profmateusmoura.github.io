@@ -1,31 +1,32 @@
-# Aula 05 — Operadores, Conversão de Escala e Limites
+# Aula 05 — Sequência temporal: import e pausas
 
-Parte 1: Base e Acionamentos.
+Um programa pode executar as instruções muito mais rápido do que conseguimos observá-las. Uma pausa permite separar etapas no tempo. Nesta aula, ainda não há sensores a vigiar: vamos usar mensagens para perceber a sequência antes de acrescentar fios.
 
-## Objetivo e domínio
-Para converter uma faixa, retire o mínimo de entrada, divida pela amplitude de entrada e multiplique pela amplitude de saída. A divisão // descarta a parte fracionária; / preserva decimais. Primeiro confira as unidades: largura × altura dá área, não comprimento.
 
-## Montagem e execução
-ESP32 DevKitC clássico (WROOM), MicroPython. Os exemplos que importam machine,
-network, framebuf, dht ou micropython não executam em CPython comum.
-No Wokwi, crie um projeto ESP32 MicroPython. Use SOMENTE o circuito do exemplo
-ou exercício escolhido. Copie o respectivo programa para main.py.
-Os JSON de circuito são diagram.json, não arquivos de configuração do programa.
-Não concatene os programas: eles são alternativas independentes, alguns com laço infinito.
-No terminal, Ctrl+C interrompe o programa. Pare a simulação antes de alterar fios.
-As entradas permitidas, pinos, tempos e saídas esperadas estão no enunciado abaixo.
-Para OLED, copie bibliotecas/ssd1306.py para a raiz do projeto.
-Para MQTT, instale umqtt.simple conforme instruções do README geral.
+Importar uma ferramenta
 
-## Exercício
-Parte 3 — Exercício Prático (Conferência de Área de Etiqueta) Uma estação de inspeção dimensional usa dois potenciômetros para simular os sensores de largura e altura de etiquetas industriais: Potenciômetro 1 ( GPIO 34 ): Largura de 0 a 20 cm (valor inteiro). Potenciômetro 2 ( GPIO 35 ): Altura de 0 a 15 cm (valor inteiro). Área mínima exigida: 100 cm² . Regras de operação Converta a leitura do GPIO 34 para 0 a 20 cm e a do GPIO 35 para 0 a 15 cm (usando divisão inteira // 4095 ). Calcule area = largura * altura . Use operadores relacionais para calcular três sinais booleanos: abaixo ( = 100 ). Imprima no console a largura, altura, área e o resultado das três comparações. Verificação obrigatória ao final da aula: Ajuste os potenciômetros para obter uma área abaixo de 100 cm² e confira os booleanos. Ajuste para obter exatamente 100 cm² (ex.: 10 x 10 ou 20 x 5 ) e verifique que no_limite e aprovada ficam True juntos. Ajuste para uma área acima de 100 cm² e confirme o resultado. Marco da Aula 05 — Distribuição dos 6 Projetos do Parte 1: ao final desta aula, cada equipe recebe a ficha do seu projeto ( Prensa Bi-Manual, Caixa d'Água 3 Boias, Esteira Reversível, Exaustor PWM, Contador de Lote ou Iluminação com Histerese ). A primeira conferência de andamento ocorre na Aula 07 .
+import time disponibiliza o módulo time neste programa. Depois usamos time.sleep(1) para pedir uma pausa de aproximadamente um segundo. time é o módulo; sleep é uma função desse módulo; o valor entre parênteses é a duração solicitada. Sem importar time, esse nome não está disponível.
 
-## Critério de conferência
-Preveja a saída para 0, 2048 e 4095. Um valor fora da faixa deve ser rejeitado ou limitado de maneira explícita; não suponha que o sensor sempre fornecerá uma entrada válida.
 
-## Blocos independentes
-- 01_terminal.py: python, terminal.
-- 02_circuito_demonstracao.json: json, circuito_demonstracao.
-- 03_demonstracao.py: python, demonstracao.
-- 04_circuito_exercicio.json: json, circuito_exercicio.
-- 05_gabarito.py: python, gabarito.
+A pausa vem na posição em que foi escrita
+
+Se você imprime A, espera dois segundos e imprime B, A aparece primeiro e B aparece depois da espera. Uma pausa antes de A atrasaria também a primeira mensagem. Desenhe a linha do tempo e marque cada impressão no instante em que acontece.
+
+
+Somar tempos e observar limites
+
+Duas pausas de 1 e 2 segundos somam cerca de 3 segundos, além do tempo de execução das outras instruções. sleep não é um cronômetro de precisão. Ao chegar à pausa, este fluxo fica esperando; ele não continua lendo um botão nesse mesmo trecho.
+
+
+Preparar sem repetir
+
+Use variáveis para definir durações e substitua só seus valores. Um mesmo algoritmo pode operar com tempos diferentes. Aqui o programa termina depois da última mensagem; na próxima aula aprenderemos a repetir sem copiar todas as instruções.
+
+## Exemplos e saída esperada
+Uma espera: Início aparece; há uma pausa aproximada de 1 segundo; depois aparece Fim.
+Tempos configuráveis: A, pausa de 2 s, B, pausa de 1,5 s e retirada. O programa termina.
+
+## Exercícios
+1. Escreva duas mensagens separadas por um segundo.
+2. Crie três etapas com pausas de 1, 2 e 1 segundo. Desenhe os instantes e calcule o tempo solicitado.
+3. Faça um ciclo de montagem só com mensagens, usando variáveis para os tempos de peça A, peça B e retirada.

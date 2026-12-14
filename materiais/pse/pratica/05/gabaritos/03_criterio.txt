@@ -1,0 +1,1 @@
+Os nomes guardam as durações; o programa percorre uma vez A → B → retirada e termina.

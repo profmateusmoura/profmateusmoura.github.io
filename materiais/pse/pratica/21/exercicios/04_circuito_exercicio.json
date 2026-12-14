@@ -4,29 +4,27 @@
   "editor": "wokwi",
   "parts": [
     { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 0 },
-    { "type": "wokwi-potentiometer", "id": "pot_tel", "top": -50, "left": -170, "attrs": {} },
-    { "type": "wokwi-pushbutton", "id": "btn_emg", "top": 80, "left": -160, "attrs": { "color": "red", "label": "EMERG" } },
-    { "type": "wokwi-led", "id": "led_hb", "top": -55, "left": 185, "attrs": { "color": "green" } },
-    { "type": "wokwi-led", "id": "led_aux", "top": 15, "left": 185, "attrs": { "color": "blue" } },
-    { "type": "wokwi-led", "id": "led_emg", "top": 85, "left": 185, "attrs": { "color": "red" } },
-    { "type": "wokwi-resistor", "id": "r1", "top": 0, "left": 115, "attrs": { "value": "220" } },
-    { "type": "wokwi-resistor", "id": "r2", "top": 70, "left": 115, "attrs": { "value": "220" } },
-    { "type": "wokwi-resistor", "id": "r3", "top": 140, "left": 115, "attrs": { "value": "220" } }
+    { "type": "wokwi-potentiometer", "id": "pot_v", "top": -70, "left": -170, "attrs": {} },
+    { "type": "wokwi-pushbutton", "id": "btn_grav", "top": 40, "left": -160, "attrs": { "color": "green", "label": "GRAVAR" } },
+    { "type": "wokwi-pushbutton", "id": "btn_rst", "top": 120, "left": -160, "attrs": { "color": "red", "label": "LIMPAR" } },
+    { "type": "wokwi-led", "id": "led_ok", "top": -35, "left": 185, "attrs": { "color": "green" } },
+    { "type": "wokwi-led", "id": "led_full", "top": 45, "left": 185, "attrs": { "color": "red" } },
+    { "type": "wokwi-resistor", "id": "r1", "top": 20, "left": 115, "attrs": { "value": "220" } },
+    { "type": "wokwi-resistor", "id": "r2", "top": 100, "left": 115, "attrs": { "value": "220" } }
   ],
   "connections": [
-    [ "pot_tel:VCC", "esp:3V3", "red", [] ],
-    [ "pot_tel:GND", "esp:GND.1", "black", [] ],
-    [ "pot_tel:SIG", "esp:34", "green", [] ],
-    [ "btn_emg:1.l", "esp:18", "red", [] ],
-    [ "btn_emg:2.l", "esp:GND.1", "black", [] ],
+    [ "pot_v:VCC", "esp:3V3", "red", [] ],
+    [ "pot_v:GND", "esp:GND.1", "black", [] ],
+    [ "pot_v:SIG", "esp:34", "green", [] ],
+    [ "btn_grav:1.l", "esp:18", "green", [] ],
+    [ "btn_grav:2.l", "esp:GND.1", "black", [] ],
+    [ "btn_rst:1.l", "esp:19", "red", [] ],
+    [ "btn_rst:2.l", "esp:GND.1", "black", [] ],
     [ "esp:25", "r1:1", "green", [] ],
-    [ "r1:2", "led_hb:A", "green", [] ],
-    [ "led_hb:C", "esp:GND.2", "black", [] ],
-    [ "esp:26", "r2:1", "blue", [] ],
-    [ "r2:2", "led_aux:A", "blue", [] ],
-    [ "led_aux:C", "esp:GND.2", "black", [] ],
-    [ "esp:27", "r3:1", "red", [] ],
-    [ "r3:2", "led_emg:A", "red", [] ],
-    [ "led_emg:C", "esp:GND.2", "black", [] ]
+    [ "r1:2", "led_ok:A", "green", [] ],
+    [ "led_ok:C", "esp:GND.2", "black", [] ],
+    [ "esp:26", "r2:1", "red", [] ],
+    [ "r2:2", "led_full:A", "red", [] ],
+    [ "led_full:C", "esp:GND.2", "black", [] ]
   ]
 }

@@ -1,31 +1,32 @@
-# Aula 04 — Entrada Analógica (ADC1) e Console
+# Aula 04 — Variáveis, valores e nomes
 
-Parte 1: Base e Acionamentos.
+Uma variável associa um nome a um valor. Pense numa etiqueta que permite consultar uma informação: bancada pode guardar o texto Bancada_01 e tempo pode guardar o número 2. A etiqueta não é o próprio texto. Não coloque aspas no nome quando quiser consultar seu valor.
 
-## Objetivo e domínio
-A resolução de 12 bits produz 4096 códigos: 0 até 4095. Os exemplos fixam WIDTH_12BIT. A conversão bruto × 3,3 / 4095 é um modelo ideal do exercício, não uma calibração da placa. ATTN_11DB amplia a faixa de medição, mas o ESP32 clássico não mede linearmente toda a faixa de 0–3,3 V.
 
-## Montagem e execução
-ESP32 DevKitC clássico (WROOM), MicroPython. Os exemplos que importam machine,
-network, framebuf, dht ou micropython não executam em CPython comum.
-No Wokwi, crie um projeto ESP32 MicroPython. Use SOMENTE o circuito do exemplo
-ou exercício escolhido. Copie o respectivo programa para main.py.
-Os JSON de circuito são diagram.json, não arquivos de configuração do programa.
-Não concatene os programas: eles são alternativas independentes, alguns com laço infinito.
-No terminal, Ctrl+C interrompe o programa. Pare a simulação antes de alterar fios.
-As entradas permitidas, pinos, tempos e saídas esperadas estão no enunciado abaixo.
-Para OLED, copie bibliotecas/ssd1306.py para a raiz do projeto.
-Para MQTT, instale umqtt.simple conforme instruções do README geral.
+Atribuição e leitura
 
-## Exercício
-Parte 4 — Exercício Prático (Diagnóstico dos Canais de um Joystick) Um joystick analógico ( KY-023 ) reúne dois potenciômetros (eixos horizontal e vertical) e um botão central ( SEL ): Eixo X ( HORZ ): ligado ao GPIO 34 (ADC1). Eixo Y ( VERT ): ligado ao GPIO 35 (ADC1). Botão central ( SEL ): ligado ao GPIO 18 (configurar com Pin.PULL_UP ). Regras de operação Configure os dois canais analógicos com ADC.ATTN_11DB e o botão central com Pin.PULL_UP . Exiba no console, a cada 0.2 s , os valores de X , Y e o estado do Botão formatados em uma única linha com f-string . Mova um eixo por vez e anote na tabela abaixo os valores observados em repouso (centro) e nos dois extremos. Canal Pino (ADC1) Centro (repouso) Extremo 1 (esq / baixo) Extremo 2 (dir / cima) Eixo X GPIO 34 ~2048 Eixo Y GPIO 35 ~2048 Verificação obrigatória ao final da aula: Ao mover o joystick apenas para cima/baixo, somente o valor de Y varia? Os extremos atingem 0 e 4095 (confirmando que ATTN_11DB foi configurado)? Ao clicar no botão central do joystick, o valor de SEL muda de 1 para 0 ?
+O sinal = faz uma atribuição: nome = valor. Primeiro Python avalia o lado direito, depois associa o resultado ao nome da esquerda. Isso não é uma pergunta de igualdade. Ao executar print(nome), você consulta a associação atual. A variável precisa existir antes dessa consulta.
 
-## Critério de conferência
-Registre mínimo, centro e máximo observados. Não conclua que uma configuração está correta somente porque chegou a 4095: esse valor também pode significar saturação. Use ADC1 nos exercícios com Wi-Fi.
 
-## Blocos independentes
-- 01_terminal.py: python, terminal.
-- 02_circuito_demonstracao.json: json, circuito_demonstracao.
-- 03_demonstracao.py: python, demonstracao.
-- 04_circuito_exercicio.json: json, circuito_exercicio.
-- 05_gabarito.py: python, gabarito.
+Texto e número não são iguais
+
+"2" é texto e 2 é número inteiro; 1.5 é número com parte fracionária. No código Python, use ponto decimal. A vírgula separa argumentos de print, por exemplo print("Tempo:", tempo). Não escreva 1,5 querendo representar um segundo e meio.
+
+
+Trocar um valor muda consultas futuras
+
+Se tempo começa em 2 e depois recebe 3, uma impressão feita antes da mudança mostra 2 e uma impressão feita depois mostra 3. A mensagem anterior não é reescrita. Execute o programa de cima para baixo e registre a variável depois de cada atribuição.
+
+
+Nomes legíveis ajudam a encontrar erros
+
+Use nomes como tempo_montagem e quantidade_pecas. Não comece com número, não use espaço e mantenha a mesma grafia em todas as referências. Tempo e tempo são nomes diferentes. Prefira valores com unidade indicada no nome quando isso evitar ambiguidade, como tempo_segundos.
+
+## Exemplos e saída esperada
+Etiquetas e valores: Local: Bancada_01 e Tempo: 1.5 em duas linhas.
+Atualizar uma contagem: Primeiro 1, depois 2.
+
+## Exercícios
+1. Crie bancada e operador, depois imprima os dois valores.
+2. Antes de executar, preveja as duas saídas: tempo = 2; imprimir tempo; tempo = 4; imprimir tempo.
+3. Defina quantidade = 3 e acrescente duas peças com quantidade = quantidade + 2. Mostre o resultado e explique o lado direito.

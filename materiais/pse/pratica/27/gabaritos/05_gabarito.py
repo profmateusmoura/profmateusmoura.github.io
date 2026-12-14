@@ -1,101 +1,69 @@
-# Aula 27: Persistência em JSON na Memória Flash
+# Aula 27: Dicionários ( dict ), Busca e Buffer Circular
 # Objetivo: acompanhar o bloco gabarito da página correspondente.
 # Entradas, pinagem e comportamento esperado: consulte README.md desta aula.
 # Ambiente: MicroPython/ESP32; requer montagem ou Wokwi.
 from machine import Pin, ADC
-import time, json
+import time
 
-pot = ADC(Pin(34))
-pot.atten(ADC.ATTN_11DB)
-pot.width(ADC.WIDTH_12BIT)
-
-btn_cfg = Pin(18, Pin.IN, Pin.PULL_UP)
-btn_rst = Pin(19, Pin.IN, Pin.PULL_UP)
-led_ok  = Pin(25, Pin.OUT, value=0)
+sensor = ADC(Pin(34))
+sensor.atten(ADC.ATTN_11DB)
+sensor.width(ADC.WIDTH_12BIT)
+btn_busca = Pin(18, Pin.IN, Pin.PULL_UP)
 led_alm = Pin(26, Pin.OUT, value=0)
+buzzer = Pin(27, Pin.OUT, value=0)
 
-ARQUIVO = "sistema.json"
+N = 5
+LIMIAR = 3200
+buffer = [None] * N
+idx = 0
+seq = 0
 
-def validar_config(dados):
-    padrao = {"limiar": 75, "logs": []}
-    if not isinstance(dados, dict) or set(dados) != set(padrao):
-        raise ValueError("Campos de configuracao invalidos")
-    for chave, valor in dados.items():
-        if chave == "logs":
-            if not isinstance(valor, list) or len(valor) > 5:
-                raise ValueError("Historico invalido")
-            if any(type(v) not in (int, float) or not 0 <= v <= 100 for v in valor):
-                raise ValueError("Amostra invalida")
-        elif type(valor) not in (int, float) or not 0 <= valor <= (1000000000 if chave in ("boots", "gravacoes") else 100):
-            raise ValueError("Parametro fora da faixa")
-        elif chave in ("boots", "gravacoes") and type(valor) is not int:
-            raise ValueError("Contador deve ser inteiro")
-    return dados
+def gravar(valor):
+    global idx, seq
+    seq += 1
+    st = "ALERTA" if valor >= LIMIAR else "OK"
+    buffer[idx] = {"id": seq, "valor": valor, "status": st}
+    idx = (idx + 1) % N
+    return st
 
-def carregar():
-    try:
-        with open(ARQUIVO, "r") as f:
-            return validar_config(json.load(f))
-    except (OSError, ValueError):
-        return {"limiar": 75, "logs": []}
+def exibir_caixa_preta():
+    print("\n=== CAIXA-PRETA (ULTIMAS 5 AMOSTRAS) ===")
+    for i in range(N):
+        reg = buffer[(idx + i) % N]
+        if reg is not None:
+            print(f"ID #{reg['id']:03d} | Valor: {reg['valor']:4d} | Status: {reg['status']}")
+    print("========================================\n")
 
-def salvar(dados):
-    try:
-        with open(ARQUIVO, "w") as f:
-            json.dump(validar_config(dados), f)
-        return True
-    except OSError as exc:
-        print("ERRO FLASH: alteracao em RAM, gravacao nao confirmada:", exc)
-        return False
+def buscar_registro(id_alvo):
+    for reg in buffer:
+        if reg is not None and reg["id"] == id_alvo:
+            return reg
+    return None
 
-dados = carregar()
-print("Sistema iniciado. Estado recuperado da Flash:", dados)
-
-ant_cfg = 1
-ant_rst = 1
-em_alarme = False
-t_print = time.ticks_ms()
+print("Monitoramento iniciado (limiar = 3200)...")
 
 while True:
-    agora = time.ticks_ms()
-    leitura = (pot.read() * 100) // 4095
+    leitura = sensor.read()
+    status = gravar(leitura)
 
-    # 1. Monitoramento de alarme (grava na Flash apenas na borda de entrada!)
-    if leitura >= dados["limiar"]:
-        led_ok.value(0)
+    if status == "ALERTA":
         led_alm.value(1)
-        if not em_alarme:
-            em_alarme = True
-            dados["logs"].append(leitura)
-            if len(dados["logs"]) > 5:
-                dados["logs"].pop(0)
-            if not salvar(dados):
-                continue
-            print(f"[FLASH] Alarme registrado ({leitura}%)! Logs: {dados['logs']}")
+        buzzer.value(1); time.sleep_ms(150); buzzer.value(0)
+        exibir_caixa_preta()
     else:
-        led_ok.value(1)
         led_alm.value(0)
-        em_alarme = False
 
-    # 2. Botao SALVAR novo limiar
-    ac = btn_cfg.value()
-    if ac == 0 and ant_cfg == 1:
-        dados["limiar"] = leitura
-        salvar(dados)
-        print(f"[FLASH] Novo limiar salvo: {dados['limiar']}%")
-        time.sleep_ms(50)
-    ant_cfg = ac
+    if btn_busca.value() == 0:
+        exibir_caixa_preta()
+        try:
+            alvo = int(input("Digite o ID para consultar: "))
+            achado = buscar_registro(alvo)
+            if achado:
+                print("Encontrado:", achado)
+            else:
+                print(f"ID #{alvo} nao encontrado no buffer atual.")
+        except ValueError:
+            print("Entrada invalida! Digite apenas numeros.")
+        time.sleep_ms(300)
 
-    # 3. Botao RESET DE FABRICA
-    ar = btn_rst.value()
-    if ar == 0 and ant_rst == 1:
-        dados = {"limiar": 75, "logs": []}
-        salvar(dados)
-        print("[FLASH] Reset de fabrica concluido!", dados)
-        time.sleep_ms(50)
-    ant_rst = ar
-
-    # 4. Telemetria periodica nao bloqueante
-    if time.ticks_diff(agora, t_print) >= 1000:
-        t_print = agora
-        print(f"Leitura: {leitura:3d}% | Limiar: {dados['limiar']:3d}% | Logs: {dados['logs']}")
+    time.sleep(0.4)

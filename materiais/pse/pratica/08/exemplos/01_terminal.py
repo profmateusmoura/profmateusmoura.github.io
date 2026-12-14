@@ -1,18 +1,12 @@
-# Aula 08: Seleção de Modos e Laço for
-# Objetivo: acompanhar o bloco terminal da página correspondente.
-# Entradas, pinagem e comportamento esperado: consulte README.md desta aula.
-# Ambiente: terminal Python/MicroPython; confira input/loops/arquivos antes de executar.
-import time
-
-modo = input("Escolha o modo (1=Curto, 2=Longo): ")
-
-if modo == "1":
-    for i in range(1, 4):
-        print(f"Pulso curto #{i}")
-        time.sleep(0.3)
-elif modo == "2":
-    for i in range(1, 3):
-        print(f"Pulso longo #{i}")
-        time.sleep(0.8)
+# Aula 08: Depurar e preparar a primeira bancada
+# Objetivo: Mensagens de rastreamento.
+# Entradas: valores literais do exemplo; comportamento esperado no README.
+# Ambiente: terminal; Ctrl+C interrompe o exemplo infinito.
+print("1: início")
+temperatura = 39
+print("2: leitura simulada", temperatura)
+if temperatura >= 40:
+    print("3: caminho de alarme")
 else:
-    print("ERRO: Modo desconhecido!")
+    print("3: caminho normal")
+print("4: fim")

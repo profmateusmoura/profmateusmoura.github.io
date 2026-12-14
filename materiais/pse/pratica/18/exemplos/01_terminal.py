@@ -1,12 +1,24 @@
-# Aula 18: Barramentos I2C e Display OLED SSD1306
+# Aula 18: Intertravamento e Prioridade de Emergência
 # Objetivo: acompanhar o bloco terminal da página correspondente.
 # Entradas, pinagem e comportamento esperado: consulte README.md desta aula.
 # Ambiente: terminal Python/MicroPython; confira input/loops/arquivos antes de executar.
-enderecos_encontrados = [60, 104]   # Retorno tipico de i2c.scan() em decimal
+cenarios = [
+    (False, True,  False),  # So avanca
+    (False, False, True),   # So recua
+    (False, True,  True),   # Conflito!
+    (True,  True,  False),  # Emergencia durante avanco!
+]
 
-for addr in enderecos_encontrados:
-    print(f"Decimal: {addr:3d} -> Hexadecimal: {hex(addr)}")
+for emerg, avanca, recua in cenarios:
+    if emerg:
+        estado = "EMERGENCIA -> Tudo desligado + Alarme"
+    elif avanca and recua:
+        estado = "CONFLITO -> Intertravado (desligado)"
+    elif avanca:
+        estado = "AVANCANDO"
+    elif recua:
+        estado = "RECUANDO"
+    else:
+        estado = "PARADO"
 
-# Um OLED 128x64 com fonte padrao (8x8 px) comporta 16 caracteres por linha!
-linha = f"NTC: {25.43:5.1f} C"
-print(f"Texto: '{linha}' | Tamanho: {len(linha)}/16 caracteres")
+    print(f"E={emerg} A={avanca} R={recua}  =>  {estado}")

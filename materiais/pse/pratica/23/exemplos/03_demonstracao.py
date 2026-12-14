@@ -1,41 +1,35 @@
-# Aula 23: Interrupções de Hardware ( Pin.irq ) e Flags
+# Aula 23: Filtro de Mediana e Rejeição de Outliers
 # Objetivo: acompanhar o bloco demonstracao da página correspondente.
 # Entradas, pinagem e comportamento esperado: consulte README.md desta aula.
 # Ambiente: MicroPython/ESP32; requer montagem ou Wokwi.
-from machine import Pin, disable_irq, enable_irq
-import micropython
-micropython.alloc_emergency_exception_buf(100)
+from machine import Pin, ADC
 import time
 
-btn_emg  = Pin(18, Pin.IN, Pin.PULL_UP)
-led_proc = Pin(25, Pin.OUT, value=0)
-led_emg  = Pin(26, Pin.OUT, value=0)
+sensor = ADC(Pin(34))
+sensor.atten(ADC.ATTN_11DB)
+sensor.width(ADC.WIDTH_12BIT)
+btn_pico = Pin(18, Pin.IN, Pin.PULL_UP)
 
-flag_emergencia = False
+TAMANHO = 5
+janela = []
 
-# Rotina de Interrupcao (ISR): recebe o objeto 'pino' automaticamente!
-def isr_emergencia(pino):
-    global flag_emergencia
-    flag_emergencia = True
+def ler_sensor_com_falha():
+    if btn_pico.value() == 0:    # Simula pico eletrico de 4095
+        return 4095
+    return sensor.read()
 
-# Associa a borda de descida (1 -> 0) a funcao ISR
-btn_emg.irq(trigger=Pin.IRQ_FALLING, handler=isr_emergencia)
-
-t_pisca = time.ticks_ms()
-estado_proc = 0
-
-print("Sistema rodando. Clique em EMERG para disparar a IRQ!")
+def calcular_mediana(lista):
+    ordenada = sorted(lista)
+    return ordenada[len(ordenada) // 2]
 
 while True:
-    if flag_emergencia or btn_emg.value() == 0:
-        flag_emergencia = False
-        led_proc.value(0)
-        led_emg.value(1)
-        print("[IRQ] EMERGENCIA CAPTURADA PELO HARDWARE!")
-        break   # Encerra operacao em estado seguro
+    bruto = ler_sensor_com_falha()
+    janela.append(bruto)
+    if len(janela) > TAMANHO:
+        janela.pop(0)
 
-    agora = time.ticks_ms()
-    if time.ticks_diff(agora, t_pisca) >= 500:
-        t_pisca = agora
-        estado_proc = 1 - estado_proc
-        led_proc.value(estado_proc)
+    media = sum(janela) // len(janela)
+    mediana = calcular_mediana(janela)
+
+    print(f"Bruto: {bruto:4d} | Media(5): {media:4d} | Mediana(5): {mediana:4d}")
+    time.sleep(0.25)

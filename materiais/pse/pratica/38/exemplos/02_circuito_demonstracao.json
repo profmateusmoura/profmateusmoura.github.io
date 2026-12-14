@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "author": "Prof. Mateus Moura",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 0 },
+    { "type": "wokwi-pushbutton", "id": "btn_hang", "top": 20, "left": -165, "attrs": { "color": "red", "label": "TRAVAR" } },
+    { "type": "wokwi-led", "id": "led_hb", "top": 10, "left": 185, "attrs": { "color": "blue" } },
+    { "type": "wokwi-resistor", "id": "r1", "top": 60, "left": 115, "attrs": { "value": "220" } }
+  ],
+  "connections": [
+    [ "btn_hang:1.l", "esp:18", "red", [] ],
+    [ "btn_hang:2.l", "esp:GND.1", "black", [] ],
+    [ "esp:25", "r1:1", "blue", [] ],
+    [ "r1:2", "led_hb:A", "blue", [] ],
+    [ "led_hb:C", "esp:GND.2", "black", [] ]
+  ]
+}

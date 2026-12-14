@@ -4,22 +4,15 @@
   "editor": "wokwi",
   "parts": [
     { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 0 },
-    { "type": "wokwi-potentiometer", "id": "pot_vib", "top": -45, "left": -170, "attrs": {} },
-    { "type": "wokwi-pushbutton", "id": "btn_busca", "top": 80, "left": -160, "attrs": { "color": "blue", "label": "BUSCAR" } },
-    { "type": "wokwi-led", "id": "led_alm", "top": -30, "left": 185, "attrs": { "color": "red" } },
-    { "type": "wokwi-resistor", "id": "r1", "top": 25, "left": 115, "attrs": { "value": "220" } },
-    { "type": "wokwi-buzzer", "id": "bz1", "top": 80, "left": 185, "attrs": { "volume": "0.1" } }
+    { "type": "wokwi-potentiometer", "id": "pot_d1", "top": -40, "left": -160, "attrs": {} },
+    { "type": "wokwi-potentiometer", "id": "pot_d2", "top": 80, "left": -160, "attrs": {} }
   ],
   "connections": [
-    [ "pot_vib:VCC", "esp:3V3", "red", [] ],
-    [ "pot_vib:GND", "esp:GND.1", "black", [] ],
-    [ "pot_vib:SIG", "esp:34", "green", [] ],
-    [ "btn_busca:1.l", "esp:18", "blue", [] ],
-    [ "btn_busca:2.l", "esp:GND.1", "black", [] ],
-    [ "esp:26", "r1:1", "red", [] ],
-    [ "r1:2", "led_alm:A", "red", [] ],
-    [ "led_alm:C", "esp:GND.2", "black", [] ],
-    [ "esp:27", "bz1:2", "orange", [] ],
-    [ "bz1:1", "esp:GND.2", "black", [] ]
+    [ "pot_d1:VCC", "esp:3V3", "red", [] ],
+    [ "pot_d1:GND", "esp:GND.1", "black", [] ],
+    [ "pot_d1:SIG", "esp:34", "green", [] ],
+    [ "pot_d2:VCC", "esp:3V3", "red", [] ],
+    [ "pot_d2:GND", "esp:GND.1", "black", [] ],
+    [ "pot_d2:SIG", "esp:35", "blue", [] ]
   ]
 }

@@ -1,25 +1,22 @@
-"""AULA 11 — Funções, Parâmetros, Retorno e Escopo
+"""AULA 11 — Entradas Digitais, Pull-down e Pin.PULL_UP
 
 OBJETIVO E ENUNCIADO
-Parte 3 — Exercício Prático (Calculadora de Relação entre Polias) Em transmissões mecânicas por
-correia, a relação de transmissão é dada por i = D2 / D1 (diâmetro da polia movida dividido pelo
-diâmetro da polia motora): Potenciômetro 1 ( GPIO 34 ): Diâmetro da polia motora D1 (de 20 mm a
-200 mm ). Potenciômetro 2 ( GPIO 35 ): Diâmetro da polia movida D2 (de 20 mm a 200 mm ). Por que
-começar em 20 mm (e não 0 mm)? Além de não existir polia de diâmetro zero na mecânica, evitar D1
-= 0 impede erro de divisão por zero ( ZeroDivisionError ) no MicroPython. Regras de operação
-(Arquitetura modular obrigatória) Crie a função de aquisição ler_diametro_mm(canal_adc) que lê o
-ADC e retorna o diâmetro inteiro entre 20 e 200 mm . Crie a função de cálculo
-calcular_relacao(d1, d2) que recebe os dois diâmetros e retorna d2 / d1 . Crie a função de
-classificação tipo_transmissao(relacao) que retorna: "MULTIPLICADORA (mais velocidade)" se
-relacao 1.05 No while True: principal, apenas chame essas três funções e imprima o relatório
-formatado no console. Verificação obrigatória ao final da aula: Ajuste D2 D1 e confirme que a
-relação é maior que 1 ( REDUTORA ). Mostre ao professor que não há nenhuma conta matemática
-solta dentro do while True: .
+Parte 4 — Exercício Prático (Diagnóstico de Pedal e Sensor de Presença) Uma bancada possui dois
+dispositivos de entrada com ligações físicas diferentes: Pedal do Operador ( GPIO 18 ): ligado
+com pull-down externo (pressionado = 1 ). Sensor de Presença de Peça ( GPIO 19 ): ligado com
+Pin.PULL_UP interno (peça presente = 0 ). Regras de operação Programe o ESP32 para que o LED
+Verde ( GPIO 25 ) acenda somente quando o Pedal estiver pressionado. Programe o LED Amarelo (
+GPIO 26 ) para acender somente quando o Sensor de Presença estiver acionado (ou seja, você
+precisará inverter a lógica do PULL_UP no código!). Imprima no terminal a leitura bruta dos
+pinos e o estado lógico real de cada dispositivo. Teste as 4 combinações possíveis : (1) nenhum
+acionado, (2) só pedal, (3) só sensor, (4) ambos acionados. Verificação obrigatória ao final da
+aula: Com os dois botões soltos, ambos os LEDs permanecem apagados? Você conferiu no terminal
+que, com ambos acionados, o GPIO 18 lê 1 enquanto o GPIO 19 lê 0 ? Você consegue explicar ao
+professor por que dois acionamentos físicos produzem níveis elétricos diferentes?
 
 CONFERÊNCIA
-Informe entradas permitidas, unidade e retorno de cada função. Teste um valor de fronteira e
-explique por que uma variável local não altera automaticamente uma variável de mesmo nome fora
-da função.
+Monte a tabela de quatro combinações antes do código. Nunca configure pull interno nos GPIO
+34–39 do ESP32 clássico: esses pinos são apenas entradas e não possuem esse recurso.
 
 AMBIENTE
 ESP32 clássico com MicroPython. Não execute código machine no CPython.

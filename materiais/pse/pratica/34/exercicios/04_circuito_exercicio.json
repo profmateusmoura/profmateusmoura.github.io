@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "author": "Prof. Mateus Moura",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 0 },
+    { "type": "wokwi-potentiometer", "id": "pot_sp", "top": -75, "left": -180, "attrs": {} },
+    { "type": "wokwi-ntc-temperature-sensor", "id": "ntc1", "top": 35, "left": -220, "attrs": {} },
+    { "type": "wokwi-slide-switch", "id": "sw_hab", "top": 135, "left": -165, "attrs": {} },
+    { "type": "wokwi-led", "id": "led_aq", "top": -35, "left": 185, "attrs": { "color": "yellow" } },
+    { "type": "wokwi-led", "id": "led_ok", "top": 45, "left": 185, "attrs": { "color": "green" } },
+    { "type": "wokwi-resistor", "id": "r1", "top": 20, "left": 115, "attrs": { "value": "220" } },
+    { "type": "wokwi-resistor", "id": "r2", "top": 100, "left": 115, "attrs": { "value": "220" } }
+  ],
+  "connections": [
+    [ "pot_sp:VCC", "esp:3V3", "red", [] ],
+    [ "pot_sp:GND", "esp:GND.1", "black", [] ],
+    [ "pot_sp:SIG", "esp:34", "blue", [] ],
+    [ "ntc1:VCC", "esp:3V3", "red", [] ],
+    [ "ntc1:GND", "esp:GND.1", "black", [] ],
+    [ "ntc1:OUT", "esp:35", "green", [] ],
+    [ "sw_hab:2", "esp:18", "orange", [] ],
+    [ "sw_hab:3", "esp:GND.1", "black", [] ],
+    [ "esp:25", "r1:1", "gold", [] ],
+    [ "r1:2", "led_aq:A", "gold", [] ],
+    [ "led_aq:C", "esp:GND.2", "black", [] ],
+    [ "esp:26", "r2:1", "green", [] ],
+    [ "r2:2", "led_ok:A", "green", [] ],
+    [ "led_ok:C", "esp:GND.2", "black", [] ]
+  ]
+}

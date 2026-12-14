@@ -1,13 +1,12 @@
-# Aula 11: Funções, Parâmetros, Retorno e Escopo
+# Aula 11: Entradas Digitais, Pull-down e Pin.PULL_UP
 # Objetivo: acompanhar o bloco terminal da página correspondente.
 # Entradas, pinagem e comportamento esperado: consulte README.md desta aula.
 # Ambiente: terminal Python/MicroPython; confira input/loops/arquivos antes de executar.
-def adc_para_escala(leitura, valor_min, valor_max):
-    # Variavel 'escala' existe apenas dentro desta funcao (escopo local)
-    escala = valor_min + (leitura * (valor_max - valor_min)) / 4095
-    return escala
+sinal_sensor = int(input("Digite 0 ou 1 para o sensor: "))
 
-angulo = adc_para_escala(2048, 0, 90)
-pressao = adc_para_escala(4095, 0, 10)
+acionado_direto = (sinal_sensor == 1)
+acionado_invertido = (sinal_sensor == 0)
 
-print(f"Angulo: {angulo:.1f} graus | Pressao: {pressao:.1f} bar")
+print("Se for pull-down, esta acionado?", acionado_direto)
+print("Se for PULL_UP, esta acionado?", acionado_invertido)
+print("Valor invertido com not:", int(not sinal_sensor))

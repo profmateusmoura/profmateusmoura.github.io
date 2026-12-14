@@ -1,28 +1,23 @@
-"""AULA 10 — Intertravamento e Prioridade de Emergência
+"""AULA 10 — Algoritmo, Pseudocódigo e Morse
 
 OBJETIVO E ENUNCIADO
-Parte 3 — Exercício Prático (Portão com Fim de Curso e Emergência) Um portão industrial
-motorizado possui os seguintes sinais (todos com Pin.PULL_UP , ativos em 0 ): Botão Abrir: GPIO
-18 → aciona Motor Abrir (LED Verde, GPIO 25 ). Botão Fechar: GPIO 19 → aciona Motor Fechar (LED
-Amarelo, GPIO 26 ). Chave de Emergência: GPIO 21 → desliga tudo e acende Alarme (LED Vermelho,
-GPIO 27 ). Chave Fim de Curso Aberto: GPIO 22 → indica que o portão já chegou ao limite de
-abertura. Regras de operação Emergência ( GPIO 21 ): desliga Abrir e Fechar na próxima
-verificação do programa e acende o Alarme. Intertravamento: se Abrir e Fechar forem pressionados
-juntos, ambos os motores ficam desligados. Limite de abertura ( GPIO 22 ): o comando Abrir só
-pode acionar o motor se o Fim de Curso Aberto não estiver acionado (porém Fechar continua
-permitido normalmente). Imprima no console o estado atual do portão (incluindo quando o fim de
-curso bloquear a abertura). Verificação obrigatória ao final da aula (3 testes críticos): Teste
-1: Pressione Abrir e Fechar juntos — ambos os LEDs de motor permanecem apagados? Teste 2: Acione
-a chave Fim de Curso Aberto ( GPIO 22 ) e tente Abrir (deve bloquear), depois tente Fechar (deve
-permitir). Teste 3: Com o portão fechando, acione a chave de Emergência ( GPIO 21 ) — o motor
-desliga na hora e o Alarme acende? Próxima etapa (Aulas 11 a 15): nas Aulas 11 e 12 entraremos
-nas Oficinas de Integração usando os diagram.json de peças soltas (sem fios) para validar a
-ligação no Wokwi antes da montagem física na protoboard e das apresentações nas Aulas 14 e 15.
+Parte 3 — Exercício Prático (Sinalizador de Resultado de Ensaio) Em uma bancada de testes de
+qualidade, um sinalizador luminoso indica o resultado do ensaio emitindo uma letra em código
+Morse: Programa 1 — Aprovado ( P de Pass ): código .--. (curto, longo, longo, curto) no LED
+Verde ( GPIO 25 ). Programa 2 — Reprovado ( F de Fail ): código ..-. (curto, curto, longo,
+curto) no LED Vermelho ( GPIO 26 ). Regras de operação Escreva primeiro o pseudocódigo da letra
+sorteada para você ( P ou F ). Implemente o código em MicroPython usando constantes de tempo (
+PONTO = 0.25 , TRACO = 0.75 , PAUSA_PULSO = 0.25 , PAUSA_LETRA = 1.5 ). Desafio em dupla:
+esconda o código e rode a simulação. Um colega observa apenas os pulsos do LED e precisa
+identificar se o ensaio deu P ou F . Verificação obrigatória ao final da aula: O colega
+conseguiu identificar a letra ( P ou F ) observando apenas o ritmo dos pulsos? A pausa longa ao
+final da letra permite saber claramente onde a sequência recomeça? Você consegue explicar qual
+trecho do código diferencia um pulso curto de um pulso longo?
 
 CONFERÊNCIA
-Teste avançar → recuar e recuar → avançar, além dos botões simultâneos. Um portão ou prensa real
-exige circuito de segurança e intertravamento físico dimensionados: este firmware demonstra
-lógica de prioridade e não constitui parada de emergência certificada.
+Anote cada acender/apagar e some as durações. Um buzzer passivo do simulador precisa de PWM para
+produzir um tom audível; apenas nível alto não equivale ao acionamento de um buzzer ativo
+físico.
 
 AMBIENTE
 ESP32 clássico com MicroPython. Não execute código machine no CPython.

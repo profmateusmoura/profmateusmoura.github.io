@@ -1,9 +1,9 @@
-# Aula 11 — Funções, Parâmetros, Retorno e Escopo
+# Aula 11 — Entradas Digitais, Pull-down e Pin.PULL_UP
 
-Parte 2: Sensores e Sinais.
+Parte 1: Base e Acionamentos.
 
 ## Objetivo e domínio
-Parâmetros recebem dados, variáveis locais guardam o trabalho interno e return entrega um resultado. Uma função de conversão pode ser testada no terminal sem configurar nenhum pino. Separe cálculo de leitura e escrita em hardware.
+Com PULL_UP, o pino solto lê 1 e pressionado lê 0. A expressão acionado = pino.value() == 0 traduz o nível elétrico em significado. Um resistor de pull não fornece potência à carga: ele evita uma entrada indefinida.
 
 ## Montagem e execução
 ESP32 DevKitC clássico (WROOM), MicroPython. Os exemplos que importam machine,
@@ -18,10 +18,10 @@ Para OLED, copie bibliotecas/ssd1306.py para a raiz do projeto.
 Para MQTT, instale umqtt.simple conforme instruções do README geral.
 
 ## Exercício
-Parte 3 — Exercício Prático (Calculadora de Relação entre Polias) Em transmissões mecânicas por correia, a relação de transmissão é dada por i = D2 / D1 (diâmetro da polia movida dividido pelo diâmetro da polia motora): Potenciômetro 1 ( GPIO 34 ): Diâmetro da polia motora D1 (de 20 mm a 200 mm ). Potenciômetro 2 ( GPIO 35 ): Diâmetro da polia movida D2 (de 20 mm a 200 mm ). Por que começar em 20 mm (e não 0 mm)? Além de não existir polia de diâmetro zero na mecânica, evitar D1 = 0 impede erro de divisão por zero ( ZeroDivisionError ) no MicroPython. Regras de operação (Arquitetura modular obrigatória) Crie a função de aquisição ler_diametro_mm(canal_adc) que lê o ADC e retorna o diâmetro inteiro entre 20 e 200 mm . Crie a função de cálculo calcular_relacao(d1, d2) que recebe os dois diâmetros e retorna d2 / d1 . Crie a função de classificação tipo_transmissao(relacao) que retorna: "MULTIPLICADORA (mais velocidade)" se relacao 1.05 No while True: principal, apenas chame essas três funções e imprima o relatório formatado no console. Verificação obrigatória ao final da aula: Ajuste D2 D1 e confirme que a relação é maior que 1 ( REDUTORA ). Mostre ao professor que não há nenhuma conta matemática solta dentro do while True: .
+Parte 4 — Exercício Prático (Diagnóstico de Pedal e Sensor de Presença) Uma bancada possui dois dispositivos de entrada com ligações físicas diferentes: Pedal do Operador ( GPIO 18 ): ligado com pull-down externo (pressionado = 1 ). Sensor de Presença de Peça ( GPIO 19 ): ligado com Pin.PULL_UP interno (peça presente = 0 ). Regras de operação Programe o ESP32 para que o LED Verde ( GPIO 25 ) acenda somente quando o Pedal estiver pressionado. Programe o LED Amarelo ( GPIO 26 ) para acender somente quando o Sensor de Presença estiver acionado (ou seja, você precisará inverter a lógica do PULL_UP no código!). Imprima no terminal a leitura bruta dos pinos e o estado lógico real de cada dispositivo. Teste as 4 combinações possíveis : (1) nenhum acionado, (2) só pedal, (3) só sensor, (4) ambos acionados. Verificação obrigatória ao final da aula: Com os dois botões soltos, ambos os LEDs permanecem apagados? Você conferiu no terminal que, com ambos acionados, o GPIO 18 lê 1 enquanto o GPIO 19 lê 0 ? Você consegue explicar ao professor por que dois acionamentos físicos produzem níveis elétricos diferentes?
 
 ## Critério de conferência
-Informe entradas permitidas, unidade e retorno de cada função. Teste um valor de fronteira e explique por que uma variável local não altera automaticamente uma variável de mesmo nome fora da função.
+Monte a tabela de quatro combinações antes do código. Nunca configure pull interno nos GPIO 34–39 do ESP32 clássico: esses pinos são apenas entradas e não possuem esse recurso.
 
 ## Blocos independentes
 - 01_terminal.py: python, terminal.

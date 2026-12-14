@@ -4,40 +4,15 @@
   "editor": "wokwi",
   "parts": [
     { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 0 },
-    { "type": "wokwi-potentiometer", "id": "pot_servo", "top": -80, "left": -180, "attrs": {} },
-    { "type": "wokwi-potentiometer", "id": "pot_vel", "top": 35, "left": -180, "attrs": {} },
-    { "type": "wokwi-pushbutton", "id": "btn_hor", "top": 150, "left": -185, "attrs": { "color": "green", "label": "HOR" } },
-    { "type": "wokwi-pushbutton", "id": "btn_anti", "top": 150, "left": -95, "attrs": { "color": "yellow", "label": "ANTI" } },
-    { "type": "wokwi-servo", "id": "servo1", "top": -80, "left": 180, "attrs": {} },
-    { "type": "wokwi-led", "id": "led_in1", "top": 40, "left": 195, "attrs": { "color": "green" } },
-    { "type": "wokwi-led", "id": "led_in2", "top": 100, "left": 195, "attrs": { "color": "yellow" } },
-    { "type": "wokwi-led", "id": "led_ena", "top": 160, "left": 195, "attrs": { "color": "blue" } },
-    { "type": "wokwi-resistor", "id": "r1", "top": 60, "left": 125, "attrs": { "value": "220" } },
-    { "type": "wokwi-resistor", "id": "r2", "top": 120, "left": 125, "attrs": { "value": "220" } },
-    { "type": "wokwi-resistor", "id": "r3", "top": 180, "left": 125, "attrs": { "value": "220" } }
+    { "type": "wokwi-ntc-temperature-sensor", "id": "ntc1", "top": -40, "left": -210, "attrs": {} },
+    { "type": "wokwi-dht22", "id": "dht1", "top": 70, "left": -190, "attrs": {} }
   ],
   "connections": [
-    [ "pot_servo:VCC", "esp:3V3", "red", [] ],
-    [ "pot_servo:GND", "esp:GND.1", "black", [] ],
-    [ "pot_servo:SIG", "esp:34", "green", [] ],
-    [ "pot_vel:VCC", "esp:3V3", "red", [] ],
-    [ "pot_vel:GND", "esp:GND.1", "black", [] ],
-    [ "pot_vel:SIG", "esp:35", "blue", [] ],
-    [ "btn_hor:1.l", "esp:18", "green", [] ],
-    [ "btn_hor:2.l", "esp:GND.1", "black", [] ],
-    [ "btn_anti:1.l", "esp:19", "gold", [] ],
-    [ "btn_anti:2.l", "esp:GND.1", "black", [] ],
-    [ "servo1:V+", "esp:5V", "red", [] ],
-    [ "servo1:GND", "esp:GND.2", "black", [] ],
-    [ "servo1:PWM", "esp:25", "orange", [] ],
-    [ "esp:26", "r1:1", "green", [] ],
-    [ "r1:2", "led_in1:A", "green", [] ],
-    [ "led_in1:C", "esp:GND.2", "black", [] ],
-    [ "esp:27", "r2:1", "gold", [] ],
-    [ "r2:2", "led_in2:A", "gold", [] ],
-    [ "led_in2:C", "esp:GND.2", "black", [] ],
-    [ "esp:14", "r3:1", "blue", [] ],
-    [ "r3:2", "led_ena:A", "blue", [] ],
-    [ "led_ena:C", "esp:GND.1", "black", [] ]
+    [ "ntc1:VCC", "esp:3V3", "red", [] ],
+    [ "ntc1:GND", "esp:GND.1", "black", [] ],
+    [ "ntc1:OUT", "esp:34", "green", [] ],
+    [ "dht1:VCC", "esp:3V3", "red", [] ],
+    [ "dht1:GND", "esp:GND.1", "black", [] ],
+    [ "dht1:SDA", "esp:18", "blue", [] ]
   ]
 }

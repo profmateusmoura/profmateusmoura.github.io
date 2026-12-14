@@ -1,17 +1,15 @@
-# Aula 15: Filtro de Mediana e Rejeição de Outliers
+# Aula 15: Detecção de Borda e Debounce
 # Objetivo: acompanhar o bloco terminal da página correspondente.
 # Entradas, pinagem e comportamento esperado: consulte README.md desta aula.
 # Ambiente: terminal Python/MicroPython; confira input/loops/arquivos antes de executar.
-def calcular_media(lista):
-    return sum(lista) / len(lista)
+leituras = [1, 1, 0, 0, 0, 1, 1, 0, 0, 1]
+anterior = 1
+contagem = 0
 
-def calcular_mediana(lista):
-    ordenada = sorted(lista)          # Cria copia ordenada sem alterar a original
-    meio = len(ordenada) // 2
-    return ordenada[meio]
+for atual in leituras:
+    if atual == 0 and anterior == 1:
+        contagem += 1
+        print("Borda detectada! Contagem =", contagem)
+    anterior = atual
 
-amostras = [400, 400, 900, 400, 400]
-
-print("Amostras originais:", amostras)
-print("Media:  ", calcular_media(amostras))
-print("Mediana:", calcular_mediana(amostras))
+print("Total final:", contagem)

@@ -1,24 +1,24 @@
-"""AULA 14 — Filtro de Média Móvel e Filtro RC
+"""AULA 14 — Condicionais ( if/elif/else ) e Histerese
 
 OBJETIVO E ENUNCIADO
-Parte 3 — Exercício Prático (LDR Estabilizado: Janela Curta vs. Janela Longa) Um sensor de
-luminosidade LDR ( GPIO 34 ) controla uma luminária (LED amarelo no GPIO 25 ) em um galpão com
-interferência elétrica. Vamos comparar duas médias móveis ao mesmo tempo sobre o mesmo sinal
-ruidoso: uma rápida ( N = 3 ) e uma suave ( N = 10 ). Regras de operação Crie a função
-ler_ldr_ruidoso() somando random.randint(-120, 120) à leitura de ldr.read() (limitado entre 0 e
-4095 ). Crie uma única função atualizar_media(janela, valor, tamanho) e use-a para manter duas
-listas separadas: janela_3 ( N = 3 ) e janela_10 ( N = 10 ). Acione o LED ( GPIO 25 ) usando a
-saída da janela de 10 amostras com histerese (acende se >= 2500 , apaga se <= 2000 ). Exiba no
-console, a cada 0.2 s : Bruto | Media(3) | Media(10) | LED . Verificação obrigatória ao final da
-aula: Com o LDR parado, observe que Media(10) oscila bem menos que Bruto e Media(3) . Mude a
-luminosidade do LDR bruscamente (degrau de claro para escuro) e observe que Media(3) acompanha
-rápido, enquanto Media(10) leva cerca de 2 segundos para estabilizar. Explique ao professor por
-que usar N = 100 seria ruim para um sensor de segurança ou fim de curso.
+Parte 3 — Exercício Prático (Controle de Iluminação com LDR e Histerese) Um galpão utiliza um
+módulo LDR (sensor de luminosidade) no GPIO 34 , uma chave Manual / Automático no GPIO 18 (
+Pin.PULL_UP ) e uma lâmpada (LED amarelo) no GPIO 25 . Atenção ao módulo LDR no Wokwi: no
+componente wokwi-photoresistor-sensor , a saída analógica AO funciona de forma inversa à luz:
+quanto mais escuro, maior o valor do ADC (próximo de 4095 ); quanto mais claro, menor o valor
+(próximo de 0 ). Clique sobre o sensor durante a simulação para ajustar o nível de lux . Regras
+de operação Modo Manual (chave em 0 ): a lâmpada fica sempre acesa , ignorando o LDR. Modo
+Automático (chave em 1 ): Quando escurecer ( ADC >= 2500 ), acender a lâmpada. Quando clarear (
+ADC <= 1500 ), apagar a lâmpada. Entre 1501 e 2499 , manter o estado atual (faixa de histerese).
+Imprima no console o modo atual ( MANUAL ou AUTO ), a leitura do LDR e o estado da lâmpada.
+Verificação obrigatória ao final da aula: No modo AUTO , ajuste o LDR para o escuro até a
+lâmpada acender e depois leve o valor para perto de 2000 — ela permanece acesa? Agora clareie
+até apagar e volte o valor para perto de 2000 — ela permanece apagada? Mude a chave para MANUAL
+com o ambiente bem claro e confirme se a lâmpada acende na próxima verificação do programa.
 
 CONFERÊNCIA
-Para R = 1 kΩ e C = 100 nF, τ = 100 µs e fc ≈ 1592 Hz. Isso não equivale à média móvel de cinco
-amostras de 100 ms. Antes de digitalizar sinais rápidos, considere aliasing e filtragem
-analógica.
+Visite a região intermediária primeiro vindo do escuro e depois vindo do claro. A mesma leitura
+deve permitir dois estados diferentes, porque o histórico é diferente.
 
 AMBIENTE
 ESP32 clássico com MicroPython. Não execute código machine no CPython.

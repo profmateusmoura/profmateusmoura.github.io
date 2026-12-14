@@ -1,9 +1,9 @@
-# Aula 15 — Filtro de Mediana e Rejeição de Outliers
+# Aula 15 — Detecção de Borda e Debounce
 
-Parte 2: Sensores e Sinais.
+Parte 1: Base e Acionamentos.
 
 ## Objetivo e domínio
-Para uma janela ímpar, ordene uma cópia e escolha o elemento central. Ela resiste a poucos valores extremos, mas pode atrasar uma mudança verdadeira. Durante o preenchimento inicial, a janela pode ter tamanho par: os exemplos adotam a mediana superior para simplificar; a mediana estatística usual faz a média dos dois centrais.
+Nível é a leitura atual; borda é uma mudança entre duas leituras. O atraso após a borda reduz alguns repiques, mas é um bloqueio simples: não comprova que a entrada ficou estável e pode perder eventos durante a espera. A leitura anterior também precisa ser atualizada.
 
 ## Montagem e execução
 ESP32 DevKitC clássico (WROOM), MicroPython. Os exemplos que importam machine,
@@ -18,10 +18,10 @@ Para OLED, copie bibliotecas/ssd1306.py para a raiz do projeto.
 Para MQTT, instale umqtt.simple conforme instruções do README geral.
 
 ## Exercício
-Parte 3 — Exercício Prático (Proteção Contra Alarme Falso) Um sensor de nível de vibração/distância ( GPIO 34 ) dispara um alarme quando a leitura ultrapassa o limiar de 2500 . Porém, o acionamento de um motor próximo gera picos isolados de 4095 (simulados pelo botão PICO no GPIO 18 ). LED Vermelho ( GPIO 26 ): Alarme controlado pela Média Móvel ( N = 5 ). LED Verde ( GPIO 25 ): Alarme controlado pela Mediana ( N = 5 ). Regras de operação Ajuste o potenciômetro para um valor seguro próximo de 2100 (abaixo do limiar de 2500 ). Mantenha uma janela deslizante de 5 amostras e calcule tanto a media quanto a mediana por meio de funções separadas. Acenda o LED Vermelho se media >= 2500 e acenda o LED Verde se mediana >= 2500 . Dê um clique rápido no botão PICO (injetando 1 amostra de 4095 ) e observe qual LED dispara alarme falso. Depois, gire o potenciômetro de verdade acima de 2500 e confirme que ambos os alarmes disparam diante de uma falha real sustentada. Verificação obrigatória ao final da aula: Com o potenciômetro em ~ 2100 , um clique rápido em PICO acende o LED Vermelho (Média), mas mantém o LED Verde (Mediana) apagado? Ao girar o potenciômetro acima de 2500 de forma contínua, o LED Verde (Mediana) acende corretamente? Você consegue explicar ao professor em que tipo de sensor (ex.: ultrassônico, IR Sharp) o filtro de mediana é indispensável? Marco da Aula 15 — Distribuição dos 6 Projetos do Parte 2 (Raiz vs. Digital): ao final desta aula, cada equipe recebe seu par de sensores ( NTC vs. DS18B20, LDR vs. BH1750, Divisor vs. INA219, Potenciômetro vs. AS5600, IR Sharp vs. VL53L0X ou Piezo vs. MPU-6050 ). A primeira conferência ocorre na Aula 17 .
+Parte 3 — Exercício Prático (Contador de Lote de 5 Peças com Reset) Uma esteira embala caixas em lotes de 5 peças . O circuito possui: Botão Peça ( GPIO 19 , PULL_UP ): simula o sensor de passagem de cada peça. Botão Reset ( GPIO 18 , PULL_UP ): libera o início de um novo lote. LED Verde ( GPIO 25 ): aceso enquanto o lote está em contagem ( < 5 ). LED Vermelho ( GPIO 26 ): acende quando o lote completa 5 peças . Buzzer ( GPIO 27 ): emite um pulso curto ao atingir 5 peças. Regras de operação Inicie com contagem = 0 , LED Verde aceso e LED Vermelho apagado. A cada borda de descida do botão Peça (e somente enquanto contagem < 5 ), some +1 e imprima Pecas no lote: X/5 . Ao chegar exatamente em 5 peças , apague o LED Verde, acenda o LED Vermelho, acione o buzzer por 200 ms e imprima "LOTE COMPLETO! Aguardando Reset." . Novos cliques no botão Peça devem ser ignorados enquanto o lote estiver cheio. Ao pressionar o botão Reset (borda de descida), zere a contagem, volte ao LED Verde aceso e imprima "Novo lote iniciado." . Verificação obrigatória ao final da aula: Segure o botão Peça por 3 segundos e confirme no terminal que a contagem subiu apenas +1 . Ao atingir 5 peças, clique mais vezes no botão Peça e confirme que a contagem não passa de 5. Pressione Reset e verifique se o sistema volta na próxima verificação do programa para 0/5 com o LED Verde aceso. Marco da Aula 15 — Conferência Rápida 1 dos Projetos: reserve os últimos 15 minutos da aula para mostrar ao professor a primeira função operante do projeto da sua equipe no Wokwi e alinhar o próximo teste de contorno.
 
 ## Critério de conferência
-Com cinco valores, compare dois picos com três picos. Não trate toda mudança abrupta como defeito do sensor: um alarme real também pode começar com um degrau.
+Mantenha o botão pressionado: uma borda deve gerar uma contagem. Depois clique rapidamente e explique os eventos perdidos. Na parte 3, substitua a espera por estabilidade medida com ticks_ms e estados.
 
 ## Blocos independentes
 - 01_terminal.py: python, terminal.

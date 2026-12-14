@@ -1,0 +1,1 @@
+A inicialização aparece uma vez; as duas mensagens se repetem. Pare a simulação depois de dois ciclos.

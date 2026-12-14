@@ -1,0 +1,1 @@
+O retorno chega à leitura, e os dois caminhos da decisão atualizam a saída. A configuração não é repetida.

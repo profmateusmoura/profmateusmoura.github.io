@@ -1,0 +1,1 @@
+Os valores aparecem; imprimir "operador" mostraria apenas a palavra literal.

@@ -1,18 +1,21 @@
-# Aula 30: Arquitetura Integrada: FSM, PID e Watchdog ( WDT )
+# Aula 30: Máquina de Estados Finitos (FSM)
 # Objetivo: acompanhar o bloco terminal da página correspondente.
 # Entradas, pinagem e comportamento esperado: consulte README.md desta aula.
 # Ambiente: terminal Python/MicroPython; confira input/loops/arquivos antes de executar.
-import json
+BLOQUEADA = "BLOQUEADA"
+LIBERADA  = "LIBERADA"
 
-def montar_telemetria(estado, sp, pv, pwm_pct, wdt_ok=True):
-    pacote = {
-        "estado": estado,
-        "sp": round(sp, 1),
-        "pv": round(pv, 1) if pv is not None else None,
-        "pwm_pct": round(pwm_pct, 1),
-        "wdt": "OK" if wdt_ok else "FAIL"
-    }
-    return json.dumps(pacote)
+estado = BLOQUEADA
+eventos = ["EMPURRAR", "CARTAO", "CARTAO", "PASSAR", "EMPURRAR"]
 
-print(montar_telemetria("CONTROLE_PID", 42.0, 39.4, 38.5))
-print(montar_telemetria("EMERGENCIA", 42.0, 39.4, 0.0))
+for ev in eventos:
+    anterior = estado
+
+    if estado == BLOQUEADA:
+        if ev == "CARTAO":
+            estado = LIBERADA
+    elif estado == LIBERADA:
+        if ev == "PASSAR":
+            estado = BLOQUEADA
+
+    print(f"Evento: {ev:8s} | {anterior:9s} -> {estado}")

@@ -1,0 +1,1 @@
+Python consulta 3, soma 2 e atribui 5 ao nome quantidade.

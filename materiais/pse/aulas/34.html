@@ -1,0 +1,353 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><title>Controle PI e PID Básico com Anti-Windup · PSE</title><meta name="description" content="Programação de Sistemas Embarcados: ESP32, MicroPython, Wokwi e práticas de Mecatrônica."><script>try{document.documentElement.dataset.theme=localStorage.getItem('pi-theme')||'light'}catch(e){}</script><link rel="stylesheet" href="../../shared/style.css"><link rel="stylesheet" href="../../shared/pygments.css"><link rel="stylesheet" href="../../shared/navigation.css"><link rel="stylesheet" href="../assets/pse.css"></head><body data-course="pse" data-root="../" data-progress-key="pse_v2_progresso" data-page="Controle PI e PID Básico com Anti-Windup"><a class="skip-link" href="#conteudo">Pular para o conteúdo</a><div class="app-frame"><aside class="sidebar" id="sidebar"><a class="portal-return" href="../../../index.html" aria-label="Voltar ao portal de materiais"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg><span>Todos os materiais</span></a><a class="brand" href="../index.html"><span class="brand-mark"><svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg></span><span><strong>PSE</strong><small>Sistemas Embarcados</small></span></a><nav class="site-nav" aria-label="Aulas de PSE"><div class="sidebar-section-title"><a href="../parte-1.html">Base e Acionamentos</a></div><a class="nav-module" href="../aulas/01.html"><span class="nav-index">01</span><span class="nav-label">Pensar um sistema no papel: entrada, processamento e saída</span><span data-visited="01" class="visit-dot"></span></a><a class="nav-module" href="../aulas/02.html"><span class="nav-index">02</span><span class="nav-label">Algoritmo, fluxograma e pseudocódigo</span><span data-visited="02" class="visit-dot"></span></a><a class="nav-module" href="../aulas/03.html"><span class="nav-index">03</span><span class="nav-label">Primeiro programa: ambiente, print e sequência</span><span data-visited="03" class="visit-dot"></span></a><a class="nav-module" href="../aulas/04.html"><span class="nav-index">04</span><span class="nav-label">Variáveis, valores e nomes</span><span data-visited="04" class="visit-dot"></span></a><a class="nav-module" href="../aulas/05.html"><span class="nav-index">05</span><span class="nav-label">Sequência temporal: import e pausas</span><span data-visited="05" class="visit-dot"></span></a><a class="nav-module" href="../aulas/06.html"><span class="nav-index">06</span><span class="nav-label">Comparações e decisões: se e senão</span><span data-visited="06" class="visit-dot"></span></a><a class="nav-module" href="../aulas/07.html"><span class="nav-index">07</span><span class="nav-label">Repetições e o modelo configuração + laço</span><span data-visited="07" class="visit-dot"></span></a><a class="nav-module" href="../aulas/08.html"><span class="nav-index">08</span><span class="nav-label">Depurar e preparar a primeira bancada</span><span data-visited="08" class="visit-dot"></span></a><a class="nav-module" href="../aulas/09.html"><span class="nav-index">09</span><span class="nav-label">Primeiro Programa e Saídas Digitais</span><span data-visited="09" class="visit-dot"></span></a><a class="nav-module" href="../aulas/10.html"><span class="nav-index">10</span><span class="nav-label">Algoritmo, Pseudocódigo e Morse</span><span data-visited="10" class="visit-dot"></span></a><a class="nav-module" href="../aulas/11.html"><span class="nav-index">11</span><span class="nav-label">Entradas Digitais, Pull-down e Pin.PULL_UP</span><span data-visited="11" class="visit-dot"></span></a><a class="nav-module" href="../aulas/12.html"><span class="nav-index">12</span><span class="nav-label">Entrada Analógica (ADC1) e Console</span><span data-visited="12" class="visit-dot"></span></a><a class="nav-module" href="../aulas/13.html"><span class="nav-index">13</span><span class="nav-label">Operadores, Conversão de Escala e Limites</span><span data-visited="13" class="visit-dot"></span></a><a class="nav-module" href="../aulas/14.html"><span class="nav-index">14</span><span class="nav-label">Condicionais ( if/elif/else ) e Histerese</span><span data-visited="14" class="visit-dot"></span></a><a class="nav-module" href="../aulas/15.html"><span class="nav-index">15</span><span class="nav-label">Detecção de Borda e Debounce</span><span data-visited="15" class="visit-dot"></span></a><a class="nav-module" href="../aulas/16.html"><span class="nav-index">16</span><span class="nav-label">Seleção de Modos e Laço for</span><span data-visited="16" class="visit-dot"></span></a><a class="nav-module" href="../aulas/17.html"><span class="nav-index">17</span><span class="nav-label">Laço while e Saída PWM</span><span data-visited="17" class="visit-dot"></span></a><a class="nav-module" href="../aulas/18.html"><span class="nav-index">18</span><span class="nav-label">Intertravamento e Prioridade de Emergência</span><span data-visited="18" class="visit-dot"></span></a><div class="sidebar-section-title"><a href="../parte-2.html">Sensores e Sinais</a></div><a class="nav-module" href="../aulas/19.html"><span class="nav-index">19</span><span class="nav-label">Funções, Parâmetros, Retorno e Escopo</span><span data-visited="19" class="visit-dot"></span></a><a class="nav-module" href="../aulas/20.html"><span class="nav-index">20</span><span class="nav-label">Divisor de Tensão e adc.read_uv()</span><span data-visited="20" class="visit-dot"></span></a><a class="nav-module" href="../aulas/21.html"><span class="nav-index">21</span><span class="nav-label">Listas ( list ), Índices e Extremos</span><span data-visited="21" class="visit-dot"></span></a><a class="nav-module" href="../aulas/22.html"><span class="nav-index">22</span><span class="nav-label">Filtro de Média Móvel e Filtro RC</span><span data-visited="22" class="visit-dot"></span></a><a class="nav-module" href="../aulas/23.html"><span class="nav-index">23</span><span class="nav-label">Filtro de Mediana e Rejeição de Outliers</span><span data-visited="23" class="visit-dot"></span></a><a class="nav-module" href="../aulas/24.html"><span class="nav-index">24</span><span class="nav-label">Linearização de NTC 10k e Comparação de Medidas</span><span data-visited="24" class="visit-dot"></span></a><a class="nav-module" href="../aulas/25.html"><span class="nav-index">25</span><span class="nav-label">Matrizes e Teclado 4×4 sem Biblioteca</span><span data-visited="25" class="visit-dot"></span></a><a class="nav-module" href="../aulas/26.html"><span class="nav-index">26</span><span class="nav-label">Barramentos I2C e Display OLED SSD1306</span><span data-visited="26" class="visit-dot"></span></a><a class="nav-module" href="../aulas/27.html"><span class="nav-index">27</span><span class="nav-label">Dicionários ( dict ), Busca e Buffer Circular</span><span data-visited="27" class="visit-dot"></span></a><a class="nav-module" href="../aulas/28.html"><span class="nav-index">28</span><span class="nav-label">Menu de Operação e Relatório Padronizado</span><span data-visited="28" class="visit-dot"></span></a><div class="sidebar-section-title"><a href="../parte-3.html">Controle e Conectividade</a></div><a class="nav-module" href="../aulas/29.html"><span class="nav-index">29</span><span class="nav-label">Temporização Não Bloqueante ( ticks_ms )</span><span data-visited="29" class="visit-dot"></span></a><a class="nav-module" href="../aulas/30.html"><span class="nav-index">30</span><span class="nav-label">Máquina de Estados Finitos (FSM)</span><span data-visited="30" class="visit-dot"></span></a><a class="nav-module" href="../aulas/31.html"><span class="nav-index">31</span><span class="nav-label">Interrupções de Hardware ( Pin.irq ) e Flags</span><span data-visited="31" class="visit-dot"></span></a><a class="nav-module" href="../aulas/32.html"><span class="nav-index">32</span><span class="nav-label">Atuadores: Servo Motor e Ponte H</span><span data-visited="32" class="visit-dot"></span></a><a class="nav-module" href="../aulas/33.html"><span class="nav-index">33</span><span class="nav-label">Controle em Malha Fechada (Proporcional P)</span><span data-visited="33" class="visit-dot"></span></a><a class="nav-module active" href="../aulas/34.html" aria-current="page"><span class="nav-index">34</span><span class="nav-label">Controle PI e PID Básico com Anti-Windup</span><span data-visited="34" class="visit-dot"></span></a><a class="nav-module" href="../aulas/35.html"><span class="nav-index">35</span><span class="nav-label">Persistência em JSON na Memória Flash</span><span data-visited="35" class="visit-dot"></span></a><a class="nav-module" href="../aulas/36.html"><span class="nav-index">36</span><span class="nav-label">Conectividade Wi-Fi e Servidor Web / API JSON</span><span data-visited="36" class="visit-dot"></span></a><a class="nav-module" href="../aulas/37.html"><span class="nav-index">37</span><span class="nav-label">Protocolo MQTT e Telemetria IoT</span><span data-visited="37" class="visit-dot"></span></a><a class="nav-module" href="../aulas/38.html"><span class="nav-index">38</span><span class="nav-label">Arquitetura Integrada: FSM, PID e Watchdog ( WDT )</span><span data-visited="38" class="visit-dot"></span></a><a class="nav-module" href="../guia-codigo.html"><span class="nav-index">?</span><span class="nav-label">Guia de código</span></a><a class="nav-module" href="../guia-bancada.html"><span class="nav-index">⚙</span><span class="nav-label">Guia de bancada</span></a><a class="nav-module" href="../avaliacao.html"><span class="nav-index">✓</span><span class="nav-label">Avaliação</span></a></nav><div class="sidebar-foot"><div class="progress-title">Seu percurso <span id="progress-count">0/38</span></div><div class="progress-bar"><span id="progress-line" style="width:0%"></span></div><p>Seu progresso fica salvo apenas neste navegador.</p></div></aside><div class="main-area"><header class="topbar"><div class="top-left"><button type="button" class="icon-button menu-toggle" id="menu-toggle" aria-label="Abrir menu" aria-controls="sidebar" aria-expanded="false"><svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><a href="../index.html" class="top-home">PSE <span class="top-sep">/</span> <span class="top-current">Controle PI e PID Básico com Anti-Windup</span></a></div><div class="top-actions"><a class="icon-button portal-top" href="../../../index.html" aria-label="Voltar a todos os materiais" title="Todos os materiais"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg><span>Materiais</span></a><button type="button" class="search-open" id="search-open"><svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span>Buscar no material</span><kbd>Ctrl K</kbd></button><button type="button" class="icon-button theme-toggle" id="theme-toggle" aria-label="Alternar tema claro e escuro"><svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.1A8 8 0 0 1 9.9 3.5 8 8 0 1 0 20.5 14.1Z"/></svg></button></div></header><main id="conteudo"><div class="reading-layout"><article class="article"><div class="article-header"><div class="article-path">PSE · AULA 34</div><h1>Controle PI e PID Básico com Anti-Windup</h1></div><div class="article-content pse-content"><p class="part-trail"><a href="../parte-3.html">Parte 3 · Controle e Conectividade</a> <span>Aula 34 de 38</span></p><section class="lesson-bridge"><h2 id="sec-01">A integral tem unidade e a derivada amplifica ruído</h2><p>Os exemplos usam limitação do acumulador/termo I, uma forma simples de anti-windup por clamping. Ela não equivale à integração condicional que congela o crescimento durante saturação da saída. O dt do firmware é o tempo efetivamente decorrido, em segundos.</p><p><strong>Experimente e explique:</strong> A derivada sobre o erro produz um pico se SP mudar bruscamente. Compare com derivada sobre PV e filtragem. Não conclua que limitar I garante estabilidade; verifique sinal dos ganhos, saturação, período de amostragem e dinâmica da planta.</p></section><p class="subtitle">
+      Eliminando o erro em regime permanente com a ação Integral (I), amortecendo oscilações com a Derivativa (D) e impedindo o acúmulo descontrolado (<em>windup</em>) na saturação.
+    </p>
+
+    <div class="meta-grid">
+      <div class="meta-card">
+        <strong>Objetivo</strong>
+        Implementar PID discreto com período fixo <code>dt</code>, limitação da integral (<em>anti-windup</em>) e reset seguro ao desabilitar.
+      </div>
+      <div class="meta-card">
+        <strong>Modo da Aula</strong>
+        Aula de conceito: <code>diagram.json</code> completo para colar no Wokwi.
+      </div>
+      <div class="meta-card">
+        <strong>Hardware</strong>
+        ESP32 DevKitC (ESP32 clássico) + Potenciômetro (<code>GPIO 34</code>) + NTC 10 kΩ (<code>GPIO 35</code>) + Chave (<code>GPIO 18</code>) + 2 LEDs (<code>GPIO 25, 26</code>).
+      </div>
+    </div>
+
+    <!-- PARTE 1 -->
+    <section>
+      <h2 id="sec-02">Parte 1 — Aquecimento no Terminal (REPL, sem fios)</h2>
+      <p>
+        Na Aula 33 vimos que o controlador puramente <strong>Proporcional (P)</strong> deixa um erro residual (<em>offset</em>) sempre que o sistema precisa de esforço contínuo para manter o alvo.
+        Somando as ações <strong>Integral (I)</strong> e <strong>Derivativa (D)</strong> em intervalos fixos <code>dt</code> (em segundos), obtemos o controlador <strong>PID</strong>:
+      </p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Termo</th>
+            <th>Fórmula Discreta</th>
+            <th>Papel Físico</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>P</strong> (Proporcional)</td>
+            <td><code>P = Kp * erro</code></td>
+            <td>Reage ao erro <strong>presente</strong> (quanto mais longe, mais forte).</td>
+          </tr>
+          <tr>
+            <td><strong>I</strong> (Integral)</td>
+            <td><code>integral += erro * dt</code><br><code>I = Ki * integral</code></td>
+            <td>Soma o erro <strong>passado</strong> até zerar o <em>offset</em> em regime permanente.</td>
+          </tr>
+          <tr>
+            <td><strong>D</strong> (Derivativo)</td>
+            <td><code>D = Kd * ((erro - erro_ant) / dt)</code></td>
+            <td>Antecipa a tendência <strong>futura</strong>, freando aproximações bruscas.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="callout warn">
+        <strong>O perigo do <em>Integral Windup</em>:</strong> se o atuador já está em 100% e o sensor continua longe do alvo por vários segundos, a variável <code>integral</code> cresce sem parar (ex.: <code>+5000</code>). Quando a temperatura finalmente chega ao alvo, o atuador continua travado em 100% causando grande ultrapassagem (<em>overshoot</em>).
+        <br><strong>Solução (<em>Anti-Windup</em>):</strong> limitar o termo integral (ex.: <code>integral = max(-I_MAX, min(I_MAX, integral))</code>) e zerá-lo sempre que o sistema for desabilitado.
+      </div>
+
+      <h3>Exemplo copiável — Simulando P vs. PI com <em>Anti-Windup</em> no Terminal</h3>
+      <div class="code-group">
+
+        <div class="code-shell"><div class="code-head"><span>MicroPython · terminal</span><button type="button" class="copy-code" aria-label="Copiar MicroPython · terminal">Copiar</button></div><pre class="highlight"><code>KP, KI = 8.0, 2.0
+DT = 0.5          # 500 ms
+I_MAX = 50.0      # Limite anti-windup para o acumulador integral
+
+integral = 0.0
+sp = 40.0
+pv = 37.0         # Erro constante simulado de +3.0 C
+
+for passo in range(1, 7):
+    erro = sp - pv
+    p = KP * erro
+
+    integral += erro * DT
+    integral = max(-I_MAX, min(I_MAX, integral))   # Anti-windup!
+    i = KI * integral
+
+    u = max(0.0, min(100.0, p + i))
+    print(f&quot;Passo {passo} | P={p:5.1f}% | I={i:5.1f}% (acc={integral:4.1f}) | PWM={u:5.1f}%&quot;)
+</code></pre></div>
+      </div>
+
+      <div class="callout">
+        <strong>Previsão antes de rodar:</strong> mesmo com o erro parado em <code>+3.0 °C</code>, o que acontece com o termo <code>P</code> e o termo <code>I</code> do passo 1 até o passo 6? Qual deles "empurra" o sistema para vencer a perda de calor?
+      </div>
+
+      <h3>Bateria rápida no Terminal (3 microexercícios)</h3>
+      <ol>
+        <li><strong>Testando o <em>Anti-Windup</em>:</strong> mude <code>I_MAX = 4.0</code> no código acima e observe em qual passo a integral para de crescer.</li>
+        <li><strong>Termo Derivativo:</strong> se <code>erro_ant = 10.0</code>, <code>erro = 6.0</code> (erro está diminuindo rápido) e <code>dt = 0.5</code>, qual é o sinal do termo <code>D = Kd * ((erro - erro_ant) / dt)</code>? Por que esse sinal negativo ajuda a evitar <em>overshoot</em>?</li>
+        <li><strong>Zerar na parada:</strong> por que devemos executar <code>integral = 0.0</code> quando o operador desliga a chave de habilitação?</li>
+      </ol>
+    </section>
+
+    <!-- PARTE 2 -->
+    <section>
+      <h2 id="sec-03">Parte 2 — Demonstração Guiada (Controlador PI com Botão Reset de Integral)</h2>
+      <p>
+        Usamos dois potenciômetros (<code>SP</code> no <code>GPIO 34</code> e <code>PV</code> no <code>GPIO 35</code>), um botão <code>RST_I</code> (<code>GPIO 18</code>) para zerar a integral ao vivo e o LED Azul em PWM (<code>GPIO 25</code>).
+        Deixe <code>SP &gt; PV</code> por alguns segundos e observe a integral subir até o teto do <em>anti-windup</em>; depois clique em <code>RST_I</code> e veja o efeito imediato.
+      </p>
+
+      <details>
+        <summary>Copiar circuito Wokwi (diagram.json) — Demonstração (Controlador PI + Reset Integral)</summary>
+        <div class="code-group">
+
+          <div class="code-shell"><div class="code-head"><span>diagram.json · demonstração</span><button type="button" class="copy-code" aria-label="Copiar diagram.json · demonstração">Copiar</button></div><pre class="highlight"><code>{
+  &quot;version&quot;: 1,
+  &quot;author&quot;: &quot;Prof. Mateus Moura&quot;,
+  &quot;editor&quot;: &quot;wokwi&quot;,
+  &quot;parts&quot;: [
+    { &quot;type&quot;: &quot;board-esp32-devkit-c-v4&quot;, &quot;id&quot;: &quot;esp&quot;, &quot;top&quot;: 0, &quot;left&quot;: 0 },
+    { &quot;type&quot;: &quot;wokwi-potentiometer&quot;, &quot;id&quot;: &quot;pot_sp&quot;, &quot;top&quot;: -75, &quot;left&quot;: -180, &quot;attrs&quot;: {} },
+    { &quot;type&quot;: &quot;wokwi-potentiometer&quot;, &quot;id&quot;: &quot;pot_pv&quot;, &quot;top&quot;: 35, &quot;left&quot;: -180, &quot;attrs&quot;: {} },
+    { &quot;type&quot;: &quot;wokwi-pushbutton&quot;, &quot;id&quot;: &quot;btn_rst&quot;, &quot;top&quot;: 150, &quot;left&quot;: -165, &quot;attrs&quot;: { &quot;color&quot;: &quot;blue&quot;, &quot;label&quot;: &quot;RST_I&quot; } },
+    { &quot;type&quot;: &quot;wokwi-led&quot;, &quot;id&quot;: &quot;led_pwm&quot;, &quot;top&quot;: 5, &quot;left&quot;: 190, &quot;attrs&quot;: { &quot;color&quot;: &quot;blue&quot; } },
+    { &quot;type&quot;: &quot;wokwi-resistor&quot;, &quot;id&quot;: &quot;r1&quot;, &quot;top&quot;: 55, &quot;left&quot;: 120, &quot;attrs&quot;: { &quot;value&quot;: &quot;220&quot; } }
+  ],
+  &quot;connections&quot;: [
+    [ &quot;pot_sp:VCC&quot;, &quot;esp:3V3&quot;, &quot;red&quot;, [] ],
+    [ &quot;pot_sp:GND&quot;, &quot;esp:GND.1&quot;, &quot;black&quot;, [] ],
+    [ &quot;pot_sp:SIG&quot;, &quot;esp:34&quot;, &quot;green&quot;, [] ],
+    [ &quot;pot_pv:VCC&quot;, &quot;esp:3V3&quot;, &quot;red&quot;, [] ],
+    [ &quot;pot_pv:GND&quot;, &quot;esp:GND.1&quot;, &quot;black&quot;, [] ],
+    [ &quot;pot_pv:SIG&quot;, &quot;esp:35&quot;, &quot;cyan&quot;, [] ],
+    [ &quot;btn_rst:1.l&quot;, &quot;esp:18&quot;, &quot;blue&quot;, [] ],
+    [ &quot;btn_rst:2.l&quot;, &quot;esp:GND.1&quot;, &quot;black&quot;, [] ],
+    [ &quot;esp:25&quot;, &quot;r1:1&quot;, &quot;blue&quot;, [] ],
+    [ &quot;r1:2&quot;, &quot;led_pwm:A&quot;, &quot;blue&quot;, [] ],
+    [ &quot;led_pwm:C&quot;, &quot;esp:GND.2&quot;, &quot;black&quot;, [] ]
+  ]
+}
+</code></pre></div>
+        </div>
+      </details>
+
+      <h3>Código da Demonstração (<code>main.py</code>)</h3>
+      <div class="code-group">
+
+        <div class="code-shell"><div class="code-head"><span>MicroPython · demonstracao</span><button type="button" class="copy-code" aria-label="Copiar MicroPython · demonstracao">Copiar</button></div><pre class="highlight"><code>from machine import Pin, ADC, PWM
+import time
+
+adc_sp  = ADC(Pin(34))
+adc_pv  = ADC(Pin(35))
+adc_sp.atten(ADC.ATTN_11DB)
+adc_sp.width(ADC.WIDTH_12BIT)
+adc_pv.atten(ADC.ATTN_11DB)
+adc_pv.width(ADC.WIDTH_12BIT)
+
+btn_rst = Pin(18, Pin.IN, Pin.PULL_UP)
+atuador = PWM(Pin(25), freq=1000, duty_u16=0)
+
+KP = 1.5
+KI = 0.6
+TS_MS = 250
+DT = TS_MS / 1000.0
+I_LIMITE = 80.0     # Limite anti-windup (em % de contribuicao integral)
+
+integral = 0.0
+t_ctrl = time.ticks_ms()
+
+while True:
+    if btn_rst.value() == 0:
+        integral = 0.0
+
+    agora = time.ticks_ms()
+    if time.ticks_diff(agora, t_ctrl) &gt;= TS_MS:
+        dt_s = time.ticks_diff(agora, t_ctrl) / 1000.0
+        t_ctrl = agora
+        sp = (adc_sp.read() * 100.0) / 4095
+        pv = (adc_pv.read() * 100.0) / 4095
+
+        erro = sp - pv
+        p = KP * erro
+
+        # Integral com anti-windup direto no termo I
+        integral += KI * erro * dt_s
+        integral = max(-I_LIMITE, min(I_LIMITE, integral))
+
+        u_pct = max(0.0, min(100.0, p + integral))
+        atuador.duty_u16(int((u_pct / 100.0) * 65535))
+
+        print(f&quot;SP:{sp:5.1f} | PV:{pv:5.1f} | Err:{erro:+5.1f} | P:{p:+5.1f} | I:{integral:+5.1f} | PWM:{u_pct:5.1f}%&quot;)
+</code></pre></div>
+      </div>
+    </section>
+
+    <!-- PARTE 3 -->
+    <section>
+      <h2 id="sec-04">Parte 3 — Exercício Prático (Estufa Térmica com PID Completo e <em>Anti-Windup</em>)</h2>
+      <p>
+        Evolua a estufa da Aula 33 para um controlador <strong>PID completo</strong> (<code>KP = 10.0</code>, <code>KI = 1.5</code>, <code>KD = 2.0</code>) com período fixo <code>Ts = 250 ms</code> (<code>dt = 0.25 s</code>):
+      </p>
+      <ul>
+        <li><strong>Potenciômetro (<code>GPIO 34</code>):</strong> Setpoint <code>SP</code> de <strong>20 °C a 60 °C</strong>.</li>
+        <li><strong>NTC 10 kΩ (<code>GPIO 35</code>):</strong> Temperatura medida <code>PV</code> via <code>adc.read_uv()</code> e Equação Beta.</li>
+        <li><strong>Chave Habilitação (<code>GPIO 18</code>, <code>PULL_UP</code>):</strong> quando desligada (<code>1</code>), zera o PWM <strong>e zera a integral e o erro anterior</strong>.</li>
+        <li><strong>Aquecedor PWM (LED Amarelo, <code>GPIO 25</code>)</strong> + <strong>LED Verde Estável (<code>GPIO 26</code>, acende se <code>abs(erro) &lt;= 1.0 °C</code>)</strong>.</li>
+      </ul>
+
+      <details>
+        <summary>Copiar circuito Wokwi (diagram.json) — Exercício (Estufa PID Completa)</summary>
+        <div class="code-group">
+
+          <div class="code-shell"><div class="code-head"><span>diagram.json · exercício</span><button type="button" class="copy-code" aria-label="Copiar diagram.json · exercício">Copiar</button></div><pre class="highlight"><code>{
+  &quot;version&quot;: 1,
+  &quot;author&quot;: &quot;Prof. Mateus Moura&quot;,
+  &quot;editor&quot;: &quot;wokwi&quot;,
+  &quot;parts&quot;: [
+    { &quot;type&quot;: &quot;board-esp32-devkit-c-v4&quot;, &quot;id&quot;: &quot;esp&quot;, &quot;top&quot;: 0, &quot;left&quot;: 0 },
+    { &quot;type&quot;: &quot;wokwi-potentiometer&quot;, &quot;id&quot;: &quot;pot_sp&quot;, &quot;top&quot;: -75, &quot;left&quot;: -180, &quot;attrs&quot;: {} },
+    { &quot;type&quot;: &quot;wokwi-ntc-temperature-sensor&quot;, &quot;id&quot;: &quot;ntc1&quot;, &quot;top&quot;: 35, &quot;left&quot;: -220, &quot;attrs&quot;: {} },
+    { &quot;type&quot;: &quot;wokwi-slide-switch&quot;, &quot;id&quot;: &quot;sw_hab&quot;, &quot;top&quot;: 135, &quot;left&quot;: -165, &quot;attrs&quot;: {} },
+    { &quot;type&quot;: &quot;wokwi-led&quot;, &quot;id&quot;: &quot;led_aq&quot;, &quot;top&quot;: -35, &quot;left&quot;: 185, &quot;attrs&quot;: { &quot;color&quot;: &quot;yellow&quot; } },
+    { &quot;type&quot;: &quot;wokwi-led&quot;, &quot;id&quot;: &quot;led_ok&quot;, &quot;top&quot;: 45, &quot;left&quot;: 185, &quot;attrs&quot;: { &quot;color&quot;: &quot;green&quot; } },
+    { &quot;type&quot;: &quot;wokwi-resistor&quot;, &quot;id&quot;: &quot;r1&quot;, &quot;top&quot;: 20, &quot;left&quot;: 115, &quot;attrs&quot;: { &quot;value&quot;: &quot;220&quot; } },
+    { &quot;type&quot;: &quot;wokwi-resistor&quot;, &quot;id&quot;: &quot;r2&quot;, &quot;top&quot;: 100, &quot;left&quot;: 115, &quot;attrs&quot;: { &quot;value&quot;: &quot;220&quot; } }
+  ],
+  &quot;connections&quot;: [
+    [ &quot;pot_sp:VCC&quot;, &quot;esp:3V3&quot;, &quot;red&quot;, [] ],
+    [ &quot;pot_sp:GND&quot;, &quot;esp:GND.1&quot;, &quot;black&quot;, [] ],
+    [ &quot;pot_sp:SIG&quot;, &quot;esp:34&quot;, &quot;blue&quot;, [] ],
+    [ &quot;ntc1:VCC&quot;, &quot;esp:3V3&quot;, &quot;red&quot;, [] ],
+    [ &quot;ntc1:GND&quot;, &quot;esp:GND.1&quot;, &quot;black&quot;, [] ],
+    [ &quot;ntc1:OUT&quot;, &quot;esp:35&quot;, &quot;green&quot;, [] ],
+    [ &quot;sw_hab:2&quot;, &quot;esp:18&quot;, &quot;orange&quot;, [] ],
+    [ &quot;sw_hab:3&quot;, &quot;esp:GND.1&quot;, &quot;black&quot;, [] ],
+    [ &quot;esp:25&quot;, &quot;r1:1&quot;, &quot;gold&quot;, [] ],
+    [ &quot;r1:2&quot;, &quot;led_aq:A&quot;, &quot;gold&quot;, [] ],
+    [ &quot;led_aq:C&quot;, &quot;esp:GND.2&quot;, &quot;black&quot;, [] ],
+    [ &quot;esp:26&quot;, &quot;r2:1&quot;, &quot;green&quot;, [] ],
+    [ &quot;r2:2&quot;, &quot;led_ok:A&quot;, &quot;green&quot;, [] ],
+    [ &quot;led_ok:C&quot;, &quot;esp:GND.2&quot;, &quot;black&quot;, [] ]
+  ]
+}
+</code></pre></div>
+        </div>
+      </details>
+
+      <h3>Regras de operação</h3>
+      <ol>
+        <li>Calcule os três termos (<code>P</code>, <code>I</code> e <code>D</code>) dentro do laço não bloqueante de <code>250 ms</code>.</li>
+        <li>Aplique <strong><em>anti-windup</em></strong> limitando o termo <code>I</code> entre <strong><code>-50.0%</code> e <code>+50.0%</code></strong>.</li>
+        <li>Sature a saída total <code>u = P + I + D</code> entre <strong><code>0.0%</code> e <code>100.0%</code></strong> antes de aplicar em <code>duty_u16()</code>.</li>
+        <li>Quando a chave de habilitação for desligada (ou em falha do NTC), zere <code>integral = 0.0</code>, <code>erro_ant = 0.0</code> e <code>aquecedor.duty_u16(0)</code>.</li>
+        <li>Imprima no console: <code>SP | PV | P | I | D | PWM %</code>.</li>
+      </ol>
+
+      <div class="callout ok">
+        <strong>Verificação obrigatória ao final da aula:</strong>
+        <ul class="checklist">
+          <li>Deixe <code>SP</code> acima de <code>PV</code> por vários segundos: o termo <code>I</code> para exatamente em <code>+50.0%</code> (<em>anti-windup</em> funcionando)?</li>
+          <li>Mude rapidamente a temperatura do NTC no Wokwi: o termo <code>D</code> dá um pulso imediato na direção oposta à variação?</li>
+          <li>Desligue e religue a chave de habilitação: o termo <code>I</code> reinicia limpo em <code>0.0%</code> sem dar tranco no atuador?</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- GABARITO RECOLHÍVEL -->
+    <section>
+      <h2 id="sec-05">Gabarito Comentado (Conferir somente após tentar)</h2>
+
+      <details>
+        <summary>Ver gabarito — Exercício Prático (Estufa Térmica com PID e Anti-Windup)</summary>
+        <div class="code-group">
+
+          <div class="code-shell"><div class="code-head"><span>MicroPython · gabarito</span><button type="button" class="copy-code" aria-label="Copiar MicroPython · gabarito">Copiar</button></div><pre class="highlight"><code>from machine import Pin, ADC, PWM
+import time, math
+
+adc_sp  = ADC(Pin(34))
+adc_ntc = ADC(Pin(35))
+adc_sp.atten(ADC.ATTN_11DB)
+adc_sp.width(ADC.WIDTH_12BIT)
+adc_ntc.atten(ADC.ATTN_11DB)
+adc_ntc.width(ADC.WIDTH_12BIT)
+
+sw_hab    = Pin(18, Pin.IN, Pin.PULL_UP)   # 0 = Habilitado
+aquecedor = PWM(Pin(25), freq=1000, duty_u16=0)
+led_ok    = Pin(26, Pin.OUT, value=0)
+
+# Parametros PID
+KP = 10.0
+KI = 1.5
+KD = 2.0
+TS_MS = 250
+DT = TS_MS / 1000.0
+I_MAX = 50.0
+
+# Constantes NTC
+BETA = 3950
+R_FIXO = 10000.0
+R0 = 10000.0
+T0 = 298.15
+VCC = 3.3
+
+termo_i = 0.0
+erro_ant = 0.0
+t_ctrl = time.ticks_ms()
+
+def ler_ntc_c():
+    vout = adc_ntc.read_uv() / 1_000_000
+    if vout &lt;= 0.01 or vout &gt;= (VCC - 0.01):
+        return None
+    r_ntc = R_FIXO * (vout / (VCC - vout))
+    inv_t = (1.0 / T0) + (math.log(r_ntc / R0) / BETA)
+    return (1.0 / inv_t) - 273.15
+
+def ler_setpoint_c():
+    return 20.0 + (adc_sp.read() * 40.0) / 4095
+
+while True:
+    agora = time.ticks_ms()
+
+    if time.ticks_diff(agora, t_ctrl) &gt;= TS_MS:
+        dt_s = time.ticks_diff(agora, t_ctrl) / 1000.0
+        t_ctrl = agora
+        habilitado = (sw_hab.value() == 0)
+        sp = ler_setpoint_c()
+        pv = ler_ntc_c()
+
+        if not habilitado or pv is None:
+            termo_i = 0.0
+            erro_ant = 0.0
+            aquecedor.duty_u16(0)
+            led_ok.value(0)
+            msg = &quot;DESABILITADO&quot; if not habilitado else &quot;FALHA NTC&quot;
+            print(f&quot;{msg} | Integral zerada | PWM: 0.0%&quot;)
+        else:
+            erro = sp - pv
+
+            # P
+            termo_p = KP * erro
+
+            # I com Anti-Windup
+            termo_i += KI * erro * dt_s
+            termo_i = max(-I_MAX, min(I_MAX, termo_i))
+
+            # D
+            termo_d = KD * ((erro - erro_ant) / dt_s)
+            erro_ant = erro
+
+            # Saida saturada
+            u_pct = max(0.0, min(100.0, termo_p + termo_i + termo_d))
+            aquecedor.duty_u16(int((u_pct / 100.0) * 65535))
+            led_ok.value(1 if abs(erro) &lt;= 1.0 else 0)
+
+            print(f&quot;SP:{sp:4.1f}C | PV:{pv:4.1f}C | P:{termo_p:+5.1f} | &quot;
+                  f&quot;I:{termo_i:+5.1f} | D:{termo_d:+5.1f} | PWM:{u_pct:5.1f}%&quot;)
+</code></pre></div>
+        </div>
+      </details>
+    </section><section class="practice-download"><h2 id="sec-06">Arquivos para praticar</h2><p>Baixe os códigos desta aula e o enunciado no próprio arquivo Python. No Wokwi, copie um programa por vez para <code>main.py</code> e o circuito correspondente para <code>diagram.json</code>. Gabaritos ficam separados.</p><a class="btn btn-primary" href="../downloads/aula-34.zip" download>Baixar aula 34 · ZIP</a> <a class="btn" href="../downloads/pse-completo.zip" download>Pacote completo · 38 aulas</a></section><div class="article-finish"><h2>Concluiu a prática?</h2><p>Confira os testes do enunciado e explique o resultado antes de marcar.</p><button class="complete-btn" data-complete="34"><span>Marcar como lido</span></button></div><nav class="pager" aria-label="Sequência de aulas"><a class="pager-link" href="33.html">← Aula anterior</a><a class="pager-link" href="35.html">Próxima aula →</a></nav></div></article><aside class="page-toc"><div class="toc-title">NESTA PÁGINA</div><a class="toc-link" href="#sec-01">A integral tem unidade e a derivada amplifica ruído</a><a class="toc-link" href="#sec-02">Parte 1 — Aquecimento no Terminal (REPL, sem fios)</a><a class="toc-link" href="#sec-03">Parte 2 — Demonstração Guiada (Controlador PI com Botão Reset de Integral)</a><a class="toc-link" href="#sec-04">Parte 3 — Exercício Prático (Estufa Térmica com PID Completo e Anti-Windup )</a><a class="toc-link" href="#sec-05">Gabarito Comentado (Conferir somente após tentar)</a><a class="toc-link" href="#sec-06">Arquivos para praticar</a></aside></div></main><footer class="site-footer"><span>PSE · Programação de Sistemas Embarcados</span><span>ESP32 clássico · MicroPython · Mecatrônica</span></footer></div></div><div class="sidebar-scrim" id="sidebar-scrim"></div><div class="search-backdrop" id="search-backdrop" hidden><section class="search-dialog" role="dialog" aria-modal="true" aria-labelledby="search-title"><div class="search-dialog-head"><h2 id="search-title">Encontre um assunto</h2><button type="button" class="search-close" id="search-close" aria-label="Fechar busca">Esc ×</button></div><label class="search-input-wrap"><svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="search-input" type="search" autocomplete="off" placeholder="Ex.: ADC, histerese, PID…" aria-label="Buscar assuntos"></label><div class="search-results" id="search-results" aria-live="polite"></div><p class="search-tip">Pesquise por conceito, método ou palavra do texto. Funciona sem internet.</p></section></div><div id="toast" class="toast" role="status" aria-live="polite"></div><script src="../assets/search-index.js" defer></script><script src="../../shared/site.js" defer></script><script src="../../shared/navigation.js" defer></script><script src="../assets/pse.js" defer></script></body></html>

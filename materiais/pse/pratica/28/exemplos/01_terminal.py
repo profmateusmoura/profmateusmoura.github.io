@@ -1,18 +1,32 @@
-# Aula 28: Conectividade Wi-Fi e Servidor Web / API JSON
+# Aula 28: Menu de Operação e Relatório Padronizado
 # Objetivo: acompanhar o bloco terminal da página correspondente.
 # Entradas, pinagem e comportamento esperado: consulte README.md desta aula.
 # Ambiente: terminal Python/MicroPython; confira input/loops/arquivos antes de executar.
-import json
+def formatar_relatorio(bruta, filtrada, digital, unidade="C"):
+    erro = abs(filtrada - digital) / (digital + 273.15) * 100.0
+    return (f"Raiz Bruta: {bruta:6.2f}{unidade} | "
+            f"Raiz Filtrada: {filtrada:6.2f}{unidade} | "
+            f"Digital: {digital:6.2f}{unidade} | "
+            f"Dif.K: {erro:5.2f}%")
 
-def montar_resposta_json(dados_dict):
-    corpo = json.dumps(dados_dict)
-    cabecalho = (
-        "HTTP/1.1 200 OK\r\n"
-        "Content-Type: application/json\r\n"
-        "Connection: close\r\n\r\n"
-    )
-    return cabecalho + corpo
+filtro_atual = "MEDIA"
+janela_n = 5
 
-telemetria = {"equipamento": "Estufa-01", "temp_c": 38.4, "bomba": True}
-pacote = montar_resposta_json(telemetria)
-print(pacote)
+print(formatar_relatorio(26.40, 25.35, 25.00))
+
+cmd = input("Comando (F=Filtro, N=Janela): ").strip().upper()
+if cmd == "F":
+    filtro_atual = "MEDIANA" if filtro_atual == "MEDIA" else "MEDIA"
+    print("Filtro alterado para:", filtro_atual)
+elif cmd == "N":
+    try:
+        novo_n = int(input("Novo tamanho impar (3, 5 ou 7): "))
+        if novo_n in (3, 5, 7):
+            janela_n = novo_n
+            print("Janela atualizada para:", janela_n)
+        else:
+            print("ERRO: Escolha apenas 3, 5 ou 7.")
+    except ValueError:
+        print("ERRO: Digite um numero inteiro valido!")
+else:
+    print("ERRO: Comando desconhecido.")

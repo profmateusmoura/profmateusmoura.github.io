@@ -1,64 +1,41 @@
-# Aula 16: Linearização de NTC 10k e Comparação de Medidas
+# Aula 16: Seleção de Modos e Laço for
 # Objetivo: acompanhar o bloco gabarito da página correspondente.
 # Entradas, pinagem e comportamento esperado: consulte README.md desta aula.
 # Ambiente: MicroPython/ESP32; requer montagem ou Wokwi.
-from machine import Pin, ADC
-import time, math, dht
+from machine import Pin
+import time
 
-ntc = ADC(Pin(34))
-ntc.atten(ADC.ATTN_11DB)
-ntc.width(ADC.WIDTH_12BIT)
-sensor_dig = dht.DHT22(Pin(18))
-ultimo_dht = [time.ticks_ms()]
-
-BETA = 3950
-R_FIXO = 10000.0
-R0 = 10000.0
-T0 = 298.15
-VCC = 3.3
-janela = []
-
-def ler_temp_ntc():
-    vout = ntc.read_uv() / 1_000_000
-    if vout <= 0.01 or vout >= (VCC - 0.01):
-        return None
-    r_ntc = R_FIXO * (vout / (VCC - vout))
-    inv_t = (1.0 / T0) + (math.log(r_ntc / R0) / BETA)
-    return (1.0 / inv_t) - 273.15
-
-def atualizar_media(lista, valor, tamanho=5):
-    lista.append(valor)
-    if len(lista) > tamanho:
-        lista.pop(0)
-    return sum(lista) / len(lista)
-
-def erro_percentual(medido, ref):
-    if ref <= -273.15:
-        raise ValueError("Referencia abaixo do zero absoluto")
-    # Diferenca relativa a temperatura absoluta da referencia (kelvin).
-    return abs(medido - ref) / (ref + 273.15) * 100.0
+valv_a = Pin(25, Pin.OUT, value=0)
+valv_b = Pin(26, Pin.OUT, value=0)
+led_err = Pin(27, Pin.OUT, value=0)
 
 while True:
-    t_bruto = ler_temp_ntc()
-    espera = 2000 - time.ticks_diff(time.ticks_ms(), ultimo_dht[0])
-    if espera > 0:
-        time.sleep_ms(espera)
-    ultimo_dht[0] = time.ticks_ms()
-    try:
-        sensor_dig.measure()
-        t_dig = sensor_dig.temperature()
-    except OSError as exc:
-        print("Falha DHT22:", exc)
-        time.sleep(2)
-        continue
+    print("\n=== TESTE DE VALVULAS ===")
+    print("A: Canal A | B: Canal B | C: Teste Completo")
+    op = input("Comando: ").strip().upper()
 
+    if op == "A":
+        for i in range(1, 4):
+            print(f"Valvula A - acionamento {i}/3")
+            valv_a.value(1); time.sleep(0.4)
+            valv_a.value(0); time.sleep(0.3)
 
-    if t_bruto is not None:
-        t_filt = atualizar_media(janela, t_bruto, 5)
-        err = erro_percentual(t_filt, t_dig)
-        print(f"Bruto: {t_bruto:5.2f}C | Filtrado: {t_filt:5.2f}C | "
-              f"Digital: {t_dig:5.2f}C | Dif.K: {err:5.2f}%")
+    elif op == "B":
+        for i in range(1, 4):
+            print(f"Valvula B - acionamento {i}/3")
+            valv_b.value(1); time.sleep(0.4)
+            valv_b.value(0); time.sleep(0.3)
+
+    elif op == "C":
+        for ciclo in range(1, 5):
+            print(f"Teste completo - ciclo {ciclo}/4")
+            valv_a.value(1); valv_b.value(0); time.sleep(0.4)
+            valv_a.value(0); time.sleep(0.2)
+            valv_b.value(1); time.sleep(0.4)
+            valv_b.value(0); time.sleep(0.2)
+
     else:
-        print("Falha na leitura do NTC!")
-
-    time.sleep(2)   # Intervalo minimo seguro para o DHT22
+        print("Comando invalido!")
+        for i in range(2):
+            led_err.value(1); time.sleep(0.2)
+            led_err.value(0); time.sleep(0.2)

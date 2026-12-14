@@ -1,0 +1,1 @@
+Entrada: indicação de nível cheio; regra: avaliar essa indicação; saída: aviso ligado quando cheio e desligado caso contrário.

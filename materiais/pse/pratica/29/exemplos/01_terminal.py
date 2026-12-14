@@ -1,33 +1,20 @@
-# Aula 29: Protocolo MQTT e Telemetria IoT
+# Aula 29: Temporização Não Bloqueante ( ticks_ms )
 # Objetivo: acompanhar o bloco terminal da página correspondente.
 # Entradas, pinagem e comportamento esperado: consulte README.md desta aula.
 # Ambiente: terminal Python/MicroPython; confira input/loops/arquivos antes de executar.
-import json
+import time
 
-setpoint = 40.0
-atuador_ativo = False
+ultimo_a = time.ticks_ms()
+ultimo_b = time.ticks_ms()
+inicio = time.ticks_ms()
 
-def validar_comando(dados, campo):
-    if not isinstance(dados, dict) or not dados or any(k not in ("sp", campo) for k in dados):
-        raise ValueError("Objeto/campos invalidos")
-    if "sp" in dados and (type(dados["sp"]) not in (int, float) or not 20 <= dados["sp"] <= 60):
-        raise ValueError("SP deve ser numero entre 20 e 60")
-    if campo in dados and (type(dados[campo]) not in (bool, int) or dados[campo] not in (0, 1)):
-        raise ValueError("Comando deve ser booleano ou inteiro 0/1")
-    return dados
+while time.ticks_diff(time.ticks_ms(), inicio) < 4000:
+    agora = time.ticks_ms()
 
-def processar_mensagem(topico_bytes, msg_bytes):
-    global setpoint, atuador_ativo
-    try:
-        dados = validar_comando(json.loads(msg_bytes.decode()), "ligar")
-        if "sp" in dados:
-            setpoint = float(dados["sp"])
-        if "ligar" in dados:
-            atuador_ativo = bool(dados["ligar"])
-        print("Atualizado:", setpoint, atuador_ativo)
-    except (ValueError, TypeError, UnicodeError) as exc:
-        print("Comando rejeitado:", exc)
+    if time.ticks_diff(agora, ultimo_a) >= 500:
+        ultimo_a = agora
+        print(f"[{time.ticks_diff(agora, inicio):4d} ms] Tarefa A (a cada 500 ms)")
 
-# Simulando mensagens chegando do Broker
-processar_mensagem(b"pse/turma2026/equipe01/cmd", b'{"sp": 45.5, "ligar": true}')
-processar_mensagem(b"pse/turma2026/equipe01/cmd", b'comando_quebrado')
+    if time.ticks_diff(agora, ultimo_b) >= 1200:
+        ultimo_b = agora
+        print(f"[{time.ticks_diff(agora, inicio):4d} ms] ---> Tarefa B (a cada 1200 ms)")

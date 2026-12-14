@@ -1,33 +1,28 @@
-"""AULA 27 — Persistência em JSON na Memória Flash
+"""AULA 27 — Dicionários ( dict ), Busca e Buffer Circular
 
 OBJETIVO E ENUNCIADO
-Parte 3 — Exercício Prático (Registrador de Limiar e Logs Persistentes) Crie um sistema de
-monitoramento industrial que guarda tanto a configuração do limiar quanto os últimos 5 eventos
-de alarme dentro de um arquivo sistema.json : Potenciômetro ( GPIO 34 ): leitura do sensor ( 0 a
-100% ). Botão SALVAR LIMIAR ( GPIO 18 , PULL_UP ): define o valor atual do potenciômetro como o
-novo limiar_alarme e grava na Flash. Botão RESET FÁBRICA ( GPIO 19 , PULL_UP ): apaga o
-histórico de logs, restaura limiar_alarme = 75 e grava na Flash. LED Verde ( GPIO 25 ): operação
-normal ( leitura = limiar_alarme ). Regras de operação Estrutura padrão de sistema.json :
-{"limiar": 75, "logs": []} . Detecção de borda de alarme: quando a leitura cruzar de normal para
-alarme ( >= limiar ), adicione o valor à lista dados["logs"] (mantendo no máximo os 5 últimos
-registros com pop(0) ) e salve na próxima verificação do programa na Flash — somente na
-transição , nunca repetidamente enquanto permanecer em alarme! Ao pressionar SALVAR , atualize
-dados["limiar"] com a leitura atual e grave na Flash. Ao pressionar FABRICA , restaure
-{"limiar": 75, "logs": []} e grave na Flash. Imprima o status no console a cada 1000 ms usando
-time.ticks_ms() . Verificação obrigatória ao final da aula: Ajuste o potenciômetro para 60% e
-clique em SALVAR — o limiar muda para 60% ? Cruze acima de 60% duas vezes (descendo abaixo de
-60% entre elas) e confirme que logs registrou exatamente 2 eventos (sem gravar em loop). Clique
-em FABRICA e confirme que limiar volta para 75% e logs fica vazio ( [] ). Marco da Aula 27 —
-Conferência Rápida 1 dos Projetos do Parte 3: reserve os últimos 15 minutos da aula para mostrar
-ao professor a FSM básica e a malha de controle/temporização não bloqueante da sua equipe
-operando no Wokwi.
+Parte 3 — Exercício Prático (Caixa-Preta de Anomalias com Busca por ID) Uma máquina industrial
+monitora vibração/corrente no GPIO 34 . O sistema precisa funcionar como uma caixa-preta :
+Potenciômetro ( GPIO 34 ): sinal do sensor ( 0 a 4095 ). Limiar de anomalia: >= 3200 . LED
+Vermelho ( GPIO 26 ) e Buzzer ( GPIO 27 ): sinalizam o disparo da anomalia. Botão Consulta (
+GPIO 18 , PULL_UP ): pausa o monitoramento para buscar um registro pelo seu ID via terminal.
+Regras de operação A cada 0.4 s , grave no buffer circular de 5 posições um dicionário: {"id":
+seq, "valor": leitura, "status": "ALERTA" ou "OK"} . Se a leitura atingir >= 3200 , acenda o LED
+Vermelho, emita um pulso de 150 ms no Buzzer e imprima automaticamente as 5 amostras mais
+recentes em ordem cronológica (mostrando o que aconteceu na próxima verificação do programa
+antes da falha). Ao pressionar o botão BUSCAR ( GPIO 18 ), peça um número de ID via input() e
+use uma função buscar_registro(id_alvo) para exibir os dados daquele registro — ou "ID nao
+encontrado no buffer atual." caso já tenha sido sobrescrito. Verificação obrigatória ao final da
+aula: Deixe o programa rodar por mais de 10 leituras e depois gire o potenciômetro acima de 3200
+: o relatório mostra exatamente as 5 últimas leituras em ordem crescente de ID ? Clique em
+BUSCAR e digite um ID que está entre os últimos 5 — o registro aparece completo? Digite um ID
+antigo (ex.: 1 ) que já foi sobrescrito — o programa informa que não foi encontrado sem gerar
+erro?
 
 CONFERÊNCIA
-A gravação direta pode perder o arquivo se a energia cair durante a escrita. O fallback permite
-reiniciar com padrões; ele não garante recuperar a última versão. Evolua para arquivo
-temporário, duas cópias/versionamento e recuperação, verificando o sistema de arquivos.
-Contabilize gravações; uma leitura oscilando no limiar pode gerar muitas bordas e exige
-histerese ou intervalo mínimo.
+Grave sete IDs em cinco posições e preveja quais ainda podem ser encontrados. O menu input pausa
+a aquisição nesta demonstração; explique essa limitação antes de chamá-la de registrador
+contínuo.
 
 AMBIENTE
 ESP32 clássico com MicroPython. Não execute código machine no CPython.

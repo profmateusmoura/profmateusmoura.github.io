@@ -6,9 +6,9 @@
 window.CATALOGO_MATERIAIS = [
   {
     titulo: 'PSE', subtitulo: 'Programação de Sistemas Embarcados',
-    descricao: 'ESP32 e MicroPython para Mecatrônica: saídas digitais, sensores, filtros, estados, controle e conectividade em uma sequência de 30 aulas.',
+    descricao: 'ESP32 e MicroPython para Mecatrônica: saídas digitais, sensores, filtros, estados, controle e conectividade em uma sequência de 38 aulas.',
     categoria: 'Hardware', nivel: 'Básico a intermediário',
-    detalhes: '30 aulas · 3 partes · 18 projetos · prática completa (.zip)', destaque: 'PSE',
+    detalhes: '38 aulas · 3 partes · 18 projetos · prática completa (.zip)', destaque: 'PSE',
     caminho: 'materiais/pse/index.html', cor: 'azul', disponivel: true,
     temas: ['ESP32', 'MicroPython', 'Wokwi', 'Sensores', 'PWM', 'PID', 'MQTT']
   },

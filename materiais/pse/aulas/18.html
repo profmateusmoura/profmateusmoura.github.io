@@ -1,19 +1,19 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><title>Barramentos I2C e Display OLED SSD1306 · PSE</title><meta name="description" content="Programação de Sistemas Embarcados: ESP32, MicroPython, Wokwi e práticas de Mecatrônica."><script>try{document.documentElement.dataset.theme=localStorage.getItem('pi-theme')||'light'}catch(e){}</script><link rel="stylesheet" href="../../shared/style.css"><link rel="stylesheet" href="../../shared/pygments.css"><link rel="stylesheet" href="../../shared/navigation.css"><link rel="stylesheet" href="../assets/pse.css"></head><body data-course="pse" data-root="../" data-progress-key="pse_v1_progresso" data-page="Barramentos I2C e Display OLED SSD1306"><a class="skip-link" href="#conteudo">Pular para o conteúdo</a><div class="app-frame"><aside class="sidebar" id="sidebar"><a class="portal-return" href="../../../index.html" aria-label="Voltar ao portal de materiais"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg><span>Todos os materiais</span></a><a class="brand" href="../index.html"><span class="brand-mark"><svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg></span><span><strong>PSE</strong><small>Sistemas Embarcados</small></span></a><nav class="site-nav" aria-label="Aulas de PSE"><div class="sidebar-section-title"><a href="../parte-1.html">1. Base e Acionamentos</a></div><a class="nav-module" href="../aulas/01.html"><span class="nav-index">01</span><span class="nav-label">Primeiro Programa e Saídas Digitais</span><span data-visited="01" class="visit-dot"></span></a><a class="nav-module" href="../aulas/02.html"><span class="nav-index">02</span><span class="nav-label">Algoritmo, Pseudocódigo e Morse</span><span data-visited="02" class="visit-dot"></span></a><a class="nav-module" href="../aulas/03.html"><span class="nav-index">03</span><span class="nav-label">Entradas Digitais, Pull-down e Pin.PULL_UP</span><span data-visited="03" class="visit-dot"></span></a><a class="nav-module" href="../aulas/04.html"><span class="nav-index">04</span><span class="nav-label">Entrada Analógica (ADC1) e Console</span><span data-visited="04" class="visit-dot"></span></a><a class="nav-module" href="../aulas/05.html"><span class="nav-index">05</span><span class="nav-label">Operadores, Conversão de Escala e Limites</span><span data-visited="05" class="visit-dot"></span></a><a class="nav-module" href="../aulas/06.html"><span class="nav-index">06</span><span class="nav-label">Condicionais ( if/elif/else ) e Histerese</span><span data-visited="06" class="visit-dot"></span></a><a class="nav-module" href="../aulas/07.html"><span class="nav-index">07</span><span class="nav-label">Detecção de Borda e Debounce</span><span data-visited="07" class="visit-dot"></span></a><a class="nav-module" href="../aulas/08.html"><span class="nav-index">08</span><span class="nav-label">Seleção de Modos e Laço for</span><span data-visited="08" class="visit-dot"></span></a><a class="nav-module" href="../aulas/09.html"><span class="nav-index">09</span><span class="nav-label">Laço while e Saída PWM</span><span data-visited="09" class="visit-dot"></span></a><a class="nav-module" href="../aulas/10.html"><span class="nav-index">10</span><span class="nav-label">Intertravamento e Prioridade de Emergência</span><span data-visited="10" class="visit-dot"></span></a><div class="sidebar-section-title"><a href="../parte-2.html">2. Sensores e Sinais</a></div><a class="nav-module" href="../aulas/11.html"><span class="nav-index">11</span><span class="nav-label">Funções, Parâmetros, Retorno e Escopo</span><span data-visited="11" class="visit-dot"></span></a><a class="nav-module" href="../aulas/12.html"><span class="nav-index">12</span><span class="nav-label">Divisor de Tensão e adc.read_uv()</span><span data-visited="12" class="visit-dot"></span></a><a class="nav-module" href="../aulas/13.html"><span class="nav-index">13</span><span class="nav-label">Listas ( list ), Índices e Extremos</span><span data-visited="13" class="visit-dot"></span></a><a class="nav-module" href="../aulas/14.html"><span class="nav-index">14</span><span class="nav-label">Filtro de Média Móvel e Filtro RC</span><span data-visited="14" class="visit-dot"></span></a><a class="nav-module" href="../aulas/15.html"><span class="nav-index">15</span><span class="nav-label">Filtro de Mediana e Rejeição de Outliers</span><span data-visited="15" class="visit-dot"></span></a><a class="nav-module" href="../aulas/16.html"><span class="nav-index">16</span><span class="nav-label">Linearização de NTC 10k e Comparação de Medidas</span><span data-visited="16" class="visit-dot"></span></a><a class="nav-module" href="../aulas/17.html"><span class="nav-index">17</span><span class="nav-label">Matrizes e Teclado 4×4 sem Biblioteca</span><span data-visited="17" class="visit-dot"></span></a><a class="nav-module active" href="../aulas/18.html" aria-current="page"><span class="nav-index">18</span><span class="nav-label">Barramentos I2C e Display OLED SSD1306</span><span data-visited="18" class="visit-dot"></span></a><a class="nav-module" href="../aulas/19.html"><span class="nav-index">19</span><span class="nav-label">Dicionários ( dict ), Busca e Buffer Circular</span><span data-visited="19" class="visit-dot"></span></a><a class="nav-module" href="../aulas/20.html"><span class="nav-index">20</span><span class="nav-label">Menu de Operação e Relatório Padronizado</span><span data-visited="20" class="visit-dot"></span></a><div class="sidebar-section-title"><a href="../parte-3.html">3. Controle e Conectividade</a></div><a class="nav-module" href="../aulas/21.html"><span class="nav-index">21</span><span class="nav-label">Temporização Não Bloqueante ( ticks_ms )</span><span data-visited="21" class="visit-dot"></span></a><a class="nav-module" href="../aulas/22.html"><span class="nav-index">22</span><span class="nav-label">Máquina de Estados Finitos (FSM)</span><span data-visited="22" class="visit-dot"></span></a><a class="nav-module" href="../aulas/23.html"><span class="nav-index">23</span><span class="nav-label">Interrupções de Hardware ( Pin.irq ) e Flags</span><span data-visited="23" class="visit-dot"></span></a><a class="nav-module" href="../aulas/24.html"><span class="nav-index">24</span><span class="nav-label">Atuadores: Servo Motor e Ponte H</span><span data-visited="24" class="visit-dot"></span></a><a class="nav-module" href="../aulas/25.html"><span class="nav-index">25</span><span class="nav-label">Controle em Malha Fechada (Proporcional P)</span><span data-visited="25" class="visit-dot"></span></a><a class="nav-module" href="../aulas/26.html"><span class="nav-index">26</span><span class="nav-label">Controle PI e PID Básico com Anti-Windup</span><span data-visited="26" class="visit-dot"></span></a><a class="nav-module" href="../aulas/27.html"><span class="nav-index">27</span><span class="nav-label">Persistência em JSON na Memória Flash</span><span data-visited="27" class="visit-dot"></span></a><a class="nav-module" href="../aulas/28.html"><span class="nav-index">28</span><span class="nav-label">Conectividade Wi-Fi e Servidor Web / API JSON</span><span data-visited="28" class="visit-dot"></span></a><a class="nav-module" href="../aulas/29.html"><span class="nav-index">29</span><span class="nav-label">Protocolo MQTT e Telemetria IoT</span><span data-visited="29" class="visit-dot"></span></a><a class="nav-module" href="../aulas/30.html"><span class="nav-index">30</span><span class="nav-label">Arquitetura Integrada: FSM, PID e Watchdog ( WDT )</span><span data-visited="30" class="visit-dot"></span></a><a class="nav-module" href="../avaliacao.html"><span class="nav-index">✓</span><span class="nav-label">Projetos e avaliação</span></a></nav><div class="sidebar-foot"><div class="progress-title">Seu percurso <span id="progress-count">0/30</span></div><div class="progress-bar"><span id="progress-line" style="width:0%"></span></div><p>Seu progresso fica salvo apenas neste navegador.</p></div></aside><div class="main-area"><header class="topbar"><div class="top-left"><button type="button" class="icon-button menu-toggle" id="menu-toggle" aria-label="Abrir menu" aria-controls="sidebar" aria-expanded="false"><svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><a href="../index.html" class="top-home">PSE <span class="top-sep">/</span> <span class="top-current">Barramentos I2C e Display OLED SSD1306</span></a></div><div class="top-actions"><a class="icon-button portal-top" href="../../../index.html" aria-label="Voltar a todos os materiais" title="Todos os materiais"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg><span>Materiais</span></a><button type="button" class="search-open" id="search-open"><svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span>Buscar no material</span><kbd>Ctrl K</kbd></button><button type="button" class="icon-button theme-toggle" id="theme-toggle" aria-label="Alternar tema claro e escuro"><svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.1A8 8 0 0 1 9.9 3.5 8 8 0 1 0 20.5 14.1Z"/></svg></button></div></header><main id="conteudo"><div class="reading-layout"><article class="article"><div class="article-header"><div class="article-path">PSE · AULA 18</div><h1>Barramentos I2C e Display OLED SSD1306</h1></div><div class="article-content pse-content"><p class="part-trail"><a href="../parte-2.html">Parte 2 · Sensores e Sinais</a> <span>Aula 18 de 30</span></p><section class="lesson-bridge"><h2 id="sec-01">O endereço faz parte do diagnóstico</h2><p>SDA e SCL precisam de pull-ups para 3,3 V; muitos módulos já os incluem, e resistores em paralelo alteram o valor equivalente. Os GPIO 21/22 são uma escolha desta montagem. 0x3C é o endereço esperado para o OLED; scan vazio não prova uma causa única.</p><p><strong>Experimente e explique:</strong> Antes de criar o display, confira a presença de 0x3C. Não use o primeiro endereço da lista como se ele necessariamente fosse o OLED. O pacote inclui o driver didático ssd1306.py usado nestas páginas.</p></section><p class="subtitle">
-      Compartilhando dois fios (<code>SDA</code> e <code>SCL</code>) entre múltiplos dispositivos digitais, descobrindo endereços com <code>i2c.scan()</code> e construindo uma IHM local em tela OLED 128×64.
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><title>Intertravamento e Prioridade de Emergência · PSE</title><meta name="description" content="Programação de Sistemas Embarcados: ESP32, MicroPython, Wokwi e práticas de Mecatrônica."><script>try{document.documentElement.dataset.theme=localStorage.getItem('pi-theme')||'light'}catch(e){}</script><link rel="stylesheet" href="../../shared/style.css"><link rel="stylesheet" href="../../shared/pygments.css"><link rel="stylesheet" href="../../shared/navigation.css"><link rel="stylesheet" href="../assets/pse.css"></head><body data-course="pse" data-root="../" data-progress-key="pse_v2_progresso" data-page="Intertravamento e Prioridade de Emergência"><a class="skip-link" href="#conteudo">Pular para o conteúdo</a><div class="app-frame"><aside class="sidebar" id="sidebar"><a class="portal-return" href="../../../index.html" aria-label="Voltar ao portal de materiais"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg><span>Todos os materiais</span></a><a class="brand" href="../index.html"><span class="brand-mark"><svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg></span><span><strong>PSE</strong><small>Sistemas Embarcados</small></span></a><nav class="site-nav" aria-label="Aulas de PSE"><div class="sidebar-section-title"><a href="../parte-1.html">Base e Acionamentos</a></div><a class="nav-module" href="../aulas/01.html"><span class="nav-index">01</span><span class="nav-label">Pensar um sistema no papel: entrada, processamento e saída</span><span data-visited="01" class="visit-dot"></span></a><a class="nav-module" href="../aulas/02.html"><span class="nav-index">02</span><span class="nav-label">Algoritmo, fluxograma e pseudocódigo</span><span data-visited="02" class="visit-dot"></span></a><a class="nav-module" href="../aulas/03.html"><span class="nav-index">03</span><span class="nav-label">Primeiro programa: ambiente, print e sequência</span><span data-visited="03" class="visit-dot"></span></a><a class="nav-module" href="../aulas/04.html"><span class="nav-index">04</span><span class="nav-label">Variáveis, valores e nomes</span><span data-visited="04" class="visit-dot"></span></a><a class="nav-module" href="../aulas/05.html"><span class="nav-index">05</span><span class="nav-label">Sequência temporal: import e pausas</span><span data-visited="05" class="visit-dot"></span></a><a class="nav-module" href="../aulas/06.html"><span class="nav-index">06</span><span class="nav-label">Comparações e decisões: se e senão</span><span data-visited="06" class="visit-dot"></span></a><a class="nav-module" href="../aulas/07.html"><span class="nav-index">07</span><span class="nav-label">Repetições e o modelo configuração + laço</span><span data-visited="07" class="visit-dot"></span></a><a class="nav-module" href="../aulas/08.html"><span class="nav-index">08</span><span class="nav-label">Depurar e preparar a primeira bancada</span><span data-visited="08" class="visit-dot"></span></a><a class="nav-module" href="../aulas/09.html"><span class="nav-index">09</span><span class="nav-label">Primeiro Programa e Saídas Digitais</span><span data-visited="09" class="visit-dot"></span></a><a class="nav-module" href="../aulas/10.html"><span class="nav-index">10</span><span class="nav-label">Algoritmo, Pseudocódigo e Morse</span><span data-visited="10" class="visit-dot"></span></a><a class="nav-module" href="../aulas/11.html"><span class="nav-index">11</span><span class="nav-label">Entradas Digitais, Pull-down e Pin.PULL_UP</span><span data-visited="11" class="visit-dot"></span></a><a class="nav-module" href="../aulas/12.html"><span class="nav-index">12</span><span class="nav-label">Entrada Analógica (ADC1) e Console</span><span data-visited="12" class="visit-dot"></span></a><a class="nav-module" href="../aulas/13.html"><span class="nav-index">13</span><span class="nav-label">Operadores, Conversão de Escala e Limites</span><span data-visited="13" class="visit-dot"></span></a><a class="nav-module" href="../aulas/14.html"><span class="nav-index">14</span><span class="nav-label">Condicionais ( if/elif/else ) e Histerese</span><span data-visited="14" class="visit-dot"></span></a><a class="nav-module" href="../aulas/15.html"><span class="nav-index">15</span><span class="nav-label">Detecção de Borda e Debounce</span><span data-visited="15" class="visit-dot"></span></a><a class="nav-module" href="../aulas/16.html"><span class="nav-index">16</span><span class="nav-label">Seleção de Modos e Laço for</span><span data-visited="16" class="visit-dot"></span></a><a class="nav-module" href="../aulas/17.html"><span class="nav-index">17</span><span class="nav-label">Laço while e Saída PWM</span><span data-visited="17" class="visit-dot"></span></a><a class="nav-module active" href="../aulas/18.html" aria-current="page"><span class="nav-index">18</span><span class="nav-label">Intertravamento e Prioridade de Emergência</span><span data-visited="18" class="visit-dot"></span></a><div class="sidebar-section-title"><a href="../parte-2.html">Sensores e Sinais</a></div><a class="nav-module" href="../aulas/19.html"><span class="nav-index">19</span><span class="nav-label">Funções, Parâmetros, Retorno e Escopo</span><span data-visited="19" class="visit-dot"></span></a><a class="nav-module" href="../aulas/20.html"><span class="nav-index">20</span><span class="nav-label">Divisor de Tensão e adc.read_uv()</span><span data-visited="20" class="visit-dot"></span></a><a class="nav-module" href="../aulas/21.html"><span class="nav-index">21</span><span class="nav-label">Listas ( list ), Índices e Extremos</span><span data-visited="21" class="visit-dot"></span></a><a class="nav-module" href="../aulas/22.html"><span class="nav-index">22</span><span class="nav-label">Filtro de Média Móvel e Filtro RC</span><span data-visited="22" class="visit-dot"></span></a><a class="nav-module" href="../aulas/23.html"><span class="nav-index">23</span><span class="nav-label">Filtro de Mediana e Rejeição de Outliers</span><span data-visited="23" class="visit-dot"></span></a><a class="nav-module" href="../aulas/24.html"><span class="nav-index">24</span><span class="nav-label">Linearização de NTC 10k e Comparação de Medidas</span><span data-visited="24" class="visit-dot"></span></a><a class="nav-module" href="../aulas/25.html"><span class="nav-index">25</span><span class="nav-label">Matrizes e Teclado 4×4 sem Biblioteca</span><span data-visited="25" class="visit-dot"></span></a><a class="nav-module" href="../aulas/26.html"><span class="nav-index">26</span><span class="nav-label">Barramentos I2C e Display OLED SSD1306</span><span data-visited="26" class="visit-dot"></span></a><a class="nav-module" href="../aulas/27.html"><span class="nav-index">27</span><span class="nav-label">Dicionários ( dict ), Busca e Buffer Circular</span><span data-visited="27" class="visit-dot"></span></a><a class="nav-module" href="../aulas/28.html"><span class="nav-index">28</span><span class="nav-label">Menu de Operação e Relatório Padronizado</span><span data-visited="28" class="visit-dot"></span></a><div class="sidebar-section-title"><a href="../parte-3.html">Controle e Conectividade</a></div><a class="nav-module" href="../aulas/29.html"><span class="nav-index">29</span><span class="nav-label">Temporização Não Bloqueante ( ticks_ms )</span><span data-visited="29" class="visit-dot"></span></a><a class="nav-module" href="../aulas/30.html"><span class="nav-index">30</span><span class="nav-label">Máquina de Estados Finitos (FSM)</span><span data-visited="30" class="visit-dot"></span></a><a class="nav-module" href="../aulas/31.html"><span class="nav-index">31</span><span class="nav-label">Interrupções de Hardware ( Pin.irq ) e Flags</span><span data-visited="31" class="visit-dot"></span></a><a class="nav-module" href="../aulas/32.html"><span class="nav-index">32</span><span class="nav-label">Atuadores: Servo Motor e Ponte H</span><span data-visited="32" class="visit-dot"></span></a><a class="nav-module" href="../aulas/33.html"><span class="nav-index">33</span><span class="nav-label">Controle em Malha Fechada (Proporcional P)</span><span data-visited="33" class="visit-dot"></span></a><a class="nav-module" href="../aulas/34.html"><span class="nav-index">34</span><span class="nav-label">Controle PI e PID Básico com Anti-Windup</span><span data-visited="34" class="visit-dot"></span></a><a class="nav-module" href="../aulas/35.html"><span class="nav-index">35</span><span class="nav-label">Persistência em JSON na Memória Flash</span><span data-visited="35" class="visit-dot"></span></a><a class="nav-module" href="../aulas/36.html"><span class="nav-index">36</span><span class="nav-label">Conectividade Wi-Fi e Servidor Web / API JSON</span><span data-visited="36" class="visit-dot"></span></a><a class="nav-module" href="../aulas/37.html"><span class="nav-index">37</span><span class="nav-label">Protocolo MQTT e Telemetria IoT</span><span data-visited="37" class="visit-dot"></span></a><a class="nav-module" href="../aulas/38.html"><span class="nav-index">38</span><span class="nav-label">Arquitetura Integrada: FSM, PID e Watchdog ( WDT )</span><span data-visited="38" class="visit-dot"></span></a><a class="nav-module" href="../guia-codigo.html"><span class="nav-index">?</span><span class="nav-label">Guia de código</span></a><a class="nav-module" href="../guia-bancada.html"><span class="nav-index">⚙</span><span class="nav-label">Guia de bancada</span></a><a class="nav-module" href="../avaliacao.html"><span class="nav-index">✓</span><span class="nav-label">Avaliação</span></a></nav><div class="sidebar-foot"><div class="progress-title">Seu percurso <span id="progress-count">0/38</span></div><div class="progress-bar"><span id="progress-line" style="width:0%"></span></div><p>Seu progresso fica salvo apenas neste navegador.</p></div></aside><div class="main-area"><header class="topbar"><div class="top-left"><button type="button" class="icon-button menu-toggle" id="menu-toggle" aria-label="Abrir menu" aria-controls="sidebar" aria-expanded="false"><svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><a href="../index.html" class="top-home">PSE <span class="top-sep">/</span> <span class="top-current">Intertravamento e Prioridade de Emergência</span></a></div><div class="top-actions"><a class="icon-button portal-top" href="../../../index.html" aria-label="Voltar a todos os materiais" title="Todos os materiais"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg><span>Materiais</span></a><button type="button" class="search-open" id="search-open"><svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span>Buscar no material</span><kbd>Ctrl K</kbd></button><button type="button" class="icon-button theme-toggle" id="theme-toggle" aria-label="Alternar tema claro e escuro"><svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.1A8 8 0 0 1 9.9 3.5 8 8 0 1 0 20.5 14.1Z"/></svg></button></div></header><main id="conteudo"><div class="reading-layout"><article class="article"><div class="article-header"><div class="article-path">PSE · AULA 18</div><h1>Intertravamento e Prioridade de Emergência</h1></div><div class="article-content pse-content"><p class="part-trail"><a href="../parte-1.html">Parte 1 · Base e Acionamentos</a> <span>Aula 18 de 38</span></p><section class="lesson-bridge"><h2 id="sec-01">Prioridade lógica e ordem das escritas</h2><p>Se duas saídas comandam sentidos opostos, desligue a saída anterior antes de ligar a outra. A ordem inversa permite um instante com ambas ligadas, mesmo que a tabela de decisões pareça correta. Nos exemplos, as cargas são LEDs.</p><p><strong>Experimente e explique:</strong> Teste avançar → recuar e recuar → avançar, além dos botões simultâneos. Um portão ou prensa real exige circuito de segurança e intertravamento físico dimensionados: este firmware demonstra lógica de prioridade e não constitui parada de emergência certificada.</p></section><p class="subtitle">
+      Impedindo acionamentos conflitantes (como motor horário e anti-horário ao mesmo tempo) e garantindo que a emergência vença qualquer outro comando.
     </p>
 
     <div class="meta-grid">
       <div class="meta-card">
         <strong>Objetivo</strong>
-        Usar <code>machine.I2C</code>, interpretar endereços hexadecimais e exibir medições formatadas no OLED SSD1306.
+        Estruturar uma árvore de prioridades em <code>if / elif / else</code> para intertravamento mútuo e parada segura.
       </div>
       <div class="meta-card">
         <strong>Modo da Aula</strong>
-        Aula de conceito: <code>diagram.json</code> completo para colar no Wokwi.
+        Última aula de conceito: <code>diagram.json</code> completo para colar no Wokwi.
       </div>
       <div class="meta-card">
         <strong>Hardware</strong>
-        ESP32 DevKitC (ESP32 clássico) + OLED SSD1306 I2C (<code>GPIO 21/22</code>) + NTC 10 kΩ (<code>GPIO 34</code>) + DHT22 (<code>GPIO 18</code>).
+        ESP32 DevKitC (ESP32 clássico) + 2 Botões + Chave Emergência + Fim de Curso + 3 LEDs/Relés.
       </div>
     </div>
 
@@ -21,149 +21,90 @@
     <section>
       <h2 id="sec-02">Parte 1 — Aquecimento no Terminal (REPL, sem fios)</h2>
       <p>
-        No barramento <strong>I2C</strong>, vários sensores e displays dividem os mesmos dois fios. Para o ESP32 saber com quem está falando, cada módulo possui um <strong>endereço hexadecimal</strong> único (ex.: <code>0x3c</code> para OLED, <code>0x68</code> para MPU-6050, <code>0x23</code> para BH1750).
+        Em comandos elétricos e mecatrônica, a <strong>ordem dos <code>if / elif / else</code></strong> define a segurança da máquina.
+        Se você colocar dois <code>if</code> independentes para <em>Avança</em> e <em>Recua</em>, apertar ambos ao mesmo tempo liga os dois relés juntos (curto-circuito ou quebra mecânica).
       </p>
 
-      <h3>Exemplo copiável — Endereços Hexadecimais e Limite de Tela (16 caracteres)</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Prioridade</th>
+            <th>Condição</th>
+            <th>Ação Obrigatória</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1º (Máxima)</strong></td>
+            <td>Emergência acionada</td>
+            <td>Desliga <strong>todas</strong> as saídas de potência e liga o alarme.</td>
+          </tr>
+          <tr>
+            <td><strong>2º (Intertravamento)</strong></td>
+            <td>Avança <strong>e</strong> Recua pressionados juntos</td>
+            <td>Desliga ambas as saídas (bloqueio de conflito).</td>
+          </tr>
+          <tr>
+            <td><strong>3º (Operação)</strong></td>
+            <td>Apenas Avança <em>ou</em> apenas Recua</td>
+            <td>Aciona somente o sentido solicitado.</td>
+          </tr>
+          <tr>
+            <td><strong>4º (Repouso)</strong></td>
+            <td>Nenhum comando ativo</td>
+            <td>Mantém tudo desligado.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>Exemplo copiável — Testando a árvore de prioridades no Terminal</h3>
       <div class="code-group">
 
-        <div class="code-shell"><div class="code-head"><span>MicroPython · terminal</span><button type="button" class="copy-code" aria-label="Copiar MicroPython · terminal">Copiar</button></div><pre class="highlight"><code>enderecos_encontrados = [60, 104]   # Retorno tipico de i2c.scan() em decimal
+        <div class="code-shell"><div class="code-head"><span>MicroPython · terminal</span><button type="button" class="copy-code" aria-label="Copiar MicroPython · terminal">Copiar</button></div><pre class="highlight"><code>cenarios = [
+    (False, True,  False),  # So avanca
+    (False, False, True),   # So recua
+    (False, True,  True),   # Conflito!
+    (True,  True,  False),  # Emergencia durante avanco!
+]
 
-for addr in enderecos_encontrados:
-    print(f&quot;Decimal: {addr:3d} -&gt; Hexadecimal: {hex(addr)}&quot;)
+for emerg, avanca, recua in cenarios:
+    if emerg:
+        estado = &quot;EMERGENCIA -&gt; Tudo desligado + Alarme&quot;
+    elif avanca and recua:
+        estado = &quot;CONFLITO -&gt; Intertravado (desligado)&quot;
+    elif avanca:
+        estado = &quot;AVANCANDO&quot;
+    elif recua:
+        estado = &quot;RECUANDO&quot;
+    else:
+        estado = &quot;PARADO&quot;
 
-# Um OLED 128x64 com fonte padrao (8x8 px) comporta 16 caracteres por linha!
-linha = f&quot;NTC: {25.43:5.1f} C&quot;
-print(f&quot;Texto: &#x27;{linha}&#x27; | Tamanho: {len(linha)}/16 caracteres&quot;)
+    print(f&quot;E={emerg} A={avanca} R={recua}  =&gt;  {estado}&quot;)
 </code></pre></div>
       </div>
 
       <div class="callout">
-        <strong>Previsão antes de rodar:</strong> quanto vale <code>hex(60)</code>? E se uma string tiver <code>22</code> caracteres em um display de <code>128 px</code> de largura (<code>16</code> caracteres por linha), o que acontece com o final do texto?
+        <strong>Previsão antes de rodar:</strong> no quarto cenário (<code>emerg=True</code> e <code>avanca=True</code>), por que o código <strong>nunca</strong> entra no bloco <code>elif avanca:</code>?
       </div>
 
       <h3>Bateria rápida no Terminal (3 microexercícios)</h3>
       <ol>
-        <li><strong>Tabela de dispositivos:</strong> crie um dicionário <code>DISPOSITIVOS = {0x3c: "OLED SSD1306", 0x68: "MPU-6050", 0x23: "BH1750"}</code> e imprima o nome correspondente para o endereço <code>60</code>.</li>
-        <li><strong>Ajuste de linha curta:</strong> formate <code>ntc = 26.84</code> e <code>dig = 25.00</code> em duas strings de no máximo 16 caracteres cada (ex.: <code>"NTC: 26.8 C"</code>).</li>
-        <li><strong>Coordenadas Y do OLED:</strong> se cada linha de texto ocupa 8 pixels de altura e deixamos 8 pixels de respiro entre linhas, quais são os valores de <code>y</code> para 4 linhas bem distribuídas em 64 pixels? (Dica: <code>0, 16, 32, 48</code>).</li>
+        <li><strong>Inversão perigosa:</strong> mova o bloco <code>if avanca:</code> para <strong>antes</strong> de <code>if emerg:</code> no exemplo acima, rode novamente e observe o risco criado.</li>
+        <li><strong>Intertravamento com fim de curso:</strong> adicione uma variável <code>fim_curso = True</code> e altere o bloco de avanço para <code>elif avanca and not fim_curso:</code>. Teste com <code>fim_curso = True</code> e <code>False</code>.</li>
+        <li><strong>Prensa bi-manual:</strong> dadas <code>emerg</code>, <code>btn_esq</code> e <code>btn_dir</code>, imprima <code>"PRENSA ATIVA"</code> somente quando <code>not emerg and btn_esq and btn_dir</code>.</li>
       </ol>
     </section>
 
     <!-- PARTE 2 -->
     <section>
-      <h2 id="sec-03">Parte 2 — Pinagem Padrão I2C no ESP32 e Driver <code>ssd1306.py</code></h2>
-      <table>
-        <thead>
-          <tr>
-            <th>Sinal I2C</th>
-            <th>Pino Padrão ESP32</th>
-            <th>Função</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><code>SDA</code></td>
-            <td><code>GPIO 21</code></td>
-            <td>Linha bidirecional de dados (<em>Serial Data</em>).</td>
-          </tr>
-          <tr>
-            <td><code>SCL</code></td>
-            <td><code>GPIO 22</code></td>
-            <td>Sinal de relógio gerado pelo Mestre (<em>Serial Clock</em>).</td>
-          </tr>
-        </tbody>
-      </table>
-
-      <div class="callout warn">
-        <strong>Passo obrigatório (Wokwi e Bancada Física):</strong> o MicroPython não traz o driver <code>ssd1306.py</code> embutido no firmware padrão. No Wokwi (ou no Thonny), crie uma nova aba/arquivo chamado <strong><code>ssd1306.py</code></strong> e cole o driver didático abaixo antes de rodar o <code>main.py</code>.
-      </div>
-
-      <details>
-        <summary>Copiar arquivo de biblioteca: ssd1306.py (salvar na mesma pasta do main.py)</summary>
-        <div class="code-group">
-
-          <div class="code-shell"><div class="code-head"><span>ssd1306.py · driver do OLED</span><button type="button" class="copy-code" aria-label="Copiar ssd1306.py · driver do OLED">Copiar</button></div><pre class="highlight"><code>from micropython import const
-import framebuf
-
-SET_CONTRAST = const(0x81)
-SET_ENTIRE_ON = const(0xA4)
-SET_NORM_INV = const(0xA6)
-SET_DISP = const(0xAE)
-SET_MEM_ADDR = const(0x20)
-SET_COL_ADDR = const(0x21)
-SET_PAGE_ADDR = const(0x22)
-SET_DISP_START_LINE = const(0x40)
-SET_SEG_REMAP = const(0xA0)
-SET_MUX_RATIO = const(0xA8)
-SET_COM_OUT_DIR = const(0xC0)
-SET_DISP_OFFSET = const(0xD3)
-SET_COM_PIN_CFG = const(0xDA)
-SET_DISP_CLK_DIV = const(0xD5)
-SET_PRECHARGE = const(0xD9)
-SET_VCOM_DESEL = const(0xDB)
-SET_CHARGE_PUMP = const(0x8D)
-
-class SSD1306(framebuf.FrameBuffer):
-    def __init__(self, width, height, external_vcc):
-        self.width = width
-        self.height = height
-        self.external_vcc = external_vcc
-        self.pages = self.height // 8
-        self.buffer = bytearray(self.pages * self.width)
-        super().__init__(self.buffer, self.width, self.height, framebuf.MONO_VLSB)
-        self.init_display()
-
-    def init_display(self):
-        for cmd in (
-            SET_DISP | 0x00, SET_MEM_ADDR, 0x00, SET_DISP_START_LINE | 0x00,
-            SET_SEG_REMAP | 0x01, SET_MUX_RATIO, self.height - 1,
-            SET_COM_OUT_DIR | 0x08, SET_DISP_OFFSET, 0x00,
-            SET_COM_PIN_CFG, 0x02 if self.width &gt; 2 * self.height else 0x12,
-            SET_DISP_CLK_DIV, 0x80, SET_PRECHARGE, 0x22 if self.external_vcc else 0xF1,
-            SET_VCOM_DESEL, 0x30, SET_CONTRAST, 0xFF, SET_ENTIRE_ON,
-            SET_NORM_INV, SET_CHARGE_PUMP, 0x10 if self.external_vcc else 0x14,
-            SET_DISP | 0x01,
-        ):
-            self.write_cmd(cmd)
-        self.fill(0)
-        self.show()
-
-    def show(self):
-        self.write_cmd(SET_COL_ADDR); self.write_cmd(0); self.write_cmd(self.width - 1)
-        self.write_cmd(SET_PAGE_ADDR); self.write_cmd(0); self.write_cmd(self.pages - 1)
-        self.write_data(self.buffer)
-
-class SSD1306_I2C(SSD1306):
-    def __init__(self, width, height, i2c, addr=0x3C, external_vcc=False):
-        self.i2c = i2c
-        self.addr = addr
-        self.temp = bytearray(2)
-        self.write_list = [b&quot;\x40&quot;, None]
-        super().__init__(width, height, external_vcc)
-
-    def write_cmd(self, cmd):
-        self.temp[0] = 0x80
-        self.temp[1] = cmd
-        self.i2c.writeto(self.addr, self.temp)
-
-    def write_data(self, buf):
-        self.write_list[1] = buf
-        self.i2c.writevto(self.addr, self.write_list)
-</code></pre></div>
-        </div>
-      </details>
-    </section>
-
-    <!-- PARTE 3 -->
-    <section>
-      <h2 id="sec-04">Parte 3 — Demonstração Guiada (Scanner I2C + Tela Inicial OLED)</h2>
+      <h2 id="sec-03">Parte 2 — Demonstração Guiada (Comando de Motor Reversível)</h2>
       <p>
-        Sempre que montar um circuito I2C na bancada, o primeiro teste de diagnóstico é rodar <code>i2c.scan()</code>. Se a lista voltar vazia (<code>[]</code>), há fio invertido (<code>SDA/SCL</code>) ou falta de alimentação.
+        Dois botões (<code>GPIO 18</code> e <code>GPIO 19</code>) comandam o sentido do motor (LED Verde = Avança, LED Amarelo = Recua).
+        Uma chave deslizante no <code>GPIO 21</code> simula o <strong>botão cogumelo de emergência</strong> (<code>0 = Emergência ativa</code>) e acende o LED Vermelho de alarme (<code>GPIO 27</code>).
       </p>
 
       <details>
-        <summary>Copiar circuito Wokwi (diagram.json) — Demonstração (ESP32 + OLED SSD1306)</summary>
+        <summary>Copiar circuito Wokwi (diagram.json) — Demonstração (Motor Reversível)</summary>
         <div class="code-group">
 
           <div class="code-shell"><div class="code-head"><span>diagram.json · demonstração</span><button type="button" class="copy-code" aria-label="Copiar diagram.json · demonstração">Copiar</button></div><pre class="highlight"><code>{
@@ -172,13 +113,32 @@ class SSD1306_I2C(SSD1306):
   &quot;editor&quot;: &quot;wokwi&quot;,
   &quot;parts&quot;: [
     { &quot;type&quot;: &quot;board-esp32-devkit-c-v4&quot;, &quot;id&quot;: &quot;esp&quot;, &quot;top&quot;: 0, &quot;left&quot;: 0 },
-    { &quot;type&quot;: &quot;board-ssd1306&quot;, &quot;id&quot;: &quot;oled1&quot;, &quot;top&quot;: -20, &quot;left&quot;: 180, &quot;attrs&quot;: {} }
+    { &quot;type&quot;: &quot;wokwi-pushbutton&quot;, &quot;id&quot;: &quot;btn_av&quot;, &quot;top&quot;: -70, &quot;left&quot;: -155, &quot;attrs&quot;: { &quot;color&quot;: &quot;green&quot;, &quot;label&quot;: &quot;AVANCA&quot; } },
+    { &quot;type&quot;: &quot;wokwi-pushbutton&quot;, &quot;id&quot;: &quot;btn_rec&quot;, &quot;top&quot;: 10, &quot;left&quot;: -155, &quot;attrs&quot;: { &quot;color&quot;: &quot;yellow&quot;, &quot;label&quot;: &quot;RECUA&quot; } },
+    { &quot;type&quot;: &quot;wokwi-slide-switch&quot;, &quot;id&quot;: &quot;sw_emg&quot;, &quot;top&quot;: 100, &quot;left&quot;: -150, &quot;attrs&quot;: {} },
+    { &quot;type&quot;: &quot;wokwi-led&quot;, &quot;id&quot;: &quot;led_av&quot;, &quot;top&quot;: -55, &quot;left&quot;: 185, &quot;attrs&quot;: { &quot;color&quot;: &quot;green&quot; } },
+    { &quot;type&quot;: &quot;wokwi-led&quot;, &quot;id&quot;: &quot;led_rec&quot;, &quot;top&quot;: 15, &quot;left&quot;: 185, &quot;attrs&quot;: { &quot;color&quot;: &quot;yellow&quot; } },
+    { &quot;type&quot;: &quot;wokwi-led&quot;, &quot;id&quot;: &quot;led_alm&quot;, &quot;top&quot;: 85, &quot;left&quot;: 185, &quot;attrs&quot;: { &quot;color&quot;: &quot;red&quot; } },
+    { &quot;type&quot;: &quot;wokwi-resistor&quot;, &quot;id&quot;: &quot;r1&quot;, &quot;top&quot;: 0, &quot;left&quot;: 115, &quot;attrs&quot;: { &quot;value&quot;: &quot;220&quot; } },
+    { &quot;type&quot;: &quot;wokwi-resistor&quot;, &quot;id&quot;: &quot;r2&quot;, &quot;top&quot;: 70, &quot;left&quot;: 115, &quot;attrs&quot;: { &quot;value&quot;: &quot;220&quot; } },
+    { &quot;type&quot;: &quot;wokwi-resistor&quot;, &quot;id&quot;: &quot;r3&quot;, &quot;top&quot;: 140, &quot;left&quot;: 115, &quot;attrs&quot;: { &quot;value&quot;: &quot;220&quot; } }
   ],
   &quot;connections&quot;: [
-    [ &quot;oled1:VCC&quot;, &quot;esp:3V3&quot;, &quot;red&quot;, [] ],
-    [ &quot;oled1:GND&quot;, &quot;esp:GND.2&quot;, &quot;black&quot;, [] ],
-    [ &quot;oled1:SDA&quot;, &quot;esp:21&quot;, &quot;blue&quot;, [] ],
-    [ &quot;oled1:SCL&quot;, &quot;esp:22&quot;, &quot;yellow&quot;, [] ]
+    [ &quot;btn_av:1.l&quot;, &quot;esp:18&quot;, &quot;green&quot;, [] ],
+    [ &quot;btn_av:2.l&quot;, &quot;esp:GND.1&quot;, &quot;black&quot;, [] ],
+    [ &quot;btn_rec:1.l&quot;, &quot;esp:19&quot;, &quot;gold&quot;, [] ],
+    [ &quot;btn_rec:2.l&quot;, &quot;esp:GND.1&quot;, &quot;black&quot;, [] ],
+    [ &quot;sw_emg:2&quot;, &quot;esp:21&quot;, &quot;red&quot;, [] ],
+    [ &quot;sw_emg:3&quot;, &quot;esp:GND.1&quot;, &quot;black&quot;, [] ],
+    [ &quot;esp:25&quot;, &quot;r1:1&quot;, &quot;green&quot;, [] ],
+    [ &quot;r1:2&quot;, &quot;led_av:A&quot;, &quot;green&quot;, [] ],
+    [ &quot;led_av:C&quot;, &quot;esp:GND.2&quot;, &quot;black&quot;, [] ],
+    [ &quot;esp:26&quot;, &quot;r2:1&quot;, &quot;gold&quot;, [] ],
+    [ &quot;r2:2&quot;, &quot;led_rec:A&quot;, &quot;gold&quot;, [] ],
+    [ &quot;led_rec:C&quot;, &quot;esp:GND.2&quot;, &quot;black&quot;, [] ],
+    [ &quot;esp:27&quot;, &quot;r3:1&quot;, &quot;red&quot;, [] ],
+    [ &quot;r3:2&quot;, &quot;led_alm:A&quot;, &quot;red&quot;, [] ],
+    [ &quot;led_alm:C&quot;, &quot;esp:GND.2&quot;, &quot;black&quot;, [] ]
   ]
 }
 </code></pre></div>
@@ -188,48 +148,69 @@ class SSD1306_I2C(SSD1306):
       <h3>Código da Demonstração (<code>main.py</code>)</h3>
       <div class="code-group">
 
-        <div class="code-shell"><div class="code-head"><span>MicroPython · demonstracao</span><button type="button" class="copy-code" aria-label="Copiar MicroPython · demonstracao">Copiar</button></div><pre class="highlight"><code>from machine import Pin, I2C
-import ssd1306
+        <div class="code-shell"><div class="code-head"><span>MicroPython · demonstracao</span><button type="button" class="copy-code" aria-label="Copiar MicroPython · demonstracao">Copiar</button></div><pre class="highlight"><code>from machine import Pin
 import time
 
-i2c = I2C(0, scl=Pin(22), sda=Pin(21), freq=400000)
+btn_avanca = Pin(18, Pin.IN, Pin.PULL_UP)
+btn_recua  = Pin(19, Pin.IN, Pin.PULL_UP)
+sw_emerg   = Pin(21, Pin.IN, Pin.PULL_UP)
 
-dispositivos = i2c.scan()
-print(&quot;Dispositivos I2C encontrados:&quot;, [hex(d) for d in dispositivos])
+rele_avanca = Pin(25, Pin.OUT, value=0)
+rele_recua  = Pin(26, Pin.OUT, value=0)
+led_alarme  = Pin(27, Pin.OUT, value=0)
 
-if 0x3C not in i2c.scan():
-    raise OSError(&quot;OLED 0x3C ausente: confira SDA, SCL e alimentacao&quot;)
-oled = ssd1306.SSD1306_I2C(128, 64, i2c)
-
-contador = 0
 while True:
-    oled.fill(0)                              # Limpa o buffer da tela
-    oled.text(&quot;MECATRONICA&quot;, 18, 0)
-    oled.text(&quot;Barramento I2C&quot;, 8, 18)
-    oled.text(f&quot;Addr: {hex(0x3C)}&quot;, 0, 36)
-    oled.text(f&quot;Ciclo: {contador}&quot;, 0, 52)
-    oled.show()                               # Envia o buffer para o display
+    emerg  = (sw_emerg.value() == 0)
+    avanca = (btn_avanca.value() == 0)
+    recua  = (btn_recua.value() == 0)
 
-    contador += 1
-    time.sleep(1)
+    if emerg:                              # 1a prioridade: Emergencia
+        rele_avanca.value(0)
+        rele_recua.value(0)
+        led_alarme.value(1)
+        status = &quot;EMERGENCIA&quot;
+    elif avanca and recua:                 # 2a prioridade: Intertravamento
+        rele_avanca.value(0)
+        rele_recua.value(0)
+        led_alarme.value(0)
+        status = &quot;CONFLITO (BLOQUEADO)&quot;
+    elif avanca:                           # 3a prioridade: Avanca
+        rele_recua.value(0)  # Primeiro desliga o sentido oposto
+        rele_avanca.value(1)
+        led_alarme.value(0)
+        status = &quot;AVANCANDO&quot;
+    elif recua:                            # 4a prioridade: Recua
+        rele_avanca.value(0)
+        rele_recua.value(1)
+        led_alarme.value(0)
+        status = &quot;RECUANDO&quot;
+    else:                                  # Repouso
+        rele_avanca.value(0)
+        rele_recua.value(0)
+        led_alarme.value(0)
+        status = &quot;PARADO&quot;
+
+    print(f&quot;Status: {status}&quot;)
+    time.sleep(0.15)
 </code></pre></div>
       </div>
     </section>
 
-    <!-- PARTE 4 -->
+    <!-- PARTE 3 -->
     <section>
-      <h2 id="sec-05">Parte 4 — Exercício Prático (IHM Local: NTC Raiz vs. DHT22 no OLED)</h2>
+      <h2 id="sec-04">Parte 3 — Exercício Prático (Portão com Fim de Curso e Emergência)</h2>
       <p>
-        Vamos evoluir a bancada comparativa da Aula 16 para exibir o relatório em tempo real diretamente no <strong>Display OLED SSD1306</strong> (sem depender do computador):
+        Um portão industrial motorizado possui os seguintes sinais (todos com <code>Pin.PULL_UP</code>, ativos em <code>0</code>):
       </p>
       <ul>
-        <li><strong>NTC 10 kΩ (Sensor Raiz):</strong> ligado ao <code>GPIO 34</code> (ADC1).</li>
-        <li><strong>DHT22 (Referência Digital):</strong> ligado ao <code>GPIO 18</code>.</li>
-        <li><strong>Display OLED SSD1306 (IHM):</strong> ligado ao I2C (<code>SDA = GPIO 21</code>, <code>SCL = GPIO 22</code>).</li>
+        <li><strong>Botão Abrir:</strong> <code>GPIO 18</code> → aciona <strong>Motor Abrir</strong> (LED Verde, <code>GPIO 25</code>).</li>
+        <li><strong>Botão Fechar:</strong> <code>GPIO 19</code> → aciona <strong>Motor Fechar</strong> (LED Amarelo, <code>GPIO 26</code>).</li>
+        <li><strong>Chave de Emergência:</strong> <code>GPIO 21</code> → desliga tudo e acende <strong>Alarme</strong> (LED Vermelho, <code>GPIO 27</code>).</li>
+        <li><strong>Chave Fim de Curso Aberto:</strong> <code>GPIO 22</code> → indica que o portão já chegou ao limite de abertura.</li>
       </ul>
 
       <details>
-        <summary>Copiar circuito Wokwi (diagram.json) — Exercício (NTC + DHT22 + OLED I2C)</summary>
+        <summary>Copiar circuito Wokwi (diagram.json) — Exercício (Portão com Fim de Curso)</summary>
         <div class="code-group">
 
           <div class="code-shell"><div class="code-head"><span>diagram.json · exercício</span><button type="button" class="copy-code" aria-label="Copiar diagram.json · exercício">Copiar</button></div><pre class="highlight"><code>{
@@ -238,21 +219,35 @@ while True:
   &quot;editor&quot;: &quot;wokwi&quot;,
   &quot;parts&quot;: [
     { &quot;type&quot;: &quot;board-esp32-devkit-c-v4&quot;, &quot;id&quot;: &quot;esp&quot;, &quot;top&quot;: 0, &quot;left&quot;: 0 },
-    { &quot;type&quot;: &quot;wokwi-ntc-temperature-sensor&quot;, &quot;id&quot;: &quot;ntc1&quot;, &quot;top&quot;: -40, &quot;left&quot;: -210, &quot;attrs&quot;: {} },
-    { &quot;type&quot;: &quot;wokwi-dht22&quot;, &quot;id&quot;: &quot;dht1&quot;, &quot;top&quot;: 70, &quot;left&quot;: -190, &quot;attrs&quot;: {} },
-    { &quot;type&quot;: &quot;board-ssd1306&quot;, &quot;id&quot;: &quot;oled1&quot;, &quot;top&quot;: -10, &quot;left&quot;: 180, &quot;attrs&quot;: {} }
+    { &quot;type&quot;: &quot;wokwi-pushbutton&quot;, &quot;id&quot;: &quot;btn_ab&quot;, &quot;top&quot;: -80, &quot;left&quot;: -160, &quot;attrs&quot;: { &quot;color&quot;: &quot;green&quot;, &quot;label&quot;: &quot;ABRIR&quot; } },
+    { &quot;type&quot;: &quot;wokwi-pushbutton&quot;, &quot;id&quot;: &quot;btn_fc&quot;, &quot;top&quot;: -5, &quot;left&quot;: -160, &quot;attrs&quot;: { &quot;color&quot;: &quot;yellow&quot;, &quot;label&quot;: &quot;FECHAR&quot; } },
+    { &quot;type&quot;: &quot;wokwi-slide-switch&quot;, &quot;id&quot;: &quot;sw_emg&quot;, &quot;top&quot;: 75, &quot;left&quot;: -155, &quot;attrs&quot;: {} },
+    { &quot;type&quot;: &quot;wokwi-slide-switch&quot;, &quot;id&quot;: &quot;sw_fim&quot;, &quot;top&quot;: 140, &quot;left&quot;: -155, &quot;attrs&quot;: {} },
+    { &quot;type&quot;: &quot;wokwi-led&quot;, &quot;id&quot;: &quot;led_ab&quot;, &quot;top&quot;: -55, &quot;left&quot;: 185, &quot;attrs&quot;: { &quot;color&quot;: &quot;green&quot; } },
+    { &quot;type&quot;: &quot;wokwi-led&quot;, &quot;id&quot;: &quot;led_fc&quot;, &quot;top&quot;: 15, &quot;left&quot;: 185, &quot;attrs&quot;: { &quot;color&quot;: &quot;yellow&quot; } },
+    { &quot;type&quot;: &quot;wokwi-led&quot;, &quot;id&quot;: &quot;led_alm&quot;, &quot;top&quot;: 85, &quot;left&quot;: 185, &quot;attrs&quot;: { &quot;color&quot;: &quot;red&quot; } },
+    { &quot;type&quot;: &quot;wokwi-resistor&quot;, &quot;id&quot;: &quot;r1&quot;, &quot;top&quot;: 0, &quot;left&quot;: 115, &quot;attrs&quot;: { &quot;value&quot;: &quot;220&quot; } },
+    { &quot;type&quot;: &quot;wokwi-resistor&quot;, &quot;id&quot;: &quot;r2&quot;, &quot;top&quot;: 70, &quot;left&quot;: 115, &quot;attrs&quot;: { &quot;value&quot;: &quot;220&quot; } },
+    { &quot;type&quot;: &quot;wokwi-resistor&quot;, &quot;id&quot;: &quot;r3&quot;, &quot;top&quot;: 140, &quot;left&quot;: 115, &quot;attrs&quot;: { &quot;value&quot;: &quot;220&quot; } }
   ],
   &quot;connections&quot;: [
-    [ &quot;ntc1:VCC&quot;, &quot;esp:3V3&quot;, &quot;red&quot;, [] ],
-    [ &quot;ntc1:GND&quot;, &quot;esp:GND.1&quot;, &quot;black&quot;, [] ],
-    [ &quot;ntc1:OUT&quot;, &quot;esp:34&quot;, &quot;green&quot;, [] ],
-    [ &quot;dht1:VCC&quot;, &quot;esp:3V3&quot;, &quot;red&quot;, [] ],
-    [ &quot;dht1:GND&quot;, &quot;esp:GND.1&quot;, &quot;black&quot;, [] ],
-    [ &quot;dht1:SDA&quot;, &quot;esp:18&quot;, &quot;cyan&quot;, [] ],
-    [ &quot;oled1:VCC&quot;, &quot;esp:3V3&quot;, &quot;red&quot;, [] ],
-    [ &quot;oled1:GND&quot;, &quot;esp:GND.2&quot;, &quot;black&quot;, [] ],
-    [ &quot;oled1:SDA&quot;, &quot;esp:21&quot;, &quot;blue&quot;, [] ],
-    [ &quot;oled1:SCL&quot;, &quot;esp:22&quot;, &quot;yellow&quot;, [] ]
+    [ &quot;btn_ab:1.l&quot;, &quot;esp:18&quot;, &quot;green&quot;, [] ],
+    [ &quot;btn_ab:2.l&quot;, &quot;esp:GND.1&quot;, &quot;black&quot;, [] ],
+    [ &quot;btn_fc:1.l&quot;, &quot;esp:19&quot;, &quot;gold&quot;, [] ],
+    [ &quot;btn_fc:2.l&quot;, &quot;esp:GND.1&quot;, &quot;black&quot;, [] ],
+    [ &quot;sw_emg:2&quot;, &quot;esp:21&quot;, &quot;red&quot;, [] ],
+    [ &quot;sw_emg:3&quot;, &quot;esp:GND.1&quot;, &quot;black&quot;, [] ],
+    [ &quot;sw_fim:2&quot;, &quot;esp:22&quot;, &quot;cyan&quot;, [] ],
+    [ &quot;sw_fim:3&quot;, &quot;esp:GND.1&quot;, &quot;black&quot;, [] ],
+    [ &quot;esp:25&quot;, &quot;r1:1&quot;, &quot;green&quot;, [] ],
+    [ &quot;r1:2&quot;, &quot;led_ab:A&quot;, &quot;green&quot;, [] ],
+    [ &quot;led_ab:C&quot;, &quot;esp:GND.2&quot;, &quot;black&quot;, [] ],
+    [ &quot;esp:26&quot;, &quot;r2:1&quot;, &quot;gold&quot;, [] ],
+    [ &quot;r2:2&quot;, &quot;led_fc:A&quot;, &quot;gold&quot;, [] ],
+    [ &quot;led_fc:C&quot;, &quot;esp:GND.2&quot;, &quot;black&quot;, [] ],
+    [ &quot;esp:27&quot;, &quot;r3:1&quot;, &quot;red&quot;, [] ],
+    [ &quot;r3:2&quot;, &quot;led_alm:A&quot;, &quot;red&quot;, [] ],
+    [ &quot;led_alm:C&quot;, &quot;esp:GND.2&quot;, &quot;black&quot;, [] ]
   ]
 }
 </code></pre></div>
@@ -261,109 +256,85 @@ while True:
 
       <h3>Regras de operação</h3>
       <ol>
-        <li>Na inicialização, execute <code>i2c.scan()</code> e confirme no terminal que o endereço <code>0x3c</code> foi detectado.</li>
-        <li>A cada <strong>2 segundos</strong>, leia o NTC 10 kΩ (com equação Beta) e o DHT22, e calcule o erro percentual.</li>
-        <li>Crie uma função <code>atualizar_oled(t_ntc, t_dig, erro)</code> que limpa a tela (<code>oled.fill(0)</code>) e desenha 4 linhas bem alinhadas:
-          <ul>
-            <li><code>y = 0</code>: <code>"RAIZ vs DIGITAL"</code></li>
-            <li><code>y = 16</code>: <code>f"NTC: {t_ntc:5.1f} C"</code></li>
-            <li><code>y = 32</code>: <code>f"DIG: {t_dig:5.1f} C"</code></li>
-            <li><code>y = 48</code>: <code>f"ERR: {erro:5.1f} %"</code></li>
-          </ul>
-        </li>
-        <li>Não esqueça de chamar <code>oled.show()</code> ao final da função!</li>
+        <li><strong>Emergência (<code>GPIO 21</code>):</strong> desliga Abrir e Fechar na próxima verificação do programa e acende o Alarme.</li>
+        <li><strong>Intertravamento:</strong> se Abrir e Fechar forem pressionados juntos, ambos os motores ficam desligados.</li>
+        <li><strong>Limite de abertura (<code>GPIO 22</code>):</strong> o comando <strong>Abrir</strong> só pode acionar o motor se o Fim de Curso Aberto <strong>não</strong> estiver acionado (porém <strong>Fechar</strong> continua permitido normalmente).</li>
+        <li>Imprima no console o estado atual do portão (incluindo quando o fim de curso bloquear a abertura).</li>
       </ol>
 
       <div class="callout ok">
-        <strong>Verificação obrigatória ao final da aula:</strong>
+        <strong>Verificação obrigatória ao final da aula (3 testes críticos):</strong>
         <ul class="checklist">
-          <li>As 4 linhas aparecem nítidas no OLED sem sobreposição de caracteres (confirmando o uso de <code>oled.fill(0)</code>)?</li>
-          <li>Ao alterar a temperatura do NTC ou do DHT22 no simulador, o display atualiza automaticamente a cada 2 segundos?</li>
-          <li>Você consegue explicar ao professor o que acontece se esquecer de chamar <code>oled.fill(0)</code> antes de escrever um novo número?</li>
+          <li><strong>Teste 1:</strong> Pressione Abrir e Fechar juntos — ambos os LEDs de motor permanecem apagados?</li>
+          <li><strong>Teste 2:</strong> Acione a chave Fim de Curso Aberto (<code>GPIO 22</code>) e tente Abrir (deve bloquear), depois tente Fechar (deve permitir).</li>
+          <li><strong>Teste 3:</strong> Com o portão fechando, acione a chave de Emergência (<code>GPIO 21</code>) — o motor desliga na hora e o Alarme acende?</li>
         </ul>
       </div>
+
+      <div class="callout warn">
+        <strong>Próxima etapa: oficinas complementares de integração, revisão e bancas, com datas combinadas pelo professor. As 38 aulas desta trilha mantêm numeração única.</div>
     </section>
 
     <!-- GABARITO RECOLHÍVEL -->
     <section>
-      <h2 id="sec-06">Gabarito Comentado (Conferir somente após tentar)</h2>
+      <h2 id="sec-05">Gabarito Comentado (Conferir somente após tentar)</h2>
 
       <details>
-        <summary>Ver gabarito — Exercício Prático (IHM Local no OLED SSD1306)</summary>
+        <summary>Ver gabarito — Exercício Prático (Portão com Fim de Curso e Emergência)</summary>
         <div class="code-group">
 
-          <div class="code-shell"><div class="code-head"><span>MicroPython · gabarito</span><button type="button" class="copy-code" aria-label="Copiar MicroPython · gabarito">Copiar</button></div><pre class="highlight"><code>from machine import Pin, ADC, I2C
-import ssd1306
-import time, math, dht
+          <div class="code-shell"><div class="code-head"><span>MicroPython · gabarito</span><button type="button" class="copy-code" aria-label="Copiar MicroPython · gabarito">Copiar</button></div><pre class="highlight"><code>from machine import Pin
+import time
 
-# Hardware
-ntc = ADC(Pin(34))
-ntc.atten(ADC.ATTN_11DB)
-ntc.width(ADC.WIDTH_12BIT)
-sensor_dig = dht.DHT22(Pin(18))
-ultimo_dht = [time.ticks_ms()]
+btn_abrir  = Pin(18, Pin.IN, Pin.PULL_UP)
+btn_fechar = Pin(19, Pin.IN, Pin.PULL_UP)
+sw_emerg   = Pin(21, Pin.IN, Pin.PULL_UP)
+sw_fim_ab  = Pin(22, Pin.IN, Pin.PULL_UP)
 
-i2c = I2C(0, scl=Pin(22), sda=Pin(21), freq=400000)
-print(&quot;I2C scan:&quot;, [hex(d) for d in i2c.scan()])
-if 0x3C not in i2c.scan():
-    raise OSError(&quot;OLED 0x3C ausente: confira SDA, SCL e alimentacao&quot;)
-oled = ssd1306.SSD1306_I2C(128, 64, i2c)
-
-# Constantes NTC
-BETA = 3950
-R_FIXO = 10000.0
-R0 = 10000.0
-T0 = 298.15
-VCC = 3.3
-
-def ler_temp_ntc():
-    vout = ntc.read_uv() / 1_000_000
-    if vout &lt;= 0.01 or vout &gt;= (VCC - 0.01):
-        return None
-    r_ntc = R_FIXO * (vout / (VCC - vout))
-    inv_t = (1.0 / T0) + (math.log(r_ntc / R0) / BETA)
-    return (1.0 / inv_t) - 273.15
-
-def erro_percentual(medido, ref):
-    if ref &lt;= -273.15:
-        raise ValueError(&quot;Referencia abaixo do zero absoluto&quot;)
-    # Diferenca relativa a temperatura absoluta da referencia (kelvin).
-    return abs(medido - ref) / (ref + 273.15) * 100.0
-
-def atualizar_oled(t_ntc, t_dig, erro):
-    oled.fill(0)
-    oled.text(&quot;RAIZ vs DIGITAL&quot;, 4, 0)
-    oled.text(f&quot;NTC: {t_ntc:5.1f} C&quot;, 0, 16)
-    oled.text(f&quot;DIG: {t_dig:5.1f} C&quot;, 0, 32)
-    oled.text(f&quot;DIF.K: {erro:5.1f} %&quot;, 0, 48)
-    oled.show()
+motor_abrir  = Pin(25, Pin.OUT, value=0)
+motor_fechar = Pin(26, Pin.OUT, value=0)
+led_alarme   = Pin(27, Pin.OUT, value=0)
 
 while True:
-    t_ntc = ler_temp_ntc()
-    espera = 2000 - time.ticks_diff(time.ticks_ms(), ultimo_dht[0])
-    if espera &gt; 0:
-        time.sleep_ms(espera)
-    ultimo_dht[0] = time.ticks_ms()
-    try:
-        sensor_dig.measure()
-        t_dig = sensor_dig.temperature()
-    except OSError as exc:
-        print(&quot;Falha DHT22:&quot;, exc)
-        time.sleep(2)
-        continue
+    emerg  = (sw_emerg.value() == 0)
+    abrir  = (btn_abrir.value() == 0)
+    fechar = (btn_fechar.value() == 0)
+    fim_ab = (sw_fim_ab.value() == 0)
 
-
-    if t_ntc is not None:
-        err = erro_percentual(t_ntc, t_dig)
-        atualizar_oled(t_ntc, t_dig, err)
-        print(f&quot;NTC: {t_ntc:.1f}C | DIG: {t_dig:.1f}C | Dif.K: {err:.1f}%&quot;)
+    if emerg:
+        motor_abrir.value(0)
+        motor_fechar.value(0)
+        led_alarme.value(1)
+        status = &quot;EMERGENCIA ATIVA&quot;
+    elif abrir and fechar:
+        motor_abrir.value(0)
+        motor_fechar.value(0)
+        led_alarme.value(0)
+        status = &quot;CONFLITO (INTERTRAVADO)&quot;
+    elif abrir and not fim_ab:
+        motor_fechar.value(0)  # Primeiro desliga o sentido oposto
+        motor_abrir.value(1)
+        led_alarme.value(0)
+        status = &quot;ABRINDO PORTAO&quot;
+    elif abrir and fim_ab:
+        motor_abrir.value(0)
+        motor_fechar.value(0)
+        led_alarme.value(0)
+        status = &quot;BLOQUEADO: FIM DE CURSO ABERTO&quot;
+    elif fechar:
+        motor_abrir.value(0)
+        motor_fechar.value(1)
+        led_alarme.value(0)
+        status = &quot;FECHANDO PORTAO&quot;
     else:
-        oled.fill(0)
-        oled.text(&quot;ERRO SENSOR NTC&quot;, 0, 24)
-        oled.show()
+        motor_abrir.value(0)
+        motor_fechar.value(0)
+        led_alarme.value(0)
+        status = &quot;PARADO&quot;
 
-    time.sleep(2)
+    print(f&quot;Status: {status}&quot;)
+    time.sleep(0.15)
 </code></pre></div>
         </div>
       </details>
-    </section><section class="practice-download"><h2 id="sec-07">Arquivos para praticar</h2><p>Baixe os códigos desta aula e o enunciado no próprio arquivo Python. No Wokwi, copie um programa por vez para <code>main.py</code> e o circuito correspondente para <code>diagram.json</code>. Gabaritos ficam separados.</p><a class="btn btn-primary" href="../downloads/aula-18.zip" download>Baixar aula 18 · ZIP</a> <a class="btn" href="../downloads/pse-completo.zip" download>Pacote completo · 30 aulas</a></section><div class="article-finish"><h2>Concluiu a prática?</h2><p>Confira os testes do enunciado e explique o resultado antes de marcar.</p><button class="complete-btn" data-complete="18"><span>Marcar como lido</span></button></div><nav class="pager" aria-label="Sequência de aulas"><a class="pager-link" href="17.html">← Aula 17</a><a class="pager-link" href="19.html">Aula 19 →</a></nav></div></article><aside class="page-toc"><div class="toc-title">NESTA PÁGINA</div><a class="toc-link" href="#sec-01">O endereço faz parte do diagnóstico</a><a class="toc-link" href="#sec-02">Parte 1 — Aquecimento no Terminal (REPL, sem fios)</a><a class="toc-link" href="#sec-03">Parte 2 — Pinagem Padrão I2C no ESP32 e Driver ssd1306.py</a><a class="toc-link" href="#sec-04">Parte 3 — Demonstração Guiada (Scanner I2C + Tela Inicial OLED)</a><a class="toc-link" href="#sec-05">Parte 4 — Exercício Prático (IHM Local: NTC Raiz vs. DHT22 no OLED)</a><a class="toc-link" href="#sec-06">Gabarito Comentado (Conferir somente após tentar)</a><a class="toc-link" href="#sec-07">Arquivos para praticar</a></aside></div></main><footer class="site-footer"><span>PSE · Programação de Sistemas Embarcados</span><span>ESP32 clássico · MicroPython · Mecatrônica</span></footer></div></div><div class="sidebar-scrim" id="sidebar-scrim"></div><div class="search-backdrop" id="search-backdrop" hidden><section class="search-dialog" role="dialog" aria-modal="true" aria-labelledby="search-title"><div class="search-dialog-head"><h2 id="search-title">Encontre um assunto</h2><button type="button" class="search-close" id="search-close" aria-label="Fechar busca">Esc ×</button></div><label class="search-input-wrap"><svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="search-input" type="search" autocomplete="off" placeholder="Ex.: ADC, histerese, PID…" aria-label="Buscar assuntos"></label><div class="search-results" id="search-results" aria-live="polite"></div><p class="search-tip">Pesquise por conceito, método ou palavra do texto. Funciona sem internet.</p></section></div><div id="toast" class="toast" role="status" aria-live="polite"></div><script src="../assets/search-index.js" defer></script><script src="../../shared/site.js" defer></script><script src="../../shared/navigation.js" defer></script><script src="../assets/pse.js" defer></script></body></html>
+    </section><section class="practice-download"><h2 id="sec-06">Arquivos para praticar</h2><p>Baixe os códigos desta aula e o enunciado no próprio arquivo Python. No Wokwi, copie um programa por vez para <code>main.py</code> e o circuito correspondente para <code>diagram.json</code>. Gabaritos ficam separados.</p><a class="btn btn-primary" href="../downloads/aula-18.zip" download>Baixar aula 18 · ZIP</a> <a class="btn" href="../downloads/pse-completo.zip" download>Pacote completo · 38 aulas</a></section><div class="article-finish"><h2>Concluiu a prática?</h2><p>Confira os testes do enunciado e explique o resultado antes de marcar.</p><button class="complete-btn" data-complete="18"><span>Marcar como lido</span></button></div><nav class="pager" aria-label="Sequência de aulas"><a class="pager-link" href="17.html">← Aula anterior</a><a class="pager-link" href="19.html">Próxima aula →</a></nav></div></article><aside class="page-toc"><div class="toc-title">NESTA PÁGINA</div><a class="toc-link" href="#sec-01">Prioridade lógica e ordem das escritas</a><a class="toc-link" href="#sec-02">Parte 1 — Aquecimento no Terminal (REPL, sem fios)</a><a class="toc-link" href="#sec-03">Parte 2 — Demonstração Guiada (Comando de Motor Reversível)</a><a class="toc-link" href="#sec-04">Parte 3 — Exercício Prático (Portão com Fim de Curso e Emergência)</a><a class="toc-link" href="#sec-05">Gabarito Comentado (Conferir somente após tentar)</a><a class="toc-link" href="#sec-06">Arquivos para praticar</a></aside></div></main><footer class="site-footer"><span>PSE · Programação de Sistemas Embarcados</span><span>ESP32 clássico · MicroPython · Mecatrônica</span></footer></div></div><div class="sidebar-scrim" id="sidebar-scrim"></div><div class="search-backdrop" id="search-backdrop" hidden><section class="search-dialog" role="dialog" aria-modal="true" aria-labelledby="search-title"><div class="search-dialog-head"><h2 id="search-title">Encontre um assunto</h2><button type="button" class="search-close" id="search-close" aria-label="Fechar busca">Esc ×</button></div><label class="search-input-wrap"><svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="search-input" type="search" autocomplete="off" placeholder="Ex.: ADC, histerese, PID…" aria-label="Buscar assuntos"></label><div class="search-results" id="search-results" aria-live="polite"></div><p class="search-tip">Pesquise por conceito, método ou palavra do texto. Funciona sem internet.</p></section></div><div id="toast" class="toast" role="status" aria-live="polite"></div><script src="../assets/search-index.js" defer></script><script src="../../shared/site.js" defer></script><script src="../../shared/navigation.js" defer></script><script src="../assets/pse.js" defer></script></body></html>

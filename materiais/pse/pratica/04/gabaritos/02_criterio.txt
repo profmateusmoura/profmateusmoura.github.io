@@ -1,0 +1,1 @@
+Primeiro 2, depois 4. Faça cada instrução em sua própria linha.

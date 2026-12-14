@@ -1,0 +1,1 @@
+Com >=: não, sim, sim. Com >: não, não, sim.

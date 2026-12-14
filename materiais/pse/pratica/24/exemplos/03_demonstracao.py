@@ -1,32 +1,32 @@
-# Aula 24: Atuadores: Servo Motor e Ponte H
+# Aula 24: Linearização de NTC 10k e Comparação de Medidas
 # Objetivo: acompanhar o bloco demonstracao da página correspondente.
 # Entradas, pinagem e comportamento esperado: consulte README.md desta aula.
 # Ambiente: MicroPython/ESP32; requer montagem ou Wokwi.
-from machine import Pin, ADC, PWM
-import time
+from machine import Pin, ADC
+import time, math
 
-pot = ADC(Pin(34))
-pot.atten(ADC.ATTN_11DB)
-pot.width(ADC.WIDTH_12BIT)
+ntc = ADC(Pin(34))
+ntc.atten(ADC.ATTN_11DB)
+ntc.width(ADC.WIDTH_12BIT)
 
-servo = PWM(Pin(25), freq=50, duty_u16=0)
-DUTY_MIN = 1638
-DUTY_MAX = 8192
+BETA = 3950
+R_FIXO = 10000.0
+R0 = 10000.0
+T0 = 298.15
+VCC = 3.3
 
-def mover_servo(angulo):
-    angulo = max(0, min(180, angulo))
-    duty = int(DUTY_MIN + (angulo / 180.0) * (DUTY_MAX - DUTY_MIN))
-    servo.duty_u16(duty)
-    return angulo, duty
-
-t_log = time.ticks_ms()
+def ler_temp_ntc():
+    vout = ntc.read_uv() / 1_000_000
+    if vout <= 0.01 or vout >= (VCC - 0.01):
+        return None
+    r_ntc = R_FIXO * (vout / (VCC - vout))
+    inv_t = (1.0 / T0) + (math.log(r_ntc / R0) / BETA)
+    return (1.0 / inv_t) - 273.15
 
 while True:
-    leitura = pot.read()
-    ang_alvo = (leitura * 180) // 4095
-    ang, duty = mover_servo(ang_alvo)
-
-    agora = time.ticks_ms()
-    if time.ticks_diff(agora, t_log) >= 300:
-        t_log = agora
-        print(f"ADC: {leitura:4d} | Angulo: {ang:3d}° | duty_u16: {duty}")
+    t_c = ler_temp_ntc()
+    if t_c is not None:
+        print(f"NTC 10k: {t_c:6.2f} °C")
+    else:
+        print("ERRO: Leitura fora da faixa (curto ou fio solto)!")
+    time.sleep(0.5)

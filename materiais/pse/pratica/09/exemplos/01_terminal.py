@@ -1,11 +1,16 @@
-# Aula 09: Laço while e Saída PWM
+# Aula 09: Primeiro Programa e Saídas Digitais
 # Objetivo: acompanhar o bloco terminal da página correspondente.
 # Entradas, pinagem e comportamento esperado: consulte README.md desta aula.
 # Ambiente: terminal Python/MicroPython; confira input/loops/arquivos antes de executar.
-pressao = int(input("Pressao inicial (bar): "))
+import time
 
-while pressao > 2:
-    print(f"AVISO: Pressao alta ({pressao} bar). Aliviando...")
-    pressao = int(input("Nova leitura de pressao (bar): "))
+maquina = "Prensa_01"
+tempo_ciclo = 1.5
 
-print("Pressao segura! Acesso liberado.")
+print("Sistema iniciado:", maquina)   # Executa apenas 1 vez ao ligar
+
+while True:                           # Repete continuamente
+    print("Etapa 1: Avancar")
+    time.sleep(tempo_ciclo)
+    print("Etapa 2: Recuar")
+    time.sleep(tempo_ciclo)

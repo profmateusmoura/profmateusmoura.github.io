@@ -1,76 +1,39 @@
-# Aula 22: Máquina de Estados Finitos (FSM)
+# Aula 22: Filtro de Média Móvel e Filtro RC
 # Objetivo: acompanhar o bloco gabarito da página correspondente.
 # Entradas, pinagem e comportamento esperado: consulte README.md desta aula.
 # Ambiente: MicroPython/ESP32; requer montagem ou Wokwi.
-from machine import Pin
-import time
+from machine import Pin, ADC
+import time, random
 
-btn_ini = Pin(18, Pin.IN, Pin.PULL_UP)
-btn_rst = Pin(19, Pin.IN, Pin.PULL_UP)
-sw_emg  = Pin(21, Pin.IN, Pin.PULL_UP)
+ldr = ADC(Pin(34))
+ldr.atten(ADC.ATTN_11DB)
+ldr.width(ADC.WIDTH_12BIT)
+led = Pin(25, Pin.OUT, value=0)
 
-valv_ent = Pin(25, Pin.OUT, value=0)
-motor    = Pin(26, Pin.OUT, value=0)
-valv_sai = Pin(27, Pin.OUT, value=0)
-alarme   = Pin(14, Pin.OUT, value=0)
+janela_3 = []
+janela_10 = []
+estado_led = 0
 
-REPOUSO    = "REPOUSO"
-ENCHENDO   = "ENCHENDO"
-MISTURANDO = "MISTURANDO"
-DRENANDO   = "DRENANDO"
-EMERGENCIA = "EMERGENCIA"
+def ler_ldr_ruidoso():
+    val = ldr.read() + random.randint(-120, 120)
+    return max(0, min(4095, val))
 
-estado = REPOUSO
-t_estado = time.ticks_ms()
-
-def ir_para(novo):
-    global estado, t_estado
-    if novo != estado:
-        print(f"[FSM] {estado} -> {novo}")
-        estado = novo
-        t_estado = time.ticks_ms()
-
-def definir_saidas(ent, mot, sai, alm):
-    valv_ent.value(ent)
-    motor.value(mot)
-    valv_sai.value(sai)
-    alarme.value(alm)
-
-print("Misturador pronto no estado:", estado)
+def atualizar_media(janela, valor, tamanho):
+    janela.append(valor)
+    if len(janela) > tamanho:
+        janela.pop(0)
+    return sum(janela) // len(janela)
 
 while True:
-    agora = time.ticks_ms()
-    decorrido = time.ticks_diff(agora, t_estado)
+    bruto = ler_ldr_ruidoso()
+    m3 = atualizar_media(janela_3, bruto, 3)
+    m10 = atualizar_media(janela_10, bruto, 10)
 
-    iniciar = (btn_ini.value() == 0)
-    reset   = (btn_rst.value() == 0)
-    emerg   = (sw_emg.value() == 0)
+    if m10 >= 2500:
+        estado_led = 1
+    elif m10 <= 2000:
+        estado_led = 0
 
-    # Prioridade global: emergencia vence qualquer estado
-    if emerg and estado != EMERGENCIA:
-        ir_para(EMERGENCIA)
-
-    if estado == EMERGENCIA:
-        definir_saidas(0, 0, 0, 1)
-        if not emerg and reset:
-            ir_para(REPOUSO)
-
-    elif estado == REPOUSO:
-        definir_saidas(0, 0, 0, 0)
-        if iniciar:
-            ir_para(ENCHENDO)
-
-    elif estado == ENCHENDO:
-        definir_saidas(1, 0, 0, 0)
-        if decorrido >= 3000:
-            ir_para(MISTURANDO)
-
-    elif estado == MISTURANDO:
-        definir_saidas(0, 1, 0, 0)
-        if decorrido >= 4000:
-            ir_para(DRENANDO)
-
-    elif estado == DRENANDO:
-        definir_saidas(0, 0, 1, 0)
-        if decorrido >= 3000:
-            ir_para(REPOUSO)
+    led.value(estado_led)
+    print(f"Bruto: {bruto:4d} | Media(3): {m3:4d} | Media(10): {m10:4d} | LED: {estado_led}")
+    time.sleep(0.2)
