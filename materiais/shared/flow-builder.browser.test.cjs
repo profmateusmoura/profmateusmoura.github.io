@@ -1,0 +1,31 @@
+const {pathToFileURL}=require('node:url');
+const {chromium}=require('playwright'),assert=require('assert/strict'),path=require('path'),fs=require('fs');
+const artifacts=process.env.FLOW_TEST_ARTIFACTS||fs.mkdtempSync(path.join(require('os').tmpdir(),'flow-browser-'));fs.mkdirSync(artifacts,{recursive:true});
+(async()=>{
+const browser=await chromium.launch({executablePath:process.env.FLOW_BROWSER_PATH||(process.platform==='win32'?'C:/Program Files/Google/Chrome/Application/chrome.exe':undefined),headless:true});
+globalThis.flowBrowser=browser;const context=await browser.newContext({acceptDownloads:true,viewport:{width:1440,height:1000}}),page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
+const url=pathToFileURL(path.resolve(__dirname,'../pse/construtor-fluxogramas.html')).href;
+await page.goto(url+'?questao=ALP-F03');await page.waitForFunction(()=>document.querySelectorAll('#fb-question option').length===87);
+assert.equal(await page.locator('#fb-legend svg').count(),11);
+const original=await page.locator('#fb-text').textContent();
+await page.locator('#fb-text').evaluate(n=>{const r=document.createRange();r.setStart(n.firstChild,0);r.setEnd(n.firstChild,Math.min(60,n.firstChild.length));const s=window.getSelection();s.removeAllRanges();s.addRange(r);document.dispatchEvent(new Event('selectionchange'));});
+await page.locator('#fb-use').click();assert.ok((await page.locator('#fb-label').inputValue()).length>0);
+await page.locator('#fb-label').fill('Ler preço');await page.locator('#fb-type').selectOption('manual');await page.locator('#fb-add').click();
+assert.equal(await page.locator('[data-node]').count(),1);assert.ok((await page.locator('#fb-origin').textContent()).length>10);assert.equal(await page.locator('#fb-text').textContent(),original);
+await page.locator('#fb-clear-selection').click();await page.locator('#fb-label').fill('Exibir subtotal');await page.locator('#fb-type').selectOption('output');await page.locator('#fb-add').click();
+await page.locator('#fb-from').selectOption('n1');await page.locator('#fb-to').selectOption('n2');await page.locator('#fb-edge-label').fill('seguir');await page.locator('#fb-connect').click();assert.equal(await page.locator('#fb-connections li').count(),1);
+await page.locator('[data-node=n1]').press('Enter');const x=Number(await page.locator('#fb-x').inputValue());await page.locator('[data-node=n1]').press('ArrowRight');assert.equal(Number(await page.locator('#fb-x').inputValue()),x+20);
+await page.locator('#fb-label').fill('Ler preço unitário');await page.locator('#fb-update').click();assert.match(await page.locator('[data-node=n1]').textContent(),/unitário/);
+const box=await page.locator('[data-node=n1]').boundingBox();await page.mouse.move(box.x+100,box.y+50);await page.mouse.down();await page.mouse.move(box.x+140,box.y+90,{steps:4});await page.mouse.up();assert.equal(Number(await page.locator('#fb-x').inputValue()),x+60);
+await page.locator('#fb-delete').click();assert.equal(await page.locator('[data-node]').count(),1);assert.equal(await page.locator('#fb-connections li').count(),0);await page.locator('#fb-undo').click();assert.equal(await page.locator('[data-node]').count(),2);assert.equal(await page.locator('#fb-connections li').count(),1);
+await page.reload();await page.waitForSelector('[data-node=n1]');assert.equal(await page.locator('[data-node]').count(),2);
+await page.locator('#fb-question').selectOption('ALP-F04');assert.equal(await page.locator('[data-node]').count(),0);await page.locator('#fb-question').selectOption('ALP-F03');assert.equal(await page.locator('[data-node]').count(),2);
+for(const [button,name]of[['fb-json','flow.json'],['fb-svg','flow.svg']]){const download=page.waitForEvent('download');await page.locator('#'+button).click();await(await download).saveAs(path.join(artifacts,name));}
+const data=JSON.parse(fs.readFileSync(path.join(artifacts,'flow.json'),'utf8'));assert.equal(data.nodes.length,2);assert.match(fs.readFileSync(path.join(artifacts,'flow.svg'),'utf8'),/svg/);
+await page.locator('#fb-question').selectOption('livre');await page.getByText('Texto livre: usar outro enunciado',{exact:true}).click();await page.locator('#fb-prompt').fill('Leia o nível e exiba o resultado.');await page.locator('#fb-prompt-apply').click();assert.equal(await page.locator('#fb-text').textContent(),'Leia o nível e exiba o resultado.');await page.locator('#fb-file').setInputFiles(path.join(artifacts,'flow.json'));await page.waitForSelector('[data-node=n1]');assert.equal(await page.locator('[data-node]').count(),2);
+await page.locator('#fb-expand').click();assert.ok(await page.locator('#fb-surface').evaluate(n=>n.classList.contains('fb-expanded')));await page.keyboard.press('Escape');assert.equal(await page.locator('#fb-expand').getAttribute('aria-expanded'),'false');
+await page.locator('#fb-surface').scrollIntoViewIfNeeded();await page.screenshot({path:path.join(artifacts,'desktop.png')});
+await page.setViewportSize({width:390,height:844});await page.reload();await page.waitForSelector('[data-node=n1]');assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+2),'Sem transbordamento da página');await page.locator('#fb-surface').scrollIntoViewIfNeeded();await page.screenshot({path:path.join(artifacts,'mobile.png')});
+await page.locator('#theme-toggle').click();await page.screenshot({path:path.join(artifacts,'dark.png')});
+assert.deepEqual(errors,[]);console.log('OK: Chrome offline, 87 opções, seleção/resumo, 11 símbolos, conexão, edição, teclado, arraste, exclusão/desfazer, persistência, isolamento, JSON/SVG, importação, expansão/Escape e viewport 390px.');await browser.close();
+})().catch(async e=>{console.error(e);await globalThis.flowBrowser?.close();process.exitCode=1;});
