@@ -20,7 +20,7 @@ class Page(HTMLParser):
         if tag=='h1':self.headings+=1
 
 pages={p.resolve():Page(p.read_text(encoding='utf-8')) for p in ROOT.rglob('*.html')}
-assert len(pages)==45
+assert len(pages)==46
 for p,page in pages.items():
     assert len(page.ids)==len(set(page.ids)),('ID repetido',p)
     assert page.headings==1,('Título principal',p,page.headings)
