@@ -9,7 +9,7 @@ function make(native){
   querySelectorAll(){return this.children;}
   prepend(n){this.children.unshift(n);}
  }
- const panels=Array.from({length:48},()=>new Node()),origin=new Node();
+ const panels=Array.from({length:65},()=>new Node()),origin=new Node();
  doc={body,activeElement:origin,fullscreenElement:null,querySelectorAll:()=>panels,querySelector:()=>panels.find(p=>p.classes.has('aoc-expanded')),createElement:()=>new Node(),addEventListener:(k,f)=>(events[k]||=[]).push(f)};
  function change(){(events.fullscreenchange||[]).forEach(f=>f());}
  doc.exitFullscreen=async()=>{doc.fullscreenElement=null;change();};
@@ -39,6 +39,6 @@ function make(native){
    panel.children.pop();
   }
  }
- console.log('OK: 48 laboratórios × nativo, bloqueado e indisponível; abertura, saída, Escape, foco, Tab e controle único.');
+ console.log('OK: 65 laboratórios × nativo, bloqueado e indisponível; abertura, saída, Escape, foco, Tab e controle único.');
 })().catch(e=>{console.error(e);process.exitCode=1;});
 

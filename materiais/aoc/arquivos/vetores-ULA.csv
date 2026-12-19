@@ -1,0 +1,31 @@
+bits,operacao,A_bruto,B_bruto,resultado_referencia,observacao
+4,ADD,3,1,4,Cout da soma paralela deve ser conferido separadamente
+4,SUB,3,1,2,Configurar inversao de B e Cin0
+4,SLT,3,1,0,Referencia com overflow corrigido; arquivo original pode divergir
+4,ADD,5,3,8,Cout da soma paralela deve ser conferido separadamente
+4,SUB,5,3,2,Configurar inversao de B e Cin0
+4,SLT,5,3,0,Referencia com overflow corrigido; arquivo original pode divergir
+4,ADD,3,5,8,Cout da soma paralela deve ser conferido separadamente
+4,SUB,3,5,14,Configurar inversao de B e Cin0
+4,SLT,3,5,1,Referencia com overflow corrigido; arquivo original pode divergir
+4,ADD,15,1,0,Cout da soma paralela deve ser conferido separadamente
+4,SUB,15,1,14,Configurar inversao de B e Cin0
+4,SLT,15,1,1,Referencia com overflow corrigido; arquivo original pode divergir
+4,ADD,7,15,6,Cout da soma paralela deve ser conferido separadamente
+4,SUB,7,15,8,Configurar inversao de B e Cin0
+4,SLT,7,15,0,Referencia com overflow corrigido; arquivo original pode divergir
+8,ADD,3,1,4,Cout da soma paralela deve ser conferido separadamente
+8,SUB,3,1,2,Configurar inversao de B e Cin0
+8,SLT,3,1,0,Referencia com overflow corrigido; arquivo original pode divergir
+8,ADD,5,3,8,Cout da soma paralela deve ser conferido separadamente
+8,SUB,5,3,2,Configurar inversao de B e Cin0
+8,SLT,5,3,0,Referencia com overflow corrigido; arquivo original pode divergir
+8,ADD,3,5,8,Cout da soma paralela deve ser conferido separadamente
+8,SUB,3,5,254,Configurar inversao de B e Cin0
+8,SLT,3,5,1,Referencia com overflow corrigido; arquivo original pode divergir
+8,ADD,255,1,0,Cout da soma paralela deve ser conferido separadamente
+8,SUB,255,1,254,Configurar inversao de B e Cin0
+8,SLT,255,1,1,Referencia com overflow corrigido; arquivo original pode divergir
+8,ADD,127,255,126,Cout da soma paralela deve ser conferido separadamente
+8,SUB,127,255,128,Configurar inversao de B e Cin0
+8,SLT,127,255,0,Referencia com overflow corrigido; arquivo original pode divergir
