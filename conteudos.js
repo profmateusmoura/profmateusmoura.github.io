@@ -84,5 +84,5 @@ window.CATALOGO_MATERIAIS = [
     caminho: 'materiais/emi/index.html', cor: 'verde', disponivel: true,
     temas: ['Plano de Negócios', 'Padrão PNBOX', 'Marketing 4Ps', 'Plano Financeiro e DRE', 'Matriz SWOT']
   },
-  {titulo:'AOC',subtitulo:'Arquitetura e Organização de Computadores',descricao:'Representação de dados, lógica digital, memória e modelos didáticos de processamento RISC-V.',categoria:'Hardware',nivel:'Básico a intermediário',detalhes:'8 capítulos detalhados · 48 laboratórios',destaque:'AOC',caminho:'materiais/aoc/index.html',cor:'verde',disponivel:true,temas:['Binário','Lógica digital','ULA','Memórias','RISC-V','Pipeline']}
+  {titulo:'AOC',subtitulo:'Arquitetura e Organização de Computadores',descricao:'Representação de dados, lógica digital, ULA, RISC-V, pipeline, caches, memória virtual, desempenho e DMA.',categoria:'Hardware',nivel:'Básico a intermediário',detalhes:'10 capítulos detalhados · 65 laboratórios',destaque:'AOC',caminho:'materiais/aoc/index.html',cor:'verde',disponivel:true,temas:['Binário','Lógica digital','ULA','RISC-V','Pipeline','Cache','Memória virtual','DMA']}
 ];
