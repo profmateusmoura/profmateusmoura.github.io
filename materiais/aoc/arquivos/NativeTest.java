@@ -99,5 +99,3 @@ public class NativeTest {
   System.out.println("SUMMARY,vectors="+vectors+",errors="+errors+",signed_slt_mismatches="+sltWrong+",corrected="+corrected);System.exit(errors==0?0:1);
  }
 }
-
-
