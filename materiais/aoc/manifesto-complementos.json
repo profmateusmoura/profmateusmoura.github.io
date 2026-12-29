@@ -13,5 +13,8 @@
   },
   "total": 65,
   "circuit_sha256": "2db613d1af88d0da58f152c23ef742fdca3369d24f10ce5774d1d7b77391ad02",
-  "search_entries": 77
+  "search_entries": 77,
+  "corrected_circuit_sha256": "cae366975ad2fbd94363bf399c17f1cf781eab3294156ea749e1121dace749dc",
+  "logisim_version": "3.8.0",
+  "logisim_vectors_per_version": 10551
 }

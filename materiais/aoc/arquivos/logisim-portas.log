@@ -1,0 +1,20 @@
+[main] WARN com.cburch.logisim.gui.generic.OptionPane - Old file format -- compatibility mode:You are opening a file created with original Logisim code.
+You might encounter some problems in the execution, since some components evolved since then.
+Moreover, labels will be converted to match VHDL limitations for variable names.
+CELL_DONE,256
+CASE,4,0,0,0,0,0,0,0,1,1
+CASE,4,3,5,14,0,1,1,1,0,0
+CASE,4,5,3,2,0,0,0,0,1,1
+CASE,4,7,-8,15,1,1,0,1,0,0
+CASE,4,7,-1,8,1,1,0,1,0,0
+CASE,4,-8,1,7,1,0,1,0,1,1
+CASE,4,-8,7,1,1,0,1,0,1,1
+WORD_DONE,4bits,pairs=256,vectors=1280,errors=0,signed_slt_mismatches=64
+WORD_DONE,Uso4Bits,pairs=256,vectors=1280,errors=0,signed_slt_mismatches=64
+CASE,8,0,0,0,0,0,0,0,1,1
+CASE,8,127,-128,255,1,1,0,1,0,0
+CASE,8,127,-1,128,1,1,0,1,0,0
+CASE,8,-128,1,127,1,0,1,0,1,1
+CASE,8,-128,127,1,1,0,1,0,1,1
+WORD_DONE,8bits,pairs=1547,vectors=7735,errors=0,signed_slt_mismatches=356
+SUMMARY,vectors=10551,errors=0,signed_slt_mismatches=484,corrected=false

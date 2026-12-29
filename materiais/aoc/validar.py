@@ -42,8 +42,19 @@ for filename,count in extra['labs'].items():
  text=(root/'modulos'/filename).read_text(encoding='utf-8')
  assert len(re.findall(r'class="sim-box(?:\s|\")',text))==count
 assert hashlib.sha256((root/'arquivos/ULA.circ').read_bytes()).hexdigest()==extra['circuit_sha256']
+assert hashlib.sha256((root/'arquivos/ULA-corrigida.circ').read_bytes()).hexdigest()==extra['corrected_circuit_sha256']
+assert extra['logisim_vectors_per_version']==10551
+native=json.loads((root/'arquivos/ensaio-logisim.json').read_text(encoding='utf-8'))
+assert native['corrected_sha256']==extra['corrected_circuit_sha256']
+assert native['original_sha256']==extra['circuit_sha256']
+assert native['results']['corrigida']=={'vectors':10551,'assertion_failures':0,'signed_slt_mismatches':0}
+for name,entry in native['results'].items():
+ log=(root/f'arquivos/logisim-{name}.log').read_text(encoding='utf-8')
+ assert f"SUMMARY,vectors={entry['vectors']},errors={entry['assertion_failures']},signed_slt_mismatches={entry['signed_slt_mismatches']}," in log
 with zipfile.ZipFile(root/'arquivos/AOC_complementos.zip')as z:
  assert z.testzip()is None
+ assert {'ULA.circ','ULA-corrigida.circ','NativeTest.java','testar-logisim.py','ensaio-logisim.md','ensaio-logisim.json','resultados-SLT-logisim.csv','logisim-original.log','logisim-portas.log','logisim-corrigida.log'}.issubset({Path(n).name for n in z.namelist()})
+ assert not any(Path(n).suffix in ['.jar','.class'] for n in z.namelist())
  for name in z.namelist():
   f=root/'arquivos'/Path(name).name
   if f.suffix=='.circ':assert z.read(name)==f.read_bytes()

@@ -29,15 +29,18 @@ que o ESP32 clássico da trilha é Xtensa, diferente de um ESP32-C3 RISC-V.
 
 ## Circuito fornecido
 
-O ULA.circ foi copiado sem alteração e seu hash está no manifesto e no roteiro.
-O XML declara Logisim 2.7.1 e contém ULA, 4bits, Uso4Bits e 8bits. O último usa oito
-células ULA, não duas instâncias de 4bits. O arquivo não contém implementação de
-32 bits nem correção de overflow no retorno Less.
+O ULA.circ original permanece intacto. A prática agora usa ULA-corrigida.circ:
+sete portas recebem contagens explícitas de entradas e os blocos 4/8 bits corrigem
+SLT com sinal por somaMSB XOR (CinMSB XOR CoutMSB). A hierarquia e as interfaces
+foram preservadas. Os hashes das duas versões constam no manifesto.
 
-O verificador XML confere conexões de ¬B/Cin0, Cout/Cin e ADD_MSB/Less0.
-Não executa os gates no Logisim. O laboratório do navegador é um modelo numérico
-com modo de comparação bruto/corrigido, e não executa o arquivo .circ.
-O ZIP de apoio contém arquivo original, guia, exercícios e vetores CSV para ensaio.
+O motor real do Logisim-evolution 3.8.0 (Java 17, headless, compatibilidade com
+formato 2.7.1) executou 10.551 vetores por versão. Todos passaram na corrigida.
+O original reproduziu defeitos de seleção/carry/Zero e SLT. O ensaio intermediário,
+com apenas as contagens de entradas corrigidas, isolou 64 comparações erradas
+entre os 256 pares de quatro bits por painel e 356 entre os 1.547 pares de oito bits.
+Guia, logs, casos CSV e fonte do ensaio acompanham o ZIP. O modelo do navegador
+continua independente do motor e começa no modo com SLT corrigido.
 
 ## Referências usadas na revisão
 
@@ -58,9 +61,9 @@ enumeram todos os pares de operandos de 1/4/8 bits e verificam flags, SLT e 4096
 extensões, além de políticas de cache, LRU, AMAT, paginação e desempenho.
 
 Testes de navegador precisam de Playwright apenas no ambiente de teste; o site
-publicado usa HTML/CSS/JavaScript sem dependências externas. Ensaios no aplicativo
-Logisim e medições físicas de atraso, corrente e hardware não são substituídos
-pelos modelos e permanecem fora desta verificação automatizada.
+publicado usa HTML/CSS/JavaScript sem dependências externas. O ensaio nativo do
+Logisim tem comando separado, descrito em arquivos/guia-ULA.md. A interface gráfica
+do clássico 2.7.1 e medições físicas de atraso/corrente não foram verificadas.
 
 Para regenerar a busca após editar textos: `python -X utf8 materiais/aoc/atualizar-busca.py`.
 Teste de navegador: `node materiais/aoc/browser.test.cjs`, com Playwright disponível no ambiente. `AOC_BROWSER_PATH` seleciona o executável e `AOC_TEST_ARTIFACTS` define a saída; por padrão, artefatos ficam em pasta temporária.

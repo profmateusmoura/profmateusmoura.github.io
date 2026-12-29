@@ -1,4 +1,4 @@
-"""Inspeção estrutural do XML; não substitui execução no Logisim."""
+"""Conferência estrutural das duas versões; o ensaio nativo tem comando separado."""
 from pathlib import Path
 import xml.etree.ElementTree as E
 ROOT=Path(__file__).resolve().parent
@@ -23,4 +23,18 @@ for name,count in [('4bits',4),('8bits',8)]:
     assert connected((x+70,y),(x+140,y)),(name,'¬B→Cin0')
     for a,b in zip(cells,cells[1:]):assert connected((a[0]+140,a[1]+190),(b[0]+140,b[1])),(name,'Cout→Cin')
     assert connected((lastx+190,lasty+190),(x+10,y+130)),(name,'ADD_MSB→Less0')
-print('OK: hierarquia e conectividade XML de ¬B/Cin0, carry entre células e ADD_MSB/Less0 em 4 e 8 bits. Sem execução Logisim.')
+
+# A versão corrigida conserva a interface e explicita todas as entradas utilizadas.
+fixed=E.parse(ROOT/'arquivos/ULA-corrigida.circ').getroot()
+cs={c.get('name'):c for c in fixed.findall('circuit')}
+assert set(cs)==set(circuits)
+for name,loc,n in [('ULA','(670,610)',3),('ULA','(1150,510)',4),('4bits','(1300,320)',4)]+[('ULA',f'(1010,{y})',3) for y in [280,370,450,530]]:
+    comp=cs[name].find(f"comp[@loc='{loc}']")
+    assert comp.find("a[@name='inputs']").get('val')==str(n),(name,loc)
+for name,count,gx,gy,cin,cout,raw,less in [('4bits',4,1600,650,(370,730),(370,920),(420,920),(240,230)),('8bits',8,1850,750,(850,1530),(850,1720),(900,1720),(720,260))]:
+    c=cs[name]
+    assert len([x for x in c.findall('comp') if x.get('name')=='ULA'])==count
+    assert len([x for x in c.findall('comp') if x.get('name')=='XOR Gate'])==2
+    tunnels={point(x.get('loc')):x.find("a[@name='label']").get('val') for x in c.findall('comp') if x.get('name')=='Tunnel'}
+    assert tunnels=={cin:'CinMSB',(cout[0],cout[1]+80):'CoutMSB',(raw[0],raw[1]+20):'SumMSB',(less[0]-140,less[1]):'SignedLess',(gx-140,gy-20):'CinMSB',(gx-140,gy+20):'CoutMSB',(gx+80,gy):'Overflow',(gx-140,gy+130):'SumMSB',(gx-140,gy+170):'Overflow',(gx+80,gy+150):'SignedLess'}
+print('OK: XML do original e da versão corrigida; sete portas e túneis de Overflow/SignedLess em 4/8 bits. Ensaio nativo separado: arquivos/testar-logisim.py.')

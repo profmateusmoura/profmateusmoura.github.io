@@ -1,0 +1,43 @@
+{
+  "engine": "Logisim-evolution 3.8.0",
+  "java": "17",
+  "mode": "headless; API pública; propagação real",
+  "jar_sha256": "4c59be7dadc2329d0e3219ca05ce9c2c858641b206fcea4e3821bb79aef06c2c",
+  "original_sha256": "2db613d1af88d0da58f152c23ef742fdca3369d24f10ce5774d1d7b77391ad02",
+  "corrected_sha256": "cae366975ad2fbd94363bf399c17f1cf781eab3294156ea749e1121dace749dc",
+  "coverage": {
+    "cell_vectors": 256,
+    "word_4_pairs_per_circuit": 256,
+    "word_4_circuits": [
+      "4bits",
+      "Uso4Bits"
+    ],
+    "word_8_pairs": 1547,
+    "operations": [
+      "AND",
+      "OR",
+      "ADD",
+      "SUB",
+      "SLT"
+    ],
+    "word_8_exhaustive": false,
+    "random_seed": 20261029
+  },
+  "results": {
+    "original": {
+      "vectors": 10551,
+      "assertion_failures": 11188,
+      "signed_slt_mismatches": 803
+    },
+    "portas": {
+      "vectors": 10551,
+      "assertion_failures": 0,
+      "signed_slt_mismatches": 484
+    },
+    "corrigida": {
+      "vectors": 10551,
+      "assertion_failures": 0,
+      "signed_slt_mismatches": 0
+    }
+  }
+}
