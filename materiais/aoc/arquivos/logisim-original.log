@@ -1,0 +1,35 @@
+[main] WARN com.cburch.logisim.gui.generic.OptionPane - Old file format -- compatibility mode:You are opening a file created with original Logisim code.
+You might encounter some problems in the execution, since some components evolved since then.
+Moreover, labels will be converted to match VHDL limitations for variable names.
+FAIL,cell carry 3,0,1
+FAIL,cell carry 6,0,1
+FAIL,cell carry 9,0,1
+FAIL,cell carry 12,0,1
+FAIL,cell S 33,0,1
+FAIL,cell S 34,0,1
+FAIL,cell carry 35,0,1
+FAIL,cell S 36,0,1
+FAIL,cell carry 38,0,1
+FAIL,cell S 39,0,1
+FAIL,cell S 40,0,1
+FAIL,cell carry 41,0,1
+FAIL,cell S 43,0,1
+FAIL,cell carry 44,0,1
+FAIL,cell S 45,0,1
+CELL_DONE,256
+CASE,4,0,0,0,0,0,0,0,1,1
+CASE,4,3,5,14,0,1,1,1,0,0
+CASE,4,5,3,2,0,0,0,1,0,0
+CASE,4,7,-8,15,1,1,0,1,0,0
+CASE,4,7,-1,8,1,1,0,1,0,0
+CASE,4,-8,1,7,1,0,1,0,1,0
+CASE,4,-8,7,1,1,0,1,0,1,0
+WORD_DONE,4bits,pairs=256,vectors=1280,errors=1348,signed_slt_mismatches=82
+WORD_DONE,Uso4Bits,pairs=256,vectors=1280,errors=1348,signed_slt_mismatches=82
+CASE,8,0,0,0,0,0,0,0,1,1
+CASE,8,127,-128,255,1,1,0,1,0,0
+CASE,8,127,-1,128,1,1,0,1,0,0
+CASE,8,-128,1,127,1,0,1,0,1,0
+CASE,8,-128,127,1,1,0,1,0,1,0
+WORD_DONE,8bits,pairs=1547,vectors=7735,errors=8396,signed_slt_mismatches=639
+SUMMARY,vectors=10551,errors=11188,signed_slt_mismatches=803,corrected=false
