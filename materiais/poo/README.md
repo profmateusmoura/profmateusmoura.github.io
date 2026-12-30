@@ -1,6 +1,6 @@
 # POO
 
-17 cadernos, 103 exemplos executáveis e 170 exercícios. Um laboratório conceitual por caderno, com cenários modificáveis e três desafios de previsão. Componentes de navegação, tema, busca, cópia e progresso em ../shared/.
+17 cadernos, 103 exemplos executáveis e 170 exercícios. Um laboratório conceitual por caderno, com cenários modificáveis e três desafios de previsão. Nos cadernos 02 e 03, oito percursos detalham objetos, referências, self e retorno, com roteiros visuais no pacote. Componentes de navegação, tema, busca, cópia e progresso em ../shared/.
 
 Pacote completo: arquivos/POO_Lojas_Blue.zip. As rotas antigas de cadernos são preservadas como redirecionamentos; os antigos ZIPs por assunto são atualizados por compatibilidade.
 

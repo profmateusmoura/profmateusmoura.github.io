@@ -23,3 +23,7 @@ Leia o caderno, execute exemplos em ordem e resolva os dez exercícios. Os exemp
 - [08_teste_de_mesa.py](exercicios/08_teste_de_mesa.py)
 - [09_comparar_cenarios.py](exercicios/09_comparar_cenarios.py)
 - [10_investigar_contrato.py](exercicios/10_investigar_contrato.py)
+
+## Percurso visual e dinâmica no papel
+
+[ROTEIRO_VISUAL.md](ROTEIRO_VISUAL.md): previsões, tabela de estados e experiência com cartões.

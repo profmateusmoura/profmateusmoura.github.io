@@ -560,6 +560,15 @@ run(t,'sequencia','a, b = Estoque("Centro", 8), Estoque("Norte", 2)\ntransferir(
 run(t,'suite_do_projeto','import unittest\n\nclass TransferenciaTest(unittest.TestCase):\n    def test_sucesso(self):\n        a, b = Estoque("Centro", 8), Estoque("Norte", 2)\n        transferir(a, b, 3)\n        self.assertEqual((a.saldo, b.saldo), (5, 5))\n    def test_recusa_preserva(self):\n        a, b = Estoque("Centro", 8), Estoque("Norte", 2)\n        with self.assertRaises(ValueError):\n            transferir(a, b, 9)\n        self.assertEqual((a.saldo, b.saldo), (8, 2))\n\nsuite = unittest.defaultTestLoader.loadTestsFromTestCase(TransferenciaTest)\nresultado = unittest.TestResult()\nsuite.run(resultado)\nassert resultado.wasSuccessful()\nprint(resultado.testsRun, "testes OK")','2 testes OK')
 t['extra_tasks']=[('Mais de um produto','Acrescente codigo_produto às posições e recuse transferência entre produtos diferentes.','Mesmo código permite; códigos diferentes preservam ambos os saldos.'),('Colaborador de histórico','Injete um registrador e guarde evento somente após sucesso.','Uma transferência válida gera um registro; uma recusa gera zero.'),('Política intercambiável','Injete uma política de autorização com contrato verificar(origem,destino,q).','Política que recusa impede mudanças e evento; política que aceita conserva a soma.'),('Entrega completa','Integre serviço, política, observador e adaptação JSON sem acesso a disco dentro das entidades.','Demonstre sucesso, recusa, troca de colaborador e testes independentes.')]
 
+from depth_content import sections as depth_sections
+for number, additions in depth_sections.items():
+    topics[number-1]["sections"].extend(additions)
+
+# self e métodos de instância precedem a segunda leitura sobre métodos de classe.
+method_sections = topics[2]['sections']
+topics[2]['sections'] = [method_sections[i] for i in [0,6,3,7,1,2,5,8,4]]
+topics[2]['sections'][-1] = ('Segunda leitura: classmethod e staticmethod', topics[2]['sections'][-1][1])
+
 # Notas específicas ligam a prática aos objetivos, sem respostas prontas nos exercícios.
 for i,t in enumerate(topics,1):
     if i == 6:
