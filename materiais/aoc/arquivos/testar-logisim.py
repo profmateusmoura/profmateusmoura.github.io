@@ -1,4 +1,5 @@
-"""Ensaio no motor real do Logisim-evolution 3.8.0 (Java 17), sem interface gráfica.
+"""Diagnóstico inicial comparativo no motor do Logisim-evolution 3.8.0 (Java 17).
+A cobertura exaustiva de oito bits está em testar-logisim-8bits.py.
 
 python testar-logisim.py --jar /caminho/logisim-evolution-3.8.0-all.jar
 Use --java e --javac para informar executáveis fora do PATH.

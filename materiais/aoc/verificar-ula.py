@@ -37,4 +37,4 @@ for name,count,gx,gy,cin,cout,raw,less in [('4bits',4,1600,650,(370,730),(370,92
     assert len([x for x in c.findall('comp') if x.get('name')=='XOR Gate'])==2
     tunnels={point(x.get('loc')):x.find("a[@name='label']").get('val') for x in c.findall('comp') if x.get('name')=='Tunnel'}
     assert tunnels=={cin:'CinMSB',(cout[0],cout[1]+80):'CoutMSB',(raw[0],raw[1]+20):'SumMSB',(less[0]-140,less[1]):'SignedLess',(gx-140,gy-20):'CinMSB',(gx-140,gy+20):'CoutMSB',(gx+80,gy):'Overflow',(gx-140,gy+130):'SumMSB',(gx-140,gy+170):'Overflow',(gx+80,gy+150):'SignedLess'}
-print('OK: XML do original e da versão corrigida; sete portas e túneis de Overflow/SignedLess em 4/8 bits. Ensaio nativo separado: arquivos/testar-logisim.py.')
+print('OK: XML do original e da versão corrigida; sete portas e túneis de Overflow/SignedLess em 4/8 bits. Ensaio nativo exaustivo separado: arquivos/testar-logisim-8bits.py.')

@@ -1,0 +1,71 @@
+{
+  "complete": true,
+  "engine": "Logisim-evolution 3.8.0",
+  "java": "17",
+  "mode": "native headless propagation",
+  "circuit_sha256": "cae366975ad2fbd94363bf399c17f1cf781eab3294156ea749e1121dace749dc",
+  "jar_sha256": "4c59be7dadc2329d0e3219ca05ce9c2c858641b206fcea4e3821bb79aef06c2c",
+  "harness_sha256": "b8d38974c922cd089f72911c440b61aa3dd5888d7135425d689c91e9086da3da",
+  "bits": 8,
+  "all_ordered_pairs": true,
+  "pairs_per_operation": 65536,
+  "total_vectors": 327680,
+  "total_checks": 1638400,
+  "errors": 0,
+  "controls": {
+    "invA": 0,
+    "upper_Less": 0
+  },
+  "results": [
+    {
+      "operation": "AND",
+      "pairs": 65536,
+      "vectors": 65536,
+      "checks": 327680,
+      "errors": 0,
+      "observations_sha256": "1736e73709706fc9d33ceef89e196d96980329a4acebf32659b4c94e91d0ca96",
+      "reference_sha256": "1736e73709706fc9d33ceef89e196d96980329a4acebf32659b4c94e91d0ca96",
+      "seconds": 49
+    },
+    {
+      "operation": "OR",
+      "pairs": 65536,
+      "vectors": 65536,
+      "checks": 327680,
+      "errors": 0,
+      "observations_sha256": "be3075bb4b1dd1930330c21b588fb3f2ce4414fb0113268781697ceab7a04469",
+      "reference_sha256": "be3075bb4b1dd1930330c21b588fb3f2ce4414fb0113268781697ceab7a04469",
+      "seconds": 48
+    },
+    {
+      "operation": "ADD",
+      "pairs": 65536,
+      "vectors": 65536,
+      "checks": 327680,
+      "errors": 0,
+      "observations_sha256": "76052b2567daf5af1a47b9f11db0f49cb0e6a56d2ccd459b4090aeab1e99ceff",
+      "reference_sha256": "76052b2567daf5af1a47b9f11db0f49cb0e6a56d2ccd459b4090aeab1e99ceff",
+      "seconds": 61
+    },
+    {
+      "operation": "SUB",
+      "pairs": 65536,
+      "vectors": 65536,
+      "checks": 327680,
+      "errors": 0,
+      "observations_sha256": "e87bb2f5d1e058800d8d5d3e38787d1b24216d8a36e8548f8ed2c166db7afa59",
+      "reference_sha256": "e87bb2f5d1e058800d8d5d3e38787d1b24216d8a36e8548f8ed2c166db7afa59",
+      "seconds": 64
+    },
+    {
+      "operation": "SLT",
+      "pairs": 65536,
+      "vectors": 65536,
+      "checks": 327680,
+      "errors": 0,
+      "observations_sha256": "13aeffcf6a86932d60621f10f221f0b29483fb683ae9c36b360ce0fe5f478b7b",
+      "reference_sha256": "13aeffcf6a86932d60621f10f221f0b29483fb683ae9c36b360ce0fe5f478b7b",
+      "seconds": 50
+    }
+  ]
+}

@@ -1,31 +1,46 @@
-# Ensaio nativo da ULA no Logisim
+# Ensaio nativo da ULA no Logisim — cobertura exaustiva de oito bits
 
-O motor real do **Logisim-evolution 3.8.0**, em Java 17, executou os arquivos por sua API pública, sem interface gráfica. Cada vetor altera os pinos, solicita a propagação e lê os sinais resultantes. A verificação rejeita sinais indefinidos e oscilações. Não se trata do modelo JavaScript da página nem de uma análise somente do XML.
+**Todos os 65.536 pares de operandos de oito bits passaram em cada operação: AND, OR, ADD, SUB e SLT com sinal.** São **327.680 vetores e 1.638.400 asserções sem divergências** no motor real do Logisim-evolution 3.8.0, com Java 17, pela API pública em modo headless. A versão corrigida não precisou de novas alterações; o SHA-256 do circuito é o mesmo registrado após a correção de portas e SLT.
 
-O carregador informa compatibilidade com formato antigo 2.7.1 e conversão de rótulos. Esse aviso está preservado nos logs. O aplicativo clássico 2.7.1 e a operação manual em sua interface gráfica não foram testados. O JAR veio da [distribuição oficial 3.8.0](https://github.com/logisim-evolution/logisim-evolution/releases/tag/v3.8.0); seu hash e os hashes dos circuitos estão em ensaio-logisim.json.
+## Resultado das cinco operações
 
-## Cobertura
+| Operação | Pares A/B | Vetores | Asserções | Divergências |
+|---|---:|---:|---:|---:|
+| AND | 65.536 | 65.536 | 327.680 | 0 |
+| OR | 65.536 | 65.536 | 327.680 | 0 |
+| ADD | 65.536 | 65.536 | 327.680 | 0 |
+| SUB | 65.536 | 65.536 | 327.680 | 0 |
+| SLT com sinal | 65.536 | 65.536 | 327.680 | 0 |
 
-Por versão, **10.551 vetores**:
+Cada vetor altera os pinos, executa a propagação e confere **S, Cout, Zero, Overflow e a saída que espelha S0**. Sinais indefinidos e oscilações interrompem o ensaio. A soma paralela determina Cout e Overflow mesmo quando AND ou OR está selecionado. Zero refere-se ao resultado escolhido, inclusive ao 0/1 de SLT. A referência calcula overflow pelo intervalo matemático −128 a +127, independentemente da implementação com XOR dos carries.
 
-| Circuito | Pares/combinações | Operações | Vetores |
-|---|---:|---|---:|
-| ULA, um bit | Todas as 256 combinações de A, B, Cin, invA, invB, M1, M0 e Less | Todos os controles | 256 |
-| 4bits | Todos os 256 pares de operandos | AND, OR, ADD, SUB, SLT | 1.280 |
-| Uso4Bits | Os mesmos 256 pares, pela interface do painel | As mesmas cinco | 1.280 |
-| 8bits | 1.547 pares distintos: fronteiras, padrões e amostra determinística | As mesmas cinco | 7.735 |
+A varredura percorre A=0..255 e B=0..255, sem sorteios. Cada padrão é interpretado em complemento de dois ao comparar com sinal: 128 representa −128 e 255 representa −1. invA=0, Less superior=0 e invB/M1/M0 seguem a tabela de operações do guia. A classe verifica que todos os 65.536 pares foram visitados uma vez em cada operação. Este resultado não pretende cobrir outras configurações arbitrárias de controle nem atrasos físicos.
 
-Oito bits **não foram enumerados exaustivamente**. A amostra usa todos os 256 valores de B em um padrão de A, todas as combinações de 17 valores de fronteira/padrão e 1.024 sorteios com semente 20261029; pares repetidos são removidos. O ensaio mantém invA=0 nos blocos de vários bits e Less superior=0. Na célula de um bit, testa todas as combinações de inversões e Less.
+O motor produz um SHA-256 da sequência completa de observações `(A, B, S, Cout, Zero, Overflow, S0)` por operação. O script Python gera a mesma sequência com uma segunda referência matemática e exige os cinco hashes iguais. Os resultados estão em **ensaio-8bits.json**, **resultados-8bits-logisim.csv** e nos cinco **logisim-8bits-OPERACAO.log**. O CSV é um resumo por operação; os logs registram progresso a cada 4.096 pares e o fechamento em 65.536.
 
-São conferidos S, Cout, ADD bruto da célula, Zero da palavra, a saída que espelha S0 e as quatro passagens de controle da célula. Na versão corrigida também é lido e comparado o Overflow interno de 4bits e 8bits, inclusive quando o resultado escolhido é lógico. Propagação digital não mede atrasos físicos ou consumo.
+## Cobertura combinada da corrigida
 
-## Diagnóstico isolado
+| Circuito | Cobertura | Vetores distintos |
+|---|---|---:|
+| ULA, um bit | Todas as 256 combinações de suas oito entradas | 256 |
+| 4bits | Todos os 256 pares nas cinco operações | 1.280 |
+| Uso4Bits | Os mesmos pares pela interface do painel | 1.280 |
+| 8bits | Todos os 65.536 pares nas cinco operações | 327.680 |
+| Total | Por circuito e configuração completa de entradas | **330.496** |
+
+Os ensaios de um/quatro bits foram executados anteriormente sobre o mesmo circuito, sem alteração de seu hash. Seus logs foram preservados. Os 7.735 vetores da amostra antiga de oito bits já estão contidos no conjunto exaustivo e não entram novamente no total. O JSON principal identifica separadamente a cobertura atual e o diagnóstico inicial das três versões.
+
+O carregador informa compatibilidade com o formato antigo 2.7.1 e conversão de rótulos; o aviso fica nos logs. Este não é um ensaio manual na interface do clássico 2.7.1. O JAR foi obtido da [distribuição oficial 3.8.0](https://github.com/logisim-evolution/logisim-evolution/releases/tag/v3.8.0), com hash fixado no programa de teste. O ensaio não mede temporização, corrente ou funcionamento em FPGA.
+
+## Diagnóstico inicial das três versões — histórico
 
 | Versão ensaiada | Vetores | Asserções divergentes | Comparações SLT que divergem da referência com sinal |
 |---|---:|---:|---:|
 | Original, sem alterar bytes | 10.551 | 11.188 | 803 |
 | Intermediária: somente sete contagens de entradas corrigidas | 10.551 | 0 contra a hipótese de Less bruto | 484 |
 | Corrigida: entradas e SLT com overflow | 10.551 | **0** | **0** |
+
+A tabela acima pertence ao ensaio inicial, que usou 1.547 pares selecionados de oito bits para separar os dois defeitos. A cobertura atual da corrigida é exaustiva, como mostrado no início deste relatório.
 
 Uma asserção corresponde a um sinal conferido; há várias por vetor. Portanto, 11.188 asserções divergentes não significam 11.188 vetores diferentes. No ensaio intermediário, esperar Less bruto serve para isolar a ligação; isso **não** significa que SLT já esteja correto. Ele ainda erra em **64/256 pares no 4bits, nos mesmos 64 pares pelo Uso4Bits e em 356/1.547 pares no 8bits**. Os dois painéis de quatro bits repetem a mesma comparação por interfaces diferentes.
 
@@ -42,16 +57,22 @@ O intermediário é gerado temporariamente a partir do original pelo script de t
 | 8 | −128 | +1 | 01111111 | 1 | 0 | 1 |
 | 8 | −128 | +127 | 00000001 | 1 | 0 | 1 |
 
-O CSV resultados-SLT-logisim.csv contém linhas observadas nas três versões. Colunas com “referencia” são calculadas matematicamente; S, Zero e Cout são leituras do motor. Os CASEs são uma seleção de exemplos do ensaio, não todos os 10.551 vetores. Os logs registram totais de cada circuito e as primeiras asserções divergentes do original.
+O CSV resultados-SLT-logisim.csv contém linhas observadas nas três versões. Colunas com “referencia” são calculadas matematicamente; S, Zero e Cout são leituras do motor. Os CASEs são uma seleção de exemplos do diagnóstico inicial, não a listagem da varredura completa. Os logs registram totais de cada circuito e as primeiras asserções divergentes do original.
 
 ## Reprodução
 
-Com JDK 17, Python e o JAR oficial da versão 3.8.0, execute na pasta dos arquivos:
+Com JDK 17, Python e o JAR oficial 3.8.0, execute na pasta dos arquivos:
 
 ```
-python testar-logisim.py --jar /caminho/logisim-evolution-3.8.0-all.jar --logs /caminho/resultados
+python testar-logisim-8bits.py --jar /caminho/logisim-evolution-3.8.0-all.jar --logs /caminho/resultados --jobs 2
 ```
 
-O script compila NativeTest.java em uma pasta temporária, ensaia original, intermediário e corrigida e verifica os resultados. Espera que o original reproduza falhas e que a corrigida termine sem divergências; o código de saída 1 do processo Java do original é, portanto, uma evidência esperada. A execução completa do script Python termina com sucesso quando os três comportamentos são confirmados. Use --somente-corrigida para executar apenas a versão de prática. Os caminhos de Java e javac podem ser informados com --java e --javac.
+O script compila Exhaustive8.java e NativeTest.java em uma pasta temporária. Cada operação usa uma instância independente do motor e percorre o conjunto completo. --jobs aceita 1..5; muda apenas a quantidade de processos simultâneos. --java e --javac permitem informar executáveis fora do PATH. Nenhum relatório é marcado como completo antes de as cinco operações, os indicadores e as referências independentes passarem. O processo exaustivo termina com sucesso apenas sem divergências.
 
-O JAR e as classes compiladas não são distribuídos no ZIP. O circuito original também pode ser conferido pelo SHA-256, preservado desde o material fornecido.
+Para reproduzir o diagnóstico inicial comparando original, intermediário e corrigida, use o comando separado:
+
+```
+python testar-logisim.py --jar /caminho/logisim-evolution-3.8.0-all.jar --logs /caminho/diagnostico
+```
+
+Esse segundo programa mantém o conjunto inicial de 10.551 vetores por versão e espera que o original reproduza as falhas conhecidas. Ele não substitui o ensaio exaustivo acima. O intermediário é criado temporariamente. O JAR e as classes compiladas não são distribuídos no ZIP; os circuitos, as fontes, os resultados e os comandos ficam disponíveis.

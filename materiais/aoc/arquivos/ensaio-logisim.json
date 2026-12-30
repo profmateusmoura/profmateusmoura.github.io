@@ -12,7 +12,7 @@
       "4bits",
       "Uso4Bits"
     ],
-    "word_8_pairs": 1547,
+    "word_8_pairs": 65536,
     "operations": [
       "AND",
       "OR",
@@ -20,24 +20,51 @@
       "SUB",
       "SLT"
     ],
-    "word_8_exhaustive": false,
-    "random_seed": 20261029
+    "word_8_exhaustive": true
   },
   "results": {
-    "original": {
-      "vectors": 10551,
-      "assertion_failures": 11188,
-      "signed_slt_mismatches": 803
-    },
-    "portas": {
-      "vectors": 10551,
-      "assertion_failures": 0,
-      "signed_slt_mismatches": 484
-    },
     "corrigida": {
-      "vectors": 10551,
+      "vectors": 330496,
       "assertion_failures": 0,
       "signed_slt_mismatches": 0
+    }
+  },
+  "exhaustive_8_report": "ensaio-8bits.json",
+  "diagnostic_sample": {
+    "coverage": {
+      "cell_vectors": 256,
+      "word_4_pairs_per_circuit": 256,
+      "word_4_circuits": [
+        "4bits",
+        "Uso4Bits"
+      ],
+      "word_8_pairs": 1547,
+      "operations": [
+        "AND",
+        "OR",
+        "ADD",
+        "SUB",
+        "SLT"
+      ],
+      "word_8_exhaustive": false,
+      "random_seed": 20261029
+    },
+    "results": {
+      "original": {
+        "vectors": 10551,
+        "assertion_failures": 11188,
+        "signed_slt_mismatches": 803
+      },
+      "portas": {
+        "vectors": 10551,
+        "assertion_failures": 0,
+        "signed_slt_mismatches": 484
+      },
+      "corrigida": {
+        "vectors": 10551,
+        "assertion_failures": 0,
+        "signed_slt_mismatches": 0
+      }
     }
   }
 }

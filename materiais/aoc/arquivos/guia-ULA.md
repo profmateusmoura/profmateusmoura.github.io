@@ -69,14 +69,18 @@ Antes de mudar os pinos, anote sua previsão. Espere a propagação estabilizar 
 
 Consulte **ensaio-logisim.md**, os logs e **resultados-SLT-logisim.csv** para as observações executadas. O CSV identifica separadamente a referência matemática e o valor observado no circuito. **vetores-ULA.csv** continua sendo uma lista de expectativas para a prática, não o log do motor.
 
-Por versão do circuito, o ensaio aplica **10.551 vetores**: 256 combinações da célula de um bit; todos os 256 pares de quatro bits em cinco operações, tanto em 4bits quanto em Uso4Bits; e 1.547 pares de oito bits em cinco operações. Os pares de oito bits combinam fronteiras, padrões e amostra com semente fixa; **não são todos os 65.536 pares**. São verificados S, Cout, soma bruta da célula, Zero, saída S0, passagem dos controles e, na versão corrigida, o Overflow interno.
+A versão corrigida foi conferida com **todos os 65.536 pares de operandos de oito bits em AND, OR, ADD, SUB e SLT**. São **327.680 vetores e 1.638.400 asserções**, sem divergências. Em cada par/operação, o motor fornece S, Cout, Zero, Overflow e a saída que espelha S0. Os resultados são comparados com referências matemáticas independentes. A sequência completa das observações, na ordem A/B, também produz um resumo SHA-256 conferido por uma segunda referência em Python. Nenhum par é sorteado ou omitido; a classe Java verifica pares repetidos e ausentes.
+
+Os testes anteriores da célula de um bit (256 combinações) e dos dois painéis de quatro bits (256 pares × cinco operações por painel) completam **330.496 vetores distintos, considerando o circuito e todas as entradas de dados e controle**. A amostra antiga de oito bits está contida no ensaio completo e não é somada novamente. invA=0 e Less superior=0 nos blocos de vários bits; a célula isolada também tem todas as inversões testadas.
+
+**resultados-8bits-logisim.csv** resume as cinco operações; **ensaio-8bits.json** registra cobertura, hashes e resultados; os cinco arquivos **logisim-8bits-OPERACAO.log** documentam o avanço até 65.536 pares por operação. O CSV de exemplos de SLT continua sendo apenas uma seleção para leitura em aula. O diagnóstico inicial de 10.551 vetores por versão, usado para separar os defeitos das portas do defeito de SLT, foi preservado no relatório como histórico e não limita mais a cobertura da corrigida.
 
 Obtenha o JAR oficial do [Logisim-evolution 3.8.0](https://github.com/logisim-evolution/logisim-evolution/releases/tag/v3.8.0), instale Java/JDK 17 e, na pasta dos arquivos, execute:
 
 ```
-python testar-logisim.py --jar /caminho/logisim-evolution-3.8.0-all.jar --logs /caminho/resultados
+python testar-logisim-8bits.py --jar /caminho/logisim-evolution-3.8.0-all.jar --logs /caminho/resultados
 ```
 
-Se necessário, informe os caminhos dos executáveis com `--java` e `--javac`. O teste compila NativeTest.java em uma pasta temporária e usa a API pública do simulador para alterar pinos e propagar sinais. O JAR não está incluído no pacote. O aviso de compatibilidade com arquivos antigos é esperado e fica nos logs. Esses ensaios são digitais e não medem atraso físico, corrente, temporização real ou funcionamento em uma FPGA.
+Se necessário, informe os caminhos dos executáveis com `--java` e `--javac`. O teste compila Exhaustive8.java e seu apoio NativeTest.java em uma pasta temporária e usa a API pública do simulador para alterar pinos e propagar sinais. Use --jobs 1 para uma operação por vez ou até --jobs 5 para executar as cinco em paralelo; a cobertura é a mesma. testar-logisim.py preserva o diagnóstico inicial comparativo das três versões. O JAR não está incluído no pacote. O aviso de compatibilidade com arquivos antigos é esperado e fica nos logs. Esses ensaios são digitais e não medem atraso físico, corrente, temporização real ou funcionamento em uma FPGA.
 
 O laboratório da página é um modelo numérico independente. Seu seletor “sinal bruto” isola apenas a hipótese do SLT sem correção; **não reproduz os defeitos das portas do arquivo original** e não executa um .circ.
