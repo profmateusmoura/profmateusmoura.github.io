@@ -80,6 +80,7 @@ with zipfile.ZipFile(root/'arquivos/AOC_complementos.zip')as z:
   if f.suffix=='.circ':assert z.read(name)==f.read_bytes()
   else:assert z.read(name).decode('utf-8').replace('\r\n','\n')==f.read_text(encoding='utf-8')
 subprocess.run(['node',str(root/'extensions.test.cjs')],check=True)
+subprocess.run(['node',str(root/'alu-steps.test.cjs')],check=True)
 subprocess.run(['python','-X','utf8',str(root/'verificar-ula.py')],check=True)
 print('OK: onze páginas, 65 laboratórios, busca, XML e ZIP; cinco operações exaustivas de oito bits, logs e referências independentes.')
 
