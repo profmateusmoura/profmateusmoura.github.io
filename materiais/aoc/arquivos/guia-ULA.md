@@ -65,6 +65,21 @@ Antes de mudar os pinos, anote sua previsão. Espere a propagação estabilizar 
 7. **Oito bits:** repita os casos limites +127/−1 e −128/+1. Depois compare −128 com +127 e +127 com −128.
 8. **Investigação do original:** abra outra cópia com ULA.circ. Confira primeiro as quantidades de entradas. Não atribua todas as divergências ao SLT: os defeitos das portas afetam outras operações. Após acertar as sete portas em uma cópia de estudo, o retorno direto SumMSB→Less0 ainda falha nos casos de overflow.
 
+## Demonstração visual da página — roteiro de observação
+
+O laboratório começa em oito bits. Selecione um dos oito exemplos; o menu **Alterar valores, operação ou largura** aceita números de −128 a 255. Negativos são codificados em C2. As palavras A/B também têm bits clicáveis; o rótulo mostra as interpretações com e sem sinal. Outras larguras (4 e 1 bit) continuam disponíveis.
+
+Use **Avançar**, **Voltar** ou o controle de etapas. **Recomeçar** mantém os valores e volta à preparação; **Ver resultado** vai diretamente à última etapa. A palavra final permanece com interrogações até ser montada. A tabela dos sinais permite conferir a conta. Em tela inteira, o mesmo laboratório reúne o circuito e os indicadores, com um único botão de expansão; **Escolher exemplo** volta aos controles.
+
+1. **Carry atravessando oito bits:** escolha 255+1. Preveja cada coluna antes de avançar. O bit 0 resolve 1+1+0: guarda 0 e transporta 1. Esse carry continua até o MSB. C8=1, mas C7=1 também; overflow=0. Sem sinal, 256 exige um nono bit; em C2, −1+1=0 cabe.
+2. **Overflow sem carry final:** escolha 127+1. Agora C7=1 e C8=0: overflow=1. A palavra 10000000 representa −128 em C2, embora a soma matemática tenha sido +128. Explique por que olhar só Cout não detectaria o problema.
+3. **Subtração com o mesmo somador:** escolha 5−3. Primeiro B=00000011 vira B′=11111100. O +1 entra por C0, não por uma segunda soma depois da palavra pronta. Acompanhe A+B′+1 até 00000010.
+4. **AND/OR:** observe uma coluna por vez. As colunas lógicas não esperam carry. O desenho não apresenta setas de dependência entre elas. Os indicadores Cout/Overflow no final pertencem ao somador paralelo, não ao caminho lógico selecionado.
+5. **SLT com overflow nos dois sentidos:** escolha +127/−1 e depois −128/+1. A sequência revela A−B, C7/C8, sinal bruto, XOR com overflow e retorno de Less ao bit 0. O bloco de retorno recebe explicitamente a soma do MSB; não confunda esse sinal interno com a saída selecionada da célula. Os demais Less são zero.
+6. **Compare as ligações:** ao chegar ao resultado, alterne “circuito corrigido” e “sinal bruto”. A etapa é mantida para comparar as respostas lado a lado. A indicação de erro usa texto e símbolo, além de cor. No caso sem overflow, os dois modos coincidem.
+
+As etapas são uma decomposição para estudo: não são ciclos de clock nem uma medida de atraso do circuito físico. O modelo usa o mesmo cálculo aritmético já validado; o ensaio nativo do .circ e seus resultados continuam separados abaixo.
+
 ## 6. Resultados e reprodução
 
 Consulte **ensaio-logisim.md**, os logs e **resultados-SLT-logisim.csv** para as observações executadas. O CSV identifica separadamente a referência matemática e o valor observado no circuito. **vetores-ULA.csv** continua sendo uma lista de expectativas para a prática, não o log do motor.

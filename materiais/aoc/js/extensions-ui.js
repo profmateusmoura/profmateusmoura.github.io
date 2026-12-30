@@ -14,6 +14,7 @@ function cmosDiagram(a){const svg=se('svg',{viewBox:'0 0 470 330',role:'img','ar
 svg.append(se('path',{d:'M130 30 V155',stroke:a?'var(--border)':'var(--green)','stroke-width':7,'stroke-dasharray':a?'8 8':'none'}),se('path',{d:'M130 155 V290',stroke:a?'var(--green)':'var(--border)','stroke-width':7,'stroke-dasharray':a?'none':'8 8'}),se('path',{d:'M130 155 H290',stroke:'var(--green)','stroke-width':4}),se('circle',{cx:130,cy:155,r:7,fill:'var(--green)'}));
 for(const[x,y,text]of[[130,20,'VDD'],[130,320,'GND'],[210,78,'PMOS: '+(a?'aberto':'conduz')],[210,250,'NMOS: '+(a?'conduz':'aberto')],[300,160,'Y = '+(1-a)],[20,185,'A = '+a]])svg.append(se('text',{x,y,fill:'currentColor','font-size':18},text));const wrap=h('div',undefined,'svg-wrap');wrap.append(svg);return wrap;}
 document.querySelectorAll('[data-aoc-ext]').forEach(lab=>{
+ if(lab.hasAttribute('data-alu-steps'))return;
  const kind=lab.dataset.aocExt,out=lab.querySelector('[data-output]'),stepLabel=lab.querySelector('[data-step-label]');let state={step:0};
  const field=name=>lab.querySelector(`[name="${name}"]`),number=name=>{const value=field(name).value.trim();if(!value)throw Error('Preencha todos os valores.');const n=Number(value);if(!Number.isFinite(n))throw Error('Use números finitos.');return n;},value=name=>field(name).value;
  function report(text){out.append(h('p',text,'ext-readout'));}

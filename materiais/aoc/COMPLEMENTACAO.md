@@ -79,3 +79,23 @@ Para regenerar a busca após editar textos: `python -X utf8 materiais/aoc/atuali
 Teste de navegador: `node materiais/aoc/browser.test.cjs`, com Playwright disponível no ambiente. `AOC_BROWSER_PATH` seleciona o executável e `AOC_TEST_ARTIFACTS` define a saída; por padrão, artefatos ficam em pasta temporária.
 
 Conferidos no Chrome headless por file:// os dez capítulos, os 17 novos painéis e sua abertura/retorno em tela inteira, interações dos modelos, tema e viewport de 390 px. Capturas claro/escuro e telas estreitas foram inspecionadas.
+
+## ULA visual em etapas
+
+O laboratório de ULA do módulo 5 agora abre em oito bits, com oito exemplos,
+palavras clicáveis e valores negativos em C2. Mantém o mesmo painel e o único
+controle de tela inteira. O cálculo permanece em extensions-model.js; aluTrace
+e aluFrame descrevem a ordem didática e a revelação dos sinais. alu-steps.js e
+alu-steps.css cuidam apenas da apresentação dessa página.
+
+AND/OR são mostrados como colunas independentes. Soma/subtração revelam o carry
+do bit 0 ao MSB; SLT acrescenta sinal bruto, XOR com overflow e retorno ao Less0.
+Os casos 255+1 e 127+1 separam carry de overflow; +127/−1 e −128/+1 demonstram
+as duas direções do erro de sinal. Os arquivos .circ e seus hashes permanecem
+os mesmos. O guia do ZIP inclui um roteiro de observação da nova demonstração.
+
+Validação específica: node materiais/aoc/alu-steps.test.cjs e
+node materiais/aoc/alu-steps.browser.test.cjs (Playwright no ambiente de teste).
+O navegador confere os oito exemplos, etapas de carry, modos bruto/corrigido,
+entradas inválidas, teclado, 1/4/8 bits, tela inteira única, temas, viewport móvel
+e ausência de requisições externas na leitura por file://.
