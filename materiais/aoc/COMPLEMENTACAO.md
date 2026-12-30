@@ -35,12 +35,22 @@ SLT com sinal por somaMSB XOR (CinMSB XOR CoutMSB). A hierarquia e as interfaces
 foram preservadas. Os hashes das duas versões constam no manifesto.
 
 O motor real do Logisim-evolution 3.8.0 (Java 17, headless, compatibilidade com
-formato 2.7.1) executou 10.551 vetores por versão. Todos passaram na corrigida.
-O original reproduziu defeitos de seleção/carry/Zero e SLT. O ensaio intermediário,
-com apenas as contagens de entradas corrigidas, isolou 64 comparações erradas
-entre os 256 pares de quatro bits por painel e 356 entre os 1.547 pares de oito bits.
-Guia, logs, casos CSV e fonte do ensaio acompanham o ZIP. O modelo do navegador
-continua independente do motor e começa no modo com SLT corrigido.
+formato 2.7.1) conferiu todos os 65.536 pares de oito bits nas cinco operações:
+327.680 vetores e 1.638.400 asserções, sem divergências. S, Cout, Zero, Overflow e
+S0 são lidos no circuito e comparados com a referência. Os resumos das observações
+também foram conferidos por uma segunda implementação, em Python. Não há
+amostragem nessa verificação. A ULA corrigida não precisou de novas alterações.
+
+Com a célula e os dois painéis de quatro bits, já testados exaustivamente no mesmo
+arquivo, são 330.496 vetores distintos por circuito e configuração de entradas; a amostra
+antiga de oito bits não é somada novamente. O diagnóstico inicial de 10.551 vetores
+por versão permanece identificado como histórico: ele isolou os defeitos das
+portas e a limitação de SLT. Sua amostra não define a cobertura atual da corrigida.
+
+Guia, cinco logs exaustivos, resumo CSV/JSON e os dois programas de ensaio
+acompanham o ZIP. O comando principal agora é arquivos/testar-logisim-8bits.py;
+arquivos/testar-logisim.py continua reproduzindo o diagnóstico inicial. O modelo
+do navegador é independente do motor e começa no modo com SLT corrigido.
 
 ## Referências usadas na revisão
 

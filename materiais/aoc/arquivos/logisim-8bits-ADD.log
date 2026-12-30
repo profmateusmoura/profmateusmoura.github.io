@@ -1,0 +1,23 @@
+CIRCUIT_SHA256,cae366975ad2fbd94363bf399c17f1cf781eab3294156ea749e1121dace749dc
+JAR_SHA256,4c59be7dadc2329d0e3219ca05ce9c2c858641b206fcea4e3821bb79aef06c2c
+HARNESS_SHA256,b8d38974c922cd089f72911c440b61aa3dd5888d7135425d689c91e9086da3da
+[main] WARN com.cburch.logisim.gui.generic.OptionPane - Old file format -- compatibility mode:You are opening a file created with original Logisim code.
+You might encounter some problems in the execution, since some components evolved since then.
+Moreover, labels will be converted to match VHDL limitations for variable names.
+PROGRESS,ADD,pairs=4096,errors=0
+PROGRESS,ADD,pairs=8192,errors=0
+PROGRESS,ADD,pairs=12288,errors=0
+PROGRESS,ADD,pairs=16384,errors=0
+PROGRESS,ADD,pairs=20480,errors=0
+PROGRESS,ADD,pairs=24576,errors=0
+PROGRESS,ADD,pairs=28672,errors=0
+PROGRESS,ADD,pairs=32768,errors=0
+PROGRESS,ADD,pairs=36864,errors=0
+PROGRESS,ADD,pairs=40960,errors=0
+PROGRESS,ADD,pairs=45056,errors=0
+PROGRESS,ADD,pairs=49152,errors=0
+PROGRESS,ADD,pairs=53248,errors=0
+PROGRESS,ADD,pairs=57344,errors=0
+PROGRESS,ADD,pairs=61440,errors=0
+PROGRESS,ADD,pairs=65536,errors=0
+EXHAUSTIVE_DONE,operation=ADD,pairs=65536,vectors=65536,checks=327680,errors=0,observations_sha256=76052b2567daf5af1a47b9f11db0f49cb0e6a56d2ccd459b4090aeab1e99ceff,seconds=61

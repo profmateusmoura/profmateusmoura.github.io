@@ -16,5 +16,7 @@
   "search_entries": 77,
   "corrected_circuit_sha256": "cae366975ad2fbd94363bf399c17f1cf781eab3294156ea749e1121dace749dc",
   "logisim_version": "3.8.0",
-  "logisim_vectors_per_version": 10551
+  "logisim_diagnostic_vectors_per_version": 10551,
+  "logisim_corrected_unique_vectors": 330496,
+  "logisim_exhaustive_8_vectors": 327680
 }
