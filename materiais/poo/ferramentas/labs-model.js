@@ -1,5 +1,6 @@
 (function (scope) {
   'use strict';
+  // changed sinaliza ênfase visual; não afirma que houve mutação do objeto.
   const box = (title, lines, changed = false) => ({title, lines: lines.map(String), changed});
   const frame = (message, code, cards) => ({message, code, cards});
   const valid = (x, min=0) => Number.isInteger(x) && x>=min;

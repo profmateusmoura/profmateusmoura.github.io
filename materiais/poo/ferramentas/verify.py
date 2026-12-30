@@ -1,11 +1,11 @@
-"""Valida exemplos, sintaxe da prática, links e inventários dos três ZIPs."""
+"""Valida POO e seus ZIPs; --all-packages também confere os pacotes de ALP/PED."""
 from pathlib import Path
 from html.parser import HTMLParser
 from urllib.parse import urlsplit, unquote
 import argparse, ast, json, subprocess, sys, zipfile, re
 
 sys.stdout.reconfigure(encoding='utf-8')
-parser=argparse.ArgumentParser();parser.add_argument('--repo',type=Path,required=True);args=parser.parse_args();repo=args.repo.resolve()
+parser=argparse.ArgumentParser();parser.add_argument('--repo',type=Path,required=True);parser.add_argument('--all-packages',action='store_true',help='Confere também os ZIPs completos de ALP e PED');args=parser.parse_args();repo=args.repo.resolve()
 root=repo/'materiais/poo'
 manifest=json.loads((root/'assets/exemplos-manifest.json').read_text(encoding='utf-8'))
 for item in manifest:
@@ -50,17 +50,39 @@ for item in search:
     u=urlsplit(item['url']);target=(root/u.path).resolve()
     assert target in pages and u.fragment in pages[target].ids,item['url']
 inventories={}
-for course,name in [('alp','ALP_Lojas_Blue.zip'),('ped','PED_Praticas_Python.zip'),('poo','POO_Lojas_Blue.zip')]:
+archive_errors=[]
+courses=[('poo','POO_Lojas_Blue.zip')]
+if args.all_packages:courses=[('alp','ALP_Lojas_Blue.zip'),('ped','PED_Praticas_Python.zip')]+courses
+for course,name in courses:
     practice=repo/'materiais'/course/'pratica'
     files={p.relative_to(practice).as_posix():p.read_bytes() for p in practice.rglob('*') if p.is_file() and '__pycache__' not in p.parts}
     archive=repo/'materiais'/course/'arquivos'/name
     with zipfile.ZipFile(archive) as z:
         assert z.testzip() is None
         packed={'/'.join(n.split('/')[1:]):z.read(n) for n in z.namelist() if not n.endswith('/')}
-        assert files==packed,(course,files.keys()-packed.keys(),packed.keys()-files.keys())
+        missing=sorted(files.keys()-packed.keys());extra=sorted(packed.keys()-files.keys());changed=sorted(n for n in files.keys()&packed.keys() if files[n]!=packed[n])
+        if missing or extra or changed:archive_errors.append(f'{course}: ausentes no ZIP={missing}; extras={extra}; conteúdo diferente={changed}')
     offline=Page();offline.feed((practice/'INDICE_OFFLINE.html').read_text(encoding='utf-8'))
     for link in offline.links:
         assert (practice/unquote(urlsplit(link).path)).is_file(),(course,link)
     inventories[course]={'exemplos':len(list(practice.glob('*/exemplos/*.py'))),'exercicios':len(list(practice.glob('*/exercicios/*.py'))),'arquivos':len(files)}
+# O índice JS permite busca por file://, sem depender de fetch de JSON.
+js=(root/'assets/search-index.js').read_text(encoding='utf-8')
+assert json.loads(js.split('=',1)[1].rstrip(';\n'))==search
+for page,parsed in pages.items():
+    if parsed.labs or page==root/'index.html':
+        html=page.read_text(encoding='utf-8')
+        assert html.count('assets/search-index.js')==1,page
+        assert html.index('assets/search-index.js')<html.index('shared/site.js'),page
+        assert 'Mudou nesta etapa' not in html,page
+from content import legacy_map
+for legacy,target in legacy_map.items():
+    folder=root/'pratica'/target
+    expected={p.relative_to(folder).as_posix():p.read_bytes() for p in folder.rglob('*') if p.is_file() and '__pycache__' not in p.parts}
+    with zipfile.ZipFile(root/'arquivos'/f'POO_{legacy}.zip') as z:
+        assert z.testzip() is None
+        actual={n.removeprefix(f'POO/{target}/'):z.read(n) for n in z.namelist() if not n.endswith('/')}
+        assert actual==expected,legacy
+assert not archive_errors,'Pacotes divergentes:\n'+'\n'.join(archive_errors)
 print(f'OK: {len(manifest)} exemplos executados e saídas conferidas; 170 exercícios; links, códigos, busca e {len(pages)} páginas.')
-print('ZIPs completos com igualdade byte a byte:',json.dumps(inventories,ensure_ascii=False))
+print(f'POO: {len(legacy_map)} ZIPs compatíveis conferidos. Pacotes completos com igualdade byte a byte:',json.dumps(inventories,ensure_ascii=False))
