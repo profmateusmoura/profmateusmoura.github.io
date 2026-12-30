@@ -4,10 +4,11 @@
   const box = (title, lines, changed = false) => ({title, lines: lines.map(String), changed});
   const frame = (message, code, cards) => ({message, code, cards});
   const valid = (x, min=0) => Number.isInteger(x) && x>=min;
+  const traces = typeof module !== 'undefined' && module.exports ? require('./object-trace-model.js') : scope.POOObjects;
   const config = {
     1: {title:'Uma retirada, três decisões', fields:[['saldo','Saldo inicial',8],['q','Quantidade solicitada',3]], modes:[['retirar','Retirar'],['consultar','Apenas consultar']], prompt:'Qual será o saldo final?'},
-    2: {title:'Nomes e caixas de objetos',fields:[['saldo','Saldo inicial de a',8],['q','Novo saldo por b',3]],modes:[['alias','b = a'],['novo','b = Produto com os mesmos valores']],prompt:'Qual saldo a mostrará ao final?'},
-    3: {title:'Retorno e efeito são caixas diferentes',fields:[['saldo','Saldo inicial',2],['q','Quantidade',3]],modes:[['repor','repor(q)'],['consultar','disponivel(q)']],prompt:'Qual saldo fica armazenado?'},
+    2: {title:'Nomes e caixas de objetos',fields:[['saldo','Saldo inicial de a',8],['q','Novo saldo por b',3]],modes:[['alias','Compartilhar: b = a'],['novo','Criar outra instância'],['copia','Cópia rasa: b = copy(a)'],['religar','Trocar a referência de b']],prompt:'Qual saldo a mostrará ao final?'},
+    3: {title:'Retorno e efeito são caixas diferentes',fields:[['saldo','Saldo inicial de e',2],['q','Quantidade',3],['outro','Saldo inicial de outro',9]],modes:[['repor','e.repor(q)'],['consultar','e.disponivel(q)'],['outro','outro.repor(q)'],['classe','Estoque.repor(e, q)']],prompt:'Qual saldo e mostrará ao final?'},
     4: {title:'Nome removido e recurso fechado',fields:[],modes:[['alias','a e b referem-se ao mesmo objeto'],['normal','with termina normalmente'],['erro','with termina por exceção']],prompt:'Quantas referências nomeadas ficam após del a (modo referências)? Nos modos with, quantos recursos ficam abertos?'},
     5: {title:'A porta de entrada protege a regra',fields:[['saldo','Preço atual em centavos',2490],['q','Novo preço',-1]],modes:[['setter','Usar setter'],['direto','Alterar atributo interno diretamente']],prompt:'Qual preço será observado ao final?'},
     6: {title:'Preço capturado ou consulta viva?',fields:[['saldo','Preço na inclusão (centavos)',1000],['q','Quantidade do item',2],['novo','Novo preço do catálogo',1500]],modes:[['captura','Capturar preço no item'],['vivo','Consultar catálogo a cada subtotal']],prompt:'Qual subtotal o item produzirá?'},
@@ -36,17 +37,9 @@
       add('Estado antes do pedido. A regra pertence à operação de retirada.','produto = {"estoque": saldo}',[box('Produto',['estoque = '+a]),box('Pedido',['quantidade = '+q])]);
       add(mode==='consultar'?'Consulta não autoriza escrita.':ok?'Quantidade e saldo permitem a retirada.':'Pedido recusado antes de modificar.','validar quantidade e saldo',[box('Validação',[mode==='consultar'?'somente leitura':ok?'aceito':'recusado'],true),box('Produto',['estoque = '+a])]);
       add('Observe o saldo e compare com o contrato.',mode==='retirar'&&ok?'produto["estoque"] -= quantidade':'estado preservado',[box('Produto',['estoque = '+end],end!==a),box('Efeito',[end===a?'nenhuma escrita':'retirada aplicada'])]);
-    } else if(topic===2) {
-      answer=mode==='alias'?q:a;
-      add('Um nome aponta a uma instância.','a = Produto("Creme", saldo)',[box('Referência a',['a → objeto #1']),box('Objeto #1',['estoque = '+a])]);
-      add(mode==='alias'?'b recebe outra referência ao mesmo objeto.':'O construtor cria outro objeto com valores inicialmente iguais.',mode==='alias'?'b = a':'b = Produto("Creme", saldo)',[box('Setas',[mode==='alias'?'a → #1 ← b':'a → #1; b → #2']),box('Objetos',[mode==='alias'?'uma instância':'duas instâncias'],true)]);
-      add('A atribuição age sobre o objeto apontado por b.','b.estoque = novo_saldo',[box('Leitura por a',['estoque = '+answer],mode==='alias'),box('Leitura por b',['estoque = '+q],true),box('Identidade',['a is b = '+(mode==='alias'?'True':'False')])]);
-    } else if(topic===3) {
-      if(!valid(a)||!valid(q,1))throw new Error('Use saldo não negativo e quantidade positiva.');
-      answer=mode==='repor'?a+q:a;
-      add('A chamada fornece esta instância a self.','e = Estoque(saldo)',[box('Instância',['saldo = '+a]),box('Argumento',['quantidade = '+q])]);
-      add(mode==='repor'?'Comando altera o objeto e retorna None.':'Consulta devolve bool e preserva o saldo.',mode==='repor'?'retorno = e.repor(q)':'retorno = e.disponivel(q)',[box('self → e',['saldo = '+answer],mode==='repor'),box('Retorno',[mode==='repor'?'None':a>=q?'True':'False'],true)]);
-      add('Retorno e estado devem ser conferidos separadamente.','print(retorno, e.saldo)',[box('Estado posterior',['saldo = '+answer]),box('Efeito',[mode==='repor'?'escrita':'somente leitura'])]);
+    } else if(topic===2 || topic===3) {
+      if(topic===3 && (!valid(a)||!valid(v.outro)||!valid(q,1)))throw new Error('Use saldos não negativos e quantidade positiva.');
+      return traces.simulate(topic,v,mode,conf.prompt);
     } else if(topic===4) {
       answer=mode==='alias'?1:0;
       if(mode==='alias') {

@@ -14,7 +14,7 @@ fs.mkdirSync(artifacts,{recursive:true});let browser;
   await lab.locator('[data-prediction]').fill(String(answer));await lab.locator('[data-check]').click();assert.equal(await lab.locator('[data-feedback]').getAttribute('data-correct'),'true');
   await lab.locator('[data-prediction]').fill('1.5');assert.equal(await lab.locator('[data-feedback]').textContent(),'');assert.equal(await lab.locator('[data-feedback]').getAttribute('data-correct'),null);
   await lab.locator('[data-check]').click();assert.match(await lab.locator('[data-feedback]').textContent(),/inteiro/);assert.equal(await lab.locator('[data-feedback]').getAttribute('data-correct'),null);
-  await lab.locator('[data-next]').click();await lab.locator('[data-next]').click();assert.equal(await lab.locator('[data-next]').isDisabled(),true);
+  const length=await page.evaluate(n=>window.POOLabs.simulate(n).frames.length,i+1);for(let step=1;step<length;step++)await lab.locator('[data-next]').click();assert.equal(await lab.locator('[data-next]').isDisabled(),true);
   for(const text of await lab.locator('.poo-badge').allTextContents())assert.equal(text,'Em foco nesta etapa');
   const input=lab.locator('[data-controls] input').first();
   if(await input.count()){
@@ -22,7 +22,7 @@ fs.mkdirSync(artifacts,{recursive:true});let browser;
    await input.fill('');assert.equal(await lab.locator('[data-feedback]').textContent(),'');assert.equal(await lab.locator('[data-feedback]').getAttribute('data-correct'),null);assert.equal(await lab.locator('[data-step-count]').textContent(),'—');assert.equal(await lab.locator('[data-next]').isDisabled(),true);
    await lab.locator('[data-check]').click();assert.match(await lab.locator('[data-feedback]').textContent(),/Corrija/);
   }
-  await lab.locator('[data-reset]').click();assert.match(await lab.locator('[data-status]').textContent(),/Etapa 1\/3/);assert.equal(await lab.locator('[data-feedback]').getAttribute('data-correct'),null);
+  await lab.locator('[data-reset]').click();assert.match(await lab.locator('[data-status]').textContent(),/Etapa 1\//);assert.equal(await lab.locator('[data-feedback]').getAttribute('data-correct'),null);
   await lab.locator('[data-expand]').click();assert.equal(await lab.evaluate(e=>e.classList.contains('poo-expanded')),true);await page.keyboard.press('Escape');assert.equal(await lab.evaluate(e=>e.classList.contains('poo-expanded')),false);assert.equal(await lab.locator('[data-expand]').evaluate(e=>document.activeElement===e),true);
   const quiz=page.locator('[data-code-challenge]').first();await quiz.locator('textarea').fill(await quiz.getAttribute('data-expected'));await quiz.locator('[data-check]').click();assert.equal(await quiz.locator('[data-feedback]').getAttribute('data-correct'),'true');await quiz.locator('textarea').fill('outra previsão');assert.equal(await quiz.locator('[data-feedback]').textContent(),'');assert.equal(await quiz.locator('[data-feedback]').getAttribute('data-correct'),null);await quiz.locator('[data-reset]').click();
   if(i===8){await lab.locator('[data-next]').click();await lab.screenshot({path:path.join(artifacts,'poo-polimorfismo.png')});}

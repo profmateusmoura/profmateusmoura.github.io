@@ -54,13 +54,13 @@ Na fotografia examinada, POO está sincronizado byte a byte. O diagnóstico conj
 
 ## Prioridades para a próxima ampliação didática
 
-1. **Cadernos 02–03:** desenvolver uma demonstração mais granular de classe, duas instâncias, alias e self. Manter simultaneamente três áreas: nomes/referências, atributos dos objetos e retorno da chamada. Cada etapa deve explicitar o que mudou e o que apenas foi consultado.
+1. **Cadernos 02–03 — entregue:** oito cenários com fotografias de construção, alias, cópia rasa, religação, receptor/self, consulta e retorno. SVG, código Python com linha ativa, controles por etapa, configuração recolhida na ampliação, consulta textual e roteiros de cartões no pacote. Foram acrescentadas três seções detalhadas em cada caderno. Os testes comparam as saídas com execução real em Python.
 2. **Caderno 06:** mostrar o grafo Pedido → LinhaPedido → Produto e, em separado, o preço copiado para a linha. Alterar o catálogo deve evidenciar por que uma referência viva e um valor capturado produzem resultados diferentes.
 3. **Cadernos 09–13:** comparar o mesmo caso em três desenhos: cliente usando uma capacidade, regra dependendo de abstração e escolha da implementação. Isso ajuda a distinguir polimorfismo, inversão/injeção, Strategy e Factory.
-4. **Caderno 03:** apresentar método de instância e self como percurso essencial. classmethod/staticmethod podem ser uma segunda leitura, retomada no ciclo de vida e em Factory, para reduzir a carga da primeira aula sobre métodos.
+4. **Caderno 03 — entregue:** método de instância e self formam o percurso essencial; classmethod/staticmethod encerram a explicação como segunda leitura.
 5. **Projeto 17:** aproveitar as cinco entregas já propostas como marcos: posições válidas, transferência e conservação, colaboradores, eventos e JSON, testes de integração. Cada entrega deve ter uma demonstração observável e um critério explícito de conclusão.
 
-Esses itens são propostas de aprofundamento; as correções de funcionamento e de transições descritas acima já estão aplicadas. A quantidade de cadernos e o conteúdo dos arquivos de prática foram preservados.
+Os demais itens são propostas de aprofundamento; as correções de funcionamento e de transições descritas acima já estão aplicadas. A quantidade de cadernos e os programas de prática foram preservados; os cadernos 02 e 03 receberam roteiros adicionais de acompanhamento.
 
 ## Comandos de conferência
 
@@ -70,6 +70,9 @@ Na raiz do repositório:
 python materiais/poo/ferramentas/verify.py --repo CAMINHO_DO_REPOSITORIO
 node materiais/poo/tests/labs.test.cjs
 node materiais/poo/tests/ui.test.cjs
+node materiais/poo/tests/object-trace.test.cjs
+python materiais/poo/ferramentas/verify_trace_python.py
+node materiais/poo/tests/object-trace.browser.test.cjs
 node materiais/poo/tests/browser.test.cjs
 ```
 
